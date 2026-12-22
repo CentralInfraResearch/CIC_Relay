@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 env:
   # Moving the Engine pin or its binary digest is a reviewed change to this file, followed by a fresh run of this gate.
@@ -63,3 +64,8 @@ jobs:
           path: ${{ runner.temp }}/wp4-acceptance
           if-no-files-found: error
           retention-days: 90
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}

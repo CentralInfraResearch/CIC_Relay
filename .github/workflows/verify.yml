@@ -14,6 +14,10 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+permissions:
+  contents: read
+  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -70,6 +74,11 @@ jobs:
       - name: Golden verify
         run: |
           BINARY=./output/dev/canonicalize make verify
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   coverage:
     runs-on: ubuntu-latest
@@ -214,6 +223,11 @@ jobs:
   # (.github/workflows/mutation.yml) — it runs daily on `main` and on demand
   # (workflow_dispatch), not on every PR, to conserve Actions minutes. Run it
   # locally before risky changes: `make mutate-all`, `make mutate-rust`.
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   python:
     # Quality + test gate for the Python tooling (tools/, tests/). Mirrors the
@@ -288,6 +302,11 @@ jobs:
         # `go test ./...`, so it is tested here.
         working-directory: tools/goastdump
         run: go test ./...
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   rust:
     # Quality + test gate for the Rust workspace (Cargo.toml + connections/…).
@@ -381,6 +400,11 @@ jobs:
           "$RUNNER_TEMP/$DENY/cargo-deny" --format json --manifest-path testdata/cargo-deny-probe/yanked/Cargo.toml \
             --all-features --config deny.toml check advisories 2> "$RUNNER_TEMP/deny-probe.jsonl" || code=$?
           python3 scripts/cargo_deny_probe_reason.py "$code" "$RUNNER_TEMP/deny-probe.jsonl" pin-project-lite 0.2.17
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   ffi:
     # Live Rust↔Go FFI bridge gate: builds the cic-ffi staticlib and links it
@@ -411,3 +435,8 @@ jobs:
           set -euo pipefail
           CGO_ENABLED=1 CGO_LDFLAGS="-L$PWD/target/release" \
             go test -tags ffi_cgo -count=1 -v ./pkg/cicffi/...
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}

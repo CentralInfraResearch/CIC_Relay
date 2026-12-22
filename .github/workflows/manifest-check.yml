@@ -8,6 +8,10 @@ on:
   push:
     branches: ["main"]
 
+permissions:
+  contents: read
+  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
+
 jobs:
   manifest:
     runs-on: ubuntu-latest
@@ -26,3 +30,8 @@ jobs:
             echo "MANIFEST drift detected. Run: scripts/gen_manifest.sh . MANIFEST.sha256"
             exit 1
           fi
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}

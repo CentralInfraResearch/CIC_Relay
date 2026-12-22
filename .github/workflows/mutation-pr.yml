@@ -23,6 +23,7 @@ on:
 permissions:
   contents: read
   pull-requests: read   # the approval comments of a changed measuring-tool pin file (measurement-reference)
+  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 concurrency:
   group: mutation-pr-${{ github.event.pull_request.number }}
@@ -183,6 +184,11 @@ jobs:
           name: mutation-plan
           path: plan/
           if-no-files-found: error
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   go:
     name: go (shard ${{ matrix.shard }}/${{ needs.plan.outputs.go_shard_count }})
@@ -247,6 +253,11 @@ jobs:
           name: go-shard-${{ matrix.shard }}
           path: go-shard-${{ matrix.shard }}.json
           if-no-files-found: warn
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   rust:
     name: rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})
@@ -320,6 +331,11 @@ jobs:
   # a shard that never ran, a duplicated or unknown verdict, or a plan that is missing or
   # does not match its digest all fail here. A skipped rust/go job is accepted only when the
   # plan says PLAN_VALID_EMPTY.
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
   completeness:
     needs: [plan, go, rust]
     if: ${{ always() }}
@@ -366,6 +382,11 @@ jobs:
   # the thresholds function it imports are taken from the BASE commit, so a pull request
   # cannot weaken the check it is judged by. (A change of this workflow file itself is
   # still run from the pull request's own version: a limit of pull_request workflows.)
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
   baseline-guard:
     runs-on: ubuntu-latest
     steps:
@@ -389,6 +410,11 @@ jobs:
             cp scripts/baseline_guard.py scripts/gremlins_gate.py /tmp/guard/
           fi
           python3 /tmp/guard/baseline_guard.py --base /tmp/guard/base.json --head .mutation-baseline.json
+      - name: Stop the other checks of this commit (a gate failed)
+        if: ${{ failure() }}
+        uses: ./.github/actions/cancel-siblings
+        with:
+          token: ${{ github.token }}
 
   gate:
     name: mutation-pr

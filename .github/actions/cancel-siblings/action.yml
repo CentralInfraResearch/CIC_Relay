@@ -1,0 +1,34 @@
+---
+# CIR-01 research (fork only): when a gate fails, stop the other checks of the same commit.
+#
+# GitHub Actions does not connect workflows: a push starts every matching workflow at once, and a failed docgate does
+# not stop a mutation run of the same commit, which keeps its runners for many more minutes. A gate's failure is a
+# verdict (the commit is red whatever else runs), so the rest is cancelled here: every run of the same head SHA that
+# is not finished, except this run (its own failure must stay its conclusion) and the measurements, whose worker
+# failures are not verdicts (cir01-*, object-evidence). Needs `actions: write`.
+name: cancel-siblings
+description: Cancel the unfinished workflow runs of the same commit after a gate failed
+inputs:
+  token:
+    description: a token with actions write
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Cancel the other runs of this commit
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: |
+        set -uo pipefail
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&per_page=100" \
+          --jq ".workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID)
+                | select(.name | test(\"^cir01-|^object-evidence$\") | not) | \"\(.id) \(.name)\"" \
+        | while read -r id name; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" >/dev/null; then
+              echo "cancelled $id ($name): a gate of $SHA failed in $GITHUB_WORKFLOW"
+            else
+              echo "could not cancel $id ($name)"
+            fi
+          done
