@@ -163,6 +163,32 @@ objects:
   - executor.setup
   - time.time
   - time.sleep
+- name: work_for
+  kind: function
+  decorators: []
+  description: 'Why a worker that has not prepared yet is still wanted; None: it would only
+    prepare to leave.'
+  references: []
+  calls:
+  - log.refresh
+  - mp.fold
+  - mp.all_final
+  - log.clock
+  - policy.get
+  - log.records
+  - states.values
+- name: wait_taskset
+  kind: function
+  decorators: []
+  description: The published task set, waited for up to `seconds` (the plan job publishes
+    it while workers start).
+  references: []
+  calls:
+  - time.time
+  - log.refresh
+  - log.one
+  - time.sleep
+  - mp.PoolError
 - name: worker
   kind: function
   decorators: []
@@ -232,6 +258,7 @@ objects:
   - sub.add_parser
   - p.add_argument
   - w.add_argument
+  - wq.add_argument
   - f.add_argument
   - ap.parse_args
   - q.add_argument
@@ -239,14 +266,14 @@ objects:
   - log.refresh
   - log.one
   - om.write
+  - os.environ.get
   - om.read
   - ex.close
   - mp.PoolError
   - log.write_once
   - a.namespace.rstrip
-  - time.time
-  - time.sleep
   - json.dumps
+  - fh.write
   - log.delete_all
   - shared.delete_all
   - ex.prepared.items

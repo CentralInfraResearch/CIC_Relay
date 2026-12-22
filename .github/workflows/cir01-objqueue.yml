@@ -95,16 +95,24 @@ jobs:
         worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      # a worker that got its runner after every task was claimed and every standby slot taken would only build, prepare
+      # (one to one and a half minutes) and leave: it leaves here instead (round 4: four workers came that late)
+      - name: Is there work for this worker?
+        id: wanted
+        run: python3 scripts/object_queue.py wanted --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        if: ${{ steps.wanted.outputs.wanted == 'true' }}
         with:
           go-version: "1.26.12"
       - name: Tool, objmutexec (go-mutants engine API, pinned in its go.mod)
+        if: ${{ steps.wanted.outputs.wanted == 'true' }}
         env:
           GOFLAGS: "-mod=readonly"
         run: |
           (cd tools/objmutexec && go build -o "$RUNNER_TEMP/objmutexec" .)
           go mod download
       - name: Prepare once, then measure objects from the queue
+        if: ${{ steps.wanted.outputs.wanted == 'true' }}
         env:
           GOFLAGS: "-mod=readonly"
         run: |

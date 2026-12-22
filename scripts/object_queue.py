@@ -413,6 +413,41 @@ def shared_setup(
     return None
 
 
+def work_for(log: GitRefLog, ts: dict, policy: dict) -> str | None:
+    """Why a worker that has not prepared yet is still wanted; None: it would only prepare to leave.
+
+    Preparing costs a runner one to one and a half minutes (round 4: four workers got a runner after the others had
+    taken every task). A worker is wanted while a task can be claimed (READY: never claimed, or its lease ran out and
+    an attempt is left), or while a standby slot is free and some task is not final (it may still need taking over).
+    The same rule as the loop of worker(), asked before the session instead of after it.
+    """
+    log.refresh()
+    states = mp.fold(log, ts, policy, log.clock())
+    if mp.all_final(states):
+        return None
+    ready = sum(st["state"] == "READY" for st in states.values())
+    if ready:
+        return f"{ready} task(s) to claim"
+    slots = int(policy.get("standby_workers", 1))
+    taken = len(log.records("standby"))
+    if taken < slots:
+        return f"standby slot {taken + 1} of {slots} is free"
+    return None
+
+
+def wait_taskset(log: GitRefLog, seconds: float) -> dict:
+    """The published task set, waited for up to `seconds` (the plan job publishes it while workers start)."""
+    deadline = time.time() + seconds
+    while True:
+        log.refresh()
+        rec = log.one("taskset.json")
+        if rec:
+            return rec["taskset"]
+        if time.time() > deadline:
+            raise mp.PoolError("TASKSET", "no task set was published")
+        time.sleep(5)
+
+
 def worker(
     log: GitRefLog,
     ts: dict,
@@ -642,12 +677,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--min-task-seconds", type=float, default=30.0)
     p.add_argument("--max-task-seconds", type=float, default=float("inf"))
-    for name in ("worker", "finalize", "publish", "cleanup"):
+    for name in ("worker", "wanted", "finalize", "publish", "cleanup"):
         q = sub.add_parser(name)
         q.add_argument("--repo", default=".")
         q.add_argument("--remote", default="origin")
         q.add_argument("--namespace", required=True)
-        if name in ("worker", "finalize"):
+        if name in ("worker", "wanted", "finalize"):
             q.add_argument("--policy", required=True)
         if name == "publish":
             q.add_argument("--taskset", required=True)
@@ -655,6 +690,13 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--name", required=True)
     w.add_argument("--executor", nargs=argparse.REMAINDER, required=True)
     w.add_argument("--wait-taskset", type=float, default=900.0)
+    wq = sub.choices["wanted"]
+    wq.add_argument("--wait-taskset", type=float, default=900.0)
+    wq.add_argument(
+        "--github-output",
+        default=os.environ.get("GITHUB_OUTPUT"),
+        help="where to write wanted=true|false (default: $GITHUB_OUTPUT)",
+    )
     f = sub.choices["finalize"]
     f.add_argument("--catalogue", required=True)
     f.add_argument("--out", required=True)
@@ -695,25 +737,35 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         policy = json.loads(Path(a.policy).read_text())
+        if a.cmd == "wanted":
+            why = work_for(log, wait_taskset(log, a.wait_taskset), policy)
+            print(
+                f"wanted: {why}"
+                if why
+                else "not wanted: every task is claimed and every standby slot taken"
+            )
+            if a.github_output:
+                with open(a.github_output, "a", encoding="utf-8") as fh:
+                    fh.write(f"wanted={'true' if why else 'false'}\n")
+            return 0
         if a.cmd == "worker":
+            ts = wait_taskset(log, a.wait_taskset)
+            if tree_of(a.repo) != ts["tree"]:
+                raise mp.PoolError(
+                    "TREE", "this checkout is not the tree of the task set"
+                )
+            why = work_for(log, ts, policy)
+            if not why:
+                print(
+                    "nothing to do: every task is claimed and every standby slot taken; leaving before preparing"
+                )
+                return 0
+            print(f"{why}; preparing")
             ex = Executor(a.executor)
             print(
                 f"{a.name}: session prepared {json.dumps({k: v for k, v in ex.prepared.items() if k != 'mutants'})}"
             )
-            deadline = time.time() + a.wait_taskset
-            while True:
-                log.refresh()
-                rec = log.one("taskset.json")
-                if rec:
-                    break
-                if time.time() > deadline:
-                    raise mp.PoolError("TASKSET", "no task set was published")
-                time.sleep(5)
-            if tree_of(a.repo) != rec["taskset"]["tree"]:
-                raise mp.PoolError(
-                    "TREE", "this checkout is not the tree of the task set"
-                )
-            acct = worker(log, rec["taskset"], policy, a.name, ex, shared=shared)
+            acct = worker(log, ts, policy, a.name, ex, shared=shared)
             ex.close()
             print(json.dumps(acct))
             return 0

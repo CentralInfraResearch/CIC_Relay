@@ -524,3 +524,38 @@ def test_when_only_running_tasks_are_left_one_worker_stands_by_and_the_others_le
     assert oq.finalize(standby, ts, POLICY, CATALOGUE)["epochs"] == {
         "2": len(ts["tasks"])
     }
+
+
+def test_a_late_worker_is_not_wanted_once_every_task_is_claimed_and_every_slot_taken(
+    remote, tmp_path, capsys
+):
+    ts = taskset(remote)
+    clock = Clock()
+    log = oq.GitRefLog(remote, "origin", "objq/run12", clock=clock)
+    log.write_once("taskset.json", {"kind": "taskset", "taskset": ts})
+    assert oq.work_for(log, ts, POLICY) == f"{len(ts['tasks'])} task(s) to claim"
+    while mp.claim(log, ts, POLICY, "holder") is not None:  # every task running
+        log.refresh()
+    assert oq.work_for(log, ts, POLICY) == "standby slot 1 of 1 is free"
+    log.write_once("standby/1.json", {"kind": "standby", "worker": "w-standby"})
+    assert oq.work_for(log, ts, POLICY) is None
+    # a lease that runs out makes its task claimable again: wanted
+    clock.t += POLICY["lease_seconds"] + 1
+    assert oq.work_for(log, ts, POLICY) == f"{len(ts['tasks'])} task(s) to claim"
+    clock.t -= POLICY["lease_seconds"] + 1
+    # the command line (its log runs on the wall clock, so the leases here do too): `wanted` writes the step output,
+    # `worker` leaves before it starts its executor
+    live = oq.GitRefLog(remote, "origin", "objq/run13")
+    live.write_once("taskset.json", {"kind": "taskset", "taskset": ts})
+    while mp.claim(live, ts, POLICY, "holder") is not None:
+        live.refresh()
+    live.write_once("standby/1.json", {"kind": "standby", "worker": "w-standby"})
+    out = tmp_path / "gh-output"
+    (tmp_path / "policy.json").write_text(json.dumps(POLICY))
+    common = ["--repo", str(remote), "--namespace", "objq/run13"]
+    common += ["--policy", str(tmp_path / "policy.json")]
+    assert oq.main(["wanted", *common, "--github-output", str(out)]) == 0
+    assert out.read_text() == "wanted=false\n"
+    never = ["--name", "w9", "--executor", "/nonexistent/objmutexec", "serve"]
+    assert oq.main(["worker", *common, *never]) == 0  # never started: it would fail
+    assert "leaving before preparing" in capsys.readouterr().out

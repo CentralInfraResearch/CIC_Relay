@@ -228,3 +228,20 @@ objects:
   - claimed.append
   - mp.claim
   - oq.finalize
+- name: test_a_late_worker_is_not_wanted_once_every_task_is_claimed_and_every_slot_taken
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.write_once
+  - live.write_once
+  - oq.work_for
+  - mp.claim
+  - log.refresh
+  - live.refresh
+  - json.dumps
+  - oq.main
+  - out.read_text
+  - capsys.readouterr
