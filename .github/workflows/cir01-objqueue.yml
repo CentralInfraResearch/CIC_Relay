@@ -83,6 +83,10 @@ jobs:
     name: objqueue (worker ${{ matrix.worker }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # A worker's failure is not the verdict: its tasks go back to the queue when the lease runs out, and finalize refuses
+    # unless every task is DONE and every mutant has exactly one result. So a worker that dies (round 3: w2, a failed
+    # instrumented verification) does not turn the run red; finalize does, and it names the workers that did not join.
+    continue-on-error: true
     permissions:
       contents: write  # claims and results are refs of the queue
     strategy:
@@ -157,6 +161,12 @@ jobs:
               src = "shared" if r.get("shared_from_another_session") else "computed"
               print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r.get('covering_ms', 0)/1000:.0f} | {r.get('control_ms', 0)/1000:.0f} "
                     f"| {r['timeout_ms']/1000:.0f} | {src} |")
+          tasks = Counter(m["worker"] for m in doc["mutants"])
+          absent = sorted({f"w{i}" for i in range(1, 17)} - set(doc["workers"]), key=lambda w: int(w[1:]))
+          idle = sorted(set(doc["workers"]) - set(tasks), key=lambda w: int(w[1:]))
+          print()
+          print("workers that never joined (failed before ready, see the job log):", ", ".join(absent) or "none")
+          print("workers that joined after the queue was empty:", ", ".join(idle) or "none")
           PY
           { echo; echo "### Weakest objects"; cat "$F/objects.md"; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
