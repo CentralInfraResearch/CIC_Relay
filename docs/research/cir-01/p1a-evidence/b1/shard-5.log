@@ -1,0 +1,464 @@
+15:22:17 [shard 5] start: 3 units, predicted 473.1 s
+15:22:19 [shard 5 ./pkg/hostsign] selection proven: 304 planned mutants; measuring
+15:22:19 [shard 5 ./pkg/hostsign] Starting...
+15:22:20 [shard 5 ./pkg/hostsign] Gathering coverage... done in 1.128388332s
+15:22:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:65:55
+15:22:22 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:65:20
+15:22:23 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:65:76
+15:22:23 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:68:14
+15:22:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:80:20
+15:22:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:80:55
+15:22:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at authority.go:88:58
+15:22:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at authority.go:88:37
+15:22:25 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:83:15
+15:22:26 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:91:17
+15:22:27 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at authority.go:91:36
+15:22:27 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:88:23
+15:22:28 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:99:8
+15:22:28 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:95:98
+15:22:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:102:13
+15:22:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:105:10
+15:22:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:111:89
+15:22:31 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:126:39
+15:22:32 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:111:10
+15:22:33 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:129:14
+15:22:33 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:135:13
+15:22:34 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:143:68
+15:22:35 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:138:13
+15:22:35 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:244:19
+15:22:36 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:259:32
+15:22:37 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:161:55
+15:22:38 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:267:9
+15:22:38 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:285:14
+15:22:39 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:294:38
+15:22:39 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:294:30
+15:22:40 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:294:66
+15:22:40 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:298:8
+15:22:41 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:302:20
+15:22:41 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at engine.go:302:20
+15:22:42 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:311:12
+15:22:43 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:313:10
+15:22:44 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at engine.go:345:14
+15:22:44 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:345:14
+15:22:45 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:345:53
+15:22:46 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:349:9
+15:22:46 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:345:17
+15:22:48 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:357:10
+15:22:48 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:365:13
+15:22:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:369:40
+15:22:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:369:64
+15:22:51 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:396:74
+15:22:51 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:372:8
+15:22:52 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:397:85
+15:22:53 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:397:111
+15:22:54 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:400:125
+15:22:54 [shard 5 ./pkg/hostsign] LIVED CONDITIONALS_NEGATION at engine.go:400:99
+15:22:54 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:406:65
+15:22:54 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:406:46
+15:22:56 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:413:10
+15:22:56 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:411:10
+15:22:57 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:419:15
+15:22:58 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at engine.go:419:15
+15:22:59 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:422:10
+15:22:59 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:426:16
+15:23:00 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:429:23
+15:23:00 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:434:73
+15:23:01 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:439:136
+15:23:01 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:444:71
+15:23:02 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:452:36
+15:23:02 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:453:12
+15:23:03 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:457:18
+15:23:03 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:453:55
+15:23:05 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:476:9
+15:23:05 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:463:39
+15:23:05 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:477:43
+15:23:06 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:481:9
+15:23:06 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:492:77
+15:23:06 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:492:69
+15:23:06 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:490:71
+15:23:07 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:493:9
+15:23:08 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:496:52
+15:23:09 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:496:88
+15:23:10 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:507:26
+15:23:11 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:507:51
+15:23:12 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:510:11
+15:23:12 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:517:9
+15:23:13 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:528:24
+15:23:13 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at engine.go:528:24
+15:23:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:532:9
+15:23:15 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at engine.go:531:77
+15:23:16 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:538:13
+15:23:16 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at engine.go:538:13
+15:23:17 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:541:9
+15:23:18 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:542:33
+15:23:18 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:548:32
+15:23:20 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:551:10
+15:23:20 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:552:35
+15:23:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:579:20
+15:23:22 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:586:23
+15:23:23 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:586:65
+15:23:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:590:32
+15:23:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:599:26
+15:23:25 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:599:49
+15:23:25 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at engine.go:602:121
+15:23:26 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:599:76
+15:23:26 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at headers.go:36:32
+15:23:26 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at engine.go:607:9
+15:23:28 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at headers.go:47:30
+15:23:28 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:35:51
+15:23:28 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:36:19
+15:23:28 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at headers.go:52:9
+15:23:28 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at ociprofile/ociprofile.go:43:43
+15:23:29 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at ociprofile/ociprofile.go:43:58
+15:23:29 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at ociprofile/ociprofile.go:43:72
+15:23:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at ociprofile/ociprofile.go:48:17
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:52:58
+15:23:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at ociprofile/ociprofile.go:48:17
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:52:52
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:52:24
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:53:12
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:54:12
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:66:45
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:66:67
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:66:90
+15:23:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:124
+15:23:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at ociprofile/ociprofile.go:62:9
+15:23:31 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:118
+15:23:31 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:100
+15:23:31 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:90
+15:23:31 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:51
+15:23:31 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at ociprofile/ociprofile.go:75:43
+15:23:32 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:29:9
+15:23:33 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at policy.go:32:9
+15:23:34 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:32:9
+15:23:34 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:39:75
+15:23:35 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:42:93
+15:23:35 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:45:96
+15:23:36 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:169:23
+15:23:36 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:197:21
+15:23:38 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:197:45
+15:23:38 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:197:83
+15:23:40 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:203:44
+15:23:41 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:200:42
+15:23:41 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:203:22
+15:23:42 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:203:77
+15:23:43 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:213:18
+15:23:43 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:217:8
+15:23:44 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:217:19
+15:23:45 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:221:23
+15:23:46 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:225:11
+15:23:46 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:225:36
+15:23:47 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:233:47
+15:23:48 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:233:90
+15:23:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:236:21
+15:23:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:233:112
+15:23:51 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:242:21
+15:23:51 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:237:47
+15:23:52 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:242:51
+15:23:53 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:242:82
+15:23:53 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:242:108
+15:23:54 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:245:18
+15:23:56 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:247:41
+15:23:56 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:247:63
+15:23:58 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:247:87
+15:23:59 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:247:119
+15:24:00 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:250:23
+15:24:01 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:250:48
+15:24:03 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:254:29
+15:24:03 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:251:76
+15:24:06 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:257:42
+15:24:06 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:257:62
+15:24:08 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:260:68
+15:24:08 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:260:43
+15:24:11 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:271:14
+15:24:11 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:274:28
+15:24:14 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:279:11
+15:24:14 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:279:37
+15:24:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:291:48
+15:24:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:295:24
+15:24:17 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:303:19
+15:24:18 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:308:16
+15:24:19 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:313:25
+15:24:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:323:9
+15:24:22 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:331:8
+15:24:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:336:17
+15:24:24 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_BOUNDARY at policy.go:336:17
+15:24:26 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:336:43
+15:24:27 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_BOUNDARY at policy.go:336:43
+15:24:29 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_BOUNDARY at policy.go:336:70
+15:24:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:336:70
+15:24:30 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at policy.go:361:19
+15:24:33 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:377:8
+15:24:33 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:408:67
+15:24:36 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:415:10
+15:24:37 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:408:86
+15:24:39 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:418:20
+15:24:39 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:422:50
+15:24:42 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:434:16
+15:24:42 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:468:33
+15:24:45 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:470:23
+15:24:46 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:481:23
+15:24:49 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:495:33
+15:24:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:516:47
+15:24:52 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:516:77
+15:24:52 [shard 5 ./pkg/hostsign] TIMED OUT ARITHMETIC_BASE at policy.go:521:52
+15:24:56 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:537:27
+15:24:56 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:537:70
+15:24:59 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:537:92
+15:24:59 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:537:127
+15:25:02 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:540:21
+15:25:02 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:540:43
+15:25:06 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:540:73
+15:25:06 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:540:116
+15:25:09 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_NEGATION at policy.go:540:136
+15:25:09 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:541:21
+15:25:12 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:541:46
+15:25:12 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:541:70
+15:25:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:548:20
+15:25:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:544:56
+15:25:18 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:548:50
+15:25:18 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:548:76
+15:25:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:551:54
+15:25:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:560:16
+15:25:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at policy.go:572:97
+15:25:24 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at policy.go:572:97
+15:25:27 [shard 5 ./pkg/hostsign] LIVED INVERT_NEGATIVES at policy.go:575:36
+15:25:27 [shard 5 ./pkg/hostsign] LIVED ARITHMETIC_BASE at policy.go:572:111
+15:25:30 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:77:7
+15:25:30 [shard 5 ./pkg/hostsign] LIVED ARITHMETIC_BASE at policy.go:575:36
+15:25:32 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at record.go:88:16
+15:25:33 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:88:16
+15:25:34 [shard 5 ./pkg/hostsign] KILLED INCREMENT_DECREMENT at record.go:88:27
+15:25:36 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:89:11
+15:25:36 [shard 5 ./pkg/hostsign] TIMED OUT CONDITIONALS_BOUNDARY at record.go:89:11
+15:25:38 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:99:14
+15:25:39 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:111:29
+15:25:40 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:111:63
+15:25:40 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:113:36
+15:25:42 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:113:70
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:120:23
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:120:59
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:120:93
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:122:23
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:122:61
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:122:95
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:125:23
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:125:45
+15:25:42 [shard 5 ./pkg/hostsign] NOT COVERED CONDITIONALS_NEGATION at record.go:125:79
+15:25:42 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:116:16
+15:25:42 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:134:33
+15:25:42 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:134:29
+15:25:42 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:134:23
+15:25:43 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:131:10
+15:25:43 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:146:19
+15:25:44 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:142:9
+15:25:45 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:159:68
+15:25:45 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:159:39
+15:25:45 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:154:12
+15:25:45 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:168:19
+15:25:47 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:162:10
+15:25:47 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:184:13
+15:25:48 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:192:13
+15:25:49 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:193:18
+15:25:49 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:198:71
+15:25:49 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:202:19
+15:25:50 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:209:66
+15:25:50 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:209:39
+15:25:50 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:198:15
+15:25:51 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:218:19
+15:25:52 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:212:10
+15:25:53 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:244:20
+15:25:54 [shard 5 ./pkg/hostsign] LIVED CONDITIONALS_BOUNDARY at record.go:254:10
+15:25:55 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:254:10
+15:25:57 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:264:17
+15:25:58 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:265:47
+15:25:59 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:267:9
+15:26:00 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at record.go:280:24
+15:26:01 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:281:9
+15:26:02 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:285:44
+15:26:03 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at related.go:13:82
+15:26:03 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at related.go:13:73
+15:26:03 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at record.go:306:14
+15:26:05 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:19:8
+15:26:05 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:23:15
+15:26:06 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:34:20
+15:26:07 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:41:8
+15:26:08 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:58:21
+15:26:08 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_BOUNDARY at related.go:64:13
+15:26:10 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:64:13
+15:26:10 [shard 5 ./pkg/hostsign] LIVED CONDITIONALS_BOUNDARY at related.go:64:30
+15:26:11 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:64:30
+15:26:12 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:64:98
+15:26:13 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:64:113
+15:26:13 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:67:35
+15:26:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:20:21
+15:26:15 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at related.go:67:66
+15:26:17 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:46:11
+15:26:17 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:52:9
+15:26:19 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:64:13
+15:26:19 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:66:28
+15:26:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:80:10
+15:26:21 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:93:12
+15:26:23 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:109:14
+15:26:23 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:115:13
+15:26:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:119:47
+15:26:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:119:43
+15:26:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:129:22
+15:26:24 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:129:16
+15:26:26 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at types.go:126:18
+15:26:26 [shard 5 ./pkg/hostsign] Mutation testing completed in 4 minutes 5 seconds
+15:26:26 [shard 5 ./pkg/hostsign] Killed: 267, Lived: 6, Not covered: 11
+15:26:26 [shard 5 ./pkg/hostsign] Timed out: 20, Not viable: 0, Skipped: 0
+15:26:26 [shard 5 ./pkg/hostsign] Test efficacy: 97.80%
+15:26:26 [shard 5 ./pkg/hostsign] Mutator coverage: 96.13%
+15:26:26 [shard 5 ./pkg/hostsign] unit done in 247 s: KILLED 267, LIVED 6, TIMED OUT 20, NOT COVERED 11
+15:26:42 [shard 5 ./pkg/m5evidence create_verify.go] selection proven: 81 planned mutants; measuring
+15:26:42 [shard 5 ./pkg/m5evidence create_verify.go] Starting...
+15:26:58 [shard 5 ./pkg/m5evidence create_verify.go] Gathering coverage... done in 15.745671463s
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:116:36
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:123:11
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:128:50
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:132:38
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:132:51
+15:27:14 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:116:15
+15:27:30 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:144:15
+15:27:30 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:144:36
+15:27:43 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:11
+15:27:44 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:33
+15:27:56 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:51
+15:27:56 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:67
+15:28:07 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:133
+15:28:08 [shard 5 ./pkg/m5evidence create_verify.go] LIVED CONDITIONALS_BOUNDARY at create_verify.go:158:133
+15:28:19 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:152
+15:28:20 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:158:172
+15:28:31 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:212:9
+15:28:32 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:216:34
+15:28:47 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:220:36
+15:28:48 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:223:35
+15:29:00 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:245:20
+15:29:01 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:248:17
+15:29:13 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:248:54
+15:29:15 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:255:32
+15:29:24 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:259:9
+15:29:25 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:262:15
+15:29:34 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:266:9
+15:29:35 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:269:38
+15:29:46 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:269:55
+15:29:47 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:278:81
+15:29:57 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:289:9
+15:29:59 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:292:9
+15:30:08 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:296:9
+15:30:10 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:299:35
+15:30:19 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:299:71
+15:30:20 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:302:39
+15:30:30 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:305:45
+15:30:31 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:322:41
+15:30:38 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:337:8
+15:30:40 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:341:9
+15:30:47 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:345:9
+15:30:48 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:400:9
+15:30:57 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:409:45
+15:30:58 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:413:35
+15:30:58 [shard 5 ./pkg/m5evidence create_verify.go] KILLED ARITHMETIC_BASE at create_verify.go:431:74
+15:31:06 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:431:37
+15:31:08 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:451:37
+15:31:16 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:454:17
+15:31:17 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:457:48
+15:31:25 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:467:8
+15:31:26 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:474:17
+15:31:34 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:486:9
+15:31:35 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:486:23
+15:31:42 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:486:37
+15:31:43 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:489:18
+15:31:50 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:489:61
+15:31:51 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:489:87
+15:31:58 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:492:17
+15:31:59 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:492:46
+15:32:06 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:495:20
+15:32:06 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:495:62
+15:32:13 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:509:8
+15:32:14 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:514:26
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] LIVED CONDITIONALS_NEGATION at create_verify.go:514:72
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:541:19
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:541:36
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED ARITHMETIC_BASE at create_verify.go:544:49
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED ARITHMETIC_BASE at create_verify.go:544:43
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED ARITHMETIC_BASE at create_verify.go:544:35
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED ARITHMETIC_BASE at create_verify.go:544:22
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_BOUNDARY at create_verify.go:548:13
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:548:13
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:551:15
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:551:38
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:551:59
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:551:85
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:555:12
+15:32:21 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:559:10
+15:32:22 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:518:9
+15:32:22 [shard 5 ./pkg/m5evidence create_verify.go] NOT COVERED CONDITIONALS_NEGATION at create_verify.go:573:15
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] KILLED CONDITIONALS_NEGATION at create_verify.go:567:16
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] Mutation testing completed in 5 minutes 32 seconds
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] Killed: 60, Lived: 2, Not covered: 19
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] Timed out: 0, Not viable: 0, Skipped: 0
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] Test efficacy: 96.77%
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] Mutator coverage: 76.54%
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] ERROR: below mutant coverage-threshold
+15:32:30 [shard 5 ./pkg/m5evidence create_verify.go] unit done in 348 s: KILLED 60, LIVED 2, NOT COVERED 19
+15:32:38 [shard 5 ./pkg/m5evidence jsonx.go] selection proven: 48 planned mutants; measuring
+15:32:38 [shard 5 ./pkg/m5evidence jsonx.go] Starting...
+15:32:47 [shard 5 ./pkg/m5evidence jsonx.go] Gathering coverage... done in 8.217104469s
+15:32:47 [shard 5 ./pkg/m5evidence jsonx.go] NOT COVERED INVERT_NEGATIVES at jsonx.go:17:26
+15:32:47 [shard 5 ./pkg/m5evidence jsonx.go] NOT COVERED ARITHMETIC_BASE at jsonx.go:17:26
+15:32:48 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:36:9
+15:32:48 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:40:9
+15:32:49 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:40:21
+15:32:56 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:40:21
+15:32:56 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:40:39
+15:32:56 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:40:39
+15:32:58 [shard 5 ./pkg/m5evidence jsonx.go] KILLED ARITHMETIC_BASE at jsonx.go:40:41
+15:32:58 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INVERT_NEGATIVES at jsonx.go:40:41
+15:32:59 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:49:16
+15:33:05 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:49:16
+15:33:06 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:51:8
+15:33:06 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INCREMENT_DECREMENT at jsonx.go:52:5
+15:33:07 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:53:10
+15:33:07 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:53:10
+15:33:08 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:53:31
+15:33:08 [shard 5 ./pkg/m5evidence jsonx.go] NOT COVERED INCREMENT_DECREMENT at jsonx.go:55:7
+15:33:08 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:54:15
+15:33:09 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INCREMENT_DECREMENT at jsonx.go:57:6
+15:33:09 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INCREMENT_DECREMENT at jsonx.go:59:5
+15:33:10 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:60:15
+15:33:11 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:60:28
+15:33:17 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:60:28
+15:33:18 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:60:40
+15:33:19 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:60:40
+15:33:19 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:62:10
+15:33:20 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_BOUNDARY at jsonx.go:62:10
+15:33:20 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INCREMENT_DECREMENT at jsonx.go:63:6
+15:33:21 [shard 5 ./pkg/m5evidence jsonx.go] KILLED INCREMENT_DECREMENT at jsonx.go:70:5
+15:33:22 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:83:37
+15:33:23 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:89:9
+15:33:28 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:65:54
+15:33:29 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:100:11
+15:33:30 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:104:9
+15:33:31 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:114:12
+15:33:32 [shard 5 ./pkg/m5evidence jsonx.go] LIVED CONDITIONALS_BOUNDARY at jsonx.go:100:11
+15:33:33 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:125:12
+15:33:34 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:130:34
+15:33:40 [shard 5 ./pkg/m5evidence jsonx.go] LIVED ARITHMETIC_BASE at jsonx.go:124:39
+15:33:41 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:138:12
+15:33:41 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:143:34
+15:33:42 [shard 5 ./pkg/m5evidence jsonx.go] KILLED ARITHMETIC_BASE at jsonx.go:137:39
+15:33:42 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:150:46
+15:33:43 [shard 5 ./pkg/m5evidence jsonx.go] KILLED ARITHMETIC_BASE at jsonx.go:179:19
+15:33:43 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:162:9
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:185:9
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] KILLED CONDITIONALS_NEGATION at jsonx.go:189:9
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] Mutation testing completed in 56 seconds 985 milliseconds
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] Killed: 43, Lived: 2, Not covered: 3
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] Timed out: 0, Not viable: 0, Skipped: 0
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] Test efficacy: 95.56%
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] Mutator coverage: 93.75%
+15:33:44 [shard 5 ./pkg/m5evidence jsonx.go] unit done in 65 s: KILLED 43, LIVED 2, NOT COVERED 3
+15:33:44 [shard 5] end after 687 s: 433 mutants
+shard 5/6: 433 mutants

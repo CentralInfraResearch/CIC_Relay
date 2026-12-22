@@ -1,0 +1,361 @@
+16:19:39 [shard 4] start: 4 units, predicted 471.7 s
+16:20:06 [shard 4 ./pkg/m5evidence evidence.go] selection proven: 141 planned mutants; measuring
+16:20:06 [shard 4 ./pkg/m5evidence evidence.go] Starting...
+16:20:20 [shard 4 ./pkg/m5evidence evidence.go] Gathering coverage... done in 14.476466004s
+16:20:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:98:9
+16:20:39 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:118:11
+16:20:40 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:124:11
+16:20:57 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:130:11
+16:20:58 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:136:11
+16:21:15 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:142:11
+16:21:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:22
+16:21:32 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:43
+16:21:33 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:65
+16:21:50 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:94
+16:21:50 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:120
+16:22:07 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:152:141
+16:22:08 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:153:22
+16:22:24 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:153:47
+16:22:25 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:153:72
+16:22:26 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:322:23
+16:22:27 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:345:9
+16:22:28 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:359:9
+16:22:29 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:363:7
+16:22:45 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:364:17
+16:22:45 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:364:28
+16:22:47 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:370:8
+16:22:49 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:407:20
+16:22:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:421:9
+16:23:03 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:370:25
+16:23:04 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:429:36
+16:23:06 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:432:35
+16:23:08 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:455:16
+16:23:08 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:425:28
+16:23:10 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:465:52
+16:23:10 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:465:64
+16:23:12 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:473:37
+16:23:12 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:481:8
+16:23:14 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:486:15
+16:23:14 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:491:16
+16:23:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:495:14
+16:23:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:503:9
+16:23:18 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:507:8
+16:23:18 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:523:13
+16:23:20 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:525:19
+16:23:20 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:527:19
+16:23:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:529:19
+16:23:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:533:9
+16:23:24 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:541:49
+16:23:26 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:553:9
+16:23:27 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:557:19
+16:23:29 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:567:54
+16:23:30 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:571:31
+16:23:31 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:571:46
+16:23:33 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_BOUNDARY at evidence.go:571:64
+16:23:34 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:571:64
+16:23:36 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:535:11
+16:23:37 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:571:95
+16:23:39 [shard 4 ./pkg/m5evidence evidence.go] KILLED INVERT_NEGATIVES at evidence.go:571:83
+16:23:39 [shard 4 ./pkg/m5evidence evidence.go] KILLED ARITHMETIC_BASE at evidence.go:571:83
+16:23:41 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:582:9
+16:23:42 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:589:10
+16:23:44 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:589:29
+16:23:48 [shard 4 ./pkg/m5evidence evidence.go] LIVED CONDITIONALS_BOUNDARY at evidence.go:571:95
+16:23:49 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:609:11
+16:23:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:610:80
+16:23:53 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_BOUNDARY at evidence.go:613:23
+16:23:54 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:613:23
+16:23:56 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:625:9
+16:23:57 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:606:10
+16:23:57 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:629:9
+16:23:59 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:633:9
+16:24:00 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:639:53
+16:24:02 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:642:53
+16:24:03 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:651:9
+16:24:05 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:659:24
+16:24:06 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:659:61
+16:24:08 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:669:20
+16:24:09 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:676:32
+16:24:10 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:680:8
+16:24:11 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:636:56
+16:24:11 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:684:9
+16:24:13 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:694:15
+16:24:14 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:697:10
+16:24:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:702:9
+16:24:17 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:705:15
+16:24:18 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:709:9
+16:24:19 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:712:38
+16:24:21 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:712:55
+16:24:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:722:8
+16:24:23 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:732:9
+16:24:24 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:690:63
+16:24:25 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:735:35
+16:24:26 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:735:75
+16:24:26 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:743:9
+16:24:27 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:752:9
+16:24:28 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:756:9
+16:24:29 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:765:53
+16:24:29 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:769:20
+16:24:40 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:784:9
+16:24:40 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:787:9
+16:24:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:791:9
+16:24:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:794:36
+16:25:02 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:794:87
+16:25:02 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:794:140
+16:25:13 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:799:15
+16:25:13 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:804:42
+16:25:14 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:836:60
+16:25:15 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:839:48
+16:25:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:855:9
+16:25:16 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:859:10
+16:25:17 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:862:54
+16:25:17 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:871:9
+16:25:19 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:880:9
+16:25:19 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:884:17
+16:25:20 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:887:55
+16:25:20 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:892:9
+16:25:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:896:9
+16:25:22 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:896:37
+16:25:23 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:900:13
+16:25:25 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:907:57
+16:25:26 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:910:55
+16:25:27 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:913:57
+16:25:29 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:922:9
+16:25:30 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:925:35
+16:25:31 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:925:71
+16:25:32 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:933:16
+16:25:34 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_BOUNDARY at evidence.go:942:8
+16:25:35 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:902:87
+16:25:35 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:942:8
+16:25:37 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:942:20
+16:25:47 [shard 4 ./pkg/m5evidence evidence.go] LIVED CONDITIONALS_BOUNDARY at evidence.go:942:20
+16:25:47 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:952:8
+16:25:48 [shard 4 ./pkg/m5evidence evidence.go] KILLED ARITHMETIC_BASE at evidence.go:969:52
+16:25:48 [shard 4 ./pkg/m5evidence evidence.go] KILLED ARITHMETIC_BASE at evidence.go:969:45
+16:25:48 [shard 4 ./pkg/m5evidence evidence.go] KILLED ARITHMETIC_BASE at evidence.go:969:38
+16:25:48 [shard 4 ./pkg/m5evidence evidence.go] KILLED ARITHMETIC_BASE at evidence.go:969:31
+16:25:49 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:955:82
+16:25:50 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:975:9
+16:25:50 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:979:35
+16:25:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:979:63
+16:25:51 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:982:16
+16:25:52 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:988:43
+16:25:53 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:988:65
+16:25:54 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:992:39
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] KILLED CONDITIONALS_NEGATION at evidence.go:997:35
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] Mutation testing completed in 5 minutes 34 seconds
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] Killed: 139, Lived: 2, Not covered: 0
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] Test efficacy: 98.58%
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] Mutator coverage: 100.00%
+16:25:55 [shard 4 ./pkg/m5evidence evidence.go] unit done in 349 s: KILLED 139, LIVED 2
+16:26:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] selection proven: 133 planned mutants; measuring
+16:26:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Starting...
+16:26:15 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Gathering coverage... done in 9.904131498s
+16:26:15 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:138:72
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:146:9
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:150:9
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:157:53
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:157:19
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:185:50
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:185:43
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:185:36
+16:26:16 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:185:29
+16:26:17 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:159:85
+16:26:17 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:192:20
+16:26:17 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED INVERT_NEGATIVES at pkgwriter/writer.go:195:33
+16:26:18 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED ARITHMETIC_BASE at pkgwriter/writer.go:195:33
+16:26:18 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:200:22
+16:26:18 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:211:9
+16:26:19 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:215:27
+16:26:19 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:211:29
+16:26:20 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:218:20
+16:26:20 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:224:9
+16:26:21 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:229:9
+16:26:22 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:236:89
+16:26:23 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:239:92
+16:26:23 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:242:34
+16:26:24 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:246:103
+16:26:24 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:254:9
+16:26:24 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:254:29
+16:26:25 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:254:73
+16:26:25 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:258:27
+16:26:25 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:261:20
+16:26:27 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:267:9
+16:26:27 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:272:9
+16:26:28 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:283:98
+16:26:28 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:280:89
+16:26:29 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:290:72
+16:26:29 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:286:34
+16:26:29 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:298:27
+16:26:29 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:299:9
+16:26:30 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:299:104
+16:26:30 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:299:42
+16:26:31 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:306:55
+16:26:31 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:310:10
+16:26:32 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:315:27
+16:26:32 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:319:9
+16:26:32 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:323:9
+16:26:32 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:327:9
+16:26:33 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:331:9
+16:26:33 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:335:9
+16:26:34 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:339:9
+16:26:34 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:346:66
+16:26:35 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:351:9
+16:26:35 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:364:10
+16:26:36 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:368:10
+16:26:36 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:372:10
+16:26:37 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:376:10
+16:26:37 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:387:49
+16:26:37 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:390:96
+16:26:37 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:393:34
+16:26:38 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:396:57
+16:26:38 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:405:9
+16:26:39 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:409:9
+16:26:39 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:413:9
+16:26:40 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:417:9
+16:26:40 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:421:9
+16:26:41 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:425:9
+16:26:41 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:433:23
+16:26:42 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:434:67
+16:26:42 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:441:49
+16:26:43 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:444:77
+16:26:43 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:447:34
+16:26:44 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:450:57
+16:26:44 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:459:9
+16:26:45 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:463:9
+16:26:46 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:467:9
+16:26:46 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:471:9
+16:26:47 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:475:9
+16:26:47 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:479:51
+16:26:48 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:479:68
+16:26:48 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:486:27
+16:26:48 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:495:42
+16:26:49 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:499:44
+16:26:49 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:503:9
+16:26:50 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:507:10
+16:26:50 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:513:53
+16:26:50 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:516:43
+16:26:50 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:520:12
+16:26:51 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:562:9
+16:26:51 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:566:54
+16:26:52 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:570:9
+16:26:52 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:574:9
+16:26:53 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:578:9
+16:26:53 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:582:9
+16:26:54 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:586:9
+16:26:54 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:590:9
+16:26:55 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:594:9
+16:26:56 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:598:9
+16:26:57 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:611:10
+16:26:57 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:614:39
+16:26:58 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:623:10
+16:26:58 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:626:39
+16:26:59 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:630:153
+16:26:59 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:637:13
+16:27:00 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:643:10
+16:27:00 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:639:10
+16:27:00 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] NOT COVERED CONDITIONALS_NEGATION at pkgwriter/writer.go:651:10
+16:27:00 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] NOT COVERED CONDITIONALS_NEGATION at pkgwriter/writer.go:655:10
+16:27:01 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:662:46
+16:27:01 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:647:10
+16:27:02 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:665:105
+16:27:02 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:668:34
+16:27:03 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:671:96
+16:27:03 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:671:110
+16:27:03 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:689:9
+16:27:03 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:693:9
+16:27:04 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:697:9
+16:27:04 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:701:9
+16:27:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:705:9
+16:27:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:709:9
+16:27:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:713:9
+16:27:05 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:721:46
+16:27:06 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:724:98
+16:27:06 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:727:34
+16:27:07 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:730:78
+16:27:08 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:751:9
+16:27:08 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:755:9
+16:27:09 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:759:9
+16:27:09 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:763:9
+16:27:10 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:767:9
+16:27:10 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:771:9
+16:27:11 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:775:9
+16:27:11 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:783:46
+16:27:12 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:786:97
+16:27:12 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:789:34
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] KILLED CONDITIONALS_NEGATION at pkgwriter/writer.go:792:77
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Mutation testing completed in 57 seconds 656 milliseconds
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Killed: 131, Lived: 0, Not covered: 2
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Test efficacy: 100.00%
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] Mutator coverage: 98.50%
+16:27:13 [shard 4 ./pkg/m5evidence pkgwriter/writer.go] unit done in 68 s: KILLED 131, NOT COVERED 2
+16:27:21 [shard 4 ./pkg/m5evidence set.go] selection proven: 22 planned mutants; measuring
+16:27:21 [shard 4 ./pkg/m5evidence set.go] Starting...
+16:27:29 [shard 4 ./pkg/m5evidence set.go] Gathering coverage... done in 8.065662452s
+16:27:30 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:18:9
+16:27:31 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:22:19
+16:27:32 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:36:21
+16:27:34 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:14:9
+16:27:35 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:36:72
+16:27:41 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_BOUNDARY at set.go:36:72
+16:27:44 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:39:9
+16:27:45 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_BOUNDARY at set.go:44:9
+16:27:46 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:44:9
+16:27:47 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:47:9
+16:27:51 [shard 4 ./pkg/m5evidence set.go] KILLED INCREMENT_DECREMENT at set.go:40:7
+16:27:57 [shard 4 ./pkg/m5evidence set.go] LIVED CONDITIONALS_BOUNDARY at set.go:52:8
+16:28:01 [shard 4 ./pkg/m5evidence set.go] LIVED CONDITIONALS_NEGATION at set.go:52:8
+16:28:02 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:52:21
+16:28:03 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:56:17
+16:28:04 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:56:60
+16:28:07 [shard 4 ./pkg/m5evidence set.go] LIVED CONDITIONALS_BOUNDARY at set.go:52:21
+16:28:09 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_BOUNDARY at set.go:59:20
+16:28:10 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:59:60
+16:28:11 [shard 4 ./pkg/m5evidence set.go] KILLED INVERT_NEGATIVES at set.go:59:56
+16:28:11 [shard 4 ./pkg/m5evidence set.go] KILLED ARITHMETIC_BASE at set.go:59:56
+16:28:13 [shard 4 ./pkg/m5evidence set.go] KILLED CONDITIONALS_NEGATION at set.go:59:20
+16:28:13 [shard 4 ./pkg/m5evidence set.go] Mutation testing completed in 43 seconds 790 milliseconds
+16:28:13 [shard 4 ./pkg/m5evidence set.go] Killed: 19, Lived: 3, Not covered: 0
+16:28:13 [shard 4 ./pkg/m5evidence set.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:28:13 [shard 4 ./pkg/m5evidence set.go] Test efficacy: 86.36%
+16:28:13 [shard 4 ./pkg/m5evidence set.go] Mutator coverage: 100.00%
+16:28:13 [shard 4 ./pkg/m5evidence set.go] ERROR: below efficacy-threshold
+16:28:13 [shard 4 ./pkg/m5evidence set.go] unit done in 52 s: KILLED 19, LIVED 3
+16:28:13 [shard 4 ./tools/cidag] selection proven: 25 planned mutants; measuring
+16:28:13 [shard 4 ./tools/cidag] Starting...
+16:28:13 [shard 4 ./tools/cidag] Gathering coverage... done in 143.93507ms
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:38:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:56:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:59:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_BOUNDARY at main.go:56:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:59:31
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:79:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:84:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:88:19
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:88:41
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:88:65
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:92:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:104:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:119:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:114:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:132:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:123:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_BOUNDARY at main.go:132:33
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:132:33
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:137:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:142:34
+16:28:13 [shard 4 ./tools/cidag] KILLED INVERT_NEGATIVES at main.go:143:19
+16:28:13 [shard 4 ./tools/cidag] KILLED ARITHMETIC_BASE at main.go:143:19
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:145:15
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:149:9
+16:28:13 [shard 4 ./tools/cidag] KILLED CONDITIONALS_NEGATION at main.go:153:9
+16:28:13 [shard 4 ./tools/cidag] Mutation testing completed in 182 milliseconds 820 microseconds
+16:28:13 [shard 4 ./tools/cidag] Killed: 25, Lived: 0, Not covered: 0
+16:28:13 [shard 4 ./tools/cidag] Timed out: 0, Not viable: 0, Skipped: 0
+16:28:13 [shard 4 ./tools/cidag] Test efficacy: 100.00%
+16:28:13 [shard 4 ./tools/cidag] Mutator coverage: 100.00%
+16:28:13 [shard 4 ./tools/cidag] unit done in 0 s: KILLED 25
+16:28:13 [shard 4] end after 514 s: 321 mutants
+shard 4/6: 321 mutants

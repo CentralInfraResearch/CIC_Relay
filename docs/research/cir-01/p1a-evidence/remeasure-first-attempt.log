@@ -1,0 +1,8 @@
+./pkg/m5evidence ['delete_verify.go']: 1354 s
+./pkg/m5evidence ['write_resolution_verify.go']: 808 s
+REFUSED TASK_FAILED: exec-unit exit -9: 17:17:46 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:93:12
+17:17:47 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:109:14
+17:17:48 [shard 5 ./pkg/hostsign] KILLED CONDITIONALS_NEGATION at select.go:115:13
+17:17:48 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:119:47
+17:17:48 [shard 5 ./pkg/hostsign] KILLED ARITHMETIC_BASE at types.go:119:43
+

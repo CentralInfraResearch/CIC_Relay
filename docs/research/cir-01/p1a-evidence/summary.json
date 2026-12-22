@@ -1,0 +1,386 @@
+{
+ "b1": {
+  "jobs": 6,
+  "longest_shard_seconds": 1267.2,
+  "runner_seconds": 5287.7,
+  "shards": [
+   {
+    "rc": 0,
+    "seconds": 1267.2,
+    "shard": 0
+   },
+   {
+    "rc": 0,
+    "seconds": 810.0,
+    "shard": 1
+   },
+   {
+    "rc": 0,
+    "seconds": 1132.1,
+    "shard": 2
+   },
+   {
+    "rc": 0,
+    "seconds": 823.3,
+    "shard": 3
+   },
+   {
+    "rc": 0,
+    "seconds": 568.1,
+    "shard": 4
+   },
+   {
+    "rc": 0,
+    "seconds": 687.0,
+    "shard": 5
+   }
+  ],
+  "tool_inits": 6,
+  "unit_seconds_sum": 5286.9,
+  "wall_seconds": 1510.6
+ },
+ "b2": {
+  "jobs": 6,
+  "longest_shard_seconds": 1193.0,
+  "runner_seconds": 4976.3,
+  "shards": [
+   {
+    "rc": 0,
+    "seconds": 1193.0,
+    "shard": 0
+   },
+   {
+    "rc": 0,
+    "seconds": 784.7,
+    "shard": 1
+   },
+   {
+    "rc": 0,
+    "seconds": 1051.8,
+    "shard": 2
+   },
+   {
+    "rc": 0,
+    "seconds": 802.4,
+    "shard": 3
+   },
+   {
+    "rc": 0,
+    "seconds": 514.3,
+    "shard": 4
+   },
+   {
+    "rc": 0,
+    "seconds": 630.1,
+    "shard": 5
+   }
+  ],
+  "tool_inits": 6,
+  "unit_seconds_sum": 4975.6,
+  "wall_seconds": 1433.0
+ },
+ "c": {
+  "idle_seconds": {
+   "w0": 18.7,
+   "w1": 25.3,
+   "w2": 0.8,
+   "w3": 19.2
+  },
+  "init_seconds": {
+   "w0": 0.671,
+   "w1": 0.665,
+   "w2": 0.738,
+   "w3": 0.659
+  },
+  "runner_seconds": 5623.2,
+  "seal": {
+   "attempts_max": 1,
+   "ci_root": "sha256:485053c4feeaf32b4ae2f1135e56b720f1d571c2ec72d6d21b2b77b15c751096",
+   "corrupt_records": 0,
+   "digest": "sha256:3d59da5beacb28508c091225e7accef991c8c69512d6c742ef8696411c3d1bc7",
+   "judge": [
+    "ok   ./pkg/hostsign: killed 286, timed out 0, lived 7, not covered 11; efficacy 97.61 (need 90.0), coverage 96.38 (need 90.0) [default]",
+    "ok   ./pkg/m5evidence: killed 861, timed out 0, lived 73, not covered 84; efficacy 92.18 (need 90.0), coverage 91.75 (need 90.0) [default]",
+    "ok   ./pkg/principal: killed 7, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]",
+    "ok   ./tools/cidag: killed 25, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]"
+   ],
+   "measurement_conflicts": 0,
+   "pass": true,
+   "stale": 0,
+   "verify_error": null
+  },
+  "sum": {
+   "dry_run_seconds": 292.7,
+   "measure_seconds": 5251.6,
+   "teardown_seconds": 6.0,
+   "workspace_and_start_seconds": 9.1
+  },
+  "tasks": [
+   {
+    "claim_to_result_seconds": 1288.0,
+    "dry_run_seconds": 28.3,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 1259.1,
+    "task": "5d69165c0193",
+    "teardown_seconds": 0.7,
+    "worker": "w3",
+    "workspace_and_start_seconds": 0.6
+   },
+   {
+    "claim_to_result_seconds": 765.1,
+    "dry_run_seconds": 28.5,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 736.3,
+    "task": "98b33eb9553b",
+    "teardown_seconds": 0.3,
+    "worker": "w1",
+    "workspace_and_start_seconds": 0.3
+   },
+   {
+    "claim_to_result_seconds": 741.4,
+    "dry_run_seconds": 28.3,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 712.8,
+    "task": "e464cccd886c",
+    "teardown_seconds": 0.2,
+    "worker": "w0",
+    "workspace_and_start_seconds": 0.3
+   },
+   {
+    "claim_to_result_seconds": 567.5,
+    "dry_run_seconds": 26.2,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 540.6,
+    "task": "2732e883cd16",
+    "teardown_seconds": 0.7,
+    "worker": "w2",
+    "workspace_and_start_seconds": 0.7
+   },
+   {
+    "claim_to_result_seconds": 364.8,
+    "dry_run_seconds": 28.4,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 336.1,
+    "task": "e38b993e904b",
+    "teardown_seconds": 0.2,
+    "worker": "w2",
+    "workspace_and_start_seconds": 0.3
+   },
+   {
+    "claim_to_result_seconds": 363.2,
+    "dry_run_seconds": 12.5,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 350.3,
+    "task": "bb5cd6154b40",
+    "teardown_seconds": 0.5,
+    "worker": "w2",
+    "workspace_and_start_seconds": 0.5
+   },
+   {
+    "claim_to_result_seconds": 331.4,
+    "dry_run_seconds": 16.8,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 313.9,
+    "task": "9e8f64758279",
+    "teardown_seconds": 0.7,
+    "worker": "w1",
+    "workspace_and_start_seconds": 0.8
+   },
+   {
+    "claim_to_result_seconds": 331.3,
+    "dry_run_seconds": 28.3,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 302.3,
+    "task": "8329b7af875e",
+    "teardown_seconds": 0.1,
+    "worker": "w0",
+    "workspace_and_start_seconds": 0.7
+   },
+   {
+    "claim_to_result_seconds": 195.9,
+    "dry_run_seconds": 1.7,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 193.8,
+    "task": "0ac3c4adf22e",
+    "teardown_seconds": 0.6,
+    "worker": "w0",
+    "workspace_and_start_seconds": 0.4
+   },
+   {
+    "claim_to_result_seconds": 142.6,
+    "dry_run_seconds": 27.4,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 114.2,
+    "task": "9ccdaae4f9e1",
+    "teardown_seconds": 0.3,
+    "worker": "w1",
+    "workspace_and_start_seconds": 1.0
+   },
+   {
+    "claim_to_result_seconds": 134.8,
+    "dry_run_seconds": 15.4,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 119.0,
+    "task": "c2ea2a471234",
+    "teardown_seconds": 0.2,
+    "worker": "w1",
+    "workspace_and_start_seconds": 0.4
+   },
+   {
+    "claim_to_result_seconds": 117.5,
+    "dry_run_seconds": 13.6,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 103.2,
+    "task": "2734b4205b86",
+    "teardown_seconds": 0.2,
+    "worker": "w0",
+    "workspace_and_start_seconds": 0.6
+   },
+   {
+    "claim_to_result_seconds": 97.7,
+    "dry_run_seconds": 12.9,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 84.4,
+    "task": "ed9d22810b7c",
+    "teardown_seconds": 0.3,
+    "worker": "w3",
+    "workspace_and_start_seconds": 0.4
+   },
+   {
+    "claim_to_result_seconds": 82.4,
+    "dry_run_seconds": 14.5,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 67.3,
+    "task": "44d1e85eb58b",
+    "teardown_seconds": 0.2,
+    "worker": "w2",
+    "workspace_and_start_seconds": 0.6
+   },
+   {
+    "claim_to_result_seconds": 25.3,
+    "dry_run_seconds": 8.8,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 16.1,
+    "task": "c67d3f25f974",
+    "teardown_seconds": 0.2,
+    "worker": "w2",
+    "workspace_and_start_seconds": 0.4
+   },
+   {
+    "claim_to_result_seconds": 2.8,
+    "dry_run_seconds": 0.5,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 1.6,
+    "task": "7c35e54f41cd",
+    "teardown_seconds": 0.3,
+    "worker": "w1",
+    "workspace_and_start_seconds": 0.6
+   },
+   {
+    "claim_to_result_seconds": 1.6,
+    "dry_run_seconds": 0.6,
+    "epoch": 1,
+    "measure_repeats": 1,
+    "measure_seconds": 0.6,
+    "task": "65e45f31b31c",
+    "teardown_seconds": 0.3,
+    "worker": "w1",
+    "workspace_and_start_seconds": 0.5
+   }
+  ],
+  "tool_inits": 4,
+  "utilisation": {
+   "w0": 0.987,
+   "w1": 0.982,
+   "w2": 0.999,
+   "w3": 0.986
+  },
+  "wall_seconds": 1406.8,
+  "workers": 4
+ },
+ "compare": {
+  "cmp-b1-b2": {
+   "conflict": 4,
+   "conflicts": [
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/hostsign|policy.go|ARITHMETIC_BASE|521:52"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:16"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:37"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|567:33"
+    }
+   ],
+   "detected_split": 29,
+   "mutants": 1354,
+   "same": 1321
+  },
+  "cmp-b1-c-log": {
+   "conflict": 4,
+   "conflicts": [
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/hostsign|policy.go|ARITHMETIC_BASE|521:52"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:16"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:37"
+    },
+    {
+     "a": "TIMED OUT",
+     "b": "LIVED",
+     "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|567:33"
+    }
+   ],
+   "detected_split": 29,
+   "mutants": 1354,
+   "same": 1321
+  },
+  "cmp-b2-c-log": {
+   "conflict": 0,
+   "conflicts": [],
+   "detected_split": 0,
+   "mutants": 1354,
+   "same": 1354
+  }
+ },
+ "mutants": 1354,
+ "plan_digest": "sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f",
+ "remeasure": {},
+ "schema": "cir-01-p1a-summary/1"
+}

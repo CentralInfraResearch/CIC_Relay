@@ -1,0 +1,185 @@
+16:06:34 [shard 2] start: 2 units, predicted 478.4 s
+16:07:05 [shard 2 ./pkg/m5evidence resolution_v1.go] selection proven: 33 planned mutants; measuring
+16:07:05 [shard 2 ./pkg/m5evidence resolution_v1.go] Starting...
+16:07:14 [shard 2 ./pkg/m5evidence resolution_v1.go] Gathering coverage... done in 8.51200266s
+16:07:28 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:80:15
+16:07:28 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:74:19
+16:07:42 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:94:9
+16:07:42 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:102:35
+16:07:56 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:102:65
+16:07:56 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:105:56
+16:08:10 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:110:9
+16:08:10 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:114:9
+16:08:23 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:117:8
+16:08:23 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:120:50
+16:08:40 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:128:9
+16:08:40 [shard 2 ./pkg/m5evidence resolution_v1.go] LIVED CONDITIONALS_NEGATION at resolution_v1.go:130:11
+16:08:54 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:135:24
+16:08:55 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:135:80
+16:09:09 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:138:50
+16:09:09 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:142:35
+16:09:24 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:145:103
+16:09:24 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:149:9
+16:09:39 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:164:39
+16:09:39 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:153:9
+16:09:53 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:172:17
+16:09:53 [shard 2 ./pkg/m5evidence resolution_v1.go] LIVED CONDITIONALS_NEGATION at resolution_v1.go:169:8
+16:10:08 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:172:55
+16:10:08 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:172:94
+16:10:23 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:188:67
+16:10:23 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:185:9
+16:10:37 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:195:9
+16:10:37 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:191:61
+16:10:52 [shard 2 ./pkg/m5evidence resolution_v1.go] LIVED CONDITIONALS_NEGATION at resolution_v1.go:199:8
+16:10:52 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:202:17
+16:11:07 [shard 2 ./pkg/m5evidence resolution_v1.go] KILLED CONDITIONALS_NEGATION at resolution_v1.go:202:57
+16:11:07 [shard 2 ./pkg/m5evidence resolution_v1.go] LIVED CONDITIONALS_NEGATION at resolution_v1.go:205:72
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] LIVED CONDITIONALS_NEGATION at resolution_v1.go:228:9
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] Mutation testing completed in 4 minutes 7 seconds
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] Killed: 28, Lived: 5, Not covered: 0
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] Test efficacy: 84.85%
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] Mutator coverage: 100.00%
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] ERROR: below efficacy-threshold
+16:11:21 [shard 2 ./pkg/m5evidence resolution_v1.go] unit done in 256 s: KILLED 28, LIVED 5
+16:11:32 [shard 2 ./pkg/m5evidence write_resolution_verify.go] selection proven: 129 planned mutants; measuring
+16:11:32 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Starting...
+16:11:43 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Gathering coverage... done in 10.702009634s
+16:11:57 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:85:16
+16:11:57 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:85:33
+16:12:12 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:89:10
+16:12:12 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:89:39
+16:12:26 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:91:12
+16:12:26 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:94:10
+16:12:41 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:94:28
+16:12:41 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:96:17
+16:12:57 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:103:16
+16:12:57 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:98:18
+16:13:11 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:103:34
+16:13:11 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:105:16
+16:13:26 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:107:16
+16:13:26 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:105:34
+16:13:40 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:109:16
+16:13:40 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:107:34
+16:13:55 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:109:34
+16:13:55 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:143:15
+16:14:09 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:143:42
+16:14:09 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:147:8
+16:14:24 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:147:19
+16:14:24 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:224:37
+16:14:38 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:224:54
+16:14:39 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:253:9
+16:14:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:274:35
+16:14:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:277:50
+16:15:08 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:277:37
+16:15:09 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:277:72
+16:15:24 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:277:89
+16:15:25 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:281:8
+16:15:42 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:281:23
+16:15:42 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:304:70
+16:15:57 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:308:9
+16:15:58 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:311:60
+16:16:14 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:314:64
+16:16:14 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:318:8
+16:16:32 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:322:8
+16:16:33 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:322:24
+16:16:47 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:322:38
+16:16:48 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:322:55
+16:17:03 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:326:9
+16:17:03 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:330:8
+16:17:18 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:333:17
+16:17:18 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:333:58
+16:17:32 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:333:91
+16:17:32 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:336:18
+16:17:44 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:336:45
+16:17:45 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:339:20
+16:17:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:342:27
+16:18:00 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:342:60
+16:18:14 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:345:26
+16:18:15 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:345:60
+16:18:28 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:348:31
+16:18:29 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:348:68
+16:18:43 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:348:123
+16:18:44 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:348:160
+16:18:58 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:351:16
+16:18:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:354:44
+16:18:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:371:7
+16:18:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:371:28
+16:19:12 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:365:27
+16:19:13 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:382:42
+16:19:28 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:408:9
+16:19:29 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:410:11
+16:19:42 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:416:9
+16:19:43 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:419:24
+16:19:58 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:419:72
+16:19:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:422:32
+16:20:15 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:422:88
+16:20:16 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:422:127
+16:20:33 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:426:23
+16:20:35 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:429:60
+16:20:51 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:429:73
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:432:48
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:452:34
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:463:9
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:465:11
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:471:9
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:474:24
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:474:72
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:475:22
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:475:74
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:478:29
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:478:82
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:478:121
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:482:23
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:485:62
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:489:9
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:492:66
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:496:9
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:501:10
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:501:23
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:501:58
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:505:9
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED ARITHMETIC_BASE at write_resolution_verify.go:508:49
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:509:8
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:512:13
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:512:33
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:512:73
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:512:106
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:518:68
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:520:87
+16:20:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:526:46
+16:21:09 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:438:46
+16:21:11 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:539:8
+16:21:27 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:545:17
+16:21:29 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:561:9
+16:21:45 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:561:23
+16:21:47 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:561:37
+16:22:04 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:564:18
+16:22:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:564:58
+16:22:22 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:564:106
+16:22:24 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:567:33
+16:22:41 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:570:17
+16:22:42 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:570:49
+16:22:59 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:570:97
+16:23:01 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:570:143
+16:23:20 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_BOUNDARY at write_resolution_verify.go:573:15
+16:23:23 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:573:15
+16:23:36 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_BOUNDARY at write_resolution_verify.go:573:36
+16:23:38 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:573:36
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:576:24
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:581:19
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:581:63
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:581:105
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_BOUNDARY at write_resolution_verify.go:584:14
+16:23:50 [shard 2 ./pkg/m5evidence write_resolution_verify.go] NOT COVERED CONDITIONALS_NEGATION at write_resolution_verify.go:584:14
+16:23:53 [shard 2 ./pkg/m5evidence write_resolution_verify.go] KILLED CONDITIONALS_NEGATION at write_resolution_verify.go:578:32
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] LIVED CONDITIONALS_NEGATION at write_resolution_verify.go:596:60
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Mutation testing completed in 12 minutes 23 seconds
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Killed: 83, Lived: 10, Not covered: 36
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Test efficacy: 89.25%
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] Mutator coverage: 72.09%
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] ERROR: below efficacy-threshold
+16:24:06 [shard 2 ./pkg/m5evidence write_resolution_verify.go] unit done in 754 s: KILLED 83, LIVED 10, NOT COVERED 36
+16:24:06 [shard 2] end after 1052 s: 162 mutants
+shard 2/6: 162 mutants

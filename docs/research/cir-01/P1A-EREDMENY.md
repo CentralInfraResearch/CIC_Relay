@@ -1,0 +1,178 @@
+# CIR-01 P1A — Dinamikus worker pool a változatlan Go mutation terv fölött: implementáció és eredmény
+
+**Státusz:** P1A átadandó, jóváhagyásra vár. Kutatási fork, branch `research/cir-01-p1a`. A forrásrepository, a workflow-k, a fork Actions (kikapcsolva) és a CIR-01 claimek változatlanok. Upstream módosítás, merge, release és claim-státuszemelés: HOLD.
+**Alap:** [`P0-FELTARAS.md`](P0-FELTARAS.md) (2. változat, jóváhagyva 2026-12-22; a jóváhagyás kilenc pontosítása a 0.1 szakaszban).
+**Mért kód:** `CentralInfraCore/CIC_Relay` `main` = `0854798cbb4d72a4a3a91dbe937ccd8d0ac2881a` (a P0 baseline commitja).
+
+## 1. Mit bizonyít ez az átadandó, és mit nem
+
+**Bizonyítani akarja (P1A):** a dinamikus worker pool szemantikailag ekvivalens a statikus shard-végrehajtással. Ugyanarra a tervre ugyanazokat a mutánsokat méri, ugyanazzal a verdikttel, a változatlan verifierrel és quality gate-tel. A hibás végrehajtást és a sérült evidenciát elutasítja.
+
+**Nem bizonyítja:**
+- teljesítményjavulást: a helyi mérés egyetlen gépen futott, nem GitHub-runnereken, ez a P3 feladata;
+- objektumszintű tesztkiválasztást: ez a P1B;
+- a worker hitelességét (P0 6.4).
+
+## 2. Implementáció
+
+| Elem | Hol | Mit csinál |
+|---|---|---|
+| N1 feladatnézet | `scripts/mutation_pool.py` `task_view` | A terv minden unitjából egy feladat (`pool-task-set/1`). A `task_id` = H(`CICTASKv1`, terv, unit). Az `input_merkle_hash` = H(`CICINPUTv1`, mutánsok, a package és a `go list -deps -test` szerinti modulon belüli lezárás git-blobjai, `go.mod`, `go.sum`, eszközpinek, `.gremlins.yaml`, timeout-szabály, `GO*` build-környezet). Partíció-ellenőrzés (I1). Más költségtábla esetén `COSTS_STALE`. |
+| N2 eseménynapló | `Log`, `task_state`, `fold`, `claim` | Egyszer írható, önmagát digestelő rekordok: privát ideiglenes fájl, fsync, majd `link()`. Az állapot `fold(P, E, now, policy)`, nem tárolt mező. Claim: `claims/<task>/<epoch+1>` létrehozása. Fencing: a legmagasabb epoch dönt. |
+| N3 worker | `worker_loop`, `make_workspace`, `exec_unit`, `teardown` | Egyszeri init: a változatlan `check-tools`, valamint `go mod download` és `go mod verify`. Ciklus: claim, eldobható worktree az ellenőrzött commitra, `exec-unit` saját munkamenetben és explicit környezettel, eredmény, majd takarítás: folyamatfa (subreaper), `git status --porcelain --ignored`, HEAD, a worktree törlése. Hibás takarítás esetén karantén. |
+| N4 policy | `scripts/pool_policy.json` (`pool-policy/1`) | Lease, heartbeat, próbálkozások, workerszám, gremlins-worker, környezeti allowlist, `gocache_max_mb`. CPU-kvóta: affinitás és cgroup `cpu.max`, túllépésnél `CPU_OVERCOMMIT`. |
+| N5 adapter | `adapter_reports` | Az elfogadott eredményekből shardonként `mutation-shard-report/2`, ezt a **változatlan** `go_shards.verify` és `judge` kapja. |
+| Lezárás | `seal`, `check-seal`, `audit` | Egyszer írható `seal.json`, írásvédett evidenciafájlok digesttel, cidag-kötés (a Go `tools/cidag` épít és ellenőriz). A lezárás utáni rekord `POST_SEAL_*` audit-esemény. |
+| Összevetés | `compare`, `remeasure` | Mutánsonkénti összevetés: SAME, DETECTED_SPLIT (KILLED ↔ TIMED OUT) vagy CONFLICT. A TIMED OUT-ot érintő eltérést soros újramérés dönti el mindkét úton (7.3). |
+
+Újrahasznosítva, változtatás nélkül: `go_shards.py` (`plan`, `load_plan`, `unit_expectation`, `owner_map`, `run_unit`, `measure`, `verify`, `judge`), `gremlins_gate.py`, `quality_gate.py check-tools`, `.measurement-tools.json`, `pkg/cidag` és `tools/cidag`. A `go_shards.py`-ban egy sor sem változott.
+
+A companion YAML-ok (`scripts/mutation_pool.yaml`, `tests/test_tools/test_mutation_pool.yaml`) a repó Python-companion formájában, az AST-ből származtatva készültek.
+
+## 3. Kontrollok (ténylegesen futtatva)
+
+`tests/test_tools/test_mutation_pool.py`: 44 teszt. A gremlins és a go helyén hamis szkriptek futnak hibabefecskendezéssel, minden más valódi: worker-folyamatok, napló, git worktree-k, a változatlan verify és judge. A versenyhelyzetek valódi párhuzamos folyamatokkal futnak, a lease-átmenetek befecskendezett órával is. A teljes készlet háromszor egymás után zöld volt.
+
+| Kontroll | Teszt | Eredmény |
+|---|---|---|
+| I1 partíció, determinisztikus nézet | `test_task_view_partitions_the_plan_and_binds_identities` | zöld |
+| 6.1 `input_merkle_hash`: az ütemezés nem, a mért tartalom igen | `test_input_hash_ignores_scheduling_but_not_what_is_measured` | zöld |
+| 6. pont: költségtábla-kötés; más tábla más vágást ad, de ugyanazt az `ids`-t | `test_task_view_refuses_a_cost_table_…`, `test_a_different_cost_table_changes_the_cut_…` | zöld |
+| K12 egyszer írható rekord, félbeírt rekord nem látszik, tartós I/O-hiba → `LOG_IO` | `test_write_once_…`, `test_k12_…` | zöld |
+| 2. pont: claim, heartbeat, lejárat, átvétel | `test_claim_heartbeat_expiry_reclaim` (befecskendezett óra, 0,1 s pontossággal a határon) | zöld |
+| 2. pont: a fencelt epoch eredménye, teardownja és heartbeatje sem él fel | `test_a_result_of_a_fenced_epoch_is_never_accepted` | zöld |
+| 4. pont: teardown nélkül nincs elfogadás; hibás teardown esetén újra READY | `test_a_result_is_accepted_only_after_a_clean_teardown` | zöld |
+| Korlátos próbálkozás → FAILED | `test_attempts_are_bounded` | zöld |
+| K6 más terv, input, epoch vagy hibát jelző eredmény | `test_k6_…` (4 eset) | zöld |
+| K5, K11 idegen, hiányzó, részleges vagy duplikált mutáns, ismeretlen státusz | `test_k5_k11_…` | zöld |
+| K1 16 folyamat egyszerre claimel → pontosan 1 nyer | `test_k1_…` | zöld |
+| Átvételi verseny: 16 folyamat a lejárt lease-ért → pontosan egy e+1, nincs e+2 | `test_concurrent_reclaims_…` | zöld |
+| Stresszteszt: 8 folyamat, véletlen halál az eredmény előtt, a teardown előtt, hibás teardown | `test_stress_…` | minden feladat DONE a legmagasabb epochban; a változatlan verify átmegy |
+| Pozitív: seal → verify és judge zöld, `check-seal` sértetlen | `test_seal_passes_…` | zöld |
+| K5b hibásan csoportosító adapter → `MUTANT_FOREIGN` a változatlan verifiertől | `test_k5b_…` | zöld |
+| K7 végleg FAILED feladat → `SHARD_FAILED`, a verdict piros | `test_k7_…` | zöld |
+| Nyitott naplóra nincs seal | `test_the_seal_refuses_an_unfinished_log` | zöld |
+| K3 késve érkező azonos eredmény: STALE, nem elfogadott | `test_k3_…` | zöld |
+| K4 késve érkező eltérő eredmény (LIVED vs KILLED) → `MEASUREMENT_CONFLICT`, piros | `test_k4_…` | zöld |
+| KILLED ↔ TIMED OUT két végrehajtás között: split, nem konfliktus | `test_a_killed_timed_out_split_…` | zöld |
+| 3. pont: második seal → `SEALED`; késve érkező konfliktus → `POST_SEAL_CONFLICT`; a seal bájtra azonos; módosított evidencia → `SEAL_INVALID` | `test_point3_…` | zöld |
+| 9. pont: az `execute` bemenete a terv, a policy és a terv fájl; az evidencia az eredmény; a független Python cidag épít és ellenőriz | `test_point9_…` | zöld |
+| 5. pont: CPU-kvóta a cgroup-útvonal legszűkebb `cpu.max`-ából; túlfoglalás → `CPU_OVERCOMMIT` | `test_point5_…` | zöld |
+| Policy-alak, foglalt környezeti nevek | `test_policy_shape_is_checked` | zöld |
+| Összevetési osztályok; a konfliktus soha nem menthető | `test_compare_…`, `test_only_differences_with_a_timeout_…` | zöld |
+| K14 alak: valódi worker-folyamatok, a pool mutánsonként = B | `test_e2e_…` | zöld; init workerenként egyszer, minden worktree törölve |
+| K13 más policy (1 worker, nincs affinitás, más lease): ugyanaz a task set és verdict | `test_k13_…` | zöld |
+| K9 nem követett, ignorált vagy módosított fájl; K9b daemon saját munkamenetben | `test_k9_…` (4 eset) | a teardown megtalálja, az epoch eredménye nem fogadható el, a worker karanténba kerül, a feladat újramérve, a végeredmény = B |
+| K9c környezet: csak az allowlist; a worker titka nem jut el a feladathoz | `test_k9c_…` | zöld |
+| K10 rossz Go-verzió → a változatlan `check-tools` elutasítja, nincs claim, nincs seal | `test_k10_…` | zöld |
+| K2 SIGKILL a worker mérése közben → a lease lejár, a feladat újramérve, verdict = B | `test_k2_…` | zöld |
+| K8 a koordinátor és minden worker megölve, új futás a naplóból → teljes és helyes | `test_k8_…` | zöld |
+| 5. pont: a C út determinisztikusan TIMED OUT-ot ad → split, de a soros újramérés `deterministic` → exit 1; hiba nélkül exit 0 | `test_remeasure_…` | zöld |
+| Build-cache korlát | `test_the_build_cache_is_kept_under_its_cap` | zöld |
+| Az újramérés fail-closed (kétszer elbukott út → feloldatlan → eltérés) és folytatható (kész egység nem fut újra) | `test_remeasure_is_fail_closed_on_a_dead_path_and_resumable` | zöld |
+
+**Nem tervezett negatív kontroll (valódi futás).** Az első valódi C-futás alatt betelt a 16 GiB-os tmpfs: a korlát nélküli `GOCACHE` töltötte meg, mert a gremlins minden mutánst külön fordít. Ami történt:
+- Három feladat `TASK_FAILED` (EDQUOT) lett.
+- Az I/O-hibán elhaló workerek három worktree-t hagytak hátra.
+- **Seal nem keletkezett**, tehát hamis verdict sem.
+
+Javítások ennek alapján:
+- a `write_once` korlátozottan újrapróbál, utána `LOG_IO`;
+- a teardown `finally`-ben fut;
+- új policy-mező: `gocache_max_mb` (a worker két feladat között `go clean -cache`-t futtat).
+
+A hibás futás naplója az evidenciában van (`c-log-failed-enospc/`).
+
+## 4. Valódi B/C összehasonlítás
+
+### 4.1 Beállítás
+
+- **Terv:** a változatlan `go_shards.py plan` a `0854798` commiton, `--pkgs ./pkg/m5evidence ./pkg/hostsign ./tools/cidag ./pkg/principal`, a repó saját költségtáblájával és keretével. Eredmény: 1354 mutáns, 6 shard, 17 unit, terv-digest `sha256:2a0d5016…dacc2f`.
+- **Eszközök:**
+  - go1.26.12: a go.dev sha256 ellenőrzése után, felhasználói könyvtárba;
+  - gremlins v0.6.0: `go install`, sum.golang.org;
+  - mindkettőt a változatlan `check-tools` fogadta el (`mutation-go`).
+- **Gép:** 12 CPU, cgroup-korlát nélkül (`cpu_quota` = 12), kb. 6–7 GB szabad memória. Az ideiglenes könyvtár RAM-alapú tmpfs.
+- **B** (statikus shardok): `go_shards.py run` shardonként, saját worktree-ben, 4 párhuzamos shard, egyenként 2 gremlins-worker.
+  - Megjegyzés: a 6 shard 4 helyre `xargs -P4`-gyel érkezik. Ez helyben maga is egy húzásos sor, a CI mátrixánál kedvezőbb sorrenddel.
+  - B1: egy közös `GOCACHE`. B2: shardonként saját, utána törölt `GOCACHE`.
+- **C** (pool): `scripts/pool_policy.json`: 4 worker × 2 gremlins-worker = 8 ≤ 12, lease 120 s, heartbeat 15 s, `gocache_max_mb` 1024.
+- **Sorrend:** B1, C, B2, felváltva.
+
+### 4.2 Mutánsszintű eredmény
+
+| Összevetés | Azonos | KILLED ↔ TIMED OUT | Konfliktus |
+|---|---|---|---|
+| **B2 vs C** | **1354 / 1354** | **0** | **0** |
+| B1 vs B2 | 1321 | 29 | 4 (TIMED OUT ↔ LIVED) |
+| B1 vs C | 1321 | 29 | 4 (TIMED OUT ↔ LIVED) |
+
+- **A pool (C) a B2-vel mutánsra azonos.** A seal: verify OK, judge mind a 4 package-re zöld. Számok: `m5evidence` killed 861, lived 73, not covered 84 (efficacy 92,18%); `hostsign` killed 286, lived 7, not covered 11 (97,61%); `principal` 7/7, `cidag` 25/25.
+- Ugyanez a változatlan `go_shards verify` + `judge` a B2-riportokon: ugyanezek a számok.
+- A seal sértetlen (`check-seal`), 0 STALE, 0 konfliktus, 0 sérült rekord, minden feladat 1 próbálkozással. A CI-gyökeret a Go `tools/cidag` számolta: `sha256:485053c4…751096`.
+- 0 audit-esemény.
+- **A B1 a kilógó.** Mind a 33 eltérése TIMED OUT a B1 oldalán (19 a `hostsign/policy.go`-ban, 13 az `m5evidence` két fájljában, 1 a `record.go`-ban), ott, ahol a B2 és a C KILLED-et vagy LIVED-et mért. A B1 alatt a közös `GOCACHE` korlát nélkül nőtt a RAM-alapú tmpfs-en, ami a C-futás közben be is telt. Ez a valószínű ok: memórianyomás és lassulás.
+- **Ebből lett a mérés legfontosabb megfigyelése.** A B1 négy LIVED mutánst TIMED OUT-ként mért. Mivel a gate a TIMED OUT-ot észlelésnek számolja, a B1 efficacy-je **magasabb** lett: `hostsign` 97,95%, `m5evidence` 92,51%. Egy túlterhelt referenciafutás tehát túlélő mutánsokat észleltnek mutathat. Ezért a TIMED OUT ↔ LIVED eltérés konfliktus, nem zaj, és csak a soros újramérés oldhatja fel (5. jóváhagyási pont).
+
+### 4.3 Soros újramérés (B1 vs C)
+
+**Folyamatban; az eredmény külön commitban kerül ide.** Mit mér: a B1 vs C 33 eltérését tartalmazó 4 egységet (`delete_verify.go`, `write_resolution_verify.go`, az `m5evidence` `record.go`-t tartalmazó egysége, valamint a teljes `pkg/hostsign`). Mindkét úton (B: shard-job környezet, C: pool-feladat környezet) egy-egy gremlins-workerrel, egymás mellett, alacsony terhelésen fut. Döntési szabály: ha a soros B és a soros C verdict egy mutánson eltér, az determinisztikus különbség, és a P1A elfogadása bukik. Ha egyeznek, az eredeti eltérés a B1 terheléséből jött.
+
+**Az első két újramérési kísérlet nem adott eredményt, és ez a saját hibám volt.** A két út ugyanabban a folyamatban, két szálon futott. Amikor az egyik út végzett, a takarítása (I9) a másik út még futó folyamatait hátramaradt folyamatnak látta, és SIGKILL-lel leállította (`remeasure-first-attempt.log`: `exec-unit exit -9`). Javítás:
+- mindkét út saját folyamatban fut (`measure-path`), így a takarítás csak a saját folyamatfáját látja;
+- a kétszer elbukott út feloldatlan, ami eltérésnek számít (fail-closed);
+- a kész egységek megmaradnak, és újraindításkor nem futnak újra.
+
+Maga a pool ebben nem érintett: egy worker egyszerre egy feladatot futtat.
+
+### 4.4 Költségek (helyi, tájékoztató; nem P3-eredmény)
+
+| | B1 | B2 | C |
+|---|---|---|---|
+| Falióra | 1511 s | 1433 s | 1407 s |
+| Leghosszabb shard / feladat | 1267 s | 1193 s | 1288 s (`delete_verify.go`) |
+| Mérési idő összesen (unitok) | 5287 s | 4976 s | 5544 s (ebből dry run 293 s) |
+| Eszköz-init | 6 × (shardonként) | 6 × | 4 × 0,7 s (workerenként egyszer) |
+| Worktree és indítás, takarítás | — | — | 9 s + 6 s összesen (17 feladat) |
+| Worker-kihasználtság | — | — | 98,2–99,9%, üresjárat 1–25 s workerenként |
+
+- **A C falióra az alsó korlát közelében van.** `L(4) = max(ΣC/4, c_max) = max(5544/4, 1288) = 1386 s`, a mért 1407 s ennek 101,5%-a. A leghosszabb feladatot (`delete_verify.go`) a pool elsőként vette fel.
+- **A C mérési ideje +5% a B1-hez és +11% a B2-höz képest.** A két B-futás egymás között is 6%-kal tér el, ezért ezt nem tekintjük sem gyorsulásnak, sem lassulásnak. Lehetséges okok (nem bizonyítottak):
+  - a C végig 8 gremlins-workert tartott terhelés alatt, míg a B a végén kevesebbet;
+  - a négy cache-ürítés.
+- A helyi B maga is húzásos sor (`xargs -P4`), és a helyi init a CI 403 s-os setupjának csak töredéke. Ezért a falióra-összevetés itt nem méri azt, amit a P3 fog: a CI mátrix szétszórt indulását és a jobonkénti setupot.
+
+## 5. A jóváhagyás kötelező pontjai a P1A-ban
+
+| # | Hogyan teljesül | Evidencia |
+|---|---|---|
+| 1 | A P0 3.4 javítva (Graham-korlát, a telítődés nem bizonyít), P3: W ∈ {4, 8, 12, 14} | P0 3.4, 7.2 |
+| 2 | Lease-átmenet: rekordok + fold, fencing a legmagasabb epochra; versenytesztek (claim, átvétel, stressz) és befecskendezett órás átmenetek | 3. pont |
+| 3 | Egyszer írható seal, írásvédett evidencia, `check-seal`, `POST_SEAL_*` audit | `test_point3_…`; valódi: `check-seal` OK, 0 audit-esemény |
+| 4 | DONE csak eredmény + sikeres teardown rekorddal | `test_a_result_is_accepted_only_after_a_clean_teardown`, K9 |
+| 5 | `cpu_quota` (affinitás + cgroup), `CPU_OVERCOMMIT`; soros újramérés mindkét úton; a TIMED OUT ↔ LIVED eltérés nem zaj | `test_point5_…`, `test_remeasure_…`, 4.2–4.3 |
+| 6 | `COSTS_STALE`; a terv költségtábla-kötése; más tábla más vágást ad, de ugyanazt az `ids`-t | 3. pont |
+| 7 | A companion YAML-ok elkészültek, nincs új objektumregiszter (a P1A objektummodellt nem érint) | 2. pont |
+| 8 | A P1A-ban tesztkiválasztás nincs; P1B-szabály a P0 P1B.4-ben; a nightly változatlan | P0 8.2 |
+| 9 | `cidag_evidence`: az `execute` bemenete a terv, a terv fájl és a policy; az eredménye a riporthalmaz | `test_point9_…`; valódi CI-gyökér a sealben |
+
+## 6. Ismert korlátok és nyitott kérdések
+
+- **Egy gép, egy sorozat.** Konfigurációnként egy C és két B futott, nem a P3-ban előírt három sorozat. Ez ekvivalencia-bizonyíték, nem teljesítményállítás.
+- **A B/B zajszint ezen a gépen nem stabil:** a B1 terhelés alatt 33 eltérést adott, a B2 vs C nullát. A P3-ban a futtatókörnyezet memóriáját és cache-ét is rögzíteni kell.
+- **A `GOCACHE` megosztása** (D7) a cache-korláttal együtt is ad munkát: workerenként egy ürítés 1,1–1,8 GB-nál. A korlát értéke policy-kérdés.
+- **Koordináció csak helyben** (D4). GitHub-runnerek közötti koordináció külön döntés a P3 előtt.
+- **A worker hitelessége** a P0 6.4 szerint nem bizonyított.
+
+## 7. Evidencia
+
+`docs/research/cir-01/p1a-evidence/` (SHA256SUMS-szal):
+- **Bemenetek:** `plan.json`, `tasks.json`, `policy.json`.
+- **C futás:** `c-log/`, a teljes pool-napló: claim, heartbeat, eredmény, takarítás, worker-init, `seal.json`, `evidence/` (6 shardriport és cidag-bundle).
+- **B futások:** `b1/`, `b2/` (shardriportok és naplók), `verify-b.log` (a változatlan verify + judge a B-riportokon).
+- **Összevetés:** `cmp-*.json`, `re-*.json`, `remeasure.log`.
+- **Időzítés:** `times.log`, `disk.log`, `times-first-attempt.log`.
+- **A hibás első futás:** `c-log-failed-enospc/`.
+- **Összesítés:** `summary.json`, a `docs/research/cir-01/p1a_summary.py` kimenete. A szkript csak olvas, determinisztikus.
+
+Ellenőrzés: `python3 scripts/mutation_pool.py check-seal --plan docs/research/cir-01/p1a-evidence/plan.json --log docs/research/cir-01/p1a-evidence/c-log`.

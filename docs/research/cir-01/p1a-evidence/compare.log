@@ -1,0 +1,6 @@
+1354 mutants: 1321 same, 29 KILLED<->TIMED OUT, 4 conflicts
+1354 mutants: 1321 same, 29 KILLED<->TIMED OUT, 4 conflicts
+1354 mutants: 1354 same, 0 KILLED<->TIMED OUT, 0 conflicts
+0 split mutants measured serially: 0 deterministic differences
+seal intact sha256:3d59da5beacb28508c091225e7accef991c8c69512d6c742ef8696411c3d1bc7: pass=True
+0 audit events: 

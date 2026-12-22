@@ -1,0 +1,14 @@
+== b1
+planned = measured: 1354 mutants in 6 shards, plan sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f
+ok   ./pkg/hostsign: killed 267, timed out 20, lived 6, not covered 11; efficacy 97.95 (need 90.0), coverage 96.38 (need 90.0) [default]
+ok   ./pkg/m5evidence: killed 851, timed out 13, lived 70, not covered 84; efficacy 92.51 (need 90.0), coverage 91.75 (need 90.0) [default]
+ok   ./pkg/principal: killed 7, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]
+ok   ./tools/cidag: killed 25, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]
+rc=0
+== b2
+planned = measured: 1354 mutants in 6 shards, plan sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f
+ok   ./pkg/hostsign: killed 286, timed out 0, lived 7, not covered 11; efficacy 97.61 (need 90.0), coverage 96.38 (need 90.0) [default]
+ok   ./pkg/m5evidence: killed 861, timed out 0, lived 73, not covered 84; efficacy 92.18 (need 90.0), coverage 91.75 (need 90.0) [default]
+ok   ./pkg/principal: killed 7, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]
+ok   ./tools/cidag: killed 25, timed out 0, lived 0, not covered 0; efficacy 100.00 (need 90.0), coverage 100.00 (need 90.0) [default]
+rc=0

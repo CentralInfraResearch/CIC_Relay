@@ -1,0 +1,195 @@
+16:06:34 [shard 1] start: 3 units, predicted 471.6 s
+16:07:05 [shard 1 ./pkg/m5evidence bindings.go] selection proven: 9 planned mutants; measuring
+16:07:05 [shard 1 ./pkg/m5evidence bindings.go] Starting...
+16:07:14 [shard 1 ./pkg/m5evidence bindings.go] Gathering coverage... done in 8.515474811s
+16:07:14 [shard 1 ./pkg/m5evidence bindings.go] KILLED ARITHMETIC_BASE at bindings.go:58:45
+16:07:14 [shard 1 ./pkg/m5evidence bindings.go] KILLED ARITHMETIC_BASE at bindings.go:58:38
+16:07:28 [shard 1 ./pkg/m5evidence bindings.go] KILLED CONDITIONALS_NEGATION at bindings.go:57:8
+16:07:29 [shard 1 ./pkg/m5evidence bindings.go] KILLED CONDITIONALS_NEGATION at bindings.go:63:13
+16:07:43 [shard 1 ./pkg/m5evidence bindings.go] KILLED CONDITIONALS_BOUNDARY at bindings.go:66:13
+16:07:43 [shard 1 ./pkg/m5evidence bindings.go] KILLED ARITHMETIC_BASE at bindings.go:67:57
+16:07:43 [shard 1 ./pkg/m5evidence bindings.go] KILLED CONDITIONALS_NEGATION at bindings.go:66:13
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] KILLED INVERT_NEGATIVES at bindings.go:89:27
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] KILLED ARITHMETIC_BASE at bindings.go:89:27
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] Mutation testing completed in 44 seconds 167 milliseconds
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] Killed: 9, Lived: 0, Not covered: 0
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] Test efficacy: 100.00%
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] Mutator coverage: 100.00%
+16:07:58 [shard 1 ./pkg/m5evidence bindings.go] unit done in 53 s: KILLED 9
+16:08:10 [shard 1 ./pkg/m5evidence ledger.go] selection proven: 148 planned mutants; measuring
+16:08:10 [shard 1 ./pkg/m5evidence ledger.go] Starting...
+16:08:22 [shard 1 ./pkg/m5evidence ledger.go] Gathering coverage... done in 12.108630178s
+16:08:22 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:42:46
+16:08:24 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:64:16
+16:08:26 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:64:28
+16:08:27 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:70:14
+16:08:29 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:70:38
+16:08:30 [shard 1 ./pkg/m5evidence ledger.go] KILLED INVERT_NEGATIVES at ledger.go:70:34
+16:08:31 [shard 1 ./pkg/m5evidence ledger.go] KILLED ARITHMETIC_BASE at ledger.go:70:34
+16:08:31 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:95:15
+16:08:31 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:95:35
+16:08:31 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:95:56
+16:08:31 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:99:10
+16:08:32 [shard 1 ./pkg/m5evidence ledger.go] KILLED INVERT_NEGATIVES at ledger.go:106:48
+16:08:33 [shard 1 ./pkg/m5evidence ledger.go] KILLED ARITHMETIC_BASE at ledger.go:106:48
+16:08:34 [shard 1 ./pkg/m5evidence ledger.go] KILLED ARITHMETIC_BASE at ledger.go:107:17
+16:08:36 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:109:10
+16:08:37 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:9
+16:08:39 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_BOUNDARY at ledger.go:64:28
+16:08:51 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:35
+16:08:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:54
+16:09:05 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:99
+16:09:07 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:156
+16:09:19 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:171
+16:09:21 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:9
+16:09:21 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:143:189
+16:09:34 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:33
+16:09:35 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:52
+16:09:48 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:97
+16:09:48 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:154
+16:10:01 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:169
+16:10:01 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:146:187
+16:10:15 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:29
+16:10:15 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:9
+16:10:17 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:57
+16:10:17 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:79
+16:10:18 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:99
+16:10:31 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:112
+16:10:32 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:132
+16:10:45 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:151
+16:10:46 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:171
+16:10:48 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:215
+16:10:58 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:149:190
+16:11:02 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:9
+16:11:12 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:29
+16:11:13 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:85
+16:11:15 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:48
+16:11:15 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:117
+16:11:16 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:152:136
+16:11:16 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:155:20
+16:11:29 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:92
+16:11:29 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:75
+16:11:40 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:113
+16:11:40 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:150
+16:11:54 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:165
+16:11:54 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:185
+16:11:56 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:155:209
+16:11:57 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:158:13
+16:12:09 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:155:232
+16:12:12 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:158:26
+16:12:24 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:158:46
+16:12:26 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:158:65
+16:12:38 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:9
+16:12:40 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:50
+16:12:42 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:117
+16:12:43 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:136
+16:12:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:69
+16:12:55 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:167:55
+16:12:56 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:167:65
+16:12:58 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:170:93
+16:12:58 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:161:168
+16:12:58 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:199:19
+16:13:11 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:209:40
+16:13:13 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:187:16
+16:13:26 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:218:47
+16:13:26 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:218:18
+16:13:39 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:221:53
+16:13:40 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:224:54
+16:13:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:224:79
+16:13:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:227:43
+16:14:07 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:227:65
+16:14:07 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:227:54
+16:14:22 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:235:14
+16:14:22 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:238:16
+16:14:35 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:242:26
+16:14:36 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:242:62
+16:14:49 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:242:124
+16:14:50 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:242:152
+16:15:03 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:245:44
+16:15:03 [shard 1 ./pkg/m5evidence ledger.go] NOT COVERED CONDITIONALS_NEGATION at ledger.go:278:19
+16:15:04 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:245:71
+16:15:06 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:297:25
+16:15:07 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:301:10
+16:15:18 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:287:14
+16:15:23 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_BOUNDARY at ledger.go:301:53
+16:15:35 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:301:53
+16:15:41 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_BOUNDARY at ledger.go:301:71
+16:15:50 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:301:71
+16:15:55 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:306:17
+16:16:05 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:309:10
+16:16:11 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:311:18
+16:16:21 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:314:17
+16:16:30 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_BOUNDARY at ledger.go:317:46
+16:16:37 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:317:46
+16:16:45 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_BOUNDARY at ledger.go:317:65
+16:16:51 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:317:65
+16:17:00 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:321:25
+16:17:05 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:324:16
+16:17:15 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:324:73
+16:17:20 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:324:88
+16:17:28 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:324:103
+16:17:33 [shard 1 ./pkg/m5evidence ledger.go] LIVED CONDITIONALS_NEGATION at ledger.go:329:42
+16:17:40 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:17
+16:17:45 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:73
+16:17:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:99
+16:17:58 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:114
+16:18:06 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:132
+16:18:11 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:334:151
+16:18:20 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:337:137
+16:18:25 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:349:56
+16:18:34 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:353:25
+16:18:39 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:353:61
+16:18:48 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:356:17
+16:18:53 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:356:44
+16:19:03 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:368:42
+16:19:07 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:370:18
+16:19:08 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:391:8
+16:19:10 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:397:17
+16:19:11 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:400:14
+16:19:12 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:402:21
+16:19:14 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:406:9
+16:19:16 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:406:23
+16:19:16 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:375:17
+16:19:17 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:406:43
+16:19:18 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:409:17
+16:19:19 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:412:18
+16:19:19 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:412:58
+16:19:20 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:415:16
+16:19:21 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:415:44
+16:19:22 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:415:69
+16:19:23 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:425:8
+16:19:23 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:431:9
+16:19:24 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:436:20
+16:19:26 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:436:31
+16:19:27 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_BOUNDARY at ledger.go:439:16
+16:19:29 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:439:16
+16:19:31 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_NEGATION at ledger.go:439:45
+16:19:32 [shard 1 ./pkg/m5evidence ledger.go] KILLED INVERT_NEGATIVES at ledger.go:439:41
+16:19:32 [shard 1 ./pkg/m5evidence ledger.go] KILLED ARITHMETIC_BASE at ledger.go:439:41
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] KILLED CONDITIONALS_BOUNDARY at ledger.go:436:31
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] Mutation testing completed in 11 minutes 14 seconds
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] Killed: 118, Lived: 23, Not covered: 7
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] Test efficacy: 83.69%
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] Mutator coverage: 95.27%
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] ERROR: below efficacy-threshold
+16:19:36 [shard 1 ./pkg/m5evidence ledger.go] unit done in 686 s: KILLED 118, LIVED 23, NOT COVERED 7
+16:19:37 [shard 1 ./pkg/principal] selection proven: 7 planned mutants; measuring
+16:19:37 [shard 1 ./pkg/principal] Starting...
+16:19:37 [shard 1 ./pkg/principal] Gathering coverage... done in 360.450716ms
+16:19:38 [shard 1 ./pkg/principal] KILLED CONDITIONALS_NEGATION at principal.go:31:12
+16:19:38 [shard 1 ./pkg/principal] KILLED CONDITIONALS_NEGATION at principal.go:31:28
+16:19:38 [shard 1 ./pkg/principal] KILLED CONDITIONALS_NEGATION at principal.go:31:76
+16:19:38 [shard 1 ./pkg/principal] KILLED CONDITIONALS_NEGATION at principal.go:42:8
+16:19:38 [shard 1 ./pkg/principal] KILLED ARITHMETIC_BASE at principal.go:42:11
+16:19:38 [shard 1 ./pkg/principal] KILLED INVERT_NEGATIVES at principal.go:42:11
+16:19:39 [shard 1 ./pkg/principal] KILLED ARITHMETIC_BASE at principal.go:45:46
+16:19:39 [shard 1 ./pkg/principal] Mutation testing completed in 1 second 433 milliseconds
+16:19:39 [shard 1 ./pkg/principal] Killed: 7, Lived: 0, Not covered: 0
+16:19:39 [shard 1 ./pkg/principal] Timed out: 0, Not viable: 0, Skipped: 0
+16:19:39 [shard 1 ./pkg/principal] Test efficacy: 100.00%
+16:19:39 [shard 1 ./pkg/principal] Mutator coverage: 100.00%
+16:19:39 [shard 1 ./pkg/principal] unit done in 2 s: KILLED 7
+16:19:39 [shard 1] end after 785 s: 164 mutants
+shard 1/6: 164 mutants

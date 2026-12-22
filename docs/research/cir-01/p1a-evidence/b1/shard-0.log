@@ -1,0 +1,176 @@
+15:08:33 [shard 0] start: 1 units, predicted 697.1 s
+15:09:01 [shard 0 ./pkg/m5evidence delete_verify.go] selection proven: 164 planned mutants; measuring
+15:09:01 [shard 0 ./pkg/m5evidence delete_verify.go] Starting...
+15:09:09 [shard 0 ./pkg/m5evidence delete_verify.go] Gathering coverage... done in 8.59040794s
+15:09:24 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:91:11
+15:09:24 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:91:33
+15:09:38 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:91:152
+15:09:39 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:92:64
+15:09:54 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_BOUNDARY at delete_verify.go:92:91
+15:09:54 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:92:91
+15:10:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:92:123
+15:10:07 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:92:123
+15:10:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_BOUNDARY at delete_verify.go:92:153
+15:10:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:92:153
+15:10:39 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:116:70
+15:10:39 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:123:11
+15:10:54 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:126:9
+15:10:54 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:136:15
+15:11:09 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:170:8
+15:11:09 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:159:53
+15:11:24 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:198:15
+15:11:24 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:198:37
+15:11:41 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:255:62
+15:11:41 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:198:68
+15:11:55 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:281:9
+15:11:55 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:289:35
+15:12:11 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:302:23
+15:12:11 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:302:8
+15:12:25 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:325:20
+15:12:26 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:328:24
+15:12:41 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:328:68
+15:12:42 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:334:42
+15:12:56 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:337:24
+15:12:57 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_BOUNDARY at delete_verify.go:337:70
+15:13:12 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:337:70
+15:13:13 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:341:32
+15:13:26 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:345:8
+15:13:27 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:349:9
+15:13:40 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:352:8
+15:13:41 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:352:35
+15:13:52 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:357:39
+15:13:52 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:363:60
+15:14:04 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:363:79
+15:14:05 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:369:25
+15:14:19 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:370:51
+15:14:20 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_BOUNDARY at delete_verify.go:371:49
+15:14:34 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:371:49
+15:14:35 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:391:41
+15:14:49 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:407:70
+15:14:50 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:411:9
+15:15:05 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:414:60
+15:15:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:419:18
+15:15:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:419:45
+15:15:22 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:422:20
+15:15:36 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:425:27
+15:15:38 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:428:26
+15:15:51 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:428:69
+15:15:53 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:428:120
+15:16:06 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:431:31
+15:16:08 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:431:68
+15:16:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:431:123
+15:16:22 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:431:160
+15:16:37 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:443:22
+15:16:37 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:450:9
+15:16:51 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:453:35
+15:16:52 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:453:71
+15:17:05 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:461:16
+15:17:06 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:472:21
+15:17:20 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:472:48
+15:17:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:498:9
+15:17:36 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:500:11
+15:17:37 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:506:9
+15:17:52 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:509:24
+15:17:53 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:509:72
+15:18:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:512:32
+15:18:08 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:512:88
+15:18:21 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:512:127
+15:18:22 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:515:16
+15:18:36 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:519:23
+15:18:38 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:523:61
+15:18:51 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:523:74
+15:18:52 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:527:156
+15:19:06 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:528:37
+15:19:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:537:46
+15:19:20 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:552:9
+15:19:23 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:554:11
+15:19:35 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:560:9
+15:19:38 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:563:24
+15:19:48 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:563:72
+15:19:51 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:566:39
+15:20:01 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:566:91
+15:20:04 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:569:29
+15:20:15 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:569:82
+15:20:19 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:569:121
+15:20:30 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:572:23
+15:20:33 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:578:46
+15:20:47 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:591:8
+15:20:49 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:595:9
+15:21:01 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:599:9
+15:21:02 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED ARITHMETIC_BASE at delete_verify.go:608:49
+15:21:04 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:605:10
+15:21:16 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:609:9
+15:21:18 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:612:18
+15:21:30 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:612:58
+15:21:32 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:612:91
+15:21:47 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:617:13
+15:21:49 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED INVERT_NEGATIVES at delete_verify.go:617:24
+15:21:49 [shard 0 ./pkg/m5evidence delete_verify.go] NOT COVERED INVERT_NEGATIVES at delete_verify.go:618:123
+15:21:49 [shard 0 ./pkg/m5evidence delete_verify.go] NOT COVERED ARITHMETIC_BASE at delete_verify.go:618:123
+15:22:00 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED ARITHMETIC_BASE at delete_verify.go:617:24
+15:22:02 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:623:9
+15:22:12 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:629:101
+15:22:14 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:640:8
+15:22:25 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:647:17
+15:22:29 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:650:14
+15:22:44 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:652:21
+15:22:49 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:654:21
+15:23:03 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:656:21
+15:23:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:658:21
+15:23:22 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:666:10
+15:23:26 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:666:24
+15:23:42 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:666:38
+15:23:47 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:669:18
+15:24:07 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:669:48
+15:24:13 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:669:96
+15:24:33 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:669:142
+15:24:38 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_BOUNDARY at delete_verify.go:672:16
+15:24:59 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:672:16
+15:25:04 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_BOUNDARY at delete_verify.go:672:37
+15:25:24 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:672:37
+15:25:30 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:677:9
+15:25:50 [shard 0 ./pkg/m5evidence delete_verify.go] TIMED OUT CONDITIONALS_NEGATION at delete_verify.go:677:23
+15:25:53 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:680:9
+15:26:11 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:684:34
+15:26:13 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:684:74
+15:26:13 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED ARITHMETIC_BASE at delete_verify.go:684:115
+15:26:30 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:684:106
+15:26:32 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:684:151
+15:26:46 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:687:21
+15:26:48 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:687:61
+15:27:03 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:690:21
+15:27:04 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:690:62
+15:27:19 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:693:16
+15:27:19 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:693:44
+15:27:33 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:693:69
+15:27:34 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:696:18
+15:27:48 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:696:62
+15:27:48 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:696:104
+15:28:00 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:699:15
+15:28:00 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:699:15
+15:28:11 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:699:36
+15:28:12 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:699:36
+15:28:23 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:702:21
+15:28:24 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:706:18
+15:28:36 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:706:50
+15:28:38 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:706:89
+15:28:52 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:715:18
+15:28:53 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:715:50
+15:28:53 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED ARITHMETIC_BASE at delete_verify.go:715:82
+15:29:05 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_NEGATION at delete_verify.go:715:73
+15:29:05 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:720:21
+15:29:18 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:18
+15:29:18 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:50
+15:29:18 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED ARITHMETIC_BASE at delete_verify.go:724:84
+15:29:28 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:75
+15:29:28 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:138
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] Mutation testing completed in 20 minutes 30 seconds
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] Killed: 144, Lived: 10, Not covered: 2
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] Timed out: 8, Not viable: 0, Skipped: 0
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] Test efficacy: 93.51%
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] Mutator coverage: 98.72%
+15:29:40 [shard 0 ./pkg/m5evidence delete_verify.go] unit done in 1240 s: KILLED 144, LIVED 10, TIMED OUT 8, NOT COVERED 2
+15:29:40 [shard 0] end after 1267 s: 164 mutants
+shard 0/6: 164 mutants
