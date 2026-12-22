@@ -43,9 +43,13 @@ import (
 	gomutants "github.com/P4suta/go-mutants"
 )
 
+// stringList is a repeatable string flag.
 type stringList []string
 
-func (s *stringList) String() string     { return strings.Join(*s, ",") }
+// String joins the values with commas.
+func (s *stringList) String() string { return strings.Join(*s, ",") }
+
+// Set appends one value.
 func (s *stringList) Set(v string) error { *s = append(*s, v); return nil }
 
 // CatalogueEntry is one mutant of the prepared session.
@@ -351,6 +355,25 @@ func coveringPackages(covering map[string][]gomutants.TestRef) []string {
 	return pkgs
 }
 
+// failingLines keeps the lines of a go test output that say what failed: FAIL, panic, and the test's own messages.
+var failingLines = regexp.MustCompile(`(?m)^(?:FAIL|--- FAIL|panic:|\s+\S+_test\.go:\d+:).*$`)
+
+// withVerificationOutput adds to a failed instrumented verification what failed. go-mutants' message keeps only the
+// first output line, often an `ok` of a package that passed, which does not say which test failed (round 3, w2).
+func withVerificationOutput(err error) error {
+	var v *gomutants.VerificationError
+	if !errors.As(err, &v) || v.TimedOut {
+		return err
+	}
+	lines := failingLines.FindAllString(string(v.Output), 40)
+	if len(lines) == 0 {
+		return err
+	}
+	return fmt.Errorf("%w\n%s", err, strings.Join(lines, "\n"))
+}
+
+// serve prepares one go-mutants session for root, writes the prepared line, takes the setup line (a shared covering
+// map or compute), writes the ready line, then answers one request per input line until the input ends.
 func serve(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out io.Writer) error {
 	ws, err := gomutants.Open(ctx, root)
 	if err != nil {
@@ -360,7 +383,7 @@ func serve(ctx context.Context, root string, include []string, profile string, j
 	t0 := time.Now()
 	s, err := ws.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
 	if err != nil {
-		return err
+		return withVerificationOutput(err)
 	}
 	cat := s.Catalog()
 	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs}
@@ -422,6 +445,7 @@ func serve(ctx context.Context, root string, include []string, profile string, j
 	return e.loopScanner(ctx, sc, enc)
 }
 
+// main runs `objmutexec serve` with its flags; any error ends the process with status 1.
 func main() {
 	if len(os.Args) < 2 || os.Args[1] != "serve" {
 		fmt.Fprintln(os.Stderr, "usage: objmutexec serve --root DIR [--include GLOB]... [--profile NAME] [--jobs N]")

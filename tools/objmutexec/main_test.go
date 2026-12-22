@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -175,5 +177,22 @@ func TestASharedCoveringMapRoundTripsAndIsRefusedForAnotherSession(t *testing.T)
 	}
 	if p := coveringPackages(cov); strings.Join(p, ",") != "m/p,m/q" {
 		t.Fatal(p)
+	}
+}
+
+func TestAFailedVerificationSaysWhichTestFailed(t *testing.T) {
+	out := "ok  \tm/a\t0.004s\n--- FAIL: TestX (0.10s)\n    x_test.go:12: got 1\nFAIL\nFAIL\tm/b\t0.2s\nok  \tm/c\t0.1s\n"
+	err := withVerificationOutput(fmt.Errorf("wrap: %w", &gomutants.VerificationError{ExitCode: 1, Output: []byte(out)}))
+	for _, want := range []string{"--- FAIL: TestX", "x_test.go:12: got 1", "FAIL\tm/b"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Fatalf("%q missing from %q", want, err)
+		}
+	}
+	if strings.Contains(err.Error(), "m/c") {
+		t.Fatalf("a passing package is not a failure: %q", err)
+	}
+	other := errors.New("not a verification")
+	if withVerificationOutput(other) != other {
+		t.Fatal("other errors pass through")
 	}
 }

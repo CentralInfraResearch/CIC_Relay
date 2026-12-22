@@ -88,18 +88,18 @@ objects:
   - Exec
 - name: stringList
   kind: type
-  description: ''
+  description: stringList is a repeatable string flag.
   references: []
 - name: String
   kind: method
   receiver: stringList
-  description: ''
+  description: String joins the values with commas.
   references: []
   calls: []
 - name: Set
   kind: method
   receiver: stringList
-  description: ''
+  description: Set appends one value.
   references: []
   calls: []
 - name: testPattern
@@ -176,9 +176,20 @@ objects:
   references:
   - gomutants.TestRef
   calls: []
+- name: withVerificationOutput
+  kind: func
+  description: withVerificationOutput adds to a failed instrumented verification what
+    failed. go-mutants' message keeps only the first output line, often an `ok` of
+    a package that passed, which does not say which test failed (round 3, w2).
+  references:
+  - gomutants.VerificationError
+  calls:
+  - FindAllString
 - name: serve
   kind: func
-  description: ''
+  description: serve prepares one go-mutants session for root, writes the prepared
+    line, takes the setup line (a shared covering map or compute), writes the ready
+    line, then answers one request per input line until the input ends.
   references:
   - gomutants.Open
   - gomutants.PrepareOptions
@@ -195,7 +206,8 @@ objects:
   - gomutants.Open
 - name: main
   kind: func
-  description: ''
+  description: main runs `objmutexec serve` with its flags; any error ends the process
+    with status 1.
   references:
   - gomutants.DefaultJobs
   calls:
@@ -204,3 +216,8 @@ objects:
   - String
   - Var
   - gomutants.DefaultJobs
+- name: failingLines
+  kind: var
+  description: 'failingLines keeps the lines of a go test output that say what failed:
+    FAIL, panic, and the test''s own messages.'
+  references: []

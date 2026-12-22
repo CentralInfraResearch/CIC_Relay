@@ -73,3 +73,10 @@ objects:
   references:
   - gomutants.TestRef
   calls: []
+- name: TestAFailedVerificationSaysWhichTestFailed
+  kind: func
+  description: ''
+  references:
+  - gomutants.VerificationError
+  calls:
+  - Error
