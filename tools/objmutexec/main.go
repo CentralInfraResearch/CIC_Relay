@@ -14,8 +14,11 @@
 //   - the timeout is max(10s, 5 x the slowest control run), the rule go-mutants derives its own timeout by,
 //     measured here with Session.Control on the covering packages.
 //
-// Protocol (JSON lines): `objmutexec serve` writes one ready line (the catalogue and the measured preparation), then
-// reads one request per line, {"task": "...", "mutants": ["<64-hex id>", ...]}, and answers each with
+// Protocol (JSON lines): `objmutexec serve` prepares the session and writes a prepared line (the catalogue and its
+// PreparedDigest). It then reads ONE setup line: {"compute": true} measures the covering tests and the timeout here,
+// {"shared": {"prepared_digest", "tests", "covering", "timeout_ms"}} takes them from another worker's identical session
+// (refused unless the PreparedDigest is this session's: go-mutants' key for reusing evidence between sessions). It
+// writes the ready line (with the covering map when it computed it), then reads one request per line, {"task": "...", "mutants": ["<64-hex id>", ...]}, and answers each with
 // {"task": "...", "mutants": [{"id", "status", "outcome", "killed_by", "duration_ms"}]} in the request's order.
 // status is the vocabulary of scripts/go_shards.py: KILLED, LIVED, TIMED OUT, NOT COVERED, NOT VIABLE. An outcome
 // go-mutants could not decide (inconclusive, errored) fails the request; it is never turned into a verdict.
@@ -59,7 +62,22 @@ type CatalogueEntry struct {
 	Covered   bool   `json:"covered"`
 }
 
-// Ready is the first line serve writes.
+// Shared is the covering map and the timeout of one prepared session, in a compact form: tests are listed once and
+// a mutant names them by index.
+type Shared struct {
+	PreparedDigest string              `json:"prepared_digest"`
+	Tests          [][2]string         `json:"tests"`
+	Covering       map[string][]uint32 `json:"covering"`
+	TimeoutMS      int64               `json:"timeout_ms"`
+}
+
+// Setup is the line serve reads after the prepared line.
+type Setup struct {
+	Compute bool    `json:"compute"`
+	Shared  *Shared `json:"shared"`
+}
+
+// Ready is the line serve writes once it can measure; the prepared line has the same shape, without the setup fields.
 type Ready struct {
 	Schema          string           `json:"schema"`
 	CatalogDigest   string           `json:"catalog_digest"`
@@ -70,7 +88,9 @@ type Ready struct {
 	PrepareMS       int64            `json:"prepare_ms"`
 	CoveringMS      int64            `json:"covering_ms"`
 	ControlMS       int64            `json:"control_ms"`
-	Mutants         []CatalogueEntry `json:"mutants"`
+	Mutants         []CatalogueEntry `json:"mutants,omitempty"`
+	Shared          *Shared          `json:"shared,omitempty"`
+	SharedFrom      bool             `json:"shared_from_another_session,omitempty"`
 }
 
 // Request is one task to measure.
@@ -225,6 +245,11 @@ func (e *executor) serveOne(ctx context.Context, req Request) Response {
 func (e *executor) loop(ctx context.Context, in io.Reader, enc *json.Encoder) error {
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 1<<20), 64<<20)
+	return e.loopScanner(ctx, sc, enc)
+}
+
+// loopScanner answers the remaining lines of sc.
+func (e *executor) loopScanner(ctx context.Context, sc *bufio.Scanner, enc *json.Encoder) error {
 	for sc.Scan() {
 		var req Request
 		if err := json.Unmarshal(sc.Bytes(), &req); err != nil {
@@ -257,6 +282,75 @@ func controlTimeout(ctx context.Context, s *gomutants.Session, pkgs []string) (t
 	return max(10*time.Second, 5*slowest), nil
 }
 
+// packShared turns a covering map into its compact, deterministic form.
+func packShared(prepared string, covering map[string][]gomutants.TestRef, timeout time.Duration) *Shared {
+	index := map[[2]string]uint32{}
+	var tests [][2]string
+	ids := make([]string, 0, len(covering))
+	for id := range covering {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	for _, id := range ids {
+		for _, r := range covering[id] {
+			k := [2]string{r.Package, r.Name}
+			if _, ok := index[k]; !ok {
+				index[k] = 0
+				tests = append(tests, k)
+			}
+		}
+	}
+	sort.Slice(tests, func(i, j int) bool {
+		return tests[i][0] < tests[j][0] || (tests[i][0] == tests[j][0] && tests[i][1] < tests[j][1])
+	})
+	for i, k := range tests {
+		index[k] = uint32(i)
+	}
+	out := &Shared{PreparedDigest: prepared, Tests: tests, Covering: map[string][]uint32{}, TimeoutMS: timeout.Milliseconds()}
+	for _, id := range ids {
+		for _, r := range covering[id] {
+			out.Covering[id] = append(out.Covering[id], index[[2]string{r.Package, r.Name}])
+		}
+	}
+	return out
+}
+
+// unpackShared is the inverse of packShared, refused for another session.
+func unpackShared(sh *Shared, prepared string) (map[string][]gomutants.TestRef, time.Duration, error) {
+	if sh.PreparedDigest != prepared {
+		return nil, 0, fmt.Errorf("shared covering map of prepared session %q, this session is %q", sh.PreparedDigest, prepared)
+	}
+	if sh.TimeoutMS <= 0 {
+		return nil, 0, errors.New("shared covering map without a timeout")
+	}
+	out := map[string][]gomutants.TestRef{}
+	for id, idx := range sh.Covering {
+		for _, i := range idx {
+			if int(i) >= len(sh.Tests) {
+				return nil, 0, fmt.Errorf("shared covering map: test index %d out of range", i)
+			}
+			out[id] = append(out[id], gomutants.TestRef{Package: sh.Tests[i][0], Name: sh.Tests[i][1]})
+		}
+	}
+	return out, time.Duration(sh.TimeoutMS) * time.Millisecond, nil
+}
+
+// coveringPackages are the packages of every covering test, sorted.
+func coveringPackages(covering map[string][]gomutants.TestRef) []string {
+	set := map[string]bool{}
+	for _, refs := range covering {
+		for _, r := range refs {
+			set[r.Package] = true
+		}
+	}
+	pkgs := make([]string, 0, len(set))
+	for p := range set {
+		pkgs = append(pkgs, p)
+	}
+	sort.Strings(pkgs)
+	return pkgs
+}
+
 func serve(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out io.Writer) error {
 	ws, err := gomutants.Open(ctx, root)
 	if err != nil {
@@ -268,48 +362,64 @@ func serve(ctx context.Context, root string, include []string, profile string, j
 	if err != nil {
 		return err
 	}
-	prepared := time.Since(t0)
-	t1 := time.Now()
-	covering, err := s.CoveringTests(ctx)
-	if err != nil {
-		return err
-	}
-	covered := time.Since(t1)
 	cat := s.Catalog()
-	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, covering: covering, jobs: jobs}
+	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs}
 	ready := Ready{
-		Schema: "objmutexec-ready/1", CatalogDigest: cat.Digest, WorkspaceDigest: cat.WorkspaceDigest,
-		PreparedDigest: cat.PreparedDigest, Toolchain: cat.Toolchain,
-		PrepareMS: prepared.Milliseconds(), CoveringMS: covered.Milliseconds(),
+		Schema: "objmutexec-ready/2", CatalogDigest: cat.Digest, WorkspaceDigest: cat.WorkspaceDigest,
+		PreparedDigest: cat.PreparedDigest, Toolchain: cat.Toolchain, PrepareMS: time.Since(t0).Milliseconds(),
 	}
-	pkgSet := map[string]bool{}
 	for _, m := range cat.Mutants {
 		e.accepted[m.ID] = m.Accepted
 		e.pkgOf[m.ID] = m.Package
-		_, cov := covering[m.ID]
 		ready.Mutants = append(ready.Mutants, CatalogueEntry{
 			ID: m.ID, Path: m.Path, Package: m.Package, Line: m.Line, Column: m.Column,
-			StartByte: m.StartByte, EndByte: m.EndByte, Rule: m.Rule, Accepted: m.Accepted, Covered: cov,
+			StartByte: m.StartByte, EndByte: m.EndByte, Rule: m.Rule, Accepted: m.Accepted,
 		})
-		for _, r := range covering[m.ID] {
-			pkgSet[r.Package] = true
-		}
 	}
-	pkgs := make([]string, 0, len(pkgSet))
-	for p := range pkgSet {
-		pkgs = append(pkgs, p)
-	}
-	sort.Strings(pkgs)
-	t2 := time.Now()
-	if e.timeout, err = controlTimeout(ctx, s, pkgs); err != nil {
+	enc := json.NewEncoder(out)
+	prepared := ready
+	prepared.Schema = "objmutexec-prepared/1"
+	if err := enc.Encode(prepared); err != nil {
 		return err
 	}
-	ready.ControlMS, ready.TimeoutMS = time.Since(t2).Milliseconds(), e.timeout.Milliseconds()
-	enc := json.NewEncoder(out)
+	sc := bufio.NewScanner(in)
+	sc.Buffer(make([]byte, 1<<20), 256<<20)
+	if !sc.Scan() {
+		return errors.New("no setup line")
+	}
+	var setup Setup
+	if err := json.Unmarshal(sc.Bytes(), &setup); err != nil {
+		return fmt.Errorf("setup: %w", err)
+	}
+	switch {
+	case setup.Shared != nil:
+		if e.covering, e.timeout, err = unpackShared(setup.Shared, cat.PreparedDigest); err != nil {
+			return err
+		}
+		ready.SharedFrom = true
+	case setup.Compute:
+		t1 := time.Now()
+		if e.covering, err = s.CoveringTests(ctx); err != nil {
+			return err
+		}
+		ready.CoveringMS = time.Since(t1).Milliseconds()
+		t2 := time.Now()
+		if e.timeout, err = controlTimeout(ctx, s, coveringPackages(e.covering)); err != nil {
+			return err
+		}
+		ready.ControlMS = time.Since(t2).Milliseconds()
+		ready.Shared = packShared(cat.PreparedDigest, e.covering, e.timeout)
+	default:
+		return errors.New("setup names neither compute nor shared")
+	}
+	ready.TimeoutMS = e.timeout.Milliseconds()
+	for i := range ready.Mutants {
+		_, ready.Mutants[i].Covered = e.covering[ready.Mutants[i].ID]
+	}
 	if err := enc.Encode(ready); err != nil {
 		return err
 	}
-	return e.loop(ctx, in, enc)
+	return e.loopScanner(ctx, sc, enc)
 }
 
 func main() {

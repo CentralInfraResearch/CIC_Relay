@@ -9,15 +9,23 @@ description: 'Command objmutexec is the CIR-01 (research fork) mutation executor
   by go-mutants (does not compile) -> NOT VIABLE, not executed; - no passing test
   covers it (Session.CoveringTests) -> NOT COVERED, not executed; - otherwise each
   package whose tests cover it, with -test.run naming exactly those tests, until one
-  kills it; - the timeout is max(10s, 5 x the slowest control run), the rule go-mutants
-  derives its own timeout by, measured here with Session.Control on the covering packages.
-  Protocol (JSON lines): `objmutexec serve` writes one ready line (the catalogue and
-  the measured preparation), then reads one request per line, {"task": "...", "mutants":
-  ["<64-hex id>", ...]}, and answers each with {"task": "...", "mutants": [{"id",
-  "status", "outcome", "killed_by", "duration_ms"}]} in the request''s order. status
-  is the vocabulary of scripts/go_shards.py: KILLED, LIVED, TIMED OUT, NOT COVERED,
-  NOT VIABLE. An outcome go-mutants could not decide (inconclusive, errored) fails
-  the request; it is never turned into a verdict.'
+  kills it; - a mutant that survives that is confirmed against the WHOLE test binary
+  of its own package and of every covering package (no -test.run): go-mutants'' own
+  run widens a package to its whole binary when it cannot narrow it (GOM7603/GOM7604),
+  and a kill the narrowing missed is a kill; - the timeout is max(10s, 5 x the slowest
+  control run), the rule go-mutants derives its own timeout by, measured here with
+  Session.Control on the covering packages. Protocol (JSON lines): `objmutexec serve`
+  prepares the session and writes a prepared line (the catalogue and its PreparedDigest).
+  It then reads ONE setup line: {"compute": true} measures the covering tests and
+  the timeout here, {"shared": {"prepared_digest", "tests", "covering", "timeout_ms"}}
+  takes them from another worker''s identical session (refused unless the PreparedDigest
+  is this session''s: go-mutants'' key for reusing evidence between sessions). It
+  writes the ready line (with the covering map when it computed it), then reads one
+  request per line, {"task": "...", "mutants": ["<64-hex id>", ...]}, and answers
+  each with {"task": "...", "mutants": [{"id", "status", "outcome", "killed_by", "duration_ms"}]}
+  in the request''s order. status is the vocabulary of scripts/go_shards.py: KILLED,
+  LIVED, TIMED OUT, NOT COVERED, NOT VIABLE. An outcome go-mutants could not decide
+  (inconclusive, errored) fails the request; it is never turned into a verdict.'
 tags:
 - core
 - gateway
@@ -31,9 +39,21 @@ objects:
   description: CatalogueEntry is one mutant of the prepared session.
   implements: []
   references: []
+- name: Shared
+  kind: struct
+  description: 'Shared is the covering map and the timeout of one prepared session,
+    in a compact form: tests are listed once and a mutant names them by index.'
+  implements: []
+  references: []
+- name: Setup
+  kind: struct
+  description: Setup is the line serve reads after the prepared line.
+  implements: []
+  references: []
 - name: Ready
   kind: struct
-  description: Ready is the first line serve writes.
+  description: Ready is the line serve writes once it can measure; the prepared line
+    has the same shape, without the setup fields.
   implements: []
   references: []
 - name: Request
@@ -122,9 +142,12 @@ objects:
   references: []
   calls:
   - Buffer
-  - Bytes
-  - Err
-  - Scan
+- name: loopScanner
+  kind: method
+  receiver: executor
+  description: loopScanner answers the remaining lines of sc.
+  references: []
+  calls: []
 - name: controlTimeout
   kind: func
   description: controlTimeout is max(10s, 5 x the slowest second control run of every
@@ -135,6 +158,24 @@ objects:
   - gomutants.Session.Control
   calls:
   - gomutants.Session.Control
+- name: packShared
+  kind: func
+  description: packShared turns a covering map into its compact, deterministic form.
+  references:
+  - gomutants.TestRef
+  calls: []
+- name: unpackShared
+  kind: func
+  description: unpackShared is the inverse of packShared, refused for another session.
+  references:
+  - gomutants.TestRef
+  calls: []
+- name: coveringPackages
+  kind: func
+  description: coveringPackages are the packages of every covering test, sorted.
+  references:
+  - gomutants.TestRef
+  calls: []
 - name: serve
   kind: func
   description: ''
@@ -142,12 +183,15 @@ objects:
   - gomutants.Open
   - gomutants.PrepareOptions
   calls:
+  - Buffer
+  - Bytes
   - Catalog
   - Close
   - CoveringTests
   - Encode
   - Milliseconds
   - Prepare
+  - Scan
   - gomutants.Open
 - name: main
   kind: func

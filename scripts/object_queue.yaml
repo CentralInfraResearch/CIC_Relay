@@ -109,6 +109,8 @@ objects:
   - bundles.append
   - tasks.append
   - om.digest
+  - math.ceil
+  - units.remove
   - groups.setdefault
 - name: check_taskset
   kind: function
@@ -128,6 +130,7 @@ objects:
   references: []
   calls:
   - subprocess.Popen
+  - self._line
   - json.loads
   - self.proc.stdin.write
   - self.proc.stdin.flush
@@ -138,11 +141,28 @@ objects:
   - json.dumps
   methods:
   - name: __init__
-    description: Start it and read its ready line.
+    description: Start it and read its prepared line (the catalogue and the PreparedDigest).
+  - name: _line
+    description: One JSON line of the executor, or a refusal if it ended.
+  - name: setup
+    description: Hand it a shared covering map, or let it compute one; returns the ready line.
   - name: measure
     description: One request, one answer.
   - name: close
     description: End the session.
+- name: shared_setup
+  kind: function
+  decorators: []
+  description: The covering map of this prepared session from another worker, or None after
+    computing it here.
+  references: []
+  calls:
+  - shared.refresh
+  - shared.one
+  - shared.write_once
+  - executor.setup
+  - time.time
+  - time.sleep
 - name: worker
   kind: function
   decorators: []
@@ -153,6 +173,7 @@ objects:
   - log.refresh
   - log.write_once
   - mp.PoolError
+  - executor.setup
   - mp.fold
   - mp.all_final
   - mp.claim
@@ -165,9 +186,12 @@ objects:
   - time.sleep
   - executor.measure
   - beat.stop
+  - json.dumps
   - executor.ready.items
+  - policy.get
   - mp.epoch_name
   - v.get
+  - states.values
 - name: finalize
   kind: function
   decorators: []
@@ -219,8 +243,10 @@ objects:
   - ex.close
   - mp.PoolError
   - log.write_once
+  - a.namespace.rstrip
   - time.time
   - time.sleep
   - json.dumps
   - log.delete_all
-  - ex.ready.items
+  - shared.delete_all
+  - ex.prepared.items

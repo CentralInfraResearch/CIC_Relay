@@ -147,3 +147,33 @@ func TestASurvivorIsConfirmedAgainstTheWholeBinaries(t *testing.T) {
 		t.Fatalf("whole binaries run for b: %v", whole)
 	}
 }
+
+func TestASharedCoveringMapRoundTripsAndIsRefusedForAnotherSession(t *testing.T) {
+	cov := map[string][]gomutants.TestRef{
+		id('a'): {{Package: "m/p", Name: "TestB"}, {Package: "m/q", Name: "TestQ"}},
+		id('b'): {{Package: "m/p", Name: "TestB"}},
+	}
+	sh := packShared("P1", cov, 12*time.Second)
+	if len(sh.Tests) != 2 || sh.Tests[0] != [2]string{"m/p", "TestB"} {
+		t.Fatalf("tests %v", sh.Tests)
+	}
+	raw, _ := json.Marshal(sh)
+	var back Shared
+	if err := json.Unmarshal(raw, &back); err != nil {
+		t.Fatal(err)
+	}
+	got, timeout, err := unpackShared(&back, "P1")
+	if err != nil || timeout != 12*time.Second || len(got[id('a')]) != 2 || got[id('b')][0].Name != "TestB" {
+		t.Fatalf("%v %v %v", got, timeout, err)
+	}
+	if _, _, err := unpackShared(&back, "P2"); err == nil {
+		t.Fatal("a covering map of another prepared session was accepted")
+	}
+	back.Covering[id('b')] = []uint32{9}
+	if _, _, err := unpackShared(&back, "P1"); err == nil {
+		t.Fatal("an out-of-range test index was accepted")
+	}
+	if p := coveringPackages(cov); strings.Join(p, ",") != "m/p,m/q" {
+		t.Fatal(p)
+	}
+}

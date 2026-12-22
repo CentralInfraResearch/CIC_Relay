@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -225,8 +226,13 @@ def make_tasks(
     tools: dict,
     jobs: int,
     min_task_seconds: float,
+    max_task_seconds: float = float("inf"),
 ) -> dict:
-    """Whole objects as tasks, the dearest first; the small objects of a file bundled up to min_task_seconds."""
+    """Whole objects as tasks, the dearest first; the small objects of a file bundled up to min_task_seconds.
+
+    An object dearer than max_task_seconds is cut into parts (its mutants in source order); the parts are tasks of
+    their own, the result stays the object's (finalize and the report attribute by the catalogue, not by the task).
+    """
     muts = om.catalogue_mutants(catalogue)
     owner = om.attribute(muts, inventory, module, root)
     groups: dict[tuple[str, str], list[dict]] = {}
@@ -246,6 +252,23 @@ def make_tasks(
     units = sorted(groups.items(), key=lambda kv: (-seconds(kv[1]), kv[0]))
     bundles: list[tuple[list[str], list[dict]]] = []
     open_by_file: dict[str, int] = {}
+    for (path, oid), ms in list(units):
+        n = (
+            math.ceil(seconds(ms) / max_task_seconds)
+            if seconds(ms) > max_task_seconds
+            else 1
+        )
+        if n > 1:
+            units.remove(((path, oid), ms))
+            ordered = sorted(ms, key=lambda m: (m["start_byte"], m["id"]))
+            size = math.ceil(len(ordered) / n)
+            for k in range(0, len(ordered), size):
+                bundles.append(
+                    (
+                        [f"{oid}#part{k // size + 1}/{math.ceil(len(ordered) / size)}"],
+                        ordered[k : k + size],
+                    )
+                )
     for (path, oid), ms in units:
         i = open_by_file.get(path)
         if i is not None and seconds(bundles[i][1]) < min_task_seconds:
@@ -308,17 +331,31 @@ class Executor:
     """tools/objmutexec serve as a child: one prepared session, then one request per task."""
 
     def __init__(self, argv: list[str]):
-        """Start it and read its ready line."""
+        """Start it and read its prepared line (the catalogue and the PreparedDigest)."""
         self.proc = subprocess.Popen(
             argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
         )
+        self.prepared = self._line("before it was prepared")
+        self.ready: dict = {}
+
+    def _line(self, when: str) -> dict:
+        """One JSON line of the executor, or a refusal if it ended."""
         line = self.proc.stdout.readline() if self.proc.stdout else ""
         if not line:
             raise mp.PoolError(
-                "EXECUTOR",
-                f"objmutexec ended before it was ready (exit {self.proc.wait()})",
+                "EXECUTOR", f"objmutexec ended {when} (exit {self.proc.wait()})"
             )
-        self.ready = json.loads(line)
+        return json.loads(line)
+
+    def setup(self, shared: dict | None) -> dict:
+        """Hand it a shared covering map, or let it compute one; returns the ready line."""
+        assert self.proc.stdin
+        self.proc.stdin.write(
+            json.dumps({"shared": shared} if shared else {"compute": True}) + "\n"
+        )
+        self.proc.stdin.flush()
+        self.ready = self._line("during its setup")
+        return self.ready
 
     def measure(self, task: str, ids: list[str]) -> dict:
         """One request, one answer."""
@@ -340,6 +377,42 @@ class Executor:
         self.proc.wait(timeout=120)
 
 
+def shared_setup(
+    shared: GitRefLog, executor: Executor, name: str, wait: float, out=print
+) -> dict | None:
+    """The covering map of this prepared session from another worker, or None after computing it here.
+
+    The first worker to create <PreparedDigest>/claim.json computes the map (executor.setup) and publishes it; the
+    others wait for it. A map is taken only for the same PreparedDigest (go-mutants' key for reusing evidence between
+    sessions; objmutexec refuses any other). If it does not come within `wait`, a worker computes its own.
+    """
+    key = executor.prepared["prepared_digest"]
+    shared.refresh()
+    rec = shared.one(f"{key}/covering.json")
+    if rec:
+        return rec["shared"]
+    if shared.write_once(
+        f"{key}/claim.json", {"kind": "covering-claim", "worker": name}
+    ):
+        ready = executor.setup(None)
+        shared.write_once(
+            f"{key}/covering.json",
+            {"kind": "covering", "worker": name, "shared": ready["shared"]},
+        )
+        out(f"{name}: computed and shared the covering map of {key[:16]}")
+        return None
+    deadline = time.time() + wait
+    while time.time() < deadline:
+        time.sleep(5)
+        shared.refresh()
+        rec = shared.one(f"{key}/covering.json")
+        if rec:
+            out(f"{name}: took the covering map of {key[:16]} from {rec['worker']}")
+            return rec["shared"]
+    out(f"{name}: no shared covering map within {wait:.0f}s, computing its own")
+    return None
+
+
 def worker(
     log: GitRefLog,
     ts: dict,
@@ -348,26 +421,44 @@ def worker(
     executor: Executor,
     poll: float = 5.0,
     out=print,
+    shared: GitRefLog | None = None,
+    share_wait: float = 600.0,
 ) -> dict:
-    """Claim, measure and record tasks until every task is final; returns this worker's account."""
+    """Claim, measure and record tasks until every task is final; returns this worker's account.
+
+    shared: where the covering map of the prepared session is shared (shared_setup). None: computed here.
+    """
     check_taskset(ts)
-    session_ids = sorted(m["id"] for m in executor.ready["mutants"])
+    session_ids = sorted(m["id"] for m in executor.prepared["mutants"])
     if session_ids != ts["catalogue_ids"]:
         raise mp.PoolError(
             "CATALOGUE_DRIFT",
             f"the prepared session holds {len(session_ids)} mutants, the task set {len(ts['catalogue_ids'])}",
         )
+    taken = shared_setup(shared, executor, name, share_wait, out) if shared else None
+    if (
+        not executor.ready
+    ):  # shared_setup's winner has already computed and handed it over
+        executor.setup(taken)
+    out(
+        f"{name}: session ready {json.dumps({k: v for k, v in executor.ready.items() if k not in ('mutants', 'shared')})}"
+    )
     log.refresh()
     log.write_once(
         f"workers/{name}.json",
         {
             "kind": "worker",
             "worker": name,
-            "ready": {k: v for k, v in executor.ready.items() if k != "mutants"},
+            "ready": {
+                k: v
+                for k, v in executor.ready.items()
+                if k not in ("mutants", "shared")
+            },
         },
     )
     done = 0
     busy = 0.0
+    standby = False
     while True:
         log.refresh()
         states = mp.fold(log, ts, policy, log.clock())
@@ -375,6 +466,28 @@ def worker(
             break
         got = mp.claim(log, ts, policy, name)
         if got is None:
+            if not standby and not any(
+                st["state"] == "READY" for st in states.values()
+            ):
+                # nothing left to claim, only running tasks: policy["standby_workers"] workers stay, each to take over
+                # a task whose lease runs out (the creators of standby/1..K.json; a standby that takes a task over is
+                # busy, and the next one is still free). Every other worker leaves instead of idling on a runner.
+                slots = int(policy.get("standby_workers", 1))
+                standby = any(
+                    log.write_once(
+                        f"standby/{k}.json",
+                        {"kind": "standby", "worker": name, "slot": k},
+                    )
+                    for k in range(1, slots + 1)
+                )
+                if not standby:
+                    out(
+                        f"{name}: nothing left to claim, {slots} standby worker(s) stay; leaving"
+                    )
+                    break
+                out(
+                    f"{name}: nothing left to claim; standing by until every task is final"
+                )
             time.sleep(poll)
             continue
         task, epoch = got
@@ -528,6 +641,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument(f"--{n}", required=True)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--min-task-seconds", type=float, default=30.0)
+    p.add_argument("--max-task-seconds", type=float, default=float("inf"))
     for name in ("worker", "finalize", "publish", "cleanup"):
         q = sub.add_parser(name)
         q.add_argument("--repo", default=".")
@@ -558,6 +672,7 @@ def main(argv: list[str] | None = None) -> int:
                 om.read(a.tools, "tools"),
                 a.jobs,
                 a.min_task_seconds,
+                a.max_task_seconds,
             )
             om.write(a.out, ts)
             print(
@@ -573,14 +688,17 @@ def main(argv: list[str] | None = None) -> int:
                     "TASKSET", "a task set is already published in this namespace"
                 )
             return 0
+        shared = GitRefLog(a.repo, a.remote, a.namespace.rstrip("/") + "-shared")
         if a.cmd == "cleanup":
-            print(f"deleted {log.delete_all()} refs of {log.ns}")
+            print(
+                f"deleted {log.delete_all()} refs of {log.ns}, {shared.delete_all()} of {shared.ns}"
+            )
             return 0
         policy = json.loads(Path(a.policy).read_text())
         if a.cmd == "worker":
             ex = Executor(a.executor)
             print(
-                f"{a.name}: session ready {json.dumps({k: v for k, v in ex.ready.items() if k != 'mutants'})}"
+                f"{a.name}: session prepared {json.dumps({k: v for k, v in ex.prepared.items() if k != 'mutants'})}"
             )
             deadline = time.time() + a.wait_taskset
             while True:
@@ -595,7 +713,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise mp.PoolError(
                     "TREE", "this checkout is not the tree of the task set"
                 )
-            acct = worker(log, rec["taskset"], policy, a.name, ex)
+            acct = worker(log, rec["taskset"], policy, a.name, ex, shared=shared)
             ex.close()
             print(json.dumps(acct))
             return 0

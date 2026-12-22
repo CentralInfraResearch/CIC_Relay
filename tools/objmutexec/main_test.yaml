@@ -23,6 +23,7 @@ objects:
   references:
   - gomutants.ExecRequest
   - gomutants.MutantResult
+  - gomutants.OutcomeKilled
   - gomutants.OutcomeSurvived
   calls:
   - Lock
@@ -59,4 +60,16 @@ objects:
   kind: func
   description: ''
   references: []
+  calls: []
+- name: TestASurvivorIsConfirmedAgainstTheWholeBinaries
+  kind: func
+  description: ''
+  references:
+  - gomutants.Outcome
+  calls: []
+- name: TestASharedCoveringMapRoundTripsAndIsRefusedForAnotherSession
+  kind: func
+  description: ''
+  references:
+  - gomutants.TestRef
   calls: []

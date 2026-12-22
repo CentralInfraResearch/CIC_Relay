@@ -213,14 +213,32 @@ def test_tasks_are_whole_objects_and_partition_the_catalogue(remote):
 class FakeExecutor:
     """Answers like objmutexec: every mutant KILLED except id 3 LIVED; can fail the first n requests."""
 
-    def __init__(self, ids: list[str], fail_first: int = 0):
-        self.ready = {
-            "schema": "objmutexec-ready/1",
-            "prepare_ms": 1,
+    def __init__(self, ids: list[str], fail_first: int = 0, prepared: str = "P1"):
+        self.prepared = {
+            "schema": "objmutexec-prepared/1",
+            "prepared_digest": prepared,
             "mutants": [{"id": i} for i in ids],
         }
+        self.ready: dict = {}
+        self.setups: list = []
         self.fail_first = fail_first
         self.requests: list[str] = []
+
+    def setup(self, shared):
+        self.setups.append(shared)
+        self.ready = {
+            "schema": "objmutexec-ready/2",
+            "prepare_ms": 1,
+            "shared_from_another_session": bool(shared),
+        }
+        if not shared:
+            self.ready["shared"] = {
+                "prepared_digest": self.prepared["prepared_digest"],
+                "tests": [],
+                "covering": {},
+                "timeout_ms": 1,
+            }
+        return self.ready
 
     def measure(self, task: str, ids: list[str]) -> dict:
         self.requests.append(task)
@@ -382,3 +400,127 @@ def test_main_tasks_publish_and_a_second_publish_is_refused(remote, tmp_path, ca
     assert oq.main(pub) == 2
     assert "REFUSED TASKSET" in capsys.readouterr().err
     assert oq.main(["cleanup", "--repo", str(remote), "--namespace", "objq/run8"]) == 0
+
+
+def test_one_worker_computes_the_covering_map_and_the_others_take_it(remote):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    shared_a = oq.GitRefLog(remote, "origin", "objq/run9-shared")
+    shared_b = oq.GitRefLog(other_clone(remote, "b"), "origin", "objq/run9-shared")
+    a, b = FakeExecutor(ids), FakeExecutor(ids)
+    assert (
+        oq.shared_setup(shared_a, a, "w1", 0, out=lambda *_: None) is None
+    )  # the first computes it...
+    assert a.setups == [None] and a.ready["shared"]["prepared_digest"] == "P1"
+    got = oq.shared_setup(
+        shared_b, b, "w2", 30, out=lambda *_: None
+    )  # ...the second takes it
+    assert got == a.ready["shared"]
+    other = FakeExecutor(
+        ids, prepared="P2"
+    )  # another prepared session finds none, claims and computes its own
+    assert oq.shared_setup(
+        shared_b, other, "w3", 0, out=lambda *_: None
+    ) is None and other.setups == [None]
+    late = FakeExecutor(ids, prepared="P3")
+    shared_b.write_once(
+        "P3/claim.json", {"kind": "covering-claim", "worker": "gone"}
+    )  # its computer never publishes
+    assert (
+        oq.shared_setup(shared_b, late, "w4", 0, out=lambda *_: None) is None
+        and late.setups == []
+    )
+
+
+def test_the_worker_sets_up_once_with_the_shared_map(remote):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    log = oq.GitRefLog(remote, "origin", "objq/run10")
+    shared = oq.GitRefLog(remote, "origin", "objq/run10-shared")
+    first, second = FakeExecutor(ids), FakeExecutor(ids)
+    oq.worker(log, ts, POLICY, "w1", first, poll=0, out=lambda *_: None, shared=shared)
+    oq.worker(log, ts, POLICY, "w2", second, poll=0, out=lambda *_: None, shared=shared)
+    assert first.setups == [None]  # computed, once
+    assert (
+        len(second.setups) == 1 and second.setups[0]["prepared_digest"] == "P1"
+    )  # taken
+    assert oq.finalize(log, ts, POLICY, CATALOGUE)["statuses"] == {
+        "KILLED": 4,
+        "LIVED": 1,
+    }
+
+
+def test_a_dear_object_is_cut_into_parts_that_partition_it(remote):
+    cost = {
+        "files": {"p/f.go": {"mutants": 1, "seconds_per_mutant": 10.0}},
+        "default_seconds_per_mutant": 1.0,
+    }
+    ts = oq.make_tasks(
+        CATALOGUE,
+        INV,
+        "mod",
+        str(remote),
+        cost,
+        oq.tree_of(str(remote)),
+        {"t": 1},
+        1,
+        0.0,
+        15.0,
+    )
+    parts = [t for t in ts["tasks"] if t["objects"][0].startswith("go:mod/p.A#")]
+    assert sorted(t["objects"][0] for t in parts) == [
+        "go:mod/p.A#part1/2",
+        "go:mod/p.A#part2/2",
+    ]
+    assert sorted(i for t in parts for i in t["expected"]) == [mid(1), mid(2)]
+    assert len({t["task_id"] for t in ts["tasks"]}) == len(ts["tasks"])
+    oq.check_taskset(ts)
+
+
+def test_when_only_running_tasks_are_left_one_worker_stands_by_and_the_others_leave(
+    remote,
+):
+    ts = taskset(remote)
+    clock = Clock()
+    holder = oq.GitRefLog(remote, "origin", "objq/run11", clock=clock)
+    holder.refresh()
+    claimed = []
+    while (
+        got := mp.claim(holder, ts, POLICY, "holder")
+    ) is not None:  # every task running elsewhere
+        claimed.append(got)
+        holder.refresh()
+    assert len(claimed) == len(ts["tasks"])
+    lines: list[str] = []
+    other = oq.GitRefLog(other_clone(remote, "b"), "origin", "objq/run11", clock=clock)
+    two = dict(POLICY, standby_workers=2)
+    other.write_once("standby/1.json", {"kind": "standby", "worker": "w-standby"})
+    other.write_once("standby/2.json", {"kind": "standby", "worker": "w-reserve"})
+    acct = oq.worker(
+        other,
+        ts,
+        two,
+        "w2",
+        FakeExecutor(ts["catalogue_ids"]),
+        poll=0,
+        out=lines.append,
+    )
+    assert acct["tasks"] == 0 and "2 standby worker(s) stay; leaving" in lines[-1]
+    # the standby: once the holder's leases run out it takes every task over and finishes the run
+    clock.t += POLICY["lease_seconds"] + 1
+    standby = oq.GitRefLog(
+        other_clone(remote, "c"), "origin", "objq/run11", clock=clock
+    )
+    acct = oq.worker(
+        standby,
+        ts,
+        POLICY,
+        "w-standby",
+        FakeExecutor(ts["catalogue_ids"]),
+        poll=0,
+        out=lambda *_: None,
+    )
+    assert acct["tasks"] == len(ts["tasks"])
+    assert oq.finalize(standby, ts, POLICY, CATALOGUE)["epochs"] == {
+        "2": len(ts["tasks"])
+    }

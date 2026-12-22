@@ -6,7 +6,9 @@
 #   plan      the catalogue (go-mutants list), the objects (tools/objinventory, object-id/1) and the task set
 #             (scripts/object_queue.py tasks: whole objects, the dearest first), published as one write-once ref
 #   worker    N runners, started at once with the plan: each prepares ONE go-mutants session (tools/objmutexec: the
-#             instrumented tree and the test binaries are built once per runner), then claims objects from the queue
+#             instrumented tree and the test binaries are built once per runner). The covering map and the timeout of
+#             that prepared session are measured by the first worker only and shared with the others under the
+#             session's PreparedDigest (refs/objq/<run>-shared/); then every worker claims objects from the queue
 #             until every task is final. The queue is the P1A pool's log on git refs of this fork
 #             (refs/objq/<run>/...): a claim is a create-only push, which the server grants to exactly one worker.
 #   finalize  every task DONE, every catalogued mutant measured exactly once (else refused); the log is saved as
@@ -28,6 +30,8 @@ env:
   NAMESPACE: objq/${{ github.run_id }}-${{ github.run_attempt }}
   JOBS: "4"
   PYTHONUNBUFFERED: "1"
+  # an object dearer than this (predicted seconds of one worker) is cut into parts; the result stays the object's
+  MAX_TASK_SECONDS: "60"
 
 jobs:
   plan:
@@ -63,7 +67,7 @@ jobs:
           printf '{"go-mutants": "%s", "objmutexec_go_sum": "%s"}\n' "$GO_MUTANTS" "$(sha256sum tools/objmutexec/go.sum | cut -d' ' -f1)" > "$T/tools.json"
           python3 scripts/object_queue.py tasks --catalogue "$T/catalogue.json" --inventory "$T/inventory.json" \
             --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
-            --tools "$T/tools.json" --jobs "$JOBS" --out "$T/taskset.json"
+            --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
@@ -143,10 +147,12 @@ jobs:
           print()
           print("tasks:", doc["tasks"], "epochs:", json.dumps(doc["epochs"]), "statuses:", json.dumps(doc["statuses"]))
           print()
-          print("| worker | prepare s | covering s | control s | timeout s |")
-          print("|---|---|---|---|---|")
+          print("| worker | prepare s | covering s | control s | timeout s | covering map |")
+          print("|---|---|---|---|---|---|")
           for w, r in sorted(doc["workers"].items()):
-              print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r['covering_ms']/1000:.0f} | {r['control_ms']/1000:.0f} | {r['timeout_ms']/1000:.0f} |")
+              src = "shared" if r.get("shared_from_another_session") else "computed"
+              print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r.get('covering_ms', 0)/1000:.0f} | {r.get('control_ms', 0)/1000:.0f} "
+                    f"| {r['timeout_ms']/1000:.0f} | {src} |")
           PY
           { echo; echo "### Weakest objects"; cat "$F/objects.md"; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
