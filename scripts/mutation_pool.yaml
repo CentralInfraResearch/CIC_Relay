@@ -705,20 +705,33 @@ objects:
   - done.is_file
   - time.monotonic
   - json.loads
+  - procs.items
   - unit_rows.append
   - done.write_text
   - cmp_.get
   - done.read_text
-  - concurrent.futures.ThreadPoolExecutor
-  - futs.items
+  - base.parent.mkdir
+  - tf.write_text
+  - proc.wait
   - json.dumps
-  - pool.submit
+  - subprocess.Popen
+  - out.is_file
+  - problems.append
   - bm.get
   - cm.get
-  - fut.result
+  - out.read_text
   - doc.get
-  - problems.append
   - got.get
+- name: cmd_measure_path
+  kind: function
+  decorators: []
+  description: '`measure-path` (internal): one unit on path b or c, in this process; writes
+    {mutants, error, timings}.'
+  references: []
+  calls:
+  - json.loads
+  - json.dumps
+  - doc.get
 - name: main
   kind: function
   decorators: []

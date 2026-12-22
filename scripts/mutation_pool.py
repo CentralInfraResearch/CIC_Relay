@@ -53,7 +53,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -1048,7 +1048,7 @@ def cmd_exec_unit(a: argparse.Namespace) -> int:
     g.measure = timed
     try:
         muts = g.run_unit(plan, task["shard"], task["unit"], a.workers)
-        doc = {
+        doc: dict[str, Any] = {
             "mutants": [{"id": m["id"], "status": m["status"]} for m in muts],
             "error": None,
         }

@@ -877,7 +877,7 @@ def test_point9_the_execute_step_takes_the_plan_and_config_and_yields_the_eviden
     evidence (the reports' digest) is its result. The independent Python cidag builds and verifies the bundle.
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import cidag_independent as ci
+    import cidag_independent as ci  # type: ignore[import-not-found]
 
     pol = policy()
     defs = {k: "sha256:" + "1" * 64 for k in mp.STEP_IDS}
