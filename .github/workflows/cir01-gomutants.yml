@@ -1,0 +1,97 @@
+# CIR-01 research (fork only): go-mutants on the four packages of the P1A plan, sharded on GitHub runners.
+#
+# It measures; it gates nothing in the Relay's own pipeline. It runs only on a push to a research/cir-01-gomutants*
+# branch: no schedule, no pull request trigger. The tool is pinned as cic-primitive-forms pins it (p1-proof.yml) and
+# installed through the Go module proxy, whose checksum database verifies it; Go is the Relay's pinned 1.26.12.
+# Each shard measures its share of one catalogue (--shard K/N); `go-mutants report merge` proves the shards describe
+# one run and writes the report the unsharded run would have written. A .go-mutants.toml at the root, when present,
+# is read by every shard ([[mutation.expect]]: documented equivalent mutants, checked on every run).
+name: cir01-gomutants
+
+on:
+  push:
+    branches: ["research/cir-01-gomutants*"]
+
+permissions:
+  contents: read
+
+env:
+  GO_MUTANTS: github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15
+  SHARDS: "8"
+
+jobs:
+  shard:
+    name: go-mutants (shard ${{ matrix.shard }}/8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+      - name: Tool, go-mutants (pinned)
+        run: |
+          go install "$GO_MUTANTS"
+          go version -m "$(command -v go-mutants)" | sed -n '1,3p'
+      - name: Mutation, one shard
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: |
+          set -o pipefail
+          go mod download
+          go-mutants run --profile all --jobs 4 --cache off --no-tui --no-strict --json --shard "${{ matrix.shard }}/$SHARDS" \
+            --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
+            > "shard-${{ matrix.shard }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: gomutants-shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+
+  merge:
+    name: go-mutants (merge and summary)
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+      - name: Tool, go-mutants (pinned)
+        run: go install "$GO_MUTANTS"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          pattern: gomutants-shard-*
+          merge-multiple: true
+      - name: Merge the shards (refuses shards that are not one run)
+        run: go-mutants report merge shard-*.json --output merged.json
+      - name: Summary per package (efficacy without the uncovered mutants, as gremlins counts it)
+        run: |
+          python3 - merged.json <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, sys
+          from collections import Counter, defaultdict
+          doc = json.load(open(sys.argv[1]))
+          by = defaultdict(Counter)
+          for m in doc["mutants"]:
+              by[os.path.dirname(m["path"])]["uncovered" if m.get("uncovered") else m["outcome"]] += 1
+          print("| package | mutants | killed | timed out | survived | uncovered | efficacy |")
+          print("|---|---|---|---|---|---|---|")
+          for p, c in sorted(by.items()):
+              k = c["killed"] + c["timed-out"]
+              e = "%.2f%%" % (100 * k / (k + c["survived"])) if k + c["survived"] else "-"
+              print(f"| {p} | {sum(c.values())} | {c['killed']} | {c['timed-out']} | {c['survived']} | {c['uncovered']} | {e} |")
+          print()
+          print("summary:", json.dumps(doc.get("summary")))
+          print("expectations:", json.dumps(doc.get("expectations"))[:2000])
+          EOF
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: gomutants-merged
+          path: merged.json
+          if-no-files-found: error
