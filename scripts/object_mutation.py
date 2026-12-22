@@ -10,6 +10,10 @@ The work queue that measures the objects is scripts/object_queue.py.
           seconds per mutant per file, from go-mutants run reports (run-report-v1: duration_ms of every measured mutant)
   objects --merged MERGED.json --inventory INV.json --module MOD --root DIR --out OBJ.json [--markdown]
           per object: mutants, killed, timed out, survived, uncovered, efficacy
+  regions --merged MERGED.json --inventory INV.json (objinventory -regions) --module MOD --root DIR --out R.json
+          [--object ID]... [--markdown]
+          the same per region INSIDE an object (case clauses, statements of the body and of loop bodies): where in a
+          large function the survivors are; the object stays the unit of identity
 
 Efficacy here is (killed + timed out) / (killed + timed out + survived): an uncovered mutant is apart, as gremlins'
 NOT COVERED is. Refusals print `REFUSED <CODE>: detail` and exit 2.
@@ -220,6 +224,83 @@ def objects(merged: dict, inventory: dict, module: str, root: str) -> dict:
     return {**body, "digest": digest(body)}
 
 
+def regions(
+    merged: dict, inventory: dict, module: str, root: str, only: set[str] | None = None
+) -> list[dict]:
+    """Per region INSIDE an object (tools/objinventory -regions): the mutants by outcome; the object stays the unit.
+
+    A mutant belongs to the smallest region of its object that contains its whole span; one in no region (the
+    signature, a span across regions) is counted under "(outside a region)". only: these object ids, else all.
+    """
+    owner = attribute(merged["mutants"], inventory, module, root)
+    by_file = spans(merged["mutants"], root)
+    rows: list[dict] = []
+    for fdump in inventory.get("files", []):
+        for (oid, _, _), fn in zip(file_objects(fdump, module), fdump["funcs"]):
+            if only is not None and oid not in only or not fn.get("regions"):
+                continue
+            regs = [
+                (
+                    r["label"],
+                    (r["start"]["line"], r["start"]["col"]),
+                    (r["end"]["line"], r["end"]["col"]),
+                    r["kind"],
+                )
+                for r in fn["regions"]
+            ]
+            counts: dict[tuple, Counter] = {}
+            for b in by_file.get(fdump["file"], []):
+                m = b[5]
+                if owner[m["id"]] != oid:
+                    continue
+                s_, e_ = (b[1], b[2]), (b[3], b[4])
+                inside = [r for r in regs if r[1] <= s_ and e_ <= r[2]]
+                # the smallest: the latest start, then the earliest end
+                key = (
+                    max(inside, key=lambda r: (r[1], (-r[2][0], -r[2][1])))[:3]
+                    if inside
+                    else ("(outside a region)", (0, 0), (0, 0))
+                )
+                counts.setdefault(key, Counter())[
+                    "uncovered" if m.get("uncovered") else m["outcome"]
+                ] += 1
+            for (label, start, end), c in sorted(
+                counts.items(), key=lambda kv: (kv[0][1], kv[0][2])
+            ):
+                k = c["killed"] + c["timed-out"]
+                rows.append(
+                    {
+                        "object": oid,
+                        "region": label,
+                        "lines": [start[0], end[0]],
+                        "mutants": sum(c.values()),
+                        **{o: c[o] for o in (*DONE, "uncovered")},
+                        "efficacy": (
+                            round(100 * k / (k + c["survived"]), 2)
+                            if k + c["survived"]
+                            else None
+                        ),
+                    }
+                )
+    return rows
+
+
+def regions_markdown(rows: list[dict]) -> str:
+    """The regions as a table, in source order."""
+    out = [
+        "| object | lines | region | mutants | survived | uncovered | efficacy |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        e = f"{r['efficacy']:.2f}%" if r["efficacy"] is not None else "-"
+        lines = f"{r['lines'][0]}-{r['lines'][1]}" if r["lines"][0] else "-"
+        label = r["region"].replace("|", "\\|")
+        out.append(
+            f"| `{r['object'].rsplit('.', 1)[-1]}` | {lines} | `{label}` | {r['mutants']} | {r['survived']} | {r['uncovered']} | {e} |"
+        )
+    return "\n".join(out)
+
+
 def markdown(doc: dict, limit: int = 40) -> str:
     """The weakest measured objects first, as a table."""
     measured = [
@@ -261,10 +342,34 @@ def main(argv: list[str] | None = None) -> int:
     for n in ("merged", "inventory", "module", "root", "out"):
         p.add_argument(f"--{n}", required=True)
     p.add_argument("--markdown", action="store_true")
+    p = sub.add_parser("regions")
+    for n in ("merged", "inventory", "module", "root", "out"):
+        p.add_argument(f"--{n}", required=True)
+    p.add_argument(
+        "--object",
+        action="append",
+        help="object id, repeatable; default all objects with regions",
+    )
+    p.add_argument("--markdown", action="store_true")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "costs":
             write(a.out, costs([read(r, "run report") for r in a.run]))
+        elif a.cmd == "regions":
+            merged = read(a.merged, "merged")
+            merged["mutants"] = [
+                m for m in merged["mutants"] if m.get("outcome") != "not-run"
+            ]
+            rows = regions(
+                merged,
+                read(a.inventory, "inventory"),
+                a.module,
+                a.root,
+                set(a.object) if a.object else None,
+            )
+            write(a.out, {"schema": "object-mutation-regions/1", "regions": rows})
+            if a.markdown:
+                print(regions_markdown(rows))
         else:
             doc = objects(
                 read(a.merged, "merged"),

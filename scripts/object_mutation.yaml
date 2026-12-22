@@ -126,6 +126,28 @@ objects:
   - c.values
   - object_model.not_applicable
   - object_model.field
+- name: regions
+  kind: function
+  decorators: []
+  description: 'Per region INSIDE an object (tools/objinventory -regions): the mutants by
+    outcome; the object stays the unit.'
+  references: []
+  calls:
+  - inventory.get
+  - by_file.get
+  - counts.items
+  - rows.append
+  - fn.get
+  - counts.setdefault
+  - m.get
+  - c.values
+- name: regions_markdown
+  kind: function
+  decorators: []
+  description: The regions as a table, in source order.
+  references: []
+  calls:
+  - out.append
 - name: markdown
   kind: function
   decorators: []
@@ -146,3 +168,4 @@ objects:
   - sub.add_parser
   - p.add_argument
   - ap.parse_args
+  - m.get

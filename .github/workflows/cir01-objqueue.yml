@@ -30,6 +30,10 @@ env:
   NAMESPACE: objq/${{ github.run_id }}-${{ github.run_attempt }}
   JOBS: "4"
   PYTHONUNBUFFERED: "1"
+  # no __pycache__ in the checkout: go-mutants snapshots the tree, and a .pyc (it carries its source's mtime, i.e. the
+  # checkout time) gave every runner another WorkspaceDigest, so another PreparedDigest (round 2: 7 for 16 workers),
+  # and the covering map could not be shared between them
+  PYTHONDONTWRITEBYTECODE: "1"
   # an object dearer than this (predicted seconds of one worker) is cut into parts; the result stays the object's
   MAX_TASK_SECONDS: "60"
 

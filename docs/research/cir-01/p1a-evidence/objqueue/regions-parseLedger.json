@@ -1,0 +1,831 @@
+{
+ "regions": [
+  {
+   "efficacy": 80.0,
+   "killed": 8,
+   "lines": [
+    70,
+    72
+   ],
+   "mutants": 10,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if len(raw) == 0 || raw[len(raw)-1] != '\\n'",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 8,
+   "lines": [
+    95,
+    97
+   ],
+   "mutants": 8,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if busy[t] != ap && blocked[t] != ap && occupied[t] != ap",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 5,
+   "lines": [
+    99,
+    101
+   ],
+   "mutants": 5,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if p == object",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    106,
+    384
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "for range bytes.Split(raw[:len(raw)-1], []byte{'\\n'})",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    107,
+    107
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "n := uint64(i + 1)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    109,
+    111
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if err != nil",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    113,
+    115
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if !ledgerKeys[k]",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    120,
+    120
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.approval, _ = m[\"approval_digest\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    121,
+    121
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.decision, _ = m[\"decision_digest\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    122,
+    122
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.target, _ = m[\"target\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    123,
+    123
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.etag, _ = m[\"etag\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    124,
+    124
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.opc, _ = m[\"opc_request_id\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    125,
+    125
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.reason, _ = m[\"reason\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    126,
+    126
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.creates, _ = m[\"creates\"].(bool)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    127,
+    127
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.object, _ = m[\"object\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    128,
+    128
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.logical, _ = m[\"logical\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    129,
+    129
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.creator, _ = m[\"creator\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    130,
+    130
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.deletes, _ = m[\"deletes\"].(bool)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    131,
+    131
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.refs, _ = m[\"refs\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    132,
+    132
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.realization, _ = m[\"realization\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 75.0,
+   "killed": 6,
+   "lines": [
+    133,
+    135
+   ],
+   "mutants": 8,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if has && !e.deletes",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    136,
+    136
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.outcome, _ = m[\"outcome\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    137,
+    137
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.evidence, _ = m[\"evidence_digest\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    138,
+    138
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.resolution, _ = m[\"resolution_digest\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    139,
+    139
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "e.resolver, _ = m[\"resolver_approval_digest\"].(string)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 75.0,
+   "killed": 6,
+   "lines": [
+    140,
+    142
+   ],
+   "mutants": 8,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if has && !e.creates",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 91.3,
+   "killed": 21,
+   "lines": [
+    143,
+    145
+   ],
+   "mutants": 23,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if st == \"ADOPTED\" && (e.object == \"\" || e.logical == \"\" || e.creates ...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 91.3,
+   "killed": 21,
+   "lines": [
+    146,
+    148
+   ],
+   "mutants": 23,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if st == \"BOUND\" && (e.object == \"\" || e.logical != \"\" || e.creates ||...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 92.59,
+   "killed": 25,
+   "lines": [
+    149,
+    151
+   ],
+   "mutants": 27,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if st != \"RESOLVED\" && st != \"RELEASED\" && (e.outcome != \"\" || e.resol...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 89.47,
+   "killed": 17,
+   "lines": [
+    152,
+    154
+   ],
+   "mutants": 19,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if st != \"RESERVED\" && st != \"ADOPTED\" && st != \"BOUND\" && (e.creates ...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 92.59,
+   "killed": 25,
+   "lines": [
+    155,
+    157
+   ],
+   "mutants": 27,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if e.realization != \"\" && (!approvalid.ValidDigest(e.realization) || s...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 83.33,
+   "killed": 15,
+   "lines": [
+    158,
+    160
+   ],
+   "mutants": 18,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if e.refs != \"\" && (st != \"RESERVED\" && st != \"ADOPTED\" || st == \"RESE...",
+   "survived": 3,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 90.91,
+   "killed": 20,
+   "lines": [
+    161,
+    163
+   ],
+   "mutants": 22,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if st == \"RESERVED\" && (e.deletes && (e.object == \"\" || e.logical == \"...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 4,
+   "lines": [
+    164,
+    166
+   ],
+   "mutants": 4,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if ok",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 81.82,
+   "killed": 9,
+   "lines": [
+    167,
+    169
+   ],
+   "mutants": 11,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if !sok || e.seq != n || p != prev",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 81.82,
+   "killed": 9,
+   "lines": [
+    170,
+    172
+   ],
+   "mutants": 11,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if !approvalid.ValidDigest(e.approval) || !approvalid.ValidDigest(e.de...",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 75.49,
+   "killed": 77,
+   "lines": [
+    174,
+    240
+   ],
+   "mutants": 102,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"RESERVED\"",
+   "survived": 25,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    189,
+    191
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if ok",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    196,
+    198
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if !ok",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    199,
+    201
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if realOf[ap] != e.realization",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    203,
+    205
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if ok",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 77.78,
+   "killed": 21,
+   "lines": [
+    241,
+    255
+   ],
+   "mutants": 27,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"BOUND\"",
+   "survived": 6,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    249,
+    251
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if held",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 82.35,
+   "killed": 14,
+   "lines": [
+    256,
+    295
+   ],
+   "mutants": 17,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"ADOPTED\"",
+   "survived": 3,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    261,
+    263
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if held",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    264,
+    266
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if held",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    269,
+    271
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if held",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    275,
+    277
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if !ok",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 71.43,
+   "killed": 5,
+   "lines": [
+    278,
+    280
+   ],
+   "mutants": 7,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if realOf[ap] != e.realization",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 66.67,
+   "killed": 4,
+   "lines": [
+    282,
+    284
+   ],
+   "mutants": 6,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "if ok",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 88.46,
+   "killed": 46,
+   "lines": [
+    296,
+    319
+   ],
+   "mutants": 52,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"COMPLETED\", \"UNCERTAIN\", \"REQUESTED\"",
+   "survived": 6,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 82.76,
+   "killed": 24,
+   "lines": [
+    320,
+    331
+   ],
+   "mutants": 29,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"REFUSED\"",
+   "survived": 5,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 81.13,
+   "killed": 43,
+   "lines": [
+    332,
+    351
+   ],
+   "mutants": 53,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"RELEASED\"",
+   "survived": 10,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 83.93,
+   "killed": 47,
+   "lines": [
+    352,
+    377
+   ],
+   "mutants": 56,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "case \"RESOLVED\"",
+   "survived": 9,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 33.33,
+   "killed": 1,
+   "lines": [
+    378,
+    379
+   ],
+   "mutants": 3,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "default",
+   "survived": 2,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    381,
+    381
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "prev = sha256Hex(line)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    382,
+    382
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "entries = append(entries, e)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 1,
+   "lines": [
+    383,
+    383
+   ],
+   "mutants": 1,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "heads = append(heads, prev)",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  },
+  {
+   "efficacy": 100.0,
+   "killed": 4,
+   "lines": [
+    385,
+    385
+   ],
+   "mutants": 4,
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "region": "return",
+   "survived": 0,
+   "timed-out": 0,
+   "uncovered": 0
+  }
+ ],
+ "schema": "object-mutation-regions/1"
+}

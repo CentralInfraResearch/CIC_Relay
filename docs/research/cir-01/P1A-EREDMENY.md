@@ -272,3 +272,61 @@ Ezek többségét a gremlins 5 operátortípusa nem állítja elő.
 - A Relay mai mutációs kapuja (gremlins) a vizsgált kódon jelentősen gyengébb mérést ad, mint a Forms eszköze.
 - A go-mutants két kis tesztillesztéssel a Relay-ben is a gyors, lefedettség-alapú módban fut.
 - Az eszközváltás és a két illesztés upstreambe vitele tulajdonosi döntés (HOLD).
+
+## 9. Objektumszintű mérés dinamikus veremmel GitHub-runnereken (D4 + D5)
+
+**Döntés:** D4 (a GitHub-runnerek közös verme a fork git refjein) és D5 (a go-mutants könyvtári API-jára épülő végrehajtó) engedélyezve. A fájlalapú statikus shardolás helyett:
+
+- **A végrehajtó (`tools/objmutexec`):** workerenként egyetlen go-mutants munkamenet. Az instrumentált fa minden mutánst tartalmaz, a tesztbinárisok egyszer fordulnak, utána bármely mutánshalmaz újrafordítás nélkül mérhető. A mutálás, a fordítás és a futtatás a go-mutantsé.
+  - A végrehajtó csak azt dönti el, mit futtat: NOT VIABLE és NOT COVERED futtatás nélkül; a lefedő tesztek csomagonként, amíg egy meg nem öli.
+  - A túlélőt a saját és a lefedő csomagok **teljes** binárisa is ellenőrzi.
+  - A timeout `max(10 s, 5 × a leglassabb kontrollfutás)`, a go-mutants saját szabálya.
+- **A verem (`scripts/object_queue.py`):** a P1A pool naplója, foldja, claimje, fencingje, eredményellenőrzése és heartbeatje **változatlanul**, git refeken (`refs/objq/<run>/…`).
+  - Egy rekord create-only push. A forkon mérve 6 párhuzamos létrehozásból pontosan 1 nyert.
+  - A feladat egész objektum (`object-id/1`); a drága objektum forrássorrendben részekre bomlik, az eredmény az objektumé marad.
+  - A lezárás elutasít, ha nem minden feladat DONE, vagy ha nem minden katalógusbeli mutánsnak van pontosan egy eredménye.
+
+### 9.1 Helyi kontroll a CLI-vel szemben
+
+`pkg/principal` + `pkg/hostsign`, 1529 mutáns, két worker, egy helyi bare remote:
+
+- 1526 mutáns egyezik a CLI teljes futásával.
+- 3 eltérés volt, mind CLI KILLED / verem LIVED, mind a teljes `hostsign` bináris ölte meg, nem nevesített teszt:
+  - kettőt a teljes binárisos megerősítés óta a verem is megöl, ahogy a CLI egyenkénti újrafuttatása;
+  - egy (`policy.go:237`) a CLI egyenkénti újrafuttatásában is túlél: a teljes futásbeli ölése nem ismételhető meg.
+
+Evidencia: `p1a-evidence/objqueue/`.
+
+### 9.2 Első GitHub-futás (run 51191619388, 16 worker, 98 feladat)
+
+- **Indulás workerenként:** előkészítés 77 s, lefedettségi kör 62 s, kontrollfutások 44 s.
+- **97 feladat** első próbálkozásra (epoch 1) kész kb. 7 perc mérés alatt.
+- **A `parseLedger`** (egyetlen objektum, 673 mutáns) egy workert 16,6 percig foglalt, a többi 15 tétlenül várt. A tervbecslés rá 1488 s volt.
+- **A futást leállították.** A lezárás helyesen elutasította (`NOT_DONE: 1 RUNNING`), a napló artifact lett, a 370 ref törlődött.
+- **A második kör erre épül:**
+  - a lefedettségi térképet egy worker számolja, a többi a `PreparedDigest` egyezése esetén átveszi (a go-mutants kulcsa a bizonyíték újrahasznosítására);
+  - a drága objektum részekre bomlik;
+  - kiürült veremnél 2 tartalék marad, a többi kilép;
+  - a költségtábla az első kör mért idejéből készül.
+
+### 9.3 Megállapítás: a `parseLedger` mérete és a túlélők helye
+
+| Objektum | Mutáns |
+|---|---|
+| `m5evidence.parseLedger` | **673** |
+| `hostsign.Engine.handle` | 289 |
+| `hostsign.Policy.Validate` | 256 |
+| `m5evidence.run.stepDeleteLedger` | 189 |
+
+- **Méret:** a `parseLedger` egyetlen, 318 soros függvény (`ledger.go` 69–386.). A következő objektumnál 2,3-szor több mutánst ad.
+- **Ár:** a ledger tesztjei a legdrágábbak, kb. 10 s mutánsonként egy jobon, a többi objektumnál 1–3 s.
+- **A túlélők régiónként** (`objinventory -regions`, `object_mutation.py regions`; a ledger-ágens package-szintű futása a mostani tesztekkel; részletek: `p1a-evidence/objqueue/regions-parseLedger.md`):
+  - 673 mutáns: 556 megölt, 117 túlélő.
+  - **102 túlélő `return-empty-slice`.** A függvény `(entries, heads, refusal)` hármast ad vissza, és minden elutasító ág `return nil, nil, refusal`. A `nil` szelet üresre cserélése nem figyelhető meg, mert a hívók elutasításnál eldobják a szeleteket.
+  - **A maradék 15 túlélő egyenletesen oszlik el:** `case` ágonként legfeljebb 4 (`RESERVED` 3, `BOUND` 2, `ADOPTED` 1, `COMPLETED/UNCERTAIN/REQUESTED` 2, `REFUSED` 1, `RELEASED` 4, `RESOLVED` 1), a bejegyzésellenőrzésekben 0–1.
+
+**Következtetés:**
+- **Nincs gyenge ág.** A tesztek bejegyzéstípusonként hasonlóan erősek; az ágakra bontás önmagában nem javítaná a mérést.
+- **A túlélők túlnyomó részét a visszatérési alak adja, nem a tesztek hiánya.** Egy olyan alak, amelyben elutasításnál nincs visszaadott szelet (például `(ledger, *refusal)`), 102 ekvivalens mutánst szüntetne meg.
+- **Ez éles kódmódosítás egy biztonságkritikus ellenőrzőben**, ezért nem ebben a forkban történik. A gazdának szóló javaslat, a fenti számokkal (HOLD).
+- **Az ekvivalens-lista** (`[[mutation.expect]]`) nincs felvéve. A 117 tétel egyenkénti átnézése nyitott.

@@ -61,3 +61,14 @@ objects:
   - om.main
   - capsys.readouterr
   - json.loads
+- name: test_regions_put_each_mutant_in_the_smallest_region_of_its_object
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - src.encode
+  - om.regions
+  - b.index
+  - om.regions_markdown
+  - text.encode

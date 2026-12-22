@@ -3,8 +3,10 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -40,7 +42,7 @@ func write(t *testing.T, name, src string) string {
 }
 
 func TestDumpFile(t *testing.T) {
-	f := dumpFile(write(t, "a.go", sample))
+	f := dumpFile(write(t, "a.go", sample), false)
 	if f.Error != "" || f.Package != "demo" || f.Build != "linux && !nocgo" {
 		t.Fatalf("file header wrong: %+v", f)
 	}
@@ -68,7 +70,7 @@ func TestDumpFile(t *testing.T) {
 }
 
 func TestSpansAreExact(t *testing.T) {
-	f := dumpFile(write(t, "a.go", sample))
+	f := dumpFile(write(t, "a.go", sample), false)
 	top := f.Funcs[0]
 	// `func Top` is on line 10 of the sample and closes on line 13
 	if top.Start != (Pos{10, 1}) || top.End != (Pos{13, 2}) {
@@ -77,27 +79,27 @@ func TestSpansAreExact(t *testing.T) {
 }
 
 func TestNoBuildConstraint(t *testing.T) {
-	f := dumpFile(write(t, "b.go", "package b\n\nfunc F() {}\n"))
+	f := dumpFile(write(t, "b.go", "package b\n\nfunc F() {}\n"), false)
 	if f.Build != "" || len(f.Funcs) != 1 {
 		t.Errorf("unexpected: %+v", f)
 	}
 }
 
 func TestParseErrorIsReported(t *testing.T) {
-	f := dumpFile(write(t, "c.go", "package c\n\nfunc (\n"))
+	f := dumpFile(write(t, "c.go", "package c\n\nfunc (\n"), false)
 	if f.Error == "" || f.Funcs == nil || len(f.Funcs) != 0 {
 		t.Errorf("a parse error must be reported with an empty (non-nil) list: %+v", f)
 	}
 }
 
 func TestMissingFileIsReported(t *testing.T) {
-	if f := dumpFile(filepath.Join(t.TempDir(), "none.go")); f.Error == "" {
+	if f := dumpFile(filepath.Join(t.TempDir(), "none.go"), false); f.Error == "" {
 		t.Error("a missing file must be an error")
 	}
 }
 
 func TestRecvName(t *testing.T) {
-	f := dumpFile(write(t, "d.go", "package d\n\ntype T[K any] struct{}\n\nfunc (t *T[K]) A() {}\nfunc (T[K]) B() {}\n"))
+	f := dumpFile(write(t, "d.go", "package d\n\ntype T[K any] struct{}\n\nfunc (t *T[K]) A() {}\nfunc (T[K]) B() {}\n"), false)
 	for _, fn := range f.Funcs {
 		if fn.Recv != "T" {
 			t.Errorf("%s: recv = %q, want T", fn.Name, fn.Recv)
@@ -130,5 +132,44 @@ func TestRunExitStatusAndOutput(t *testing.T) {
 	}
 	if err := json.Unmarshal(out.Bytes(), &d); err != nil || len(d.Files) != 2 || d.Files[1].Error == "" {
 		t.Errorf("the failing file must still be reported in the output: %q", out.String())
+	}
+}
+
+func TestRegionsAreCaseClausesAndTheStatementsOfBodiesAndLoops(t *testing.T) {
+	src := "package r\n\nfunc F(xs []int) int {\n\tn := 0\n\tfor _, x := range xs {\n\t\tif x < 0 {\n\t\t\treturn -1\n\t\t}\n\t\tswitch x {\n\t\tcase 1, 2:\n\t\t\tn++\n\t\tdefault:\n\t\t\tn--\n\t\t}\n\t}\n\treturn n\n}\n"
+	f := dumpFile(write(t, "r.go", src), true)
+	if f.Error != "" || len(f.Funcs) != 1 {
+		t.Fatalf("%+v", f)
+	}
+	var got []string
+	for _, r := range f.Funcs[0].Regions {
+		got = append(got, fmt.Sprintf("%s:%s@%d-%d", r.Kind, r.Label, r.Start.Line, r.End.Line))
+	}
+	want := []string{
+		"stmt:n := 0@4-4",
+		"stmt:for range xs@5-15",
+		"stmt:if x < 0@6-8",
+		"stmt:switch x@9-14",
+		"case:case 1, 2@10-11",
+		"case:default@12-13",
+		"stmt:return@16-16",
+	}
+	if strings.Join(got, "|") != strings.Join(want, "|") {
+		t.Fatalf("regions\n got %v\nwant %v", got, want)
+	}
+	if plain := dumpFile(write(t, "r2.go", src), false); plain.Funcs[0].Regions != nil {
+		t.Fatal("regions without -regions")
+	}
+}
+
+func TestRunTakesTheRegionsFlag(t *testing.T) {
+	p := write(t, "s.go", "package s\n\nfunc F() {\n\treturn\n}\n")
+	var out, errb strings.Builder
+	if rc := run([]string{"-regions", p}, &out, &errb); rc != 0 || !strings.Contains(out.String(), `"regions"`) {
+		t.Fatalf("rc %d out %s err %s", rc, out.String(), errb.String())
+	}
+	out.Reset()
+	if rc := run([]string{p}, &out, &errb); rc != 0 || strings.Contains(out.String(), `"regions"`) {
+		t.Fatalf("rc %d out %s", rc, out.String())
 	}
 }

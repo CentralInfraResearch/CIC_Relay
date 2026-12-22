@@ -190,3 +190,72 @@ def test_main_costs_and_objects(tmp_path, capsys):
         == 2
     )
     assert "REFUSED INPUT" in capsys.readouterr().err
+
+
+def test_regions_put_each_mutant_in_the_smallest_region_of_its_object(tmp_path):
+    src = "package p\n\nfunc A(x int) int {\n\tswitch x {\n\tcase 1:\n\t\treturn 2\n\t}\n\treturn 3\n}\n"
+    (tmp_path / "p").mkdir()
+    (tmp_path / "p" / "f.go").write_text(src)
+    b = src.encode()
+
+    def m(n: int, text: str, outcome: str, uncovered: bool = False) -> dict:
+        s = b.index(text.encode())
+        return {
+            "id": mid(n),
+            "path": "p/f.go",
+            "start_byte": s,
+            "end_byte": s + len(text),
+            "outcome": outcome,
+            "uncovered": uncovered,
+        }
+
+    merged = {
+        "mutants": [
+            m(1, "return 2", "survived"),
+            m(2, "return 3", "killed"),
+            m(3, "x int", "killed"),
+            m(4, "1:", "killed"),
+        ]
+    }
+    span = {"start": {"line": 3, "col": 1}, "end": {"line": 9, "col": 2}}
+    regs = [
+        {
+            "kind": "stmt",
+            "label": "switch x",
+            "start": {"line": 4, "col": 2},
+            "end": {"line": 7, "col": 3},
+        },
+        {
+            "kind": "case",
+            "label": "case 1",
+            "start": {"line": 5, "col": 2},
+            "end": {"line": 6, "col": 11},
+        },
+        {
+            "kind": "stmt",
+            "label": "return",
+            "start": {"line": 8, "col": 2},
+            "end": {"line": 8, "col": 10},
+        },
+    ]
+    inv = {
+        "files": [
+            {
+                "file": "p/f.go",
+                "funcs": [{"kind": "func", "name": "A", **span, "regions": regs}],
+            }
+        ]
+    }
+    rows = om.regions(merged, inv, "mod", str(tmp_path))
+    got = {r["region"]: (r["mutants"], r["survived"], r["efficacy"]) for r in rows}
+    assert got == {
+        "(outside a region)": (1, 0, 100.0),  # the parameter list
+        "case 1": (
+            2,
+            1,
+            50.0,
+        ),  # its label and its body: the smallest region containing them
+        "return": (1, 0, 100.0),
+    }
+    assert om.regions(merged, inv, "mod", str(tmp_path), only={"go:mod/p.B"}) == []
+    assert "`case 1`" in om.regions_markdown(rows)
