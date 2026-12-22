@@ -1,0 +1,8 @@
+41bac2538d7d1d7d survived None
+[]
+616d6267d1586388 killed centralrelay/pkg/hostsign
+[]
+e269a2191bee1fd6 killed centralrelay/pkg/hostsign
+[]
+
+[exited with code 0]

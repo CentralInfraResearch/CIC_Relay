@@ -275,6 +275,14 @@ jobs:
           go vet ./...
           go test ./...
 
+      - name: objmutexec (CIR-01 research, the go-mutants engine API executor of the object queue)
+        # Separate module (tools/objmutexec/go.mod, go-mutants pinned and checksum-verified): not covered by the
+        # root `go test ./...`, so it is tested here. Research fork only; nothing gates on its output.
+        working-directory: tools/objmutexec
+        run: |
+          go vet ./...
+          go test ./...
+
       - name: goastdump (go/ast front end of go.meta.gen.py)
         # Separate module (tools/goastdump/go.mod): not covered by the root
         # `go test ./...`, so it is tested here.

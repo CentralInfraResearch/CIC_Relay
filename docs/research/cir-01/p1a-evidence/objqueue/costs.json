@@ -1,0 +1,98 @@
+{
+ "default_seconds_per_mutant": 4.6745,
+ "files": {
+  "pkg/hostsign/authority.go": {
+   "mutants": 48,
+   "seconds_per_mutant": 1.6054
+  },
+  "pkg/hostsign/engine.go": {
+   "mutants": 521,
+   "seconds_per_mutant": 1.1649
+  },
+  "pkg/hostsign/headers.go": {
+   "mutants": 21,
+   "seconds_per_mutant": 4.1799
+  },
+  "pkg/hostsign/policy.go": {
+   "mutants": 564,
+   "seconds_per_mutant": 1.4931
+  },
+  "pkg/hostsign/record.go": {
+   "mutants": 173,
+   "seconds_per_mutant": 0.8391
+  },
+  "pkg/hostsign/related.go": {
+   "mutants": 52,
+   "seconds_per_mutant": 0.3949
+  },
+  "pkg/hostsign/select.go": {
+   "mutants": 115,
+   "seconds_per_mutant": 0.1572
+  },
+  "pkg/hostsign/types.go": {
+   "mutants": 10,
+   "seconds_per_mutant": 0.8003
+  },
+  "pkg/m5evidence/adoption_verify.go": {
+   "mutants": 256,
+   "seconds_per_mutant": 3.8221
+  },
+  "pkg/m5evidence/binding_verify.go": {
+   "mutants": 192,
+   "seconds_per_mutant": 9.5056
+  },
+  "pkg/m5evidence/bindings.go": {
+   "mutants": 29,
+   "seconds_per_mutant": 0.8194
+  },
+  "pkg/m5evidence/create_verify.go": {
+   "mutants": 448,
+   "seconds_per_mutant": 3.9827
+  },
+  "pkg/m5evidence/delete_verify.go": {
+   "mutants": 754,
+   "seconds_per_mutant": 5.6077
+  },
+  "pkg/m5evidence/evidence.go": {
+   "mutants": 817,
+   "seconds_per_mutant": 5.9765
+  },
+  "pkg/m5evidence/facts.go": {
+   "mutants": 90,
+   "seconds_per_mutant": 3.4824
+  },
+  "pkg/m5evidence/jsonx.go": {
+   "mutants": 177,
+   "seconds_per_mutant": 7.5059
+  },
+  "pkg/m5evidence/ledger.go": {
+   "mutants": 780,
+   "seconds_per_mutant": 8.8467
+  },
+  "pkg/m5evidence/resolution_v1.go": {
+   "mutants": 201,
+   "seconds_per_mutant": 4.2472
+  },
+  "pkg/m5evidence/secrets.go": {
+   "mutants": 19,
+   "seconds_per_mutant": 12.1615
+  },
+  "pkg/m5evidence/set.go": {
+   "mutants": 71,
+   "seconds_per_mutant": 5.5097
+  },
+  "pkg/m5evidence/write_resolution_verify.go": {
+   "mutants": 620,
+   "seconds_per_mutant": 4.7503
+  },
+  "pkg/principal/principal.go": {
+   "mutants": 25,
+   "seconds_per_mutant": 1.0562
+  },
+  "tools/cidag/main.go": {
+   "mutants": 118,
+   "seconds_per_mutant": 0.0113
+  }
+ },
+ "schema": "object-mutation-costs/1"
+}

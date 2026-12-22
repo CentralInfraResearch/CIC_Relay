@@ -1,0 +1,62 @@
+---
+package: main
+description: ''
+tags:
+- test
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: fake
+  kind: struct
+  description: fake answers Exec from a table keyed by mutant and package, and records
+    the calls.
+  implements: []
+  references:
+  - gomutants.Outcome
+  - gomutants.ExecRequest
+- name: Exec
+  kind: method
+  receiver: fake
+  description: ''
+  references:
+  - gomutants.ExecRequest
+  - gomutants.MutantResult
+  - gomutants.OutcomeSurvived
+  calls:
+  - Lock
+  - Unlock
+- name: id
+  kind: func
+  description: ''
+  references: []
+  calls: []
+- name: newExecutor
+  kind: func
+  description: ''
+  references:
+  - gomutants.TestRef
+  calls: []
+- name: TestMeasureFollowsTheCoveringTests
+  kind: func
+  description: ''
+  references:
+  - gomutants.Outcome
+  - gomutants.OutcomeKilled
+  - gomutants.OutcomeTimedOut
+  - gomutants.OutcomeInconclusive
+  - gomutants.ExecRequest
+  calls: []
+- name: TestLoopAnswersEveryRequestInOrderAndFailsAnUndecidedOne
+  kind: func
+  description: ''
+  references:
+  - gomutants.Outcome
+  - gomutants.OutcomeErrored
+  calls: []
+- name: TestTestPatternQuotesAndAnchors
+  kind: func
+  description: ''
+  references: []
+  calls: []

@@ -1,0 +1,149 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	gomutants "github.com/P4suta/go-mutants"
+)
+
+// fake answers Exec from a table keyed by mutant and package, and records the calls.
+type fake struct {
+	mu         sync.Mutex
+	answers    map[string]gomutants.Outcome
+	wholeKills map[string]bool
+	calls      []gomutants.ExecRequest
+}
+
+func (f *fake) Exec(_ context.Context, r gomutants.ExecRequest) (gomutants.MutantResult, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.calls = append(f.calls, r)
+	o, ok := f.answers[r.Mutant+"@"+r.Package]
+	if len(r.Args) == 0 && f.wholeKills[r.Mutant+"@"+r.Package] {
+		o, ok = gomutants.OutcomeKilled, true
+	}
+	if !ok {
+		o = gomutants.OutcomeSurvived
+	}
+	return gomutants.MutantResult{ID: r.Mutant, Outcome: o, KilledBy: "TestX", Duration: time.Millisecond}, nil
+}
+
+func id(c byte) string { return strings.Repeat(string(c), 64) }
+
+func newExecutor(f *fake) *executor {
+	return &executor{
+		session:  f,
+		accepted: map[string]bool{id('a'): true, id('b'): true, id('c'): true, id('d'): false, id('e'): true, id('f'): true, id('g'): true},
+		pkgOf:    map[string]string{id('a'): "m/p", id('b'): "m/own", id('g'): "m/p"},
+		covering: map[string][]gomutants.TestRef{
+			id('a'): {{Package: "m/p", Name: "TestB"}, {Package: "m/p", Name: "TestA"}, {Package: "m/q", Name: "TestQ"}},
+			id('b'): {{Package: "m/p", Name: "TestA"}},
+			id('e'): {{Package: "m/p", Name: "TestA"}},
+			id('f'): {{Package: "m/p", Name: "TestA"}},
+			id('g'): {{Package: "m/p", Name: "TestA"}},
+		},
+		timeout: 7 * time.Second,
+		jobs:    2,
+	}
+}
+
+func TestMeasureFollowsTheCoveringTests(t *testing.T) {
+	f := &fake{answers: map[string]gomutants.Outcome{
+		id('a') + "@m/q": gomutants.OutcomeKilled,
+		id('e') + "@m/p": gomutants.OutcomeTimedOut,
+		id('f') + "@m/p": gomutants.OutcomeInconclusive,
+	}}
+	e := newExecutor(f)
+	ctx := context.Background()
+	cases := map[string]string{id('a'): "KILLED", id('b'): "LIVED", id('c'): "NOT COVERED", id('d'): "NOT VIABLE", id('e'): "TIMED OUT"}
+	for m, want := range cases {
+		v, err := e.measure(ctx, m)
+		if err != nil || v.Status != want {
+			t.Fatalf("%s: got %q, %v; want %q", m[:1], v.Status, err, want)
+		}
+	}
+	// a: m/p first (survived, with both its tests, sorted), then m/q (killed); c and d are never executed
+	var forA []gomutants.ExecRequest
+	for _, c := range f.calls {
+		if c.Mutant == id('a') {
+			forA = append(forA, c)
+		}
+		if c.Mutant == id('c') || c.Mutant == id('d') {
+			t.Fatalf("executed %s", c.Mutant[:1])
+		}
+		if c.Timeout != 7*time.Second {
+			t.Fatalf("timeout %v", c.Timeout)
+		}
+	}
+	if len(forA) != 2 || forA[0].Package != "m/p" || forA[0].Args[0] != "-test.run=^(TestA|TestB)$" || forA[1].Package != "m/q" {
+		t.Fatalf("calls for a: %+v", forA)
+	}
+	if _, err := e.measure(ctx, id('f')); err == nil {
+		t.Fatal("an inconclusive outcome became a verdict")
+	}
+	if _, err := e.measure(ctx, id('z')); err == nil {
+		t.Fatal("a mutant outside the catalogue was measured")
+	}
+}
+
+func TestLoopAnswersEveryRequestInOrderAndFailsAnUndecidedOne(t *testing.T) {
+	f := &fake{answers: map[string]gomutants.Outcome{id('f') + "@m/p": gomutants.OutcomeErrored}}
+	e := newExecutor(f)
+	in := strings.NewReader(`{"task":"t1","mutants":["` + id('b') + `","` + id('c') + `","` + id('d') + `"]}` + "\n" +
+		`{"task":"t2","mutants":["` + id('f') + `"]}` + "\n")
+	var out bytes.Buffer
+	if err := e.loop(context.Background(), in, json.NewEncoder(&out)); err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
+	var r1, r2 Response
+	if len(lines) != 2 || json.Unmarshal([]byte(lines[0]), &r1) != nil || json.Unmarshal([]byte(lines[1]), &r2) != nil {
+		t.Fatalf("output %q", out.String())
+	}
+	got := []string{}
+	for _, v := range r1.Mutants {
+		got = append(got, v.Status)
+	}
+	if r1.Task != "t1" || strings.Join(got, ",") != "LIVED,NOT COVERED,NOT VIABLE" || r1.Error != "" {
+		t.Fatalf("t1: %+v", r1)
+	}
+	if r2.Task != "t2" || r2.Error == "" || r2.Mutants != nil {
+		t.Fatalf("t2: %+v", r2)
+	}
+}
+
+func TestTestPatternQuotesAndAnchors(t *testing.T) {
+	if p := testPattern([]string{"TestB", "Test.A"}); p != `-test.run=^(Test\.A|TestB)$` {
+		t.Fatal(p)
+	}
+}
+
+func TestASurvivorIsConfirmedAgainstTheWholeBinaries(t *testing.T) {
+	// g survives TestA alone but is killed by the whole m/p binary; b survives everything, own package included
+	f := &fake{answers: map[string]gomutants.Outcome{}}
+	f.wholeKills = map[string]bool{id('g') + "@m/p": true}
+	e := newExecutor(f)
+	v, err := e.measure(context.Background(), id('g'))
+	if err != nil || v.Status != "KILLED" || !v.Widened {
+		t.Fatalf("g: %+v %v", v, err)
+	}
+	v, err = e.measure(context.Background(), id('b'))
+	if err != nil || v.Status != "LIVED" || v.Widened {
+		t.Fatalf("b: %+v %v", v, err)
+	}
+	var whole []string
+	for _, c := range f.calls {
+		if c.Mutant == id('b') && len(c.Args) == 0 {
+			whole = append(whole, c.Package)
+		}
+	}
+	if strings.Join(whole, ",") != "m/own,m/p" {
+		t.Fatalf("whole binaries run for b: %v", whole)
+	}
+}

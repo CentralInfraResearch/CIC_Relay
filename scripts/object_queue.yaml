@@ -1,0 +1,226 @@
+---
+module: object_queue
+description: 'CIR-01 (research fork, D4 + D5): a dynamic queue of objects, shared by GitHub
+  runners through git refs.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: TASKSET_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: FINAL_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: EXECUTOR_RULES
+  kind: const
+  description: ''
+  references: []
+- name: STATUS_OUTCOME
+  kind: const
+  description: ''
+  references: []
+- name: GitRefLog
+  kind: class
+  decorators: []
+  description: 'mutation_pool.Log on a git remote: write_once, records, one and sealed, read
+    from a refreshed snapshot.'
+  references: []
+  calls:
+  - subprocess.run
+  - mp.digest
+  - self._git
+  - self.snapshot.get
+  - self.refresh
+  - namespace.strip
+  - self.clock
+  - self.wall
+  - mp.PoolError
+  - self.ref
+  - time.sleep
+  - ln.split
+  - out.index
+  - self._parse
+  - json.loads
+  - self.corrupt.append
+  - rel.rstrip
+  - mp.canon
+  - r.stdout.decode
+  - r.stderr.decode
+  - line.startswith
+  - rec.get
+  - blob.stdout.decode
+  - self.snapshot.items
+  - k.startswith
+  - text.splitlines
+  - listing.stdout.decode
+  - rec.items
+  - blob.stderr.decode
+  - text.strip
+  - f.stderr.decode
+  methods:
+  - name: __init__
+    description: 'repo: a local clone that holds the objects; remote: where the refs live;
+      namespace: refs/<namespace>/.'
+  - name: _run
+    description: git in the repo, output captured.
+  - name: ref
+    description: The remote ref of a record.
+  - name: write_once
+    description: Create the record rel with body (stamped, digested); False if it exists already.
+      Retried, then refused.
+  - name: refresh
+    description: Read every record of the namespace from the remote (one fetch), verifying
+      each digest.
+  - name: _parse
+    description: A record from its bytes, or None if it is not one (remembered in corrupt).
+  - name: records
+    description: '{name: record} of the records directly under rel.'
+  - name: one
+    description: The record at rel, if it exists and is valid.
+  - name: delete_all
+    description: Delete every ref of the namespace on the remote (after the log was saved);
+      the count deleted.
+- name: tree_of
+  kind: function
+  decorators: []
+  description: 'The tree id of HEAD: what is measured.'
+  references: []
+  calls:
+  - subprocess.run
+- name: make_tasks
+  kind: function
+  decorators: []
+  description: Whole objects as tasks, the dearest first; the small objects of a file bundled
+    up to min_task_seconds.
+  references: []
+  calls:
+  - om.catalogue_mutants
+  - om.attribute
+  - mp.digest
+  - tasks.sort
+  - groups.items
+  - open_by_file.get
+  - bundles.append
+  - tasks.append
+  - om.digest
+  - groups.setdefault
+- name: check_taskset
+  kind: function
+  decorators: []
+  description: The task set is intact and partitions its catalogue.
+  references: []
+  calls:
+  - mp.PoolError
+  - ts.items
+  - ts.get
+  - mp.digest
+- name: Executor
+  kind: class
+  decorators: []
+  description: 'tools/objmutexec serve as a child: one prepared session, then one request
+    per task.'
+  references: []
+  calls:
+  - subprocess.Popen
+  - json.loads
+  - self.proc.stdin.write
+  - self.proc.stdin.flush
+  - self.proc.stdout.readline
+  - self.proc.wait
+  - mp.PoolError
+  - self.proc.stdin.close
+  - json.dumps
+  methods:
+  - name: __init__
+    description: Start it and read its ready line.
+  - name: measure
+    description: One request, one answer.
+  - name: close
+    description: End the session.
+- name: worker
+  kind: function
+  decorators: []
+  description: Claim, measure and record tasks until every task is final; returns this worker's
+    account.
+  references: []
+  calls:
+  - log.refresh
+  - log.write_once
+  - mp.PoolError
+  - mp.fold
+  - mp.all_final
+  - mp.claim
+  - mp.plain
+  - mp.Heartbeat
+  - beat.start
+  - time.time
+  - resp.get
+  - log.clock
+  - time.sleep
+  - executor.measure
+  - beat.stop
+  - executor.ready.items
+  - mp.epoch_name
+  - v.get
+- name: finalize
+  kind: function
+  decorators: []
+  description: Every task DONE, its accepted result the planned mutants exactly once; the
+    merged mutants for the report.
+  references: []
+  calls:
+  - log.refresh
+  - mp.fold
+  - log.records
+  - om.digest
+  - mp.PoolError
+  - log.clock
+  - mp.result_problem
+  - v.get
+  - states.values
+  - s.get
+  - m.get
+  - workers.items
+  - epochs.items
+  - seen.values
+- name: save_log
+  kind: function
+  decorators: []
+  description: Every record of the namespace, as evidence, before the refs are deleted.
+  references: []
+  calls:
+  - log.refresh
+  - om.write
+- name: main
+  kind: function
+  decorators: []
+  description: Command line entry; a refusal exits 2.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - ap.add_subparsers
+  - sub.add_parser
+  - p.add_argument
+  - w.add_argument
+  - f.add_argument
+  - ap.parse_args
+  - q.add_argument
+  - json.loads
+  - log.refresh
+  - log.one
+  - om.write
+  - om.read
+  - ex.close
+  - mp.PoolError
+  - log.write_once
+  - time.time
+  - time.sleep
+  - json.dumps
+  - log.delete_all
+  - ex.ready.items

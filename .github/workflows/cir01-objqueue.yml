@@ -1,0 +1,160 @@
+# CIR-01 research (fork only, D4 + D5): go-mutants per object, a dynamic queue shared by GitHub runners.
+#
+# It measures; it gates nothing in the Relay's own pipeline. It runs only on a push to a research/cir-01-objqueue*
+# branch: no schedule, no pull request trigger.
+#
+#   plan      the catalogue (go-mutants list), the objects (tools/objinventory, object-id/1) and the task set
+#             (scripts/object_queue.py tasks: whole objects, the dearest first), published as one write-once ref
+#   worker    N runners, started at once with the plan: each prepares ONE go-mutants session (tools/objmutexec: the
+#             instrumented tree and the test binaries are built once per runner), then claims objects from the queue
+#             until every task is final. The queue is the P1A pool's log on git refs of this fork
+#             (refs/objq/<run>/...): a claim is a create-only push, which the server grants to exactly one worker.
+#   finalize  every task DONE, every catalogued mutant measured exactly once (else refused); the log is saved as
+#             evidence, the result per object is written, the refs of the run are deleted.
+#
+# go-mutants is pinned as cic-primitive-forms pins it (p1-proof.yml); tools/objmutexec pins the same version in its
+# go.mod, verified by go.sum and the Go checksum database. Go is the Relay's pinned 1.26.12.
+name: cir01-objqueue
+
+on:
+  push:
+    branches: ["research/cir-01-objqueue*"]
+
+permissions:
+  contents: read
+
+env:
+  GO_MUTANTS: github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15
+  NAMESPACE: objq/${{ github.run_id }}-${{ github.run_attempt }}
+  JOBS: "4"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    name: objqueue (plan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write  # the task set is published as a ref of the queue
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+      - name: Tools, go-mutants (pinned) and objinventory
+        run: |
+          go install "$GO_MUTANTS"
+          (cd tools/objinventory && go build -o "$RUNNER_TEMP/objinventory" .)
+      - name: Catalogue, objects and the task set
+        env:
+          GOFLAGS: "-mod=readonly"
+          T: ${{ runner.temp }}/plan
+        run: |
+          set -euo pipefail
+          mkdir -p "$T"
+          go mod download
+          go-mutants list --json --profile all \
+            --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
+            > "$T/catalogue.json"
+          git ls-files 'pkg/m5evidence/*.go' 'pkg/hostsign/*.go' 'tools/cidag/*.go' 'pkg/principal/*.go' \
+            | python3 -c 'import re,sys; [print(l.strip()) for l in sys.stdin if re.fullmatch(r"(pkg/m5evidence|pkg/hostsign|tools/cidag|pkg/principal)/[^/]+\.go", l.strip()) and not l.strip().endswith("_test.go")]' \
+            > "$T/files.txt"
+          "$RUNNER_TEMP/objinventory" $(cat "$T/files.txt") > "$T/inventory.json"
+          printf '{"go-mutants": "%s", "objmutexec_go_sum": "%s"}\n' "$GO_MUTANTS" "$(sha256sum tools/objmutexec/go.sum | cut -d' ' -f1)" > "$T/tools.json"
+          python3 scripts/object_queue.py tasks --catalogue "$T/catalogue.json" --inventory "$T/inventory.json" \
+            --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
+            --tools "$T/tools.json" --jobs "$JOBS" --out "$T/taskset.json"
+          python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: objqueue-plan
+          path: ${{ runner.temp }}/plan/
+          if-no-files-found: error
+
+  worker:
+    name: objqueue (worker ${{ matrix.worker }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write  # claims and results are refs of the queue
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+      - name: Tool, objmutexec (go-mutants engine API, pinned in its go.mod)
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: |
+          (cd tools/objmutexec && go build -o "$RUNNER_TEMP/objmutexec" .)
+          go mod download
+      - name: Prepare once, then measure objects from the queue
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: |
+          set -o pipefail
+          python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
+            --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
+            --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
+            | tee "$RUNNER_TEMP/worker.log"
+
+  finalize:
+    name: objqueue (finalize)
+    needs: [plan, worker]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write  # the refs of the run are deleted once the log is saved
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: objqueue-plan
+          path: ${{ runner.temp }}/plan
+      - name: Every task done, every mutant once; the result per object
+        env:
+          T: ${{ runner.temp }}/plan
+          F: ${{ runner.temp }}/final
+        run: |
+          set -euo pipefail
+          mkdir -p "$F"
+          python3 scripts/object_queue.py finalize --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
+            --catalogue "$T/catalogue.json" --out "$F/final.json" --log-out "$F/log.json"
+          python3 scripts/object_mutation.py objects --merged "$F/final.json" --inventory "$T/inventory.json" \
+            --module centralrelay --root . --out "$F/objects.json" --markdown > "$F/objects.md"
+          python3 - "$F/final.json" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, sys
+          from collections import Counter, defaultdict
+          doc = json.load(open(sys.argv[1]))
+          by = defaultdict(Counter)
+          for m in doc["mutants"]:
+              by[os.path.dirname(m["path"])]["uncovered" if m["uncovered"] else m["outcome"]] += 1
+          print("| package | mutants | killed | timed out | survived | uncovered | not viable | efficacy |")
+          print("|---|---|---|---|---|---|---|---|")
+          for p, c in sorted(by.items()):
+              k = c["killed"] + c["timed-out"]
+              e = "%.2f%%" % (100 * k / (k + c["survived"])) if k + c["survived"] else "-"
+              print(f"| {p} | {sum(c.values())} | {c['killed']} | {c['timed-out']} | {c['survived']} | {c['uncovered']} | {c['not-viable']} | {e} |")
+          print()
+          print("tasks:", doc["tasks"], "epochs:", json.dumps(doc["epochs"]), "statuses:", json.dumps(doc["statuses"]))
+          print()
+          print("| worker | prepare s | covering s | control s | timeout s |")
+          print("|---|---|---|---|---|")
+          for w, r in sorted(doc["workers"].items()):
+              print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r['covering_ms']/1000:.0f} | {r['control_ms']/1000:.0f} | {r['timeout_ms']/1000:.0f} |")
+          PY
+          { echo; echo "### Weakest objects"; cat "$F/objects.md"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: objqueue-final
+          path: ${{ runner.temp }}/final/
+          if-no-files-found: warn
+      - name: Delete the refs of this run (the log is in the artifact)
+        if: ${{ always() }}
+        run: python3 scripts/object_queue.py cleanup --namespace "$NAMESPACE"

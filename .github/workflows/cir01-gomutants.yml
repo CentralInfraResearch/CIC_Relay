@@ -45,12 +45,14 @@ jobs:
           go mod download
           go-mutants run --profile all --jobs 4 --cache off --no-tui --no-strict --json --shard "${{ matrix.shard }}/$SHARDS" \
             --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
-            > "shard-${{ matrix.shard }}.json"
+            > "$RUNNER_TEMP/shard-${{ matrix.shard }}.json"
+          # the report is written OUTSIDE the checkout: a file growing in the tree while go-mutants snapshots it gave
+          # every shard another workspace digest, and `report merge` refused the shards as different runs (GOM7812)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: ${{ always() }}
         with:
           name: gomutants-shard-${{ matrix.shard }}
-          path: shard-${{ matrix.shard }}.json
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.json
           if-no-files-found: error
 
   merge:
