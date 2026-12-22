@@ -309,6 +309,21 @@ Evidencia: `p1a-evidence/objqueue/`.
   - kiürült veremnél 2 tartalék marad, a többi kilép;
   - a költségtábla az első kör mért idejéből készül.
 
+### 9.2a A második–negyedik GitHub-kör (150 feladat, 6102 mutáns)
+
+| Kör (run) | Commit | Dolgozó worker | `PreparedDigest` | Mérés | Falióra | Lezárás |
+|---|---|---|---|---|---|---|
+| 2. (51195607989) | `12aaa60` | 16 | 7 | 8,2 perc | 11 perc | elfogadva, mind epoch 1 |
+| 3. (51198024393) | `e4125af` | 14 | 1 | 9,4 perc | 12 perc | elfogadva, mind epoch 1 |
+| 4. (51200959221) | `e972017` | 16 | 1 | 7,3 perc | 10,5 perc | elfogadva, mind epoch 1 |
+
+- **Egyezés a CLI-vel a teljes katalóguson:** a változatlan package-ek (`hostsign`, `principal`, `cidag`) számai pontosan egyeznek a CLI 8 shardos GitHub-futásáéval. Az `m5evidence` 80,72%-ról 91,31%-ra nőtt (nyers, ekvivalens-kizárás nélkül), az ágensek tesztjeiből.
+- **Megismételhetőség:** a 2. és a 4. kör mutánsonként azonos; a 3. egyetlen mutánsban tér el (TIMED OUT a LIVED helyett, terhelt runner, időkorlát).
+- **7 digest a 2. körben:** a checkoutban keletkező `__pycache__` miatt a futások fája eltért; a térképet a verem helyesen nem vette át más digest alól. Javítás: `PYTHONDONTWRITEBYTECODE`; azóta 1 digest, egy worker számol, a többi átveszi.
+- **3. kör, w2:** az instrumentált ellenőrzés elbukott az előkészítésnél (feladatot nem vitt el). A go-mutants hibaüzenete csak a kimenet első sorát tartja meg, ezért az ok nem azonosítható; az `objmutexec` azóta kiírja a bukott tesztek sorait. A worker kiesése azóta nem színezi pirosra a futást: a döntés a lezárásé.
+- **Későn induló workerek:** a fiók egyidejű job-kerete osztozik a PR-ellenőrzésekkel. Azóta a worker előkészítés előtt kilép, ha nincs claimelhető feladat és szabad tartalékhely.
+- **A `cir01-gomutants` workflow (a CLI 8 fix shardos referenciája) törölve:** a szerepét (GitHubon mért referencia, költségtábla) betöltötte; az evidenciája a `p1a-evidence/` alatt marad.
+
 ### 9.3 Megállapítás: a `parseLedger` mérete és a túlélők helye
 
 | Objektum | Mutáns |
