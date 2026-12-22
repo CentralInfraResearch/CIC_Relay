@@ -1,0 +1,7 @@
+package          | gremlins: mutants lived notcov eff% | go-mutants: mutants survived uncovered eff%
+pkg/hostsign     |   304     7    11  97.61 |  1504    99    34  93.27
+pkg/m5evidence   |  1018    73    84  92.18 |  4454   784   388  80.72
+pkg/principal    |     7     0     0 100.00 |    25     1     0  96.00
+tools/cidag      |    25     0     0 100.00 |   118     3     0  97.46
+gremlins LIVED lines 58: with a go-mutants survivor 53, go-mutants killed every mutant there 5
+go-mutants survivor lines 602: gremlins mutates the line 323, gremlins killed every mutant there 244, gremlins does not mutate the line 279

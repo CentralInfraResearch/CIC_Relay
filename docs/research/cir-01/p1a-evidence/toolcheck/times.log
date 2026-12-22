@@ -3,3 +3,8 @@ gomutants end 1797964492 rc=0
 tmpfs              15636  7515      8121  49% /tmp
 gomutants start 1797964885
 gomutants stopped 1797967370 after 974 killed lines
+gomutants2 start 1797968414
+gomutants2 stopped 1797968690: GOM7602 (realizationrel -test.list)
+gomutants2 start 1797968745
+gomutants2 end 1797971738 rc=0
+tmpfs              15636  7711      7925  50% /tmp

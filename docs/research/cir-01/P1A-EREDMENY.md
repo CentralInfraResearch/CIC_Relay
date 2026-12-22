@@ -186,7 +186,10 @@ Maga a pool ebben nem érintett: egy worker egyszerre egy feladatot futtat.
 - **Összevetés:** `cmp-*.json`, `re-*.json`, `remeasure.log`.
 - **Időzítés:** `times.log`, `disk.log`, `times-first-attempt.log`.
 - **A hibás első futás:** `c-log-failed-enospc/`.
-- **Mérőeszköz-ellenőrzés (8. pont):** `toolcheck/`: a go-mutants két futásának kimenete, az eszközök verziója és modul-hash-e, a Forms végrehajtójának hash-e és a Forms commit.
+- **Mérőeszköz-ellenőrzés (8. pont):** `toolcheck/`:
+  - a go-mutants futásainak kimenete; a sikeres futáshoz a JSON-riport és a mutánsonkénti kivonat (a 92 MB-os teljes futási riport sha256-ja a kivonatban);
+  - az összevetés (`compare.txt`, `toolcheck_compare.py`);
+  - az eszközök verziója és modul-hash-e, a Forms végrehajtójának hash-e és a Forms commit.
 - **Összesítés:** `summary.json`, a `docs/research/cir-01/p1a_summary.py` kimenete. A szkript csak olvas, determinisztikus.
 
 Ellenőrzés: `python3 scripts/mutation_pool.py check-seal --plan docs/research/cir-01/p1a-evidence/plan.json --log docs/research/cir-01/p1a-evidence/c-log`.
@@ -194,25 +197,78 @@ Ellenőrzés: `python3 scripts/mutation_pool.py check-seal --plan docs/research/
 ## 8. Mérőeszköz: a Forms mérése és a Relay-specifikus ellenőrzés
 
 **Alap: a Forms mérése** (`cic-primitive-forms` `docs/FAST-FULL.md`, a `3656153` commiton; P0 0.2). Ezt az eszközök tulajdonságaira elfogadjuk, és nem mérjük újra:
-- a go-mutants gyors, mert a tesztbinárist egyszer építi: 4603 mutáns 11 perc alatt;
+- a go-mutants gyors, mert a tesztbinárist egyszer építi;
 - a go-mutesting operandusszintű mutációit a go-mutants nem végzi el;
 - a két eszköz túlélői csak részben fedik egymást;
 - a klasszikus eszköz referenciaként marad.
 
-**A Relay-ben csak azt ellenőriztük, amit a Forms nem tudhatott.** Eszközök: a Forms pinje szerint, ellenőrzött telepítéssel:
-- go-mutants: `github.com/P4suta/go-mutants` `v0.0.0-20261021125843-e9c9682eed15`, h1-hash a sum.golang.org-ról;
-- go-mutesting: `avito-tech` `v0.0.0-20261002081621-9ce5f731e321`, a go1.27.2 fordítja, sha256 a go.dev-ről.
+A Relay-ben azt ellenőriztük, amit a Forms nem tudhatott: illeszkedik-e a go-mutants a Relay tesztjeihez, és mit mér ugyanazon a kódon, mint a gremlins.
 
-A Relay tesztjei a Relay saját pinjével (go1.26.12) futottak, a `0854798` commiton, ugyanazon a 4 package-en, mint a P1A.
+**Eszközök** a Forms pinje szerint, ellenőrzött telepítéssel (`toolcheck/tools.txt`):
+- go-mutants: `github.com/P4suta/go-mutants` `v0.0.0-20261021125843-e9c9682eed15`;
+- go-mutesting: `avito-tech` `v0.0.0-20261002081621-9ce5f731e321`, a go1.27.2 fordítja.
 
-| Ellenőrzés | Eredmény |
+A Relay tesztjei a Relay pinjével (go1.26.12) futottak. A 4 mutált package ugyanaz, mint a P1A-ban.
+
+### 8.1 Két illesztés a Relay tesztjeiben (csak a kutatási forkban)
+
+| Akadály | Ok | Javítás (commit) | Kontroll |
+|---|---|---|---|
+| `GOM4013`: az instrumentált snapshot mutáns nélkül sem megy át | A go-mutants a modul gyökerébe `gomutants_rt` runtime-csomagot ír, és minden mutált package importálja. A `pkg/hostsign` `TestAC_SS07_ProviderProfileDoesNotImportCore` tesztje ezt tiltott függőségnek látja. | `573c7ac`: a teszt csak a fenntartott nevű, a seamen át érkező, csak stdlib-függésű runtime-ot menti fel | átmegy: a seamen át, csak stdlib-függéssel; bukik: ha csak az `ociprofile` importálja; bukik: ha a seamen át érkezik, de modulbelső függése van |
+| `GOM7531` / `GOM7602`: a lefedettség-alapú tesztválasztás kikapcsol (mutánsonként kb. 20 s, a teljes futás kb. 4 óra) | A `pkg/realizationrel` `TestMain`-je a futás után ellenőrzi a refusal kódok elérését. `-test.list` esetén nem fut teszt, így a listázás exit 1-gyel bukik. | `d7534ce`: a guard `-test.list` esetén is kimarad, ahogy `-test.run` esetén eddig is | a teljes futás zöld; `-test.list` rc 0; egy elérhetetlen kód (`CONTROL_UNREACHED`) továbbra is bebuktatja a futást |
+
+A másik 8 `TestMain`-es package-ben a `-test.list` már eddig is működött.
+
+### 8.2 Eredmény: go-mutants a beépített tesztparanccsal
+
+A beállítás: `--profile all`, `--jobs 8`, `--cache off`, tesztparancs `go test ./...` lefedettség-alapú választással, a `d7534ce` commiton (`toolcheck/gomutants-builtin.out`).
+- Egy futás: **2993 s**.
+- 6321 jelölt, 382 kihagyás, **6101 mutáns**, 0 elutasítás.
+- Lefedettség: 73 tesztbináris 2364 tesztje, **5679 lefedett, 422 nem lefedett** mutáns.
+- Eredmény: 4782 killed, 10 timeout, 1309 survived (ebből 422 nem lefedett).
+
+Mindkét eszköznél efficacy = (killed + timeout) / (killed + timeout + túlélő). A nem lefedett mutáns egyik eszköznél sem számít túlélőnek (`toolcheck/compare.txt`, `docs/research/cir-01/toolcheck_compare.py`).
+
+| Package | gremlins: mutáns | LIVED | nem lefedett | efficacy | go-mutants: mutáns | túlélő | nem lefedett | efficacy |
+|---|---|---|---|---|---|---|---|---|
+| `pkg/hostsign` | 304 | 7 | 11 | 97,61% | 1504 | 99 | 34 | 93,27% |
+| `pkg/m5evidence` | 1018 | 73 | 84 | 92,18% | 4454 | 784 | 388 | **80,72%** |
+| `pkg/principal` | 7 | 0 | 0 | 100% | 25 | 1 | 0 | 96,00% |
+| `tools/cidag` | 25 | 0 | 0 | 100% | 118 | 3 | 0 | 97,46% |
+
+**Soronkénti átfedés:**
+- **A gremlins 58 LIVED sorából 53-on a go-mutants is talál túlélőt.** A maradék 5 soron a go-mutants minden mutánsát megölték.
+- **A go-mutants 602 túlélő sorából:**
+  - 279 sort a gremlins egyáltalán nem mutál;
+  - 244 soron a gremlins minden mutánsát megölték, a go-mutants mégis talált túlélőt.
+
+**Túlélők mutátorcsaládonként** (go-mutants):
+
+| Család | Túlélő |
 |---|---|
-| Mutánshalmaz (go-mutants, `all` profil) | 6321 jelölt, 382 kihagyás, **6101 validált mutáns, 0 elutasítás**. A gremlins ugyanerre 1354-et ad, a go-mutants tehát 4,5-szer többet. |
-| Alapfutás a teljes modul tesztjeivel (`go test ./...`) | átmegy: 3 × 20–26 s |
-| Az instrumentált snapshot mutáns nélkül | **elbukik** (`GOM4013`). A go-mutants a mutánsok kapcsolásához `centralrelay/gomutants_rt` importot visz a kódba, és a `pkg/hostsign` `TestAC_SS07_ProviderProfileDoesNotImportCore` architektúra-tesztje ezt jogosan tiltott függőségnek látja. |
-| Kerülőút: ennek az egy tesztnek a kihagyása `-skip`-pel, a 4 package-re szűkítve | a snapshot átmegy, a mutánsok mérhetők (956 mért mutáns, mind KILLED a leállításig). **A go-mutants azonban így kikapcsolja a lefedettség-alapú tesztválasztást** (`GOM7601`), mert az egyedi parancs nem csupa package-minta. Mutánsonként 20 s, a 6101 mutánsra kb. 4 óra, ezért a futást leállítottuk. Ugyanezt a korlátot a Forms is leírta. |
+| `branch-replacement` | 316 |
+| `return-replacement` | 276 |
+| `boolean-connective` | 207 |
+| `neutral-value` | 137 |
+| `error-swallowing` | 135 |
+
+Ezek többségét a gremlins 5 operátortípusa nem állítja elő.
+
+**Mit jelent ez, és mit nem:**
+- **Ugyanazon a kódon a gremlins zöld képet ad, a go-mutants nem.** A `pkg/m5evidence` a gremlinsszel 92,18%, a go-mutantsszal 80,72%; a Relay 90%-os küszöbét ezzel nem érné el. A gremlins túlélőit a go-mutants nagyrészt (53/58 sor) maga is megtalálja, és ezen felül sokkal többet.
+- **A túlélőket nem vizsgáltuk egyenként.** Lehetnek köztük ekvivalens mutánsok, ezért a 80,72% a gyengeség felső becslése, nem pontos érték.
+- **A go-mutants a teljes modul tesztjeivel mér**, nem csak a package sajátjaival, mint a gremlins. A megölt mutánsok első ölője a `m5evidence`-ben 3274-ből 795 esetben a saját package, a `hostsign`-ban 1369-ből 687-ben. A go-mutants így megenged olyan ölést is, amit a gremlins nem lát, a túlélőszám tehát nem a szigorúbb mérés miatt nagyobb.
+- **Idő (egy gép, egy futás, tájékoztató):**
+
+  | Eszköz | Mutáns | Falióra | Mutánsonként | Párhuzamosság |
+  |---|---|---|---|---|
+  | go-mutants | 6101 | 2993 s | 0,49 s | 8 job |
+  | gremlins (C futás) | 1354 | 1407 s | 1,04 s | 8 worker |
+
+  Ez nem P3-eredmény.
+- **A go-mutesting helyi futása nem készült**: a tulajdonságait a Forms mérése adja.
 
 **Következtetés a D11-hez:**
-- A go-mutants a Relay-ben csak úgy adja a Forms-ban mért sebességét, ha a beépített tesztparancs (`go test` + package-minták) használható. Ehhez a `hostsign` architektúra-tesztjének illesztése kell: engedélyeznie kell a `gomutants_rt` importot, vagy az instrumentált futásban kimaradnia. Ez a Relay kódjának módosítása, tehát upstream-ügy (HOLD).
-- A go-mutesting teljes helyi futását nem indítottuk el: a tulajdonságait a Forms már mérte.
-- A Relay-ben teljes go-mutants-futás nem készült, ezért Relay-specifikus futásidőt és túlélőszámot **nem állítunk**.
+- A Relay mai mutációs kapuja (gremlins) a vizsgált kódon jelentősen gyengébb mérést ad, mint a Forms eszköze.
+- A go-mutants két kis tesztillesztéssel a Relay-ben is a gyors, lefedettség-alapú módban fut.
+- Az eszközváltás és a két illesztés upstreambe vitele tulajdonosi döntés (HOLD).
