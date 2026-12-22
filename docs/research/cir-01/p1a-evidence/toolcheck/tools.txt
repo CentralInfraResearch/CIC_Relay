@@ -1,0 +1,10 @@
+~/.local/toolchains/bin/go-mutants: go1.26.12
+	path	github.com/P4suta/go-mutants/cmd/go-mutants
+	mod	github.com/P4suta/go-mutants	v0.0.0-20261021125843-e9c9682eed15	h1:7ctW20BpOfbSGSV9o6TxcQcgyQrcxcOIgajMgbu4Wl4=
+~/.local/toolchains/bin/go-mutesting: go1.27.2
+	path	github.com/avito-tech/go-mutesting/cmd/go-mutesting
+	mod	github.com/avito-tech/go-mutesting	v0.0.0-20261002081621-9ce5f731e321	h1:w1PjzwEQWfvXuugKnHl9WpsZn7xK7Sn2EIXZ++ogm5I=
+~/.local/toolchains/bin/gremlins: go1.26.12
+	path	github.com/go-gremlins/gremlins/cmd/gremlins
+	mod	github.com/go-gremlins/gremlins	v0.6.0	h1:3G2ROO0I3q4bb5bxElQIUITTuEbl1iOfVYFqunGwrJI=
+go1.27.2.linux-amd64.tar.gz ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5

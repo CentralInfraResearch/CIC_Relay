@@ -1,0 +1,5 @@
+gomutants start 1797964388
+gomutants end 1797964492 rc=0
+tmpfs              15636  7515      8121  49% /tmp
+gomutants start 1797964885
+gomutants stopped 1797967370 after 974 killed lines

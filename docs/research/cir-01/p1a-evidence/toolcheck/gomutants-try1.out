@@ -1,0 +1,11 @@
+go-mutants 0.0.0-20261021125843-e9c9682eed15 (run 20261222T183308Z-1125)
+phase discover: locating the Go toolchain and copying the workspace
+phase baseline: building the snapshot, then 3 timed runs of go test ./...
+baseline run 1/3: 26.038s
+baseline run 2/3: 19.746s
+baseline run 3/3: 21.066s
+baseline ok: avg 22.283s, slowest 21.066s, timeout 1m45.329s (derived)
+phase mutate: discovering candidates, validating them, then executing the mutants
+discovered 6321 candidates, 382 skips
+validated 6101 mutants, 0 rejections
+run failed: GOM4013: the instrumented snapshot does not pass its own tests with no mutant active: exited with status 1

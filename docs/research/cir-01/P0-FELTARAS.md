@@ -38,6 +38,25 @@ Kulcsszavak: MUST, MUST NOT, SHOULD (RFC 2119).
 | 8 | Érvénytelen függőségi információból nem következhet tesztkihagyás; nightly FULL változatlan | P1B.4 |
 | 9 | A cidag `execute` bemenete a rögzített terv és konfiguráció, az evidencia az eredményoldal | P1A.6 |
 
+### 0.2 Utólag talált feltárási hiány: a Forms mérőeszköz-összevetése (2026-12-22, a P1A után)
+
+A P0 a `cic-primitive-forms`-ból csak az objektumszintű Merkle-eszközt (D2) és a go-mutesting végrehajtót (a review 4. alternatívája) vette számba. **Kimaradt a Forms `docs/FAST-FULL.md` (a `3656153` commiton) mérőeszköz-összevetése, amely a CIR-01 kérdésére közvetlenül hat.**
+- A Forms Go-ra két eszközt használ:
+  - go-mutesting: `avito-tech`, pinelt pszeudoverzió, saját shard-végrehajtóval és ledgerrel;
+  - go-mutants: `P4suta`, pinelt commit.
+- Rustra kettőt: cargo-mutants 27.1.0 és cargo-gamma 0.3.0.
+- **A Forms saját mérése:** a go-mutants `all` profillal a teljes Go-modult (4603 mutáns) 11 perc alatt méri egy 12 magos gépen. A go-mutants a tesztbinárist egyszer építi; a gremlins mutánsonként újrafordít.
+- **Az erősség nem egy szám.** A go-mutants nem végzi el a go-mutesting operandusszintű mutációit: a go-mutesting 33 túlélőjéből 14 ilyen volt 9 korábbi PR-on. A két eszköz túlélői csak részben fedik egymást (19 a 33-ból ugyanazon a soron). A Forms ezért a klasszikus eszközt referenciának tartja meg (a nightly FULL-ban).
+- **A Forms-ban már megvannak ezek a mechanizmusok:**
+  - shard-végrehajtó és költségtábla (`tools/mutation-costs.json`);
+  - diff gate;
+  - fast/full szétválasztás;
+  - teljességi ellenőrzés (`INCOMPLETE_SHARDS`).
+
+  A P1A pool ebből a végrehajtási részt a Relay `go_shards.py`-ja fölött építette meg. Átfedés vagy szükséges kiegészítés? A P0-ban el kellett volna dönteni; most a D11 része.
+- **A Forms mérését elfogadjuk az eszközök tulajdonságaira, és nem mérjük újra:** a sebesség, a mutátorhalmaz, a túlélők átfedése és a fast/full felosztás alapja a Forms `FAST-FULL.md`. A Relay-ben csak az ellenőrizhető, amit a Forms nem tudhatott: hogy az eszköz illeszkedik-e a Relay kódjához és tesztjeihez, és mekkora a mutánshalmaz. Ennek eredménye: [`P1A-EREDMENY.md`](P1A-EREDMENY.md) 8. pont.
+- **Következmény:** a CIR-01 sebességkérdésére a mérőeszköz választása nagyobb hatással lehet, mint az ütemezés. A választás D11 döntés.
+
 ## 1. Forrás- és verzióleltár
 
 | Forrás | Rögzített változat | Megjegyzés |
@@ -429,6 +448,9 @@ A „Review” oszlop a 2026-12-22-i review javaslata; a „Terv” oszlop ennek
 | D8 | Actions a forkban | HOLD a kontrollált kísérletig | HOLD. A forkban az Actions repó-szinten kikapcsolva marad a P3 indításáig. |
 | D9 | **Új:** Go toolchain telepítése a lokális kísérleti gépre | — | A P1A lokális méréséhez szükséges (a gépen ma nincs Go). Javaslat: a pinelt `go1.26.12`, ellenőrzött checksummal, felhasználói könyvtárba. Eszköztelepítés, ezért külön döntés. |
 | D10 | **Új:** mérési evidencia újrafelhasználása futások között az `input_merkle_hash` alapján | — | HOLD a P1B kontrollkorpuszáig; új bizalmi feltételezés (6.4). |
+| D11 | **Új (a P1A után):** a Relay Go-mérőeszköze | — | Nyitott. **Alap: a Forms mérése (0.2 pont), újramérés nélkül.** Lehetőségek: a gremlins marad; a Forms eszközkészlete (go-mutants a gyors teljes futásra, go-mutesting a diffre és a nightlyra); vegyes. A Relay-specifikus előfeltétel: a `hostsign` architektúra-tesztjének illesztése (P1A 8. pont). A pool (P1A) a végrehajtási egység szintjén eszközfüggetlen. Mérőeszközváltás, ezért külön döntés. |
+
+**Állapotváltozás (2026-12-22, tulajdonosi döntés):** a forkban az Actions be van kapcsolva a PR-checkekhez (D8). Az ütemezett workflow-k (`mutation`, `nightly`, `renovate`) `disabled_fork` állapotban maradnak.
 
 ## 10. Hatókör és HOLD
 

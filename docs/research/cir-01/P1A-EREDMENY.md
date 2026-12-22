@@ -186,6 +186,33 @@ Maga a pool ebben nem érintett: egy worker egyszerre egy feladatot futtat.
 - **Összevetés:** `cmp-*.json`, `re-*.json`, `remeasure.log`.
 - **Időzítés:** `times.log`, `disk.log`, `times-first-attempt.log`.
 - **A hibás első futás:** `c-log-failed-enospc/`.
+- **Mérőeszköz-ellenőrzés (8. pont):** `toolcheck/`: a go-mutants két futásának kimenete, az eszközök verziója és modul-hash-e, a Forms végrehajtójának hash-e és a Forms commit.
 - **Összesítés:** `summary.json`, a `docs/research/cir-01/p1a_summary.py` kimenete. A szkript csak olvas, determinisztikus.
 
 Ellenőrzés: `python3 scripts/mutation_pool.py check-seal --plan docs/research/cir-01/p1a-evidence/plan.json --log docs/research/cir-01/p1a-evidence/c-log`.
+
+## 8. Mérőeszköz: a Forms mérése és a Relay-specifikus ellenőrzés
+
+**Alap: a Forms mérése** (`cic-primitive-forms` `docs/FAST-FULL.md`, a `3656153` commiton; P0 0.2). Ezt az eszközök tulajdonságaira elfogadjuk, és nem mérjük újra:
+- a go-mutants gyors, mert a tesztbinárist egyszer építi: 4603 mutáns 11 perc alatt;
+- a go-mutesting operandusszintű mutációit a go-mutants nem végzi el;
+- a két eszköz túlélői csak részben fedik egymást;
+- a klasszikus eszköz referenciaként marad.
+
+**A Relay-ben csak azt ellenőriztük, amit a Forms nem tudhatott.** Eszközök: a Forms pinje szerint, ellenőrzött telepítéssel:
+- go-mutants: `github.com/P4suta/go-mutants` `v0.0.0-20261021125843-e9c9682eed15`, h1-hash a sum.golang.org-ról;
+- go-mutesting: `avito-tech` `v0.0.0-20261002081621-9ce5f731e321`, a go1.27.2 fordítja, sha256 a go.dev-ről.
+
+A Relay tesztjei a Relay saját pinjével (go1.26.12) futottak, a `0854798` commiton, ugyanazon a 4 package-en, mint a P1A.
+
+| Ellenőrzés | Eredmény |
+|---|---|
+| Mutánshalmaz (go-mutants, `all` profil) | 6321 jelölt, 382 kihagyás, **6101 validált mutáns, 0 elutasítás**. A gremlins ugyanerre 1354-et ad, a go-mutants tehát 4,5-szer többet. |
+| Alapfutás a teljes modul tesztjeivel (`go test ./...`) | átmegy: 3 × 20–26 s |
+| Az instrumentált snapshot mutáns nélkül | **elbukik** (`GOM4013`). A go-mutants a mutánsok kapcsolásához `centralrelay/gomutants_rt` importot visz a kódba, és a `pkg/hostsign` `TestAC_SS07_ProviderProfileDoesNotImportCore` architektúra-tesztje ezt jogosan tiltott függőségnek látja. |
+| Kerülőút: ennek az egy tesztnek a kihagyása `-skip`-pel, a 4 package-re szűkítve | a snapshot átmegy, a mutánsok mérhetők (956 mért mutáns, mind KILLED a leállításig). **A go-mutants azonban így kikapcsolja a lefedettség-alapú tesztválasztást** (`GOM7601`), mert az egyedi parancs nem csupa package-minta. Mutánsonként 20 s, a 6101 mutánsra kb. 4 óra, ezért a futást leállítottuk. Ugyanezt a korlátot a Forms is leírta. |
+
+**Következtetés a D11-hez:**
+- A go-mutants a Relay-ben csak úgy adja a Forms-ban mért sebességét, ha a beépített tesztparancs (`go test` + package-minták) használható. Ehhez a `hostsign` architektúra-tesztjének illesztése kell: engedélyeznie kell a `gomutants_rt` importot, vagy az instrumentált futásban kimaradnia. Ez a Relay kódjának módosítása, tehát upstream-ügy (HOLD).
+- A go-mutesting teljes helyi futását nem indítottuk el: a tulajdonságait a Forms már mérte.
+- A Relay-ben teljes go-mutants-futás nem készült, ezért Relay-specifikus futásidőt és túlélőszámot **nem állítunk**.
