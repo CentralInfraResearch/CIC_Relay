@@ -27,3 +27,5 @@ DONE
 remeasure2 start 1797957470
 remeasure2 cmp-b1-c-log rc=2 1797959869
 remeasure2 start 1797960004
+remeasure2 start 1797962759
+remeasure2 cmp-b1-c-log rc=0 1797963788

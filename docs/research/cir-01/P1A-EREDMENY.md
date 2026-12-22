@@ -116,12 +116,25 @@ A hibás futás naplója az evidenciában van (`c-log-failed-enospc/`).
 
 ### 4.3 Soros újramérés (B1 vs C)
 
-**Folyamatban; az eredmény külön commitban kerül ide.** Mit mér: a B1 vs C 33 eltérését tartalmazó 4 egységet (`delete_verify.go`, `write_resolution_verify.go`, az `m5evidence` `record.go`-t tartalmazó egysége, valamint a teljes `pkg/hostsign`). Mindkét úton (B: shard-job környezet, C: pool-feladat környezet) egy-egy gremlins-workerrel, egymás mellett, alacsony terhelésen fut. Döntési szabály: ha a soros B és a soros C verdict egy mutánson eltér, az determinisztikus különbség, és a P1A elfogadása bukik. Ha egyeznek, az eredeti eltérés a B1 terheléséből jött.
+**Eredmény: 33 mutáns, 0 determinisztikus különbség, 0 feloldatlan (`remeasure` exit 0).** A B1 vs C mind a 33 eltérését tartalmazó 3 egységet újramértük (`delete_verify.go`, `write_resolution_verify.go`, a teljes `pkg/hostsign`). Mindkét úton (B: shard-job környezet, C: pool-feladat környezet) egy-egy gremlins-worker futott, egymás mellett, alacsony terhelésen.
+
+| Csomag | B1 (terhelt) | B2 és C (eredeti) | Soros B | Soros C | Mutáns |
+|---|---|---|---|---|---|
+| `hostsign` | TIMED OUT | KILLED | KILLED | KILLED | 19 |
+| `hostsign` | TIMED OUT | LIVED | LIVED | LIVED | 1 |
+| `m5evidence` | TIMED OUT | KILLED | KILLED | KILLED | 10 |
+| `m5evidence` | TIMED OUT | LIVED | LIVED | LIVED | 3 |
+
+- **A soros B és a soros C mind a 33 mutánson egyezik, és mindkettő a B2/C eredeti verdiktjét adja.** A B1 33 TIMED OUT-ja tehát a terhelésből jött, nem a végrehajtási útból. A pool és a statikus shard között nincs determinisztikus különbség.
+- **A 4 konfliktusos mutáns soros méréssel LIVED.** A B1 TIMED OUT-ja tehát valóban túlélő mutánsokat rejtett el. A helyes efficacy a B2/C-é (`hostsign` 97,61%, `m5evidence` 92,18%), nem a B1 magasabb értéke.
+- Futásidő: 1029 s (`times.log`, `remeasure2`). A `delete_verify.go` eredményét a megszakított második kísérletből vette át a folytatás (`units/`).
 
 **Az első két újramérési kísérlet nem adott eredményt, és ez a saját hibám volt.** A két út ugyanabban a folyamatban, két szálon futott. Amikor az egyik út végzett, a takarítása (I9) a másik út még futó folyamatait hátramaradt folyamatnak látta, és SIGKILL-lel leállította (`remeasure-first-attempt.log`: `exec-unit exit -9`). Javítás:
 - mindkét út saját folyamatban fut (`measure-path`), így a takarítás csak a saját folyamatfáját látja;
 - a kétszer elbukott út feloldatlan, ami eltérésnek számít (fail-closed);
 - a kész egységek megmaradnak, és újraindításkor nem futnak újra.
+
+A harmadik kísérletben a `write_resolution_verify.go` első próbálkozása mindkét úton kilépett (exit 1). Ok: az általam leállított második kísérlet ugyanilyen nevű próbálkozás-könyvtárai bent maradtak. A második próbálkozás tisztán lefutott. Mivel a kimenetet a kód akkor eldobta, ezt a könyvtárakból következtettem ki. Azóta minden út kimenete naplófájlba megy.
 
 Maga a pool ebben nem érintett: egy worker egyszerre egy feladatot futtat.
 

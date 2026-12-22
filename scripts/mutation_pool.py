@@ -1696,7 +1696,8 @@ def cmd_remeasure(a: argparse.Namespace) -> int:
             ]
             # each path in a process of its own: a teardown sees only its own process tree (two paths in one
             # process would see each other as left-over processes, and the first to finish would kill the other)
-            procs = {}
+            procs: dict[str, tuple[subprocess.Popen, Path]] = {}
+            logs: dict[str, Any] = {}
             for n, _ in paths:
                 base = state / f"{n}-{tag}-{attempt}"
                 base.parent.mkdir(parents=True, exist_ok=True)
@@ -1705,6 +1706,7 @@ def cmd_remeasure(a: argparse.Namespace) -> int:
                     state / f"{n}-{tag}-{attempt}.out.json",
                 )
                 tf.write_text(json.dumps(t), encoding="utf-8")
+                logs[n] = (state / f"{n}-{tag}-{attempt}.log").open("wb")
                 procs[n] = (
                     subprocess.Popen(
                         [
@@ -1728,13 +1730,14 @@ def cmd_remeasure(a: argparse.Namespace) -> int:
                             "--out",
                             str(out),
                         ],
-                        stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL,
+                        stdout=logs[n],
+                        stderr=subprocess.STDOUT,
                     ),
                     out,
                 )
             for n, (proc, out) in procs.items():
                 proc.wait()
+                logs[n].close()
                 doc = (
                     json.loads(out.read_text(encoding="utf-8"))
                     if out.is_file()
@@ -1743,8 +1746,13 @@ def cmd_remeasure(a: argparse.Namespace) -> int:
                 if proc.returncode == 0 and doc.get("mutants") is not None:
                     got[n] = doc
                 else:
+                    # the path's own output is kept, so a failure can be diagnosed afterwards
+                    log = Path(logs[n].name).read_text(
+                        encoding="utf-8", errors="replace"
+                    )
+                    tail = doc.get("error") or log
                     problems.append(
-                        f"{n} attempt {attempt}: exit {proc.returncode}: {str(doc.get('error'))[-200:]}"
+                        f"{n} attempt {attempt}: exit {proc.returncode}: {str(tail)[-200:]}"
                     )
             if len(got) == 2:
                 break

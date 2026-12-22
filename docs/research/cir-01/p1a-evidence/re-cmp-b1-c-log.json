@@ -1,0 +1,369 @@
+{
+ "compare": "/tmp/claude-1000/s/640956621512/scratchpad/p1a/cmp-b1-c-log.json",
+ "deterministic": 0,
+ "plan_digest": "sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f",
+ "rows": [
+  {
+   "b_serial": "LIVED",
+   "c_serial": "LIVED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "LIVED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:16",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "LIVED",
+   "c_serial": "LIVED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "LIVED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:37",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|669:142",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|669:96",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|672:16",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|672:37",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|677:23",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|677:9",
+   "problems": [
+    "c attempt 1: TASK_FAILED: /pkg/m5evidence delete_verify.go] KILLED CONDITIONALS_NEGATION at delete_verify.go:724:118\n17:41:37 [shard 0 ./pkg/m5evidence delete_verify.go] LIVED CONDITIONALS_BOUNDARY at delete_verify.go:724:138\n"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|561:37",
+   "problems": [
+    "b attempt 1: exit 1: None",
+    "c attempt 1: exit 1: None"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:106",
+   "problems": [
+    "b attempt 1: exit 1: None",
+    "c attempt 1: exit 1: None"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:18",
+   "problems": [
+    "b attempt 1: exit 1: None",
+    "c attempt 1: exit 1: None"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:58",
+   "problems": [
+    "b attempt 1: exit 1: None",
+    "c attempt 1: exit 1: None"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "LIVED",
+   "c_serial": "LIVED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "LIVED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|567:33",
+   "problems": [
+    "b attempt 1: exit 1: None",
+    "c attempt 1: exit 1: None"
+   ],
+   "unresolved": false
+  },
+  {
+   "b_serial": "LIVED",
+   "c_serial": "LIVED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "LIVED",
+   "id": "./pkg/hostsign|policy.go|ARITHMETIC_BASE|521:52",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:17",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:43",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:70",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|408:67",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|408:86",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|434:16",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|470:23",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|481:23",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|495:33",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|516:77",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:127",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:27",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:70",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:116",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:136",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:21",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:43",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:73",
+   "problems": [],
+   "unresolved": false
+  },
+  {
+   "b_serial": "KILLED",
+   "c_serial": "KILLED",
+   "deterministic": false,
+   "first_a": "TIMED OUT",
+   "first_b": "KILLED",
+   "id": "./pkg/hostsign|record.go|CONDITIONALS_BOUNDARY|89:11",
+   "problems": [],
+   "unresolved": false
+  }
+ ],
+ "schema": "pool-remeasure/1"
+}
