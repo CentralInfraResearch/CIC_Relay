@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "mutation-expect/1",
-  "title": "CIR-01 mutation expect list (research fork, report only)",
-  "description": "Classifications of surviving mutants. A classification names the run input it was made on; it applies to a run of that input and that tool only (the object queue's input_merkle_hash is run-level, not per object: selective validity needs the P1B Merkle mechanism). The list never changes a measured verdict and never skips a measurement.",
+  "$id": "mutation-expect",
+  "title": "CIR-01 mutation expect list (research fork, report only), mutation-expect/1 and /2",
+  "description": "Classifications of surviving mutants. A classification names the run input it was made on; it applies to a run of that input and that tool only (the object queue's input_merkle_hash is run-level, not per object: selective validity needs the P1B Merkle mechanism). The list never changes a measured verdict and never skips a measurement. mutation-expect/2 (P1B.5) adds the object-scope input (9.1) and carried_from, written only by the audited carry step; a /1 document holds run-scope entries only.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,7 +11,10 @@
   ],
   "properties": {
     "schema": {
-      "const": "mutation-expect/1"
+      "enum": [
+        "mutation-expect/1",
+        "mutation-expect/2"
+      ]
     },
     "comment": {
       "type": "string"
@@ -59,25 +62,14 @@
           "minLength": 1
         },
         "input": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "scope",
-            "input_merkle_hash",
-            "tree"
-          ],
-          "properties": {
-            "scope": {
-              "const": "run"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/run_input"
             },
-            "input_merkle_hash": {
-              "$ref": "#/$defs/sha256"
-            },
-            "tree": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{40}$"
+            {
+              "$ref": "#/$defs/object_input"
             }
-          }
+          ]
         },
         "tool": {
           "type": "object",
@@ -161,6 +153,78 @@
                 "type": "string",
                 "minLength": 1
               }
+            },
+            "factors": {
+              "type": "array",
+              "minItems": 1,
+              "description": "/2: the typed factors the conditions rest on. object: the condition holds while that object's in key is this one; assumption: a stated assumption no tree change touches (a reviewer's decision).",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "object_id",
+                      "in"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "object"
+                      },
+                      "object_id": {
+                        "type": "string"
+                      },
+                      "in": {
+                        "$ref": "#/$defs/hex64"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "text"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "assumption"
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "carried_from": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mutant_id",
+            "input",
+            "select_sha256",
+            "by"
+          ],
+          "description": "Written only by the audited carry step: the entry's mutant and input before, the selection report it was carried by, and who carried it.",
+          "properties": {
+            "mutant_id": {
+              "$ref": "#/$defs/hex64"
+            },
+            "input": {
+              "type": "object"
+            },
+            "select_sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "by": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
@@ -195,6 +259,199 @@
           }
         }
       ]
+    },
+    "run_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "input_merkle_hash",
+        "tree"
+      ],
+      "properties": {
+        "scope": {
+          "const": "run"
+        },
+        "input_merkle_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "hex64n": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hex64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "object_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "object_id",
+        "tree",
+        "keys_mode",
+        "env",
+        "env_parts",
+        "own",
+        "in",
+        "tests",
+        "runtime",
+        "callers",
+        "citations",
+        "locator"
+      ],
+      "properties": {
+        "scope": {
+          "const": "object"
+        },
+        "object_id": {
+          "type": "string",
+          "pattern": "^go:\\S+$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "keys_mode": {
+          "enum": [
+            "MEASURED",
+            "RECONSTRUCTED"
+          ]
+        },
+        "env": {
+          "$ref": "#/$defs/hex64"
+        },
+        "env_parts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/hex64"
+          }
+        },
+        "own": {
+          "$ref": "#/$defs/hex64"
+        },
+        "in": {
+          "$ref": "#/$defs/hex64"
+        },
+        "tests": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/hex64"
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/hex64n"
+          }
+        },
+        "callers": {
+          "$ref": "#/$defs/hex64"
+        },
+        "citations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/hex64"
+          }
+        },
+        "citations_unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "object_id",
+            "object_src_sha256",
+            "rule",
+            "rule_version",
+            "rel_start",
+            "rel_end",
+            "original",
+            "replacement",
+            "ordinal"
+          ],
+          "properties": {
+            "object_id": {
+              "type": "string"
+            },
+            "object_src_sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "rule_version": {
+              "type": "integer"
+            },
+            "rel_start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rel_end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "original": {
+              "$ref": "#/$defs/hex64"
+            },
+            "replacement": {
+              "$ref": "#/$defs/hex64"
+            },
+            "ordinal": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": "mutation-expect/1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "input": {
+                  "$ref": "#/$defs/run_input"
+                },
+                "validity": {
+                  "properties": {
+                    "factors": false
+                  }
+                }
+              },
+              "not": {
+                "required": [
+                  "carried_from"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

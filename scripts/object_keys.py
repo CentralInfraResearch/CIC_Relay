@@ -21,6 +21,9 @@ package initialisation and the observed runtime inputs). merkle.py is not change
       its TestMain and <pkg>#binary-init and <pkg>#runtime: its key is the package's test set key
   R4  <pkg>#runtime carries the digest of the observed runtime inputs (scripts/runtime_trace.py, runtime-inputs/1); an
       UNVERIFIABLE observation makes it opaque
+  R5  (P1B.5) the mutation executor's own source (tools/objmutexec/*.go, not its tests) is part of env: it decides which
+      tests a mutant runs against; and the document lists the test binary of EVERY module package with tests
+      (test_binaries), so a reader can name every package whose tests can reach an object's package, keyed or not
 
 An object or a test set is UNVERIFIABLE when its closure holds an opaque or INCOMPLETE node, its package's runtime is not
 OBSERVED, or its correspondence is not MATCH. What is NOT read (E8): the expect list, its report, the scheduler and its
@@ -43,7 +46,8 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA = "object-keys/1"
-RULES = "cir01-object-keys-rules/1 R1 R2 R3 R4"
+RULES = "cir01-object-keys-rules/2 R1 R2 R3 R4 R5"
+EXECUTOR_DIR = "tools/objmutexec"
 DIRECTIVE = re.compile(r"^//(go:[a-z]+|export |line )")
 ENV_FILES = (
     "go.mod",
@@ -243,6 +247,42 @@ def unverifiable(graph: dict) -> dict[str, list[str]]:
     return {k: v for k, v in memo.items() if v}
 
 
+def executor_files(root: Path) -> tuple[str, ...]:
+    """R5: the mutation executor's non-test Go files; none is a missing component (main.go is named, so it counts)."""
+    d = root / EXECUTOR_DIR
+    found = sorted(
+        EXECUTOR_DIR + "/" + f.name
+        for f in d.glob("*.go")
+        if f.is_file() and not f.name.endswith("_test.go")
+    )
+    return tuple(found) or (EXECUTOR_DIR + "/main.go",)
+
+
+def module_test_packages(root: Path, envfile: str) -> list[str]:
+    """R5: every module package with test files, as directories relative to the module root."""
+    r = subprocess.run(
+        [
+            "env",
+            "-i",
+            "HOME=" + os.environ.get("HOME", "/"),
+            "bash",
+            "-c",  # nosec B603 B607
+            '. "$0" && exec go list -f "{{.Dir}} {{len .TestGoFiles}} {{len .XTestGoFiles}}" ./...',
+            envfile,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        cwd=root,
+    )
+    out = []
+    for line in r.stdout.splitlines():
+        d, n, x = line.rsplit(" ", 2)
+        if int(n) + int(x):
+            out.append(os.path.relpath(d, root.resolve()))
+    return sorted(out)
+
+
 def env_key(root: Path, envfile: str, tools: dict) -> dict:
     """The environment components and their key; a missing component is null and makes the key UNVERIFIABLE."""
 
@@ -282,7 +322,7 @@ def env_key(root: Path, envfile: str, tools: dict) -> dict:
         "test_process_environment": proc_env,
         "files": {
             f: (sha((root / f).read_bytes()) if (root / f).is_file() else None)
-            for f in ENV_FILES
+            for f in ENV_FILES + executor_files(root)
         },
         "tools": tools,
         "rules": RULES,
@@ -348,6 +388,7 @@ def build(
     env: dict,
     provenance: dict,
     typed: dict | None = None,
+    test_binaries: dict | None = None,
 ) -> dict:
     """The object-keys/1 document. `typed`: an EXPERIMENTAL go-list-output/1 document (D18b, report only); its package
     gets an extra `experimental_typed` entry beside, never instead of, the primary file-level keys.
@@ -437,6 +478,7 @@ def build(
         "env": env,
         "objects": dict(sorted(objects.items())),
         "packages": packages,
+        "test_binaries": dict(sorted((test_binaries or closures).items())),
         "largest_cycle": max(comp.values()) if comp else 0,
         "counts": {
             "objects": len(objects),
@@ -534,6 +576,7 @@ def main(argv: list[str] | None = None) -> int:
             ),
         },
         json.loads(Path(a.typed).read_text()) if a.typed else None,
+        test_closures(root, a.env, module_test_packages(root, a.env), a.module),
     )
     Path(a.out).write_text(
         json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8"
