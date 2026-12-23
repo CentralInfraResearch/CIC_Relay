@@ -414,6 +414,28 @@ Egy besorolás akkor **CARRIED** (átvitt), ha az alábbi **mind** teljesül. Az
 
 Az átvitt bejegyzés új `input` mezőt kap az új kulcsokkal, és egy `carried_from` hivatkozást a régire. Ezt csak egy kifejezett, auditált `carry` lépés írhatja, nem a builder; a tulajdonos 2026-12-23-i feltétele szerint ez nem automatikus átkötés. A riport megmutatja, mi vihető át; az átírás külön, ellenőrzött lépés.
 
+### 9.3a Szigorítások (A1–A4, a tulajdonos elfogadta)
+
+A fenti táblázat változatlan; az alábbiak szigorítják, egyik sem lazít rajta.
+
+- **A1 (6. feltétel):** `R(o)` minden olyan package, amelynek teszt-binárisa tartalmazza `pkg(o)`-t (`object-keys/1` `test_binaries`, R5). Az objmutexec egy mutánst minden lefedő package tesztjeivel mér. Ha egy ilyen package kulcsolatlan vagy nem COMPLETE: `TEST_SET_UNKEYED`.
+- **A2 (1. feltétel):** a végrehajtó forrása (`tools/objmutexec/*.go`, tesztek nélkül) az `env` része. Ha változik: `TOOL_CHANGED`.
+- **A3 (új feltétel a 6. után):** a tranzitív, nem teszt hívók `src_sha256` értékeinek hash-e. Ha változik: `CALLERS_CHANGED`; ha hiányzik: `CALLERS_UNKNOWN`.
+- **A4 (8. feltétel):** az indoklás és a `validity` `file.go:N[-M]` hivatkozásai a régi gráf csomópontjaira oldódnak fel.
+  - A hivatkozott csomópont `in` kulcsa nem változhat: `CONDITION_CHANGED`.
+  - Ha nem COMPLETE: `CITATION_UNVERIFIABLE`.
+  - Ha nem oldható fel, és nincs benne sem a lezárásban, sem a hívók között: `CITATION_UNRESOLVED`.
+  - Típus nélküli feltétel: `CONDITION_UNTYPED`. Ezt a v2 `validity.factors` mezője tipizálja.
+  - A lezárásban vagy a hívók között lévő hivatkozást az 5. feltétel, illetve az A3 már őrzi (`COVERED`).
+
+### 9.4a Helyesbítés (a P1B.5 mérése után)
+
+A 9.4 becslése túl optimista volt; a táblázatot nem írom át. **A mért eredmény a `p1b-evidence/README.md` P1B.5 szakaszában van.** A becslés két okból tévedett:
+- már az R3 szerint is a package bármely, tesztből elért változása a package összes bejegyzését érvényteleníti;
+- az A1 óta minden olyan package teszt-binárisa számít, amely a `pkg(o)`-t linkeli. A `cmd/relay`, a `cmd/o1verify`, a `core/cabinet` és a `pkg/o1verify` teszt-binárisa szinte minden package-et linkel, ezért ezek kulcsolhatósága minden bejegyzés felső korlátja.
+
+A mérés szerint **változás nélkül is csak 1/337 vihető át**. Ennek oka nem a döntési szabály, hanem a kulcsolhatóság.
+
 ### 9.4 Mire számítható a 337 bejegyzésnél
 
 | Változás | A sérülő feltétel | Érintett bejegyzések |

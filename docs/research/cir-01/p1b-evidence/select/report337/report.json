@@ -1,0 +1,137 @@
+{
+ "bound": {
+  "entries": 337,
+  "unbound": {
+   "OBJECT_UNVERIFIABLE": 9
+  }
+ },
+ "change": {
+  "accounting": true,
+  "any_code": {
+   "CITATION_UNRESOLVED": 101,
+   "CITATION_UNVERIFIABLE": 34,
+   "CONDITION_UNTYPED": 57,
+   "TEST_SET_UNKEYED": 3178,
+   "TOOL_CHANGED": 337,
+   "UNVERIFIABLE_CLOSURE": 9,
+   "UNVERIFIABLE_OBJECT": 9
+  },
+  "carried": 0,
+  "category_any": {
+   "EXTERNAL_COMMAND": 336,
+   "OBJECT_CHANGED": 0,
+   "OPAQUE_OBJECT": 0,
+   "OTHER": 337,
+   "RUNTIME_INPUT": 336,
+   "TEST_CHANGED": 0,
+   "WIDE_CLOSURE": 336
+  },
+  "category_first": {
+   "EXTERNAL_COMMAND": 0,
+   "OBJECT_CHANGED": 0,
+   "OPAQUE_OBJECT": 0,
+   "OTHER": 337,
+   "RUNTIME_INPUT": 0,
+   "TEST_CHANGED": 0,
+   "WIDE_CLOSURE": 0
+  },
+  "comparison": "ddcd0a4->c34274e",
+  "entries": 337,
+  "first_code": {
+   "TOOL_CHANGED": 337
+  },
+  "invalidated": 337,
+  "test_set_moved_any_status": 335,
+  "top_causes": {
+   "EXTERNAL_COMMAND": {
+    "centralrelay/cmd/relay runtime: EXTERNAL_COMMAND": 672,
+    "centralrelay/core/nexus/iac runtime: EXTERNAL_COMMAND": 46,
+    "centralrelay/core/nexus/recorder runtime: EXTERNAL_COMMAND": 46
+   },
+   "OTHER": {
+    "CITATION_UNRESOLVED": 101,
+    "CITATION_UNVERIFIABLE": 34,
+    "CONDITION_UNTYPED": 57,
+    "TOOL_CHANGED": 337
+   },
+   "RUNTIME_INPUT": {
+    "centralrelay/cmd/relay runtime: RUNTIME_INPUT": 672,
+    "centralrelay/core/nexus/iac runtime: RUNTIME_INPUT": 46
+   },
+   "WIDE_CLOSURE": {
+    "centralrelay/pkg/bindmodule.Error.Error: opaque: go:embed in the file": 6374,
+    "centralrelay/pkg/bindmodule.Error: opaque: go:embed in the file": 6374,
+    "centralrelay/pkg/bindmodule.Output: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.OutputKind: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.OutputVersion: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.ReferencesContractID: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.inputShape: opaque: go:embed in the file": 4076,
+    "centralrelay/pkg/bindmodule.rulesFile: opaque: go:embed in the file": 4076
+   }
+  }
+ },
+ "identity": {
+  "accounting": true,
+  "any_code": {
+   "CITATION_UNRESOLVED": 101,
+   "CITATION_UNVERIFIABLE": 34,
+   "CONDITION_UNTYPED": 57,
+   "TEST_SET_UNKEYED": 3178,
+   "UNVERIFIABLE_CLOSURE": 9,
+   "UNVERIFIABLE_OBJECT": 9
+  },
+  "carried": 1,
+  "category_any": {
+   "EXTERNAL_COMMAND": 336,
+   "OBJECT_CHANGED": 0,
+   "OPAQUE_OBJECT": 0,
+   "OTHER": 93,
+   "RUNTIME_INPUT": 336,
+   "TEST_CHANGED": 0,
+   "WIDE_CLOSURE": 336
+  },
+  "category_first": {
+   "EXTERNAL_COMMAND": 0,
+   "OBJECT_CHANGED": 0,
+   "OPAQUE_OBJECT": 0,
+   "OTHER": 0,
+   "RUNTIME_INPUT": 0,
+   "TEST_CHANGED": 0,
+   "WIDE_CLOSURE": 336
+  },
+  "comparison": "ddcd0a4->ddcd0a4 (no change)",
+  "entries": 337,
+  "first_code": {
+   "TEST_SET_UNKEYED": 327,
+   "UNVERIFIABLE_OBJECT": 9
+  },
+  "invalidated": 336,
+  "test_set_moved_any_status": 0,
+  "top_causes": {
+   "EXTERNAL_COMMAND": {
+    "centralrelay/cmd/relay runtime: EXTERNAL_COMMAND": 672,
+    "centralrelay/core/nexus/iac runtime: EXTERNAL_COMMAND": 46,
+    "centralrelay/core/nexus/recorder runtime: EXTERNAL_COMMAND": 46
+   },
+   "OTHER": {
+    "CITATION_UNRESOLVED": 101,
+    "CITATION_UNVERIFIABLE": 34,
+    "CONDITION_UNTYPED": 57
+   },
+   "RUNTIME_INPUT": {
+    "centralrelay/cmd/relay runtime: RUNTIME_INPUT": 672,
+    "centralrelay/core/nexus/iac runtime: RUNTIME_INPUT": 46
+   },
+   "WIDE_CLOSURE": {
+    "centralrelay/pkg/bindmodule.Error.Error: opaque: go:embed in the file": 6374,
+    "centralrelay/pkg/bindmodule.Error: opaque: go:embed in the file": 6374,
+    "centralrelay/pkg/bindmodule.Output: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.OutputKind: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.OutputVersion: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.ReferencesContractID: opaque: go:embed in the file": 2732,
+    "centralrelay/pkg/bindmodule.inputShape: opaque: go:embed in the file": 4076,
+    "centralrelay/pkg/bindmodule.rulesFile: opaque: go:embed in the file": 4076
+   }
+  }
+ }
+}

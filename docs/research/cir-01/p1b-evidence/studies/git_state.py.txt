@@ -1,0 +1,96 @@
+"""CIR-01 P1B.5 study (report only): the external programs the tests of the reaching packages start (the reason their
+runtime is UNVERIFIABLE), and whether they could be represented as typed state like the D18b go list children.
+
+    python3 -I git_state.py.txt <relay checkout> <tree dir> <out.json> <package>...
+
+For each package: its test binary under strace (execve with argv and environment, chdir, connect, kill), twice. For
+every program outside the toolchain: argv, the working directory, where its repository is (the test's temporary
+directory, the measured tree, elsewhere), the variables that steer it (GIT_*, HOME), what it connected to, and whether
+the two runs started the same commands. The verdict per command class is a FEASIBILITY note, not a rule.
+"""
+import collections, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+REPO, TREE, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+PKGS = sys.argv[4:]
+sys.path.insert(0, str(REPO / "scripts"))
+import runtime_trace as rt  # noqa: E402
+
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+MENV = WORK / "menv.sh"
+EXE = re.compile(r'^(\d+)\s+execve\("([^"]*)", \[(.*?)\], \[(.*)\]\)\s+=\s+0')
+STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
+CONN = re.compile(r'^(\d+)\s+connect\(\d+<[^>]*>, \{sa_family=(AF_\w+), (?:sun_path="([^"]*)"|sin6?_port=htons\((\d+)\))')
+KILL = re.compile(r'^(\d+)\s+(?:kill|tgkill)\((\d+)(?:, \d+)?, (SIG\w+)')
+GOROOT = None
+
+
+def env_dict(raw):
+    return dict(x.split("=", 1) for x in STR.findall(raw) if "=" in x)
+
+
+def observe(pkg, run_no):
+    tmp = Path(tempfile.mkdtemp(prefix="cir01-git-"))
+    (tmp / "t").mkdir()
+    b = tmp / "p.test"
+    subprocess.run(["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec go test -c -o "$1" "./$2"', str(MENV), str(b), pkg],
+                   cwd=TREE, check=True, capture_output=True)
+    env = rt.measurement_env(str(MENV))
+    env.update(TMPDIR=str(tmp / "t"), GOTMPDIR=str(tmp / "t"))
+    tr = tmp / "t.strace"
+    r = subprocess.run(["strace", "-f", "-qq", "-y", "-v", "-s", "4096", "-o", str(tr), "-e",
+                        "trace=execve,chdir,fchdir,clone,clone3,fork,vfork,connect,kill,tgkill", str(b), "-test.count=1"],
+                       cwd=TREE / pkg, env=env, capture_output=True, text=True)
+    parents = rt.parents_of(tr)
+    walk = rt.Walk(str(TREE / pkg), parents)
+    cmds, conns, kills = [], collections.Counter(), []
+    lines = tr.read_text(errors="replace").splitlines()
+    first = None
+    for line in lines:
+        walk.feed(line)
+        m = EXE.match(line)
+        if m:
+            if first is None:
+                first = m.group(1)
+                continue
+            prog = m.group(2)
+            if prog.startswith(env.get("GOROOT", "/nonexistent")):
+                continue
+            argv = STR.findall(m.group(3))
+            e = env_dict(m.group(4))
+            cwd = walk.cwd_of(m.group(1)) or "?"
+            where = "test tmp" if cwd.startswith(str(tmp)) else "measured tree" if cwd.startswith(str(TREE)) else "elsewhere"
+            cflag = next((argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "-C"), None)
+            if cflag:
+                where_c = "test tmp" if cflag.startswith(str(tmp)) else "measured tree" if cflag.startswith(str(TREE)) else "relative/elsewhere"
+            else:
+                where_c = None
+            steer = {k: ("<tmp>" if v.startswith(str(tmp)) else v) for k, v in e.items() if k.startswith("GIT_") or k == "HOME"}
+            norm = [a.replace(str(tmp), "<tmp>").replace(str(TREE), "<tree>") for a in argv]
+            cmds.append({"pid": m.group(1), "program": prog, "argv": norm, "cwd": cwd.replace(str(tmp), "<tmp>").replace(str(TREE), "<tree>"),
+                         "repo_at": where_c or where, "steer": steer})
+            continue
+        c = CONN.match(line)
+        if c:
+            conns[(c.group(2), c.group(3) or c.group(4))] += 1
+        k = KILL.match(line)
+        if k:
+            kills.append({"by": k.group(1), "target": k.group(2), "signal": k.group(3)})
+    subprocess.run(["rm", "-rf", str(tmp)])
+    return {"exit": r.returncode, "commands": cmds, "connects": [{"family": a, "to": b, "n": n} for (a, b), n in conns.items()],
+            "kills": kills}
+
+
+res = {}
+for p in PKGS:
+    runs = [observe(p, i) for i in (1, 2)]
+    shapes = [sorted(json.dumps([c["program"], c["argv"][:2], c["repo_at"]]) for c in r["commands"]) for r in runs]
+    classes = collections.Counter((c["program"].rsplit("/", 1)[-1], " ".join(c["argv"][1:2]), c["repo_at"]) for c in runs[0]["commands"])
+    res[p] = {"exit": [r["exit"] for r in runs], "same_commands_both_runs": shapes[0] == shapes[1],
+              "classes": [{"program": a, "sub": b, "repo_at": c, "n": n} for (a, b, c), n in sorted(classes.items())],
+              "connects": runs[0]["connects"], "kills": runs[0]["kills"][:10],
+              "steering_vars": sorted({k for c in runs[0]["commands"] for k in c["steer"]}),
+              "samples": [c for c in runs[0]["commands"]][:12]}
+    print(p, json.dumps({"classes": res[p]["classes"][:6], "same": res[p]["same_commands_both_runs"]}), flush=True)
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")

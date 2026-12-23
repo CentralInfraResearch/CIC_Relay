@@ -1,0 +1,165 @@
+"""CIR-01 P1B.5: the full report of the 337 classifications (.mutation-expect.json, classified on tree 629d49c =
+commit ddcd0a4) against the real change ddcd0a4 -> c34274e, and against ddcd0a4 itself (no change: what could ever be
+carried). Report only.
+
+    python3 -I report337.py.txt <relay checkout> <old work dir> <new work dir> <out dir>
+
+The cause of every invalidated classification is broken down into the owner's categories (all violations counted, and
+the first one separately):
+  OPAQUE_OBJECT        an opaque node (go:embed, reflect, ...) in the object's own package
+  WIDE_CLOSURE         an opaque or unverifiable node reached in ANOTHER package (typically through interface edges)
+  RUNTIME_INPUT        a runtime observation that is not OBSERVED for a reason other than an external program, or a
+                       changed runtime digest
+  EXTERNAL_COMMAND     a reaching package's tests start a program outside the toolchain (git, sh, ...)
+  TEST_CHANGED         a reaching package's test set key changed, or the set of reaching packages
+  OBJECT_CHANGED       the object, its dependency closure or its callers changed, or it is gone
+  OTHER                tool or environment change, correspondence, locator, conditions, citations, evidence
+"""
+import collections, importlib.util, json, re, sys
+from pathlib import Path
+
+REPO, OLD, NEW, OUT = (Path(a).resolve() for a in sys.argv[1:5])
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+M = "centralrelay"
+CATS = ("OPAQUE_OBJECT", "WIDE_CLOSURE", "RUNTIME_INPUT", "EXTERNAL_COMMAND", "TEST_CHANGED", "OBJECT_CHANGED", "OTHER")
+
+
+def rd(p):
+    return json.loads(Path(p).read_text())
+
+
+def docs(w):
+    return {k: rd(w / f"{k}.json") for k in ("keys", "graph", "table", "rt")}
+
+
+def pkg_of_node(n):
+    return n.split("#")[0].rsplit(".", 1)[0] if "#" not in n else n.split("#")[0]
+
+
+def runtime_cats(d, pkg):
+    """A runtime observation that is not OBSERVED: EXTERNAL_COMMAND for programs outside the toolchain, RUNTIME_INPUT
+    for anything else (network, a killed process, a changing input), both when both occur."""
+    rel = pkg[len(M) + 1:]
+    rs = (d["rt"]["packages"].get(rel) or {}).get("reasons") or []
+    out = set()
+    for r in rs:
+        out.add("EXTERNAL_COMMAND" if "outside the toolchain" in r else "RUNTIME_INPUT")
+    return sorted(out or {"RUNTIME_INPUT"}), rs
+
+
+def reason_cats(d, reasons, home):
+    """Categories of a list of 'node: opaque: ...' / 'correspondence X' reasons, relative to the object's package."""
+    out = []
+    for r in reasons:
+        if r.startswith("correspondence"):
+            out.append(("OTHER", r))
+            continue
+        node = r.split(":", 1)[0]
+        if "#runtime" in node:
+            cs, rs = runtime_cats(d, node.split("#")[0])
+            out += [(c, node.split("#")[0] + " runtime: " + c) for c in cs]
+        else:
+            out.append(("OPAQUE_OBJECT" if node.startswith(home + ".") else "WIDE_CLOSURE", r))
+    return out
+
+
+def categorize(row, old, new, oldkeys_side, objs_home):
+    cats = []
+    home = objs_home
+    for v in row["violations"]:
+        c, det = v["code"], v["detail"]
+        if c == "UNVERIFIABLE_OBJECT":
+            o = old["keys"]["objects"].get(row["object_id"]) or {}
+            rc = reason_cats(old, o.get("reasons", []), home) or [("OTHER", det)]
+            cats += rc
+        elif c == "UNVERIFIABLE_CLOSURE":
+            o = new["keys"]["objects"].get(row["object_id"]) or {}
+            cats += reason_cats(new, o.get("reasons", []), home) or [("OTHER", det)]
+        elif c == "TEST_SET_UNKEYED":
+            p = det
+            sub = []
+            for side in (old, new):
+                k = side["keys"]["packages"].get(p)
+                if k is None:
+                    sub.append(("OTHER", p + ": not keyed"))
+                    continue
+                if k.get("runtime_status") != "OBSERVED":
+                    sub += [(c, p + " runtime: " + c) for c in runtime_cats(side, p)[0]]
+                sub += reason_cats(side, [x for x in k.get("reasons", []) if "#runtime" not in x], home)
+            cats += sub or [("OTHER", p)]
+        elif c in ("TEST_SET_CHANGED",):
+            cats.append(("TEST_CHANGED", det))
+        elif c == "RUNTIME_INPUT_CHANGED":
+            cats.append(("RUNTIME_INPUT", det))
+        elif c in ("CODE_CHANGED", "DEPENDENCY_CHANGED", "CALLERS_CHANGED", "OBJECT_GONE"):
+            cats.append(("OBJECT_CHANGED", c))
+        else:
+            cats.append(("OTHER", c))
+    return cats
+
+
+def run(name, old, new, doc, bound):
+    sel = me.select(doc, bound, new["keys"], new["graph"], new["table"], REPO, new["keys"]["provenance"]["tree"])
+    per = {}
+    any_c, first_c, sub = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
+    for r in sel["rows"]:
+        if r["verdict"] == "CARRIED":
+            continue
+        home = M + "/" + str(Path(old["keys"]["objects"].get(r["object_id"], {}).get("file", "x/x")).parent)
+        cs = categorize(r, old, new, None, home)
+        kinds = sorted({c for c, _ in cs}, key=CATS.index)
+        per[r["mutant_id"]] = kinds
+        for k in kinds:
+            any_c[k] += 1
+        first = categorize(dict(r, violations=r["violations"][:1]), old, new, None, home)
+        first_c[min((c for c, _ in first), key=CATS.index) if first else "OTHER"] += 1
+        for c, det in cs:
+            key = re.sub(r"[0-9a-f]{12,}", "…", det)[:160]
+            sub[c][key] += 1
+    # a test set key that moved between the trees, whatever its status: masked when the old side is unkeyed
+    masked = 0
+    for r in sel["rows"]:
+        o = old["keys"]["objects"].get(r["object_id"])
+        if not o:
+            continue
+        pk = M + "/" + str(Path(o["file"]).parent)
+        reach = sorted(p for p, c in new["keys"].get("test_binaries", {}).items() if pk in c)
+        if any((old["keys"]["packages"].get(p) or {}).get("test_set") != (new["keys"]["packages"].get(p) or {}).get("test_set")
+               for p in reach):
+            masked += 1
+    summary = {
+        "test_set_moved_any_status": masked,
+        "comparison": name, "entries": sel["entries"], "carried": sel["carried"], "invalidated": sel["invalidated"],
+        "first_code": sel["first_code"], "any_code": sel["any_code"],
+        "category_any": {c: any_c.get(c, 0) for c in CATS}, "category_first": {c: first_c.get(c, 0) for c in CATS},
+        "top_causes": {c: dict(sub[c].most_common(8)) for c in CATS if sub[c]},
+    }
+    return sel, summary, per
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+old, new = docs(OLD), docs(NEW)
+doc = me.load(REPO / ".mutation-expect.json", REPO)
+tree_old = old["keys"]["provenance"]["tree"]
+inputs = {}
+for e in doc["entries"]:
+    if e["input"]["tree"] != tree_old:
+        raise SystemExit(f"entry {e['mutant_id'][:12]} was classified on {e['input']['tree']}, not {tree_old}")
+    inputs[e["mutant_id"]] = me.bind(e, old["keys"], old["graph"], old["table"])
+bound = {"schema": me.BIND_SCHEMA, "tree": tree_old, "keys_mode": old["keys"]["provenance"]["mode"], "inputs": inputs,
+         "unbound": dict(collections.Counter(u for i in inputs.values() for u in i.get("unbound", [])))}
+(OUT / "bound.json").write_text(json.dumps(bound, indent=1, sort_keys=True) + "\n")
+res = {}
+for name, n in (("ddcd0a4->c34274e", new), ("ddcd0a4->ddcd0a4 (no change)", old)):
+    sel, summ, per = run(name, old, n, doc, bound)
+    tag = "change" if "c34274e" in name else "identity"
+    (OUT / f"select-{tag}.json").write_text(json.dumps(sel, indent=1, sort_keys=True) + "\n")
+    summ["accounting"] = summ["carried"] + summ["invalidated"] == len(doc["entries"]) == len(sel["rows"]) and \
+        all(r["verdict"] for r in sel["rows"])
+    res[tag] = summ
+res["bound"] = {"entries": len(inputs), "unbound": bound["unbound"]}
+(OUT / "report.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps({k: {x: v[x] for x in ("carried", "invalidated", "category_first", "category_any", "accounting")}
+                  for k, v in res.items() if k != "bound"}, indent=1))

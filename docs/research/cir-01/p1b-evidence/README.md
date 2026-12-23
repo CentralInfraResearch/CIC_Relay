@@ -336,3 +336,125 @@ Az újrajátszás egyetlen leírót ad a stdoutnak és a stderrnek (`stderr=STDO
   - egy másik friss munkafán ugyanez: a második trace két `core/nexus/sync/*.yaml` fájllal többet stat-olt.
   - **Ez az elsődleges mechanizmusról szóló új megfigyelés.** Az okot nem tártam fel. A korábbi 16/16 byte-azonos eredmény (`keys-controls`) nem friss fán született.
 - **Nyitott, döntést igényel:** a mérési eljárás bővítése egy bemelegítő megfigyeléssel, vagy az ok feltárása. Ez a mérési eljárás módosítása, ezért nem vezettem be.
+
+## P1B.5 — `mutation-expect/2`, szelektív kiértékelés, auditált carry (E9, 9.3a)
+
+**Csak riport. Nincs méréskihagyás, nincs automatikus átkötés, a nyers verdict és a quality gate változatlan.** A D17, a D10, az upstream, a production kapu és a claim HOLD.
+
+### Környezet
+
+A kulcsolás az újraépített, verifikált környezetben futott. Ennek leírása: `../KORNYEZET.md`, `scripts/research_env.py` és `scripts/research_env.lock.json`. A mérési `go` bináris bájtra azonos a korábbival, a go-mutants modulverziója és h1-e is azonos. A kód WIP állapota a `84d42dc` commitban van (NOT VALIDATED); a validált állapot az ezt követő commit.
+
+### Fák (`select/trees/`, gz)
+
+A kulcsolást a `select/tree.py.txt` végzi (verify → typeddeps → megfeleltetés → runtime_trace → object_keys → lokátor-tábla).
+
+| Fa | Mód | Kulcsolt test_set | COMPLETE test_set |
+|---|---|---|---|
+| `head` (d5ac586) | MEASURED | 21 | 5 |
+| `ddcd0a4` (a besorolás fája, tree `629d49c…`) | RECONSTRUCTED | 21 | 5 |
+| `c34274e` (tree `39709cb…`) | RECONSTRUCTED | 21 | 5 |
+
+### Kontrollok (`select/controls/`)
+
+**Első futás (`controls.run1.json`, `controls.run1.log`): 13 kontrollból 12 PASS, a CARRY FAIL.** A várt eredmények a `controls.py.txt` docstringjében, a futás előtt rögzítve.
+
+- **PASS:**
+  - K-INV1, KP1, KP4, KP6, KP9, KP10 és A3: valós fa-forgatókönyvek a `tools/cidag`-on;
+  - KN5, KN8 és A1: dokumentumszinten;
+  - KN10 és KN12: beültetett hibák.
+- **CARRY FAIL:** a „refuses its own input as output” ellenőrzés bukott el.
+  - **Ok:** a `carry` CLI-ből hiányzott a `--bound` argumentum, ezért a lépés a CLI-n át nem futott. A könyvtári függvény helyesen működött; a többi 7 ellenőrzés PASS.
+  - **A CARRY elbukott kontroll marad.**
+  - **Javítás:** `--bound` a `carry` alparancson, valamint egy CLI-teszt (`test_cli_bind_select_carry`).
+  - **Külön kontroll, CARRY-CLI** (`carry_cli.py.txt`, `carry-cli.json`, a várt eredmény a futás előtt rögzítve): **3/3 PASS.**
+    - A CLI-s bind és select a valós A3-dokumentumokon soronként reprodukálja az első futás verdiktjeit.
+    - A saját bemenetére írást elutasítja, és semmit nem ír.
+    - Az új dokumentum validál, és pontosan a CARRIED bejegyzéseket viszi át (110/118).
+
+### A 337 besorolás (`select/report337/`)
+
+Mind a 337 bejegyzés a `ddcd0a4` kulcsaihoz van kötve (`bound.json.gz`). 9 bejegyzés nem köthető (`pkg/hostsign.Engine.handle` és `pkg/m5evidence.VerifyFacts`: OBJECT_UNVERIFIABLE). Ezeket a select UNVERIFIABLE_OBJECT-ként adja, nem hagyja ki őket. Az elszámolás mindkét kiértékelésben teljes (`accounting: true`).
+
+**Változás `ddcd0a4` → `c34274e`: 0 átvitt, 337 érvénytelenített.**
+
+| Kód | Bejegyzés (bármely sértés) |
+|---|---|
+| `TOOL_CHANGED` (első kód mind a 337-nél; a `c34274e` módosítja a `tools/objmutexec/main.go`-t, A2) | 337 |
+| `TEST_SET_UNKEYED` (A1) | 336 |
+| `CONDITION_UNTYPED` | 57 |
+| `CITATION_UNRESOLVED` | 40 |
+| `CITATION_UNVERIFIABLE` | 22 |
+| `UNVERIFIABLE_OBJECT` / `UNVERIFIABLE_CLOSURE` | 9 / 9 |
+
+**Önmagával összevetve (`ddcd0a4` → `ddcd0a4`, változás nélkül): 1 átvitt (`tools/cidag.runTemplate`), 336 érvénytelenített.** Első kód: `TEST_SET_UNKEYED` 327, `UNVERIFIABLE_OBJECT` 9. Ez a felső korlát: **a mai kulcsolhatóság mellett változás nélkül sem vihető át több.**
+
+**Az érvénytelenítés okai a kért kategóriákban** (bejegyzésszám; egy bejegyzés több kategóriában is szerepelhet):
+
+| Kategória | Változás, első ok | Változás, bármely | Önmaga, első ok | Önmaga, bármely |
+|---|---|---|---|---|
+| Opaque objektum (maga az objektum opaque) | 0 | 0 | 0 | 0 |
+| Túl széles függőségi lezárás (opaque csomópont egy elérő test_set lezárásában) | 0 | 336 | 336 | 336 |
+| Futásidejű bemenet (hálózat: nscd, resolved, loopback-on kívül; kilőtt folyamat) | 0 | 336 | 0 | 336 |
+| Külső parancs (git, sh) | 0 | 336 | 0 | 336 |
+| Változott teszt | 0 | 0 (rejtve: 335) | 0 | 0 |
+| Változott objektum | 0 | 0 | 0 | 0 |
+| Egyéb (`TOOL_CHANGED`, citáció, típus nélküli feltétel) | 337 | 337 | 0 | 93 |
+
+- **Rejtett okok:** a `pkg/hostsign` és a `pkg/m5evidence` teszthalmaza a két fa között ténylegesen megváltozott, új tesztek kerültek bele. Ez 335 bejegyzést érint. Mivel e test_set-ek UNVERIFIABLE-ek, a kód `TEST_SET_UNKEYED`, nem `TEST_SET_CHANGED`; a kimenetben `test_set_moved_any_status: 335`. **A változás nélküli kulcsolás is elejtené ezeket, helyesen.** Egy objektum `in` kulcsa változott.
+- **A fő okok** (`top_causes`):
+  - a lezárások `pkg/bindmodule` (`go:embed`-es fájl) csomópontjai, ezt 6374 elérő-sértés hivatkozza;
+  - a `cmd/relay`, a `core/nexus/iac` és a `core/nexus/recorder` runtime-ja.
+- **Citációk:** az A4 első implementációja minden nem kulcsolt csomópontra mutató hivatkozást `CITATION_UNRESOLVED`-nek adott (227 sértés). A javított változat a lezárásban vagy a hívók között lévő hivatkozást lefedettnek veszi (`COVERED`), mert az 5. feltétel vagy az A3 már őrzi. A COMPLETE-nek nem kulcsolt csomópontokat külön kód jelöli (`CITATION_UNVERIFIABLE`). Ez a sértéseket 101-re, illetve 34-re csökkentette. Ami marad, az valódi: kétértelmű fájlnév (`verify.go`, `delete.go`, `create.go` két package-ben) és a hatókörön kívüli package-ek (`pkg/approval`, `pkg/realizationrel`, `pkg/canonicaljson`).
+
+### Vizsgálatok (`studies/`, csak riport, implementáció nélkül)
+
+**Kontrafaktuális kulcsolás** (`counterfactual.py.txt`, `counterfactual.json`, `keys-*.json.gz`). A `ddcd0a4` gráfjának és runtime-megfigyelésének változatait a változatlan `object_keys.py` kulcsolja, majd a 337 bejegyzést önmagával veti össze:
+
+| Változat | COMPLETE objektum (798-ból) | COMPLETE test_set (21-ből) | Átvitt |
+|---|---|---|---|
+| base | 474 | 5 | 1 |
+| E1: go:embed csak az embed-változón | 798 | 12 | 1 |
+| E2: go:embed tartalomalapon, a változó nem opaque | 798 | 15 | 1 |
+| I: csak dinamikusan elérhető interfész-élek nélkül | 798 | 11 | 1 |
+| X: a git/sh külső parancs tipizált állapotnak tekintve | 474 | 5 | 1 |
+| E2+X | 798 | 16 | 1 |
+| E2+I | 798 | 15 | 1 |
+| E2+I+X | 798 | 16 | 1 |
+
+**(a) go:embed tartalomalapú modellezése.**
+- A három `//go:embed`:
+  - `pkg/bindmodule/bindmodule.go` → `rulesFile []byte`, 1 fájl, 6649 B;
+  - `cmd/relay/embedded.go` → `embeddedFS embed.FS`, 8 fájl;
+  - `cmd/relay/bootstrap_test.go` → `embeddedTestdata`, 185 fájl, 274 KB.
+- A typeddeps a fájl **minden** csomópontját opaque-nak jelöli (70 csomópont). Így lesz a `bindmodule.Error.Error`-on át 324 objektum UNVERIFIABLE.
+- A változószintű opacity (E1) vagy a tartalom hash-e az embed-változó saját kulcsában (E2) mind a 798 objektumot COMPLETE-té teszi. A test_set-ek közül 12, illetve 15 lesz COMPLETE.
+- **A bejegyzéseken ez önmagában nem segít**, mert az A1 alatt a reflect-opaque test_set-ek maradnak.
+- E2 akkor helyes, ha a tartalom-hash a pattern szerinti összes fájlt (`all:` és könyvtárak) lefedi, és a pattern maga is a kulcs része.
+
+**(b) Az interfészhívások túlbecslése.**
+- A gráf 3605 élt tartalmaz olyan metódusokhoz (120 célpont), amelyek package-ét a hívó package statikusan nem éri el. A typeddeps ezeket az interfészhívás (például `err.Error()`) minden implementációjához felveszi. A legtöbb élt kapó célpontok:
+  - `cmd/relay.admissionError.Error`: 170;
+  - `cmd/relay.kindError.Error`: 170;
+  - `core/nexus/ois.Denied.Error`: 148;
+  - `pkg/bindmodule.Error.Error`: 109.
+- Ezek elhagyása (I) is 798 COMPLETE objektumot ad, 11 test_set-tel.
+- **Szabályként nem helyes:** egy implementáció interfészértékként a statikus import nélkül is beáramolhat. Ez csak annak a felső korlátja, amit egy pontos típusfolyam-elemzés adhatna.
+- A helyes szűkítés a teszt-bináris tényleges linkelése (R5), tehát az, hogy a célpont package-e szerepel-e a `test_binaries`-ban. Ennek nyeresége kisebb.
+
+**(c) git-parancsok tipizált állapotként** (`git_state.py.txt`, `git-state.json`, két strace-futás package-enként, a `head` fán):
+
+| Package | Parancsok | Repo helye | Két futás azonos |
+|---|---|---|---|
+| `cmd/relay` | `git maintenance run --auto` ×24 (minden commit után) | a teszt tmp-je | igen |
+| `core/nexus/iac` | `git maintenance` ×4, `git rev-list --objects`, `sh -c git-upload-pack <repo>` ×4 (egy `/nonexistent/path` is) | tmp; az `sh` cwd-je a mért fa | igen |
+| `core/nexus/recorder` | `git add .`, `git show`, `git maintenance` ×60 | tmp | **nem** (a `maintenance` száma ingadozik) |
+
+**Megfigyelések:**
+- Minden git-parancs a teszt saját ideiglenes repóján fut. A vezérlő változók rögzítettek: `GIT_AUTHOR_*` rögzített dátummal, `GIT_CONFIG_NOSYSTEM`, `core.hooksPath=/dev/null`, `GIT_ASKPASS=/bin/false`, `GIT_TERMINAL_PROMPT=0`.
+- **A `HOME` viszont a felhasználóé**, így a `~/.gitconfig` bemenet. A `cmd/relay` és a `core/nexus/recorder` nem tiltja a globális konfigurációt.
+- A `git maintenance run --auto --detach` háttérfolyamat; a darabszáma időzítésfüggő. Ez adja a recorder nemdeterminizmusát.
+- **Reprezentálhatóság:** a D18b mintájára egy `git-command/1` állapot (argv a tmp-útvonalak normalizálásával, cwd-osztály, rögzített env, a git bináris és verzió, a `~/.gitconfig` hash-e vagy annak tiltott volta) a determinisztikus parancsokra megadható. A `maintenance --detach` és a HOME-függés miatt azonban ma csak UNVERIFIABLE lehet; ehhez a tesztek oldalán `GIT_CONFIG_GLOBAL=/dev/null` és `maintenance.auto=false` kellene. **Ez kódváltozás a relay-ben, nem a kutatási mechanizmusban.**
+- Az X változat szerint a külső parancs tipizálása egyedül csak a `core/nexus/recorder` runtime-ját emelné OBSERVED-re. A `cmd/relay` futásidejű bemenete hálózati is (nscd, systemd-resolved AF_UNIX), a `core/nexus/iac`-é kilőtt folyamat is (a git-upload-pack lezárása); ezek külön okok.
+
+**A fő maradék korlát (nem kért, de mért).** Az E2+I+X változatban 336 bejegyzésből 313-at a `cmd/o1verify`, a `cmd/relay`, a `core/cabinet` és a `pkg/o1verify` test_set-je tart vissza, 23-at ezek és a `core/nexus/iac`. Ezek teszt-binárisa (A1) szinte minden package-et linkel, és **reflect-opaque** csomópontokat tartalmaz (`reflect.NumField` ×21, `reflect.Call`/`ValueOf` stb., a `core/cabinet`-ben 20 csomópont). **A szelektivitás ma a reflect-opacity és az A1 együttesén múlik**, nem a go:embed, az interfészélek vagy a git modellezésén. Ennek vizsgálata külön döntés.

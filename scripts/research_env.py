@@ -250,6 +250,9 @@ def bootstrap(doc: dict, forms_repo: str) -> dict:
         shutil.rmtree(p["forms"])
     forms_tools.fetch(forms_repo, p["forms"])
     fill_modules(doc, "extractor", p["forms"] / forms_tools.TYPEDDEPS)
+    fill_modules(
+        doc, "extractor", REPO
+    )  # typeddeps loads the relay module in the extractor's own environment
     ident = forms_tools.build(
         p["forms"], str(goroot(doc, "extractor") / "bin/go"), xenv
     )
@@ -268,7 +271,10 @@ def bootstrap(doc: dict, forms_repo: str) -> dict:
     # Python
     if p["venv"].exists():
         shutil.rmtree(p["venv"])
-    run([sys.executable, "-m", "venv", str(p["venv"])], dict(os.environ))
+    base = getattr(
+        sys, "_base_executable", sys.executable
+    )  # never the interpreter of the venv being replaced
+    run([base, "-m", "venv", str(p["venv"])], dict(os.environ))
     pip = str(p["venv"] / "bin/pip")
     run(
         [

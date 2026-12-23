@@ -361,7 +361,14 @@
         "citations": {
           "type": "object",
           "additionalProperties": {
-            "$ref": "#/$defs/hex64"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/hex64"
+              },
+              {
+                "const": "COVERED"
+              }
+            ]
           }
         },
         "citations_unresolved": {

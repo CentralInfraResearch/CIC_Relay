@@ -181,6 +181,17 @@ objects:
   - seen.add
   - stack.append
   - rev.setdefault
+- name: _closure
+  kind: function
+  decorators: []
+  description: The nodes node depends on, transitively.
+  references: []
+  calls:
+  - n.get
+  - deps.get
+  - stack.pop
+  - seen.add
+  - stack.append
 - name: _caller_state
   kind: function
   decorators: []

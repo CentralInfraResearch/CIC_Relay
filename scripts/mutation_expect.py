@@ -294,7 +294,13 @@ CONDITIONS = (
     (6, "TEST_SET_CHANGED", "RUNTIME_INPUT_CHANGED", "TEST_SET_UNKEYED"),
     ("A3", "CALLERS_CHANGED", "CALLERS_UNKNOWN"),
     (7, "MUTANT_NOT_FOUND", "MUTANT_AMBIGUOUS", "MUTANT_UNLOCATED"),
-    (8, "CONDITION_UNTYPED", "CONDITION_CHANGED", "CITATION_UNRESOLVED"),
+    (
+        8,
+        "CONDITION_UNTYPED",
+        "CONDITION_CHANGED",
+        "CITATION_UNVERIFIABLE",
+        "CITATION_UNRESOLVED",
+    ),
     (
         9,
         "EVIDENCE",
@@ -350,6 +356,19 @@ def _callers(graph: dict, node: str) -> set[str] | None:
                 seen.add(c)
                 stack.append(c)
     seen.discard(node)
+    return seen
+
+
+def _closure(graph: dict, node: str) -> set[str]:
+    """The nodes node depends on, transitively."""
+    deps = {n["id"]: n.get("deps", []) for n in graph["nodes"]}
+    seen: set[str] = set()
+    stack = [node]
+    while stack:
+        for d in deps.get(stack.pop(), []):
+            if d not in seen:
+                seen.add(d)
+                stack.append(d)
     return seen
 
 
@@ -445,9 +464,18 @@ def bind(
         callers = _caller_state(graph, obj["node"])
         inp["callers"] = _h(callers) if callers is not None else None
         cited, bad = _citations(entry, graph, str(Path(obj["file"]).parent))
-        inp["citations"] = {
-            n: (keys["objects"].get(_oid_of(keys, n)) or {}).get("in") for n in cited
-        }
+        closure = _closure(graph, obj["node"])
+        caller_set = set(callers or {})
+        cit: dict[str, Any] = {}
+        for n in cited:
+            o = keys["objects"].get(_oid_of(keys, n))
+            if o is not None:
+                cit[n] = o["in"]
+            elif n in closure or n in caller_set:
+                cit[n] = "COVERED"  # condition 5 (in) or A3 (callers) already holds it
+            else:
+                cit[n] = None
+        inp["citations"] = cit
         if bad:
             inp["citations_unresolved"] = bad
     if loc is not None:
@@ -587,10 +615,19 @@ def evaluate(
     new_idx = {o["node"]: o for o in new_keys["objects"].values()}
     for node, was in sorted(old.get("citations", {}).items()):
         o = new_idx.get(node)
+        if was == "COVERED":
+            continue
         if was is None:
-            v.append(("CITATION_UNRESOLVED", f"{node}: not a keyed object"))
-        elif o is None or o["in"] != was or o["status"] != "COMPLETE":
+            v.append(
+                (
+                    "CITATION_UNRESOLVED",
+                    f"{node}: neither keyed nor in the closure or the callers",
+                )
+            )
+        elif o is None or o["in"] != was:
             v.append(("CONDITION_CHANGED", f"cited {node}"))
+        elif o["status"] != "COMPLETE":
+            v.append(("CITATION_UNVERIFIABLE", f"cited {node}"))
     for ev in entry["evidence"]:
         f = Path(evidence_root) / ev["path"]
         if not f.is_file() or sha256_file(f) != ev["sha256"]:
@@ -865,6 +902,11 @@ def main(argv: list[str] | None = None) -> int:
         x.add_argument("--graph", required=True)
         x.add_argument("--table", required=True)
         x.add_argument("--tree", required=True)
+    c.add_argument(
+        "--bound",
+        required=True,
+        help="the bind report the selection was made from (the old side)",
+    )
     c.add_argument("--select", required=True)
     c.add_argument(
         "--new-bound",

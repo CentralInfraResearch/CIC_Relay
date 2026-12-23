@@ -294,4 +294,6 @@ def test_kn6_a_missing_environment_component_makes_the_env_unverifiable(tmp_path
 
 
 def test_directives_of_a_line_past_the_file_are_none():
-    assert ok.directives([], 8) == [] and ok.directives(["//go:noinline"], 9) == ["//go:noinline"]
+    assert ok.directives([], 8) == [] and ok.directives(["//go:noinline"], 9) == [
+        "//go:noinline"
+    ]

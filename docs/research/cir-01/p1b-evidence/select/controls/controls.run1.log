@@ -1,0 +1,14 @@
+K-INV1 True
+KP1 True
+KP4 True
+KP6 True
+KP9 True
+KP10 True
+A3 True
+KN5 True
+KN8 True
+A1 True
+KN10 True
+KN12 True
+CARRY False
+{"controls": 13, "passed": 12, "failed": ["CARRY"]}

@@ -1,0 +1,192 @@
+---
+module: test_tools.test_p1b_select
+description: 'CIR-01 P1B.5: mutation-expect/2, the selective evaluation and the audited carry
+  step (synthetic documents).'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: SCRIPTS
+  kind: const
+  description: ''
+  references: []
+- name: M
+  kind: const
+  description: ''
+  references: []
+- name: TREE
+  kind: const
+  description: ''
+  references: []
+- name: H
+  kind: const
+  description: ''
+  references: []
+- name: _graph
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: _keys
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: LOC
+  kind: const
+  description: ''
+  references: []
+- name: _table
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: ev
+  kind: function
+  decorators:
+  - pytest.fixture
+  description: ''
+  references: []
+  calls:
+  - f.write_text
+  - hashlib.sha256
+  - f.read_bytes
+- name: _entry
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - e.update
+- name: _sel
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.bind
+  - me.select
+- name: test_unchanged_is_carried
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_first_violated_condition_is_the_code_and_all_are_listed
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_env_change_outside_tools
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_object_keys
+  kind: function
+  decorators:
+  - pytest.mark.parametrize('field,code', [('own', 'CODE_CHANGED'), ('in', 'DEPENDENCY_CHANGED')])
+  description: ''
+  references: []
+  calls:
+  - pytest.mark.parametrize
+- name: test_gone_and_unverifiable
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_tests_runtime_and_reaching_packages
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_a_new_caller_invalidates
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_locator
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - copy.deepcopy
+- name: test_conditions_and_citations
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_evidence
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_keys_of_another_tree_are_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pytest.raises
+  - me.bind
+- name: test_unbound_entry_is_reported_not_skipped
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.select
+- name: test_carry_writes_a_new_document_and_keeps_the_review
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.select
+  - me.carry
+  - me.validate
+  - pytest.raises
+  - me.bind
+- name: test_run_level_report_reuses_no_object_scope_entry
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.carry
+  - me.report
+  - me.select
+  - me.bind
+- name: test_v1_document_refuses_object_scope
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.bind
+  - me.validate
+  - pytest.raises
+- name: test_cli_bind_select_carry
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - files.items
+  - json.loads
+  - me.main
+  - json.dumps

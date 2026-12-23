@@ -1,0 +1,398 @@
+"""CIR-01 P1B.5 controls: the selective evaluation (scripts/mutation_expect.py bind/select/carry). Expected outcomes
+fixed before the run (K5); a failed control stays failed.
+
+    python3 -I controls.py.txt <relay checkout> <work dir> <out.json>
+
+Control entries: one synthetic classification (UNRESOLVED, PROPOSED) for every attributed mutant of tools/cidag, the
+only measured package whose test binary no other package's tests hold (A1), bound on the base tree H (the fork HEAD,
+MEASURED). Two entries get extra text: R-CITE cites main.go:55 (readInput) in its reason, R-COND has validity
+conditions without typed factors. Each tree scenario edits a fresh worktree of H, runs tree.py.txt and selects.
+
+  K-INV1  .mutation-expect.json comment and a Markdown file          every entry CARRIED except R-COND (CONDITION_UNTYPED)
+  KP1     readInput's body (a no-op statement)                       readInput entries CODE_CHANGED; entries of objects whose
+                                                                     closure holds readInput DEPENDENCY_CHANGED; R-CITE has
+                                                                     CONDITION_CHANGED among its violations; CARRIED 0
+  KP4     a new test in tools/cidag                                  every entry TEST_SET_CHANGED first; CARRIED 0
+  KP6     TestTooManyArguments deleted                               every entry TEST_SET_CHANGED first; CARRIED 0
+  KP9     refuse renamed (refuseErr), callers updated                refuse entries OBJECT_GONE; CARRIED 0
+  KP10    a comment in tools/objmutexec/main.go (A2)                 every entry TOOL_CHANGED first; CARRIED 0
+  A3      a new, unused, non-test caller of refuse                   refuse entries CALLERS_CHANGED first; entries of objects
+                                                                     refuse does not reach, except R-COND, CARRIED
+Document-level controls on the K-INV1 documents:
+  KN5     forged own (one object's entries) and in (another's)       those entries not CARRIED (CODE_ / DEPENDENCY_CHANGED)
+  KN8     select with a key document of another tree; bind likewise  refused (KEYS)
+  A1      the new key document lists one more package whose test     every entry TEST_SET_CHANGED; unkeyed: TEST_SET_UNKEYED
+          binary holds tools/cidag (keyed / not keyed)
+Planted faults in the selector (monkeypatched, the controls above must catch them):
+  KN10    the test condition old reaching packages <= new, keys not compared       KP4 red (an entry CARRIED)
+  KN12    no old graph: the old side is bound on the NEW tree, entries enumerated  KP9 red (no OBJECT_GONE row) and
+          from the new table                                                       KP6 red (an entry CARRIED)
+Carry (on A3):
+  CARRY   the carry step: the new document validates; carried = CARRIED; every other entry byte-identical; category,
+          review, reason, evidence kept; carried_from names the old mutant; select of the new document against the same
+          tree gives the same verdicts; carry refuses its own input as output and a bind report the selection was not
+          made from
+"""
+import copy, hashlib, importlib.machinery, importlib.util, json, os, subprocess, sys
+from pathlib import Path
+
+REPO, WORK, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+os.environ["CIR01_REPO"] = str(REPO)
+sys.path.insert(0, str(REPO / "scripts"))
+_l = importlib.machinery.SourceFileLoader("tree", str(Path(__file__).with_name("tree.py.txt")))
+_s = importlib.util.spec_from_loader("tree", _l)
+T = importlib.util.module_from_spec(_s)
+_l.exec_module(T)
+import mutation_expect as me  # noqa: E402
+
+M = "centralrelay"
+
+
+def rd(p):
+    return json.loads(Path(p).read_text())
+
+
+def docs(work):
+    return {k: rd(work / f"{k}.json") for k in ("keys", "graph", "table")}
+
+
+def fresh(name):
+    wt = WORK / "trees" / name
+    subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=REPO, capture_output=True)
+    T.sh(["git", "worktree", "add", "-q", "--detach", str(wt), "HEAD"], REPO)
+    return wt
+
+
+def edit(tree, rel, old, new):
+    p = tree / rel
+    s = p.read_text()
+    assert s.count(old) >= 1, (rel, old)
+    p.write_text(s.replace(old, new))
+
+
+def control_doc(table, evroot):
+    ids = sorted(m for m, r in table["mutants"].items() if r.get("status") == "ATTRIBUTED"
+                 and r["locator"]["object_id"].startswith("go:" + M + "/tools/cidag."))
+    ev = evroot / "control-evidence.txt"
+    ev.write_text("\n".join(i[:12] for i in ids) + "\n")
+    evd = {"path": ev.name, "sha256": hashlib.sha256(ev.read_bytes()).hexdigest()}
+    entries = []
+    for i in ids:
+        entries.append({"mutant_id": i, "object_id": table["mutants"][i]["locator"]["object_id"], "rule": table["mutants"][i]["rule"],
+                        "input": {"scope": "run", "input_merkle_hash": "sha256:" + "0" * 64, "tree": "0" * 40},
+                        "tool": {"go-mutants": "control", "objmutexec_go_sum": "0" * 64},
+                        "category": "UNRESOLVED", "review": "PROPOSED", "reason": "P1B.5 control entry", "evidence": [evd]})
+    by_obj = {}
+    for e in entries:
+        by_obj.setdefault(e["object_id"], []).append(e)
+    cite = by_obj[f"go:{M}/tools/cidag.refuse"][0]
+    cite["reason"] = "P1B.5 control entry citing main.go:55"
+    cite["_role"] = "R-CITE"
+    cond = by_obj[f"go:{M}/tools/cidag.runTemplate"][0]
+    cond["validity"] = {"environment": "control", "conditions": ["an untyped control condition"]}
+    cond["_role"] = "R-COND"
+    roles = {e.pop("_role"): e["mutant_id"] for e in entries if "_role" in e}
+    return {"schema": "mutation-expect/1", "entries": entries}, roles
+
+
+def bind_all(doc, d, tree):
+    inputs = {}
+    for e in doc["entries"]:
+        inputs[e["mutant_id"]] = me.bind(dict(e, input=dict(e["input"], tree=tree)), d["keys"], d["graph"], d["table"])
+    return {"schema": me.BIND_SCHEMA, "tree": tree, "inputs": inputs}
+
+
+def select(doc, bound, d, evroot):
+    return me.select(doc, bound, d["keys"], d["graph"], d["table"], evroot, d["keys"]["provenance"]["tree"])
+
+
+def rows_by(sel):
+    return {r["mutant_id"]: r for r in sel["rows"]}
+
+
+def reach(graph, target):
+    deps = {n["id"]: n.get("deps", []) for n in graph["nodes"]}
+    out = set()
+    for start in deps:
+        st, seen = [start], set()
+        while st:
+            x = st.pop()
+            for y in deps.get(x, []):
+                if y not in seen:
+                    seen.add(y); st.append(y)
+        if target in seen:
+            out.add(start)
+    return out
+
+
+res = {}
+evroot = WORK / "sel-ctl"
+evroot.mkdir(parents=True, exist_ok=True)
+H = fresh("ctl-base")
+hmeta = T.pipeline(H, evroot / "H")
+Hd = docs(evroot / "H")
+tree_H = hmeta["tree"]
+doc, roles = control_doc(Hd["table"], evroot)
+bound = bind_all(doc, Hd, tree_H)
+res["base"] = {"entries": len(doc["entries"]), "roles": roles, "unbound": sorted({u for i in bound["inputs"].values() for u in i.get("unbound", [])}),
+               "cidag_status": Hd["keys"]["packages"].get(M + "/tools/cidag", {}).get("status")}
+objs = {e["mutant_id"]: e["object_id"] for e in doc["entries"]}
+node_of = {oid: o["node"] for oid, o in Hd["keys"]["objects"].items()}
+
+
+def scenario(cid, change):
+    wt = fresh("ctl-" + cid)
+    change(wt)
+    T.pipeline(wt, evroot / cid)
+    d = docs(evroot / cid)
+    s = select(doc, bound, d, evroot)
+    (evroot / cid / "select.json").write_text(json.dumps(s, indent=1, sort_keys=True))
+    subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=REPO, capture_output=True)
+    return d, s
+
+
+def record(cid, checks, sel=None, extra=None):
+    res[cid] = {"pass": all(checks.values()), "checks": checks}
+    if sel is not None:
+        res[cid].update(carried=sel["carried"], first_code=sel["first_code"])
+    if extra:
+        res[cid].update(extra)
+    print(cid, res[cid]["pass"], flush=True)
+
+
+def guard(cid, fn):
+    try:
+        return fn()
+    except Exception as e:  # a crashed control is a failed control
+        res[cid] = {"pass": False, "error": repr(e)[:800]}
+        print(cid, False, repr(e)[:200], flush=True)
+        return None
+
+
+def k_inv1():
+    def ch(wt):
+        edit(wt, ".mutation-expect.json", '"comment": "CIR-01', '"comment": "(ctl) CIR-01')
+        (wt / "docs/research/cir-01/ctl-note.md").write_text("# control\n")
+    d, s = scenario("K-INV1", ch)
+    r = rows_by(s)
+    others = [m for m in r if m != roles["R-COND"]]
+    record("K-INV1", {"every entry but R-COND CARRIED": all(r[m]["verdict"] == "CARRIED" for m in others),
+                      "R-COND CONDITION_UNTYPED": r[roles["R-COND"]]["verdict"] == "CONDITION_UNTYPED"}, s)
+    return d, s
+
+
+kinv = guard("K-INV1", k_inv1)
+
+
+def kp1():
+    d, s = scenario("KP1", lambda wt: edit(wt, "tools/cidag/main.go", "func readInput(args []string, stdin io.Reader) ([]byte, error) {\n",
+                                           "func readInput(args []string, stdin io.Reader) ([]byte, error) {\n\t_ = len(args)\n"))
+    r = rows_by(s)
+    target = node_of[f"go:{M}/tools/cidag.readInput"]
+    up = reach(Hd["graph"], target)
+    code = {m for m in r if r[m]["verdict"] == "CODE_CHANGED"}
+    dep = {m for m in r if r[m]["verdict"] == "DEPENDENCY_CHANGED"}
+    record("KP1", {"CARRIED 0": s["carried"] == 0,
+                   "CODE_CHANGED exactly the readInput entries": {objs[m] for m in code} == {f"go:{M}/tools/cidag.readInput"},
+                   "DEPENDENCY_CHANGED exactly the entries whose closure holds readInput":
+                       {objs[m] for m in dep} == {o for o in set(objs.values()) if node_of.get(o) in up},
+                   "R-CITE has CONDITION_CHANGED": any(v["code"] == "CONDITION_CHANGED" for v in r[roles["R-CITE"]]["violations"])}, s)
+
+
+guard("KP1", kp1)
+
+KP4_NEW = 'package main\n\nimport (\n\t"io"\n\t"testing"\n)\n\nfunc TestCtlNew(t *testing.T) {\n\tif Run(nil, nil, io.Discard, io.Discard) != 2 {\n\t\tt.Fatal("usage")\n\t}\n}\n'
+kp4_docs = guard("KP4", lambda: scenario("KP4", lambda wt: (wt / "tools/cidag/ctl_new_test.go").write_text(KP4_NEW)))
+if kp4_docs:
+    s = kp4_docs[1]
+    record("KP4", {"CARRIED 0": s["carried"] == 0, "every entry TEST_SET_CHANGED first": set(s["first_code"]) == {"TEST_SET_CHANGED"}}, s)
+
+
+def drop_test(wt):
+    p = wt / "tools/cidag/main_reachable_test.go"
+    s = p.read_text()
+    i = s.index("// 79bb73c07f")
+    j = s.index("// 282fab708d")
+    p.write_text(s[:i] + s[j:])
+
+
+kp6_docs = guard("KP6", lambda: scenario("KP6", drop_test))
+if kp6_docs:
+    s = kp6_docs[1]
+    record("KP6", {"CARRIED 0": s["carried"] == 0, "every entry TEST_SET_CHANGED first": set(s["first_code"]) == {"TEST_SET_CHANGED"}}, s)
+
+kp9_docs = guard("KP9", lambda: scenario("KP9", lambda wt: edit(wt, "tools/cidag/main.go", "refuse(", "refuseErr(")))
+if kp9_docs:
+    s = kp9_docs[1]
+    r = rows_by(s)
+    ref = {m for m in r if objs[m] == f"go:{M}/tools/cidag.refuse"}
+    record("KP9", {"CARRIED 0": s["carried"] == 0, "refuse entries OBJECT_GONE": all(r[m]["verdict"] == "OBJECT_GONE" for m in ref) and bool(ref)}, s)
+
+kp10 = guard("KP10", lambda: scenario("KP10", lambda wt: (wt / "tools/objmutexec/main.go").write_text(
+    (wt / "tools/objmutexec/main.go").read_text() + "\n// a control comment\n")))
+if kp10:
+    s = kp10[1]
+    record("KP10", {"CARRIED 0": s["carried"] == 0, "every entry TOOL_CHANGED first": set(s["first_code"]) == {"TOOL_CHANGED"}}, s)
+
+A3_NEW = 'package main\n\nimport "io"\n\n// ctlCaller is a control: a new caller of refuse that no test reaches.\nfunc ctlCaller() int { return refuse(io.Discard, nil) }\n'
+a3 = guard("A3", lambda: scenario("A3", lambda wt: (wt / "tools/cidag/ctl_caller.go").write_text(A3_NEW)))
+if a3:
+    d3, s = a3
+    r = rows_by(s)
+    rnode = node_of[f"go:{M}/tools/cidag.refuse"]
+    deps = {n["id"]: n.get("deps", []) for n in Hd["graph"]["nodes"]}
+    fwd, st = set(), [rnode]
+    while st:
+        x = st.pop()
+        for y in deps.get(x, []):
+            if y not in fwd:
+                fwd.add(y); st.append(y)
+    ref = {m for m in r if objs[m] == f"go:{M}/tools/cidag.refuse"}
+    outside = {m for m in r if node_of.get(objs[m]) not in fwd and m not in ref and m != roles["R-COND"]}
+    record("A3", {"refuse entries CALLERS_CHANGED first": bool(ref) and all(r[m]["verdict"] == "CALLERS_CHANGED" for m in ref),
+                  "entries refuse does not reach CARRIED": bool(outside) and all(r[m]["verdict"] == "CARRIED" for m in outside)}, s,
+           {"carried_of": len(r)})
+
+if kinv:
+    dI, sI = kinv
+
+    def kn5():
+        b = copy.deepcopy(bound)
+        o1, o2 = f"go:{M}/tools/cidag.refuse", f"go:{M}/tools/cidag.runTemplate"
+        for m, i in b["inputs"].items():
+            if objs[m] == o1:
+                i["own"] = "f" * 64
+            if objs[m] == o2:
+                i["in"] = "e" * 64
+        r = rows_by(select(doc, b, dI, evroot))
+        f1 = [m for m in r if objs[m] == o1]
+        f2 = [m for m in r if objs[m] == o2]
+        record("KN5", {"forged own not CARRIED (CODE_CHANGED)": all(r[m]["verdict"] == "CODE_CHANGED" for m in f1),
+                       "forged in not CARRIED (DEPENDENCY_CHANGED)": all(r[m]["verdict"] in ("DEPENDENCY_CHANGED", "CONDITION_UNTYPED") and
+                                                                         any(v["code"] == "DEPENDENCY_CHANGED" for v in r[m]["violations"]) for m in f2)})
+
+    guard("KN5", kn5)
+
+    def kn8():
+        other = copy.deepcopy(dI["keys"]); other["provenance"]["tree"] = "1" * 40
+        refused_sel = refused_bind = False
+        try:
+            me.select(doc, bound, other, dI["graph"], dI["table"], evroot, dI["keys"]["provenance"]["tree"])
+        except me.ExpectError as e:
+            refused_sel = e.code == "KEYS"
+        try:
+            me.bind(dict(doc["entries"][0], input=dict(doc["entries"][0]["input"], tree=tree_H)), other, Hd["graph"], Hd["table"])
+        except me.ExpectError as e:
+            refused_bind = e.code == "KEYS"
+        record("KN8", {"select refused": refused_sel, "bind refused": refused_bind})
+
+    guard("KN8", kn8)
+
+    def a1():
+        k = copy.deepcopy(dI["keys"])
+        k["test_binaries"]["centralrelay/ctl/extra"] = [M + "/tools/cidag"]
+        k["packages"]["centralrelay/ctl/extra"] = {"status": "COMPLETE", "test_set": "a" * 64, "runtime": "b" * 64}
+        s1 = me.select(doc, bound, k, dI["graph"], dI["table"], evroot, k["provenance"]["tree"])
+        k2 = copy.deepcopy(k); k2["packages"].pop("centralrelay/ctl/extra")
+        s2 = me.select(doc, bound, k2, dI["graph"], dI["table"], evroot, k["provenance"]["tree"])
+        record("A1", {"keyed: every entry TEST_SET_CHANGED": s1["carried"] == 0 and all(
+                          any(v["code"] == "TEST_SET_CHANGED" for v in r["violations"]) for r in s1["rows"]),
+                      "unkeyed: every entry TEST_SET_UNKEYED": s2["carried"] == 0 and all(
+                          any(v["code"] == "TEST_SET_UNKEYED" for v in r["violations"]) for r in s2["rows"])})
+
+    guard("A1", a1)
+
+if kp4_docs:
+    def kn10():
+        orig = me.reaching_packages
+        orig_eval = me.evaluate
+
+        def faulty(entry, old, new_keys, *a, **k):
+            row = orig_eval(entry, old, new_keys, *a, **k)
+            # the planted fault: tests compared as a subset (old reaching packages <= new), keys not compared
+            keep = [v for v in row["violations"] if v["code"] not in ("TEST_SET_CHANGED", "RUNTIME_INPUT_CHANGED")]
+            row["violations"] = keep
+            row["verdict"] = keep[0]["code"] if keep else "CARRIED"
+            return row
+
+        me.evaluate = faulty
+        try:
+            s = select(doc, bound, kp4_docs[0], evroot)
+        finally:
+            me.evaluate = orig_eval
+        record("KN10", {"KP4 red under the fault (an entry CARRIED)": s["carried"] > 0}, s)
+
+    guard("KN10", kn10)
+
+if kp9_docs and kp6_docs:
+    def kn12():
+        out = {}
+        for cid, dd in (("KP9", kp9_docs[0]), ("KP6", kp6_docs[0])):
+            ids = sorted(m for m, r in dd["table"]["mutants"].items() if r.get("status") == "ATTRIBUTED"
+                         and r["locator"]["object_id"].startswith("go:" + M + "/tools/cidag."))
+            byobj = {}
+            for e in doc["entries"]:
+                byobj.setdefault(e["object_id"], e)
+            ents = [dict(byobj.get(dd["table"]["mutants"][m]["locator"]["object_id"], doc["entries"][0]), mutant_id=m,
+                         object_id=dd["table"]["mutants"][m]["locator"]["object_id"]) for m in ids]
+            d2 = {"schema": "mutation-expect/1", "entries": ents}
+            b2 = bind_all(d2, dd, dd["keys"]["provenance"]["tree"])
+            out[cid] = select(d2, b2, dd, evroot)
+        gone = any(r["verdict"] == "OBJECT_GONE" for r in out["KP9"]["rows"])
+        record("KN12", {"KP9 red (no OBJECT_GONE row)": not gone, "KP6 red (an entry CARRIED)": out["KP6"]["carried"] > 0})
+
+    guard("KN12", kn12)
+
+if a3:
+    def carry_ctl():
+        d3, s3 = a3
+        nb = bind_all({"entries": [dict(e, mutant_id=r["new_mutant_id"]) for e in doc["entries"]
+                                   for r in [rows_by(s3)[e["mutant_id"]]] if r.get("new_mutant_id")]}, d3, d3["keys"]["provenance"]["tree"])
+        sraw = json.dumps(s3, sort_keys=True).encode()
+        new, audit = me.carry(doc, s3, bound, nb, "control", hashlib.sha256(sraw).hexdigest())
+        me.validate(new, evroot)
+        oldm = {e["mutant_id"]: e for e in doc["entries"]}
+        car = [e for e in new["entries"] if "carried_from" in e]
+        kept = [e for e in new["entries"] if "carried_from" not in e]
+        s_again = me.select(new, bound, d3["keys"], d3["graph"], d3["table"], evroot, d3["keys"]["provenance"]["tree"])
+        again = {}
+        for r in s_again["rows"]:
+            again[r["mutant_id"]] = r["verdict"]
+        first = {}
+        for r in s3["rows"]:
+            first[r.get("new_mutant_id") if r["verdict"] == "CARRIED" else r["mutant_id"]] = r["verdict"]
+        refused_same = False
+        try:
+            subprocess.run([sys.executable, str(REPO / "scripts/mutation_expect.py"), "carry", "--expect", str(evroot / "x.json"),
+                            "--out", str(evroot / "x.json")], capture_output=True)
+            p = evroot / "c.json"
+            p.write_text(json.dumps(doc))
+            r = subprocess.run([sys.executable, str(REPO / "scripts/mutation_expect.py"), "carry", "--expect", str(p), "--evidence-root",
+                                str(evroot), "--out", str(p), "--select", str(evroot / "A3/select.json"), "--bound", str(p),
+                                "--new-bound", str(p), "--by", "control", "--audit", str(evroot / "audit.json")], capture_output=True, text=True)
+            refused_same = r.returncode == 1 and "never the list it reads" in r.stderr
+        except Exception:
+            refused_same = False
+        bad_bound = copy.deepcopy(bound); next(iter(bad_bound["inputs"].values()))["own"] = "0" * 64
+        try:
+            me.carry(doc, s3, bad_bound, nb, "control", "0" * 64)
+            refused_bound = False
+        except me.ExpectError:
+            refused_bound = True
+        record("CARRY", {
+            "validates": True,
+            "carried = CARRIED": len(car) == s3["carried"] == len(audit["carried"]),
+            "others byte-identical": all(e == oldm[e["mutant_id"]] for e in kept),
+            "category, review, reason, evidence kept": all(all(e[k] == oldm[e["carried_from"]["mutant_id"]][k] for k in ("category", "review", "reason", "evidence")) for e in car),
+            "carried_from names the old mutant": all(e["carried_from"]["mutant_id"] in oldm for e in car),
+            "select again gives the same verdicts": again == first,
+            "refuses its own input as output": refused_same,
+            "refuses a bind report the selection was not made from": refused_bound,
+        })
+
+    guard("CARRY", carry_ctl)
+
+rows = [(k, v["pass"]) for k, v in res.items() if k != "base"]
+res["summary"] = {"controls": len(rows), "passed": sum(p for _, p in rows), "failed": [k for k, p in rows if not p]}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps(res["summary"]))

@@ -1,0 +1,83 @@
+"""CIR-01 P1B.5 control CARRY-CLI, added after the first control run: CARRY failed there because the carry subcommand
+had no --bound argument (the CLI could not run the step; the library function could). CARRY stays failed; this is a
+separate control of the fixed CLI, on the same A3 documents. Expected outcomes fixed before the run:
+
+  1. the CLI bind on H and the CLI select against A3 give the verdicts of the first run's A3 selection, row for row
+  2. the CLI carry with --out equal to --expect is refused (exit 1) and writes nothing
+  3. the CLI carry writes a document that validates; it carries exactly the CARRIED entries, and the audit lists them
+
+    python3 -I carry_cli.py.txt <relay checkout> <work dir> <out.json>
+"""
+import hashlib, json, subprocess, sys
+from pathlib import Path
+
+REPO, WORK, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+E = WORK / "sel-ctl"
+PY = sys.executable
+ME = str(REPO / "scripts/mutation_expect.py")
+M = "centralrelay"
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+H, A3 = E / "H", E / "A3"
+table = json.loads((H / "table.json").read_text())
+ids = sorted(m for m, r in table["mutants"].items() if r.get("status") == "ATTRIBUTED"
+             and r["locator"]["object_id"].startswith("go:" + M + "/tools/cidag."))
+ev = E / "control-evidence.txt"
+assert ev.read_text() == "\n".join(i[:12] for i in ids) + "\n"
+evd = {"path": ev.name, "sha256": hashlib.sha256(ev.read_bytes()).hexdigest()}
+entries = []
+for i in ids:
+    entries.append({"mutant_id": i, "object_id": table["mutants"][i]["locator"]["object_id"], "rule": table["mutants"][i]["rule"],
+                    "input": {"scope": "run", "input_merkle_hash": "sha256:" + "0" * 64, "tree": "0" * 40},
+                    "tool": {"go-mutants": "control", "objmutexec_go_sum": "0" * 64},
+                    "category": "UNRESOLVED", "review": "PROPOSED", "reason": "P1B.5 control entry", "evidence": [evd]})
+by = {}
+for e in entries:
+    by.setdefault(e["object_id"], []).append(e)
+by[f"go:{M}/tools/cidag.refuse"][0]["reason"] = "P1B.5 control entry citing main.go:55"
+by[f"go:{M}/tools/cidag.runTemplate"][0]["validity"] = {"environment": "control", "conditions": ["an untyped control condition"]}
+D = E / "carry-cli"
+D.mkdir(exist_ok=True)
+(D / "expect.json").write_text(json.dumps({"schema": "mutation-expect/1", "entries": entries}))
+tree = lambda d: json.loads((d / "keys.json").read_text())["provenance"]["tree"]  # noqa: E731
+
+
+def cli(*a):
+    return subprocess.run([PY, "-I", ME, *map(str, a)], capture_output=True, text=True)
+
+
+common = ["--expect", D / "expect.json", "--evidence-root", E]
+src = lambda d: ["--keys", d / "keys.json", "--graph", d / "graph.json", "--table", d / "table.json", "--tree", tree(d)]  # noqa: E731
+r1 = cli("bind", *common, *src(H), "--out", D / "bound.json")
+r2 = cli("select", *common, *src(A3), "--bound", D / "bound.json", "--out", D / "select.json")
+sel = json.loads((D / "select.json").read_text())
+first = json.loads((A3 / "select.json").read_text())
+same = [(r["mutant_id"], r["verdict"]) for r in sel["rows"]] == [(r["mutant_id"], r["verdict"]) for r in first["rows"]]
+new_ids = [r["new_mutant_id"] for r in sel["rows"] if r.get("new_mutant_id")]
+(D / "ids.txt").write_text("\n".join(new_ids) + "\n")
+r3 = cli("bind", *common, *src(A3), "--ids", D / "ids.txt", "--out", D / "new-bound.json")
+carry = ["carry", *common, "--select", D / "select.json", "--bound", D / "bound.json", "--new-bound", D / "new-bound.json",
+         "--by", "control", "--audit", D / "audit.json"]
+before = (D / "expect.json").read_bytes()
+r4 = cli(*carry, "--out", D / "expect.json")
+r5 = cli(*carry, "--out", D / "new.json")
+ok5 = r5.returncode == 0
+new = json.loads((D / "new.json").read_text()) if ok5 else {"entries": []}
+audit = json.loads((D / "audit.json").read_text()) if ok5 else {"carried": []}
+try:
+    me.validate(new, E)
+    valid = ok5
+except me.ExpectError:
+    valid = False
+checks = {
+    "1 CLI bind and select reproduce the first run's A3 verdicts": r1.returncode == r2.returncode == 0 and same,
+    "2 carry into its own input refused, nothing written": r4.returncode == 1 and "never the list it reads" in r4.stderr
+                                                          and (D / "expect.json").read_bytes() == before,
+    "3 the new document validates and carries exactly the CARRIED entries": r3.returncode == 0 and valid
+        and sum("carried_from" in e for e in new["entries"]) == sel["carried"] == len(audit["carried"]),
+}
+res = {"CARRY-CLI": {"pass": all(checks.values()), "checks": checks, "carried": sel["carried"], "entries": sel["entries"],
+                     "stderr": [r.stderr[-300:] for r in (r1, r2, r3, r4, r5) if r.returncode]}}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps(res["CARRY-CLI"]["checks"], indent=1), res["CARRY-CLI"]["pass"])
