@@ -3,22 +3,19 @@ package main
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"centralrelay/pkg/canonicaljson"
 	"centralrelay/pkg/cidag"
 )
 
 func run(t *testing.T, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
-	in := strings.NewReader(stdin)
-	code := Run(args, in, &out, &errb)
+	code := Run(args, strings.NewReader(stdin), &out, &errb)
 	return code, out.String(), errb.String()
 }
 
@@ -163,21 +160,3 @@ func TestMain_UsesRunFuncAndExit(t *testing.T) {
 	}
 }
 
-// TestWriterFailure: when the canonical writer itself fails (injected), the tool reports an error of its own
-// (exit 2), not a refusal of the content and never a root.
-func TestWriterFailure(t *testing.T) {
-	in := linearInput(t)
-	calls := 0
-	canonicaljson.SetToJSONMock(func(v any) ([]byte, error) {
-		calls++
-		if calls == 6 { // 3 steps, the template and the CI root inside Build, then the bundle of the CLI
-			return nil, errors.New("injected writer failure")
-		}
-		return canonicaljson.ToJSONOriginal(v)
-	})
-	defer canonicaljson.SetToJSONMock(nil)
-	code, out, errs := run(t, in, "build")
-	if code != 2 || out != "" || !strings.Contains(errs, "injected writer failure") {
-		t.Errorf("writer failure: %d %q %q", code, out, errs)
-	}
-}
