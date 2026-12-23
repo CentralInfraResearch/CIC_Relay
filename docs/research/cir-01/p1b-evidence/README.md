@@ -67,3 +67,36 @@ A riport: `correspondence.json`, a négy mért package.
 - a package neve az import-útvonal utolsó tagja, a `gopkg.in` `.vN` utótagja és a `/vN` elem nélkül.
 
 **A kulcsképzés átmeneti prototípus (K1).** A kulcs a megfigyelt éleken áll. A companion kapcsolatai ma ehhez kevesek: csak exportált, package-en kívüli hívottakat tartalmaznak, és nincs bennük gépileg ellenőrizhető él. A deklarált kapcsolatok elsődlegessége a YAML-séma bővítését kívánja, ez külön döntés.
+
+## A D12 kiegészítése — a hostsign régi companionjainak frissítése
+
+**Eszköz:** `scripts/companion_merge_check.py`.
+- A frissítést a meglévő generátor `--merge` módja végzi, és a szkript minden companiont összevet a frissítés előtt és után.
+- **Elutasítás** (a companion visszaáll a korábbi bájtjaira):
+  - egy kézi mező megváltozása (`tags`, `category`, `used_in`, `related_nodes`, `implements`);
+  - két azonos nevű objektum (a generátor név szerint párosít, így az egyik kézi mezői a másikra kerülhetnének);
+  - parse-hiba.
+- **Riportolva, megtartva:**
+  - a forrásból eltűnt, eldobott deklaráció (`STALE_DECLARATION`);
+  - eldobott kapcsolat (`RELATION_REMOVED`);
+  - leírás, amelyet a doc-komment felülírt;
+  - új objektum.
+
+**Eredmény** (`companion-merge.json`), a 12 régi companionra:
+- 7 frissült, 4 nem változott, 1 elutasítva (`engine_reachable_test.yaml`: két `Read` metódus, `errReader` és `deadlineReader`). Ez generátor-korlát; a companion változatlan maradt.
+- Kézi mező nem változott; `STALE_DECLARATION`: 0.
+- 41 új objektum; ez pontosan a korábbi 41 OBSERVED_NOT_DECLARED.
+- 4 eldobott kapcsolat: például az `Engine.Handle` 20 hívása, amelyek a refaktor óta a `handle`-ben vannak.
+- 4 leírás a forrás jelenlegi doc-kommentjére frissült.
+
+**A megfeleltetés a frissítés után** (`correspondence.json`; a korábbi: `correspondence-before-merge.json`):
+- **1124/1124 MATCH**, a **337 expect-bejegyzésből 337** MATCH-objektumban van;
+- a deklarált, de nem megfigyelt kapcsolatok száma 26-ról 7-re csökkent.
+
+**A maradék 7 egyetlen ok következménye:** mind függvény típusú struct-mezőn át hívódik: `Marker.Take`, `Marker.Seal`, `Config.Keys`, `Config.Egress`, `Config.Now`, `Config.Evidence`, `Prepared.Authorize`.
+- A generátor ezeket hívásnak írja. A typeddeps csak a struct típusára mutató élt látja (`hostsign.Marker`, `hostsign.Config`), mert a cél futás közben dől el.
+- **Bizonyítási határ:** a hívott függvény implementációja nincs a hívó lezárásában. Azé a lezárásában van, aki a mezőt beállítja: a tesztben a teszt, a `New`-ban a `New`.
+- Ezért egy mutáns túlélőbesorolását ilyenkor a tesztek kulcsai fedik le, nem az objektum saját kulcsa. Az R3 szerint ezek a package összes tesztjére kiterjednek.
+- A P1B.3 kontrolljai közé felvettük: KT11, a tesztben átadott függvényérték változása.
+
+**Formátumbeli megfigyelés:** a beépített `error` interfész `Error()` metódusa a typeddeps-ben üres azonosítóként szerepel (16 csomópont). Ez a univerzum-hatókör, változatlan, a kulcsot nem érinti.

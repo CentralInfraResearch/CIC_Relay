@@ -305,3 +305,66 @@ def test_the_cli_refuses_a_graph_that_is_not_typeddeps(tmp_path, capsys):
         == 1
     )
     assert "REFUSED" in capsys.readouterr().err
+
+
+def _cmc():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "cmc", Path(__file__).resolve().parents[2] / "scripts/companion_merge_check.py"
+    )
+    assert spec and spec.loader
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_merge_check_refuses_a_changed_manual_field_and_a_name_collision():
+    cmc = _cmc()
+    old = {
+        "tags": ["a"],
+        "objects": [{"name": "S", "kind": "struct", "implements": ["io.Reader"]}],
+    }
+    assert {
+        r["code"]
+        for r in cmc.compare(old, {"tags": ["b"], "objects": old["objects"]})["refused"]
+    } == {"MANUAL_FIELD_CHANGED"}
+    new = {
+        "tags": ["a"],
+        "objects": [{"name": "S", "kind": "struct", "implements": []}],
+    }
+    assert cmc.compare(old, new)["refused"][0]["field"] == "implements"
+    two = {
+        "objects": [
+            {"name": "Read", "receiver": "a"},
+            {"name": "Read", "receiver": "b"},
+        ]
+    }
+    assert [r["code"] for r in cmc.compare(two, two)["refused"]] == ["NAME_COLLISION"]
+
+
+def test_merge_check_reports_every_dropped_declaration_and_relation():
+    cmc = _cmc()
+    old = {
+        "objects": [
+            {"name": "Gone", "kind": "func"},
+            {"name": "F", "kind": "func", "description": "x", "calls": ["A", "B"]},
+        ]
+    }
+    new = {
+        "objects": [
+            {"name": "F", "kind": "func", "description": "y", "calls": ["A"]},
+            {"name": "New", "kind": "func"},
+        ]
+    }
+    c = cmc.compare(old, new)
+    assert c["refused"] == []
+    assert sorted(r["code"] for r in c["reported"]) == [
+        "ADDED_OBJECT",
+        "DESCRIPTION_REPLACED",
+        "RELATION_REMOVED",
+        "STALE_DECLARATION",
+    ]
+    assert [r["removed"] for r in c["reported"] if r["code"] == "RELATION_REMOVED"] == [
+        ["B"]
+    ]

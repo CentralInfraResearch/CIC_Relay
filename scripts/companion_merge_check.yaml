@@ -1,0 +1,66 @@
+---
+module: companion_merge_check
+description: 'CIR-01 P1B (research fork, decision D12 supplement): refresh old companions
+  with the generator''s --merge, checked.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: MANUAL_TOP
+  kind: const
+  description: ''
+  references: []
+- name: REPORT_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: _key
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - o.get
+- name: compare
+  kind: function
+  decorators: []
+  description: The refusals and the reported changes between two versions of one companion.
+  references: []
+  calls:
+  - o.get
+  - refused.append
+  - reported.append
+  - old.get
+  - new.get
+  - n.get
+  - names.count
+- name: run
+  kind: function
+  decorators: []
+  description: Merge each file's companion, keep it only when compare() refuses nothing; the
+    full report.
+  references: []
+  calls:
+  - y.read_bytes
+  - subprocess.run
+  - rec.update
+  - yaml.safe_load
+  - y.write_bytes
+  - rec.get
+  - y.relative_to
+  - codes.get
+  - codes.items
+- name: main
+  kind: function
+  decorators: []
+  description: Merge the named files' companions, checked; exit 1 if any was refused.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - json.dumps
+  - __doc__.splitlines

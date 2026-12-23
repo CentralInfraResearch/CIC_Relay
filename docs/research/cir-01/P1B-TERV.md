@@ -20,6 +20,43 @@
 | K6 | A mutáns-lokátor egyértelmű megfeleltetése kötelező az összes attribuálható mutánsra; a nem attribuálható mutánsok külön, hiánytalanul elszámolt UNVERIFIABLE kategóriát kapnak. | A bijekció kritérium: **az összes attribuálható mutánsra 100%**. A nem attribuálható mutánsok `UNVERIFIABLE_UNATTRIBUTED` kategóriát kapnak, okonként (`OUTSIDE_OBJECTS`, `SPAN_CUTS_OBJECT`, `AMBIGUOUS_OBJECT`). Az elszámolás: attribuált + nem attribuált = a teljes katalógus, mutánsonként. |
 | K7 | Az elfogadási kritériumok és a bizonyítási határok változatlanok; a szelektivitást is számszerűen kell mérni. | A 13. és a 15. pont nem változik. A szelektivitás mért és közölt mutató lesz, a 12. pont nevezőivel: a kiválasztott tesztek, az átvitt besorolások és az invalidált objektumok aránya esetenként és összesen. |
 
+### 0.1 Második döntéskör (2026-12-23, a P1B.3a után)
+
+**D16: GO.** A Forms `trace.py` pinelt átvétele és a strace használata engedélyezett, a kutatási forkban. Feltételek:
+- **A trace.py eredménye megfigyelt evidencia, nem a függőségi modell teljességének bizonyítéka.**
+- A strace verzióját és a megfigyelési konfigurációt rögzíteni kell.
+- A bizonytalan függőségi információ továbbra is UNVERIFIABLE.
+- **A tulajdonos által a `trace.py`-ban talált korlátok:**
+  - a repón kívüli elérést csak megszámolja;
+  - az `execve`-t és a `chdir`-t nem figyeli;
+  - a megnyitást nem választja szét olvasásra és írásra;
+  - a megfigyelt út nem minden lehetséges út.
+
+  A gyerekfolyamat (`go list`) munkakönyvtára és külső bemenetei külön kezelendők.
+
+**Kötelező kontrollok** (KT1–KT10):
+
+| # | Kontroll |
+|---|---|
+| KT1 | gyerekfolyamat által olvasott fájl |
+| KT2 | megváltozott munkakönyvtárból relatív fájlelérés |
+| KT3 | más package-ben lévő testdata |
+| KT4 | repón kívüli, nem pinelt bemenet |
+| KT5 | szimbolikus link |
+| KT6 | feltételes fájlolvasás |
+| KT7 | létrehozott és később visszaolvasott ideiglenes fájl |
+| KT8 | sikertelen vagy hiányos trace |
+| KT9 | importált package init-függvényének változása |
+| KT10 | tesztek közötti megosztott globális állapot |
+| KT11 | (saját, a D12 kiegészítéséből) a tesztben átadott függvényérték változása, egy függvény típusú mezőn át hívva |
+
+**D17: HOLD.** Az R3 konzervatív marad. A finomításról a mért szelektivitás és az érvénytelenítési arány alapján döntünk. A tulajdonos megjegyzése: a 337-ből 313 az `m5evidence`-ben van, így egy tesztváltozás a besorolások 92,9%-át érvénytelenítheti.
+
+**D12 kiegészítés: GO.** A hostsign 12 régi companionja a generátor `--merge` módjával frissíthető. Feltételek:
+- a kézzel karbantartott szemantikai mezők megőrzését a frissítés előtt és után ellenőrizni kell;
+- a generátor nem törölhet észrevétlenül deklarált objektumot vagy szemantikai kapcsolatot;
+- az elavult deklarációkat külön kell riportolni.
+
 **A tulajdonos kötelező architekturális elvei**, és hogy a terv hol teljesíti őket:
 
 | # | Elv | Hol |

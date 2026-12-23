@@ -659,7 +659,9 @@
    "receiver": "",
    "name": "companionDenial",
    "node_id": "centralrelay/pkg/hostsign.companionDenial",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 6,
    "object_id": "go:centralrelay/pkg/hostsign.companionDenial"
   },
   {
@@ -695,7 +697,9 @@
    "receiver": "",
    "name": "TestACompanionReadBelongsToAnExternalReadStepOfItsOwnOperation",
    "node_id": "centralrelay/pkg/hostsign.TestACompanionReadBelongsToAnExternalReadStepOfItsOwnOperation",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 10,
    "object_id": "go:centralrelay/pkg/hostsign.TestACompanionReadBelongsToAnExternalReadStepOfItsOwnOperation"
   },
   {
@@ -903,7 +907,9 @@
    "receiver": "",
    "name": "Marker",
    "node_id": "centralrelay/pkg/hostsign.Marker",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 1
   },
   {
    "file": "pkg/hostsign/engine.go",
@@ -1022,7 +1028,9 @@
    "receiver": "",
    "name": "takenKey",
    "node_id": "centralrelay/pkg/hostsign.takenKey",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/engine.go",
@@ -1066,28 +1074,7 @@
    "name": "Handle",
    "node_id": "centralrelay/pkg/hostsign.Engine.Handle",
    "status": "MATCH",
-   "declared_edge_not_observed": [
-    "Authorize",
-    "Close",
-    "Collector.Add",
-    "Digest",
-    "Do",
-    "Egress",
-    "EncodeToString",
-    "Error",
-    "Format",
-    "Get",
-    "Keys",
-    "Limits",
-    "Now",
-    "PrepRequest.Target",
-    "Prepare",
-    "Set",
-    "Sign",
-    "StepAuthorityFrom",
-    "UTC",
-    "ValidateTarget"
-   ],
+   "declared_edge_not_observed": [],
    "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Engine.Handle"
   },
@@ -1096,7 +1083,9 @@
    "receiver": "Engine",
    "name": "HandleWithPhase",
    "node_id": "centralrelay/pkg/hostsign.Engine.HandleWithPhase",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Engine.HandleWithPhase"
   },
   {
@@ -1115,8 +1104,10 @@
    "name": "finish",
    "node_id": "centralrelay/pkg/hostsign.Engine.finish",
    "status": "MATCH",
-   "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 12,
+   "declared_edge_not_observed": [
+    "Seal"
+   ],
+   "observed_edge_not_declared": 11,
    "object_id": "go:centralrelay/pkg/hostsign.Engine.finish"
   },
   {
@@ -1124,7 +1115,15 @@
    "receiver": "Engine",
    "name": "handle",
    "node_id": "centralrelay/pkg/hostsign.Engine.handle",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [
+    "Authorize",
+    "Egress",
+    "Keys",
+    "Now",
+    "Take"
+   ],
+   "observed_edge_not_declared": 80,
    "object_id": "go:centralrelay/pkg/hostsign.Engine.handle"
   },
   {
@@ -1154,7 +1153,9 @@
    "receiver": "Engine",
    "name": "scope",
    "node_id": "centralrelay/pkg/hostsign.Engine.scope",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Engine.scope"
   },
   {
@@ -2260,7 +2261,9 @@
    "receiver": "",
    "name": "AlsoPath",
    "node_id": "centralrelay/pkg/hostsign.AlsoPath",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/policy.go",
@@ -2303,21 +2306,27 @@
    "receiver": "",
    "name": "PolicyHeader",
    "node_id": "centralrelay/pkg/hostsign.PolicyHeader",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/policy.go",
    "receiver": "",
    "name": "QueryBindResource",
    "node_id": "centralrelay/pkg/hostsign.QueryBindResource",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/policy.go",
    "receiver": "",
    "name": "QueryBindScope",
    "node_id": "centralrelay/pkg/hostsign.QueryBindScope",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/policy.go",
@@ -2333,7 +2342,9 @@
    "receiver": "",
    "name": "alsoTemplates",
    "node_id": "centralrelay/pkg/hostsign.alsoTemplates",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.alsoTemplates"
   },
   {
@@ -2341,7 +2352,9 @@
    "receiver": "",
    "name": "bindValue",
    "node_id": "centralrelay/pkg/hostsign.bindValue",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.bindValue"
   },
   {
@@ -2369,7 +2382,9 @@
    "receiver": "",
    "name": "headerNameRe",
    "node_id": "centralrelay/pkg/hostsign.headerNameRe",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 1
   },
   {
    "file": "pkg/hostsign/policy.go",
@@ -2385,7 +2400,9 @@
    "receiver": "",
    "name": "relatedPlaceholder",
    "node_id": "centralrelay/pkg/hostsign.relatedPlaceholder",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/policy.go",
@@ -2429,7 +2446,9 @@
    "receiver": "OperationPolicy",
    "name": "ExpectedQuery",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.ExpectedQuery",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.ExpectedQuery"
   },
   {
@@ -2437,7 +2456,9 @@
    "receiver": "OperationPolicy",
    "name": "ExpectedQueryDigest",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.ExpectedQueryDigest",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.ExpectedQueryDigest"
   },
   {
@@ -2445,7 +2466,9 @@
    "receiver": "OperationPolicy",
    "name": "RelatedPathID",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.RelatedPathID",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.RelatedPathID"
   },
   {
@@ -2453,7 +2476,9 @@
    "receiver": "OperationPolicy",
    "name": "TemplateFor",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.TemplateFor",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.TemplateFor"
   },
   {
@@ -2461,7 +2486,9 @@
    "receiver": "OperationPolicy",
    "name": "relatedID",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.relatedID",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 8,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.relatedID"
   },
   {
@@ -2469,7 +2496,9 @@
    "receiver": "OperationPolicy",
    "name": "relatedPathDenial",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.relatedPathDenial",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.relatedPathDenial"
   },
   {
@@ -2477,7 +2506,9 @@
    "receiver": "OperationPolicy",
    "name": "templateFor",
    "node_id": "centralrelay/pkg/hostsign.OperationPolicy.templateFor",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.OperationPolicy.templateFor"
   },
   {
@@ -2485,7 +2516,9 @@
    "receiver": "Policy",
    "name": "Bytes",
    "node_id": "centralrelay/pkg/hostsign.Policy.Bytes",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 18,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.Bytes"
   },
   {
@@ -2495,7 +2528,7 @@
    "node_id": "centralrelay/pkg/hostsign.Policy.Digest",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 4,
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.Digest"
   },
   {
@@ -2514,10 +2547,8 @@
    "name": "ValidateTarget",
    "node_id": "centralrelay/pkg/hostsign.Policy.ValidateTarget",
    "status": "MATCH",
-   "declared_edge_not_observed": [
-    "MatchString"
-   ],
-   "observed_edge_not_declared": 3,
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.ValidateTarget"
   },
   {
@@ -2525,7 +2556,9 @@
    "receiver": "Policy",
    "name": "ValidateTargetIn",
    "node_id": "centralrelay/pkg/hostsign.Policy.ValidateTargetIn",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 15,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.ValidateTargetIn"
   },
   {
@@ -2533,7 +2566,9 @@
    "receiver": "Policy",
    "name": "validateRelated",
    "node_id": "centralrelay/pkg/hostsign.Policy.validateRelated",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 12,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.validateRelated"
   },
   {
@@ -2541,7 +2576,9 @@
    "receiver": "Policy",
    "name": "withHeld",
    "node_id": "centralrelay/pkg/hostsign.Policy.withHeld",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.Policy.withHeld"
   },
   {
@@ -2717,14 +2754,18 @@
    "receiver": "",
    "name": "Item",
    "node_id": "centralrelay/pkg/hostsign.Item",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 1
   },
   {
    "file": "pkg/hostsign/record.go",
    "receiver": "",
    "name": "ItemsDigest",
    "node_id": "centralrelay/pkg/hostsign.ItemsDigest",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/hostsign.ItemsDigest"
   },
   {
@@ -2761,7 +2802,9 @@
    "receiver": "",
    "name": "NewLogFrom",
    "node_id": "centralrelay/pkg/hostsign.NewLogFrom",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 1,
    "object_id": "go:centralrelay/pkg/hostsign.NewLogFrom"
   },
   {
@@ -2798,14 +2841,18 @@
    "receiver": "",
    "name": "RecordFormHeaders",
    "node_id": "centralrelay/pkg/hostsign.RecordFormHeaders",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/record.go",
    "receiver": "",
    "name": "RecordFormQuery",
    "node_id": "centralrelay/pkg/hostsign.RecordFormQuery",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/record.go",
@@ -2860,7 +2907,9 @@
    "receiver": "",
    "name": "sendRecords",
    "node_id": "centralrelay/pkg/hostsign.sendRecords",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.sendRecords"
   },
   {
@@ -2868,7 +2917,9 @@
    "receiver": "Item",
    "name": "MarshalJSON",
    "node_id": "centralrelay/pkg/hostsign.Item.MarshalJSON",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.Item.MarshalJSON"
   },
   {
@@ -2876,7 +2927,9 @@
    "receiver": "Item",
    "name": "digest",
    "node_id": "centralrelay/pkg/hostsign.Item.digest",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 7,
    "object_id": "go:centralrelay/pkg/hostsign.Item.digest"
   },
   {
@@ -2894,7 +2947,9 @@
    "receiver": "Log",
    "name": "AppendSealed",
    "node_id": "centralrelay/pkg/hostsign.Log.AppendSealed",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Log.AppendSealed"
   },
   {
@@ -2903,11 +2958,8 @@
    "name": "Digest",
    "node_id": "centralrelay/pkg/hostsign.Log.Digest",
    "status": "MATCH",
-   "declared_edge_not_observed": [
-    "InteractionsDigest",
-    "Log.Records"
-   ],
-   "observed_edge_not_declared": 3,
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 1,
    "object_id": "go:centralrelay/pkg/hostsign.Log.Digest"
   },
   {
@@ -2925,7 +2977,9 @@
    "receiver": "Log",
    "name": "Items",
    "node_id": "centralrelay/pkg/hostsign.Log.Items",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.Log.Items"
   },
   {
@@ -2934,11 +2988,8 @@
    "name": "Records",
    "node_id": "centralrelay/pkg/hostsign.Log.Records",
    "status": "MATCH",
-   "declared_edge_not_observed": [
-    "Lock",
-    "Unlock"
-   ],
-   "observed_edge_not_declared": 4,
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.Log.Records"
   },
   {
@@ -3016,7 +3067,9 @@
    "receiver": "",
    "name": "TestALogContinuesTheNumberingOfAnEarlierLife",
    "node_id": "centralrelay/pkg/hostsign.TestALogContinuesTheNumberingOfAnEarlierLife",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 2,
    "object_id": "go:centralrelay/pkg/hostsign.TestALogContinuesTheNumberingOfAnEarlierLife"
   },
   {
@@ -3498,7 +3551,9 @@
    "receiver": "",
    "name": "CanonicalQuery",
    "node_id": "centralrelay/pkg/hostsign.CanonicalQuery",
-   "status": "OBSERVED_NOT_DECLARED",
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 3,
    "object_id": "go:centralrelay/pkg/hostsign.CanonicalQuery"
   },
   {
@@ -3524,14 +3579,18 @@
    "receiver": "",
    "name": "CodeEvidenceNotKept",
    "node_id": "centralrelay/pkg/hostsign.CodeEvidenceNotKept",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/types.go",
    "receiver": "",
    "name": "CodeEvidenceUnavailable",
    "node_id": "centralrelay/pkg/hostsign.CodeEvidenceUnavailable",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/types.go",
@@ -3673,7 +3732,9 @@
    "receiver": "",
    "name": "CodeWriteLinkRequired",
    "node_id": "centralrelay/pkg/hostsign.CodeWriteLinkRequired",
-   "status": "OBSERVED_NOT_DECLARED"
+   "status": "MATCH",
+   "declared_edge_not_observed": [],
+   "observed_edge_not_declared": 0
   },
   {
    "file": "pkg/hostsign/types.go",
@@ -3754,7 +3815,7 @@
    "node_id": "centralrelay/pkg/hostsign.PrepRequest.Target",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 2,
+   "observed_edge_not_declared": 1,
    "object_id": "go:centralrelay/pkg/hostsign.PrepRequest.Target"
   },
   {
@@ -11290,11 +11351,10 @@
   }
  ],
  "object_status": {
-  "MATCH": 1083,
-  "OBSERVED_NOT_DECLARED": 41
+  "MATCH": 1124
  },
  "relations": {
-  "declared_edge_not_observed": 26,
-  "observed_edge_not_declared": 6594
+  "declared_edge_not_observed": 7,
+  "observed_edge_not_declared": 6796
  }
 }
