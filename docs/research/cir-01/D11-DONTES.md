@@ -59,5 +59,7 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - 45 elérhetetlen vagy elérhető, de ekvivalens;
   - 5 csak ütközéssel ölhető.
   - Mind PROPOSED az expect-listában. Az expect-lista így 337 bejegyzést tartalmaz.
+- **A 8. kör (51389853450) baseline-jelölt, nem elfogadott baseline.** A rögzítéséről a tulajdonos dönt.
+  - Az expect-lista bejegyzései STALE állapotban maradnak a P1B-ig, és nem épülnek újra minden futásra.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

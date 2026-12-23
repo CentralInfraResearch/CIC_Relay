@@ -1,0 +1,60 @@
+"""Round 8 acceptance check (CIR-01): the seven criteria, against round 7 and the expect list."""
+
+import json
+import subprocess
+import sys
+from collections import Counter
+
+S = "/tmp/claude-1000/s/640956621512"
+R = "/home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay"
+r8, r7 = sys.argv[1], S + "/r7"
+f8 = json.load(open(r8 + "/objqueue-final/final.json"))
+f7 = json.load(open(r7 + "/objqueue-final/final.json"))
+ts = json.load(open(r8 + "/objqueue-plan/taskset.json"))
+ts = ts.get("taskset", ts)
+m8 = {m["id"]: m for m in f8["mutants"]}
+m7 = {m["id"]: m for m in f7["mutants"]}
+out = {}
+
+planned = {i for t in ts["tasks"] for i in t["expected"]}
+out["1 planned executed"] = f"{len(planned & m8.keys())}/{len(planned)}" + (
+    "" if planned <= m8.keys() else f" MISSING {sorted(planned - m8.keys())[:5]}"
+)
+print("statuses", dict(Counter(m["status"] for m in m8.values())))
+
+six = json.load(open(S + "/scratchpad/six.json"))
+st6 = {i[:8]: m8.get(i, {}).get("status", "ABSENT") for i in six}
+out["2 six newly tested"] = f"{sum(v == 'KILLED' for v in st6.values())}/6 KILLED {st6}"
+
+reg = [
+    (i[:8], m7[i]["path"], m7[i]["line"], m8[i]["status"])
+    for i in m7
+    if m7[i]["status"] == "KILLED" and i in m8 and m8[i]["status"] != "KILLED"
+]
+gone = [i[:8] for i in m7 if i not in m8]
+out["3 killed before, not now"] = f"{len(reg)} {reg[:20]}; ids not in round 8: {len(gone)}"
+
+to = [m for m in m8.values() if m["status"] == "TIMED OUT" or m.get("retimed")]
+ok = [m for m in to if m.get("retimed") and len(m.get("attempts", [])) >= 2]
+out["4 timeout raw evidence"] = f"{len(ok)}/{len(to)} with both attempts"
+for m in to:
+    print("  ", m["id"][:8], m["path"].split("/")[-1], m["line"], m["status"],
+          [(a["timeout_ms"], a["outcome"], a["duration_ms"]) for a in m.get("attempts", [])])
+print("final retimed", f8.get("retimed"))
+
+rep = json.load(open(S + "/scratchpad/expect-r8.json"))
+carried = [r for r in rep["survivors"] if r["verdict"] not in ("STALE", "UNRESOLVED")]
+out["5 automatic evidence reuse"] = f"{len(carried)} (STALE {rep['evaluated']['stale']}, excluded {rep['evaluated']['excluded_lived']})"
+print("raw", rep["raw"], "evaluated", {k: rep["evaluated"][k] for k in ("efficacy", "stale", "verdicts")})
+
+exp = json.load(open(R + "/.mutation-expect.json"))
+out["6 expect list status"] = dict(Counter(e["review"] for e in exp["entries"]))
+
+gates = subprocess.run(
+    ["git", "-C", R, "diff", "--name-only", "origin/research/cir-01-p0", ts["tree"] and "HEAD", "--",
+     ".github", ".mutation-baseline.json", "scripts/baseline_guard.py", ".gremlins.yaml", ".golangci.yml"],
+    capture_output=True, text=True, check=True).stdout.split()
+out["7 production gates changed"] = [g for g in gates if "cir01" not in g]
+print("cir01 research workflows touched:", [g for g in gates if "cir01" in g])
+for k, v in out.items():
+    print(f"{k}: {v}")
