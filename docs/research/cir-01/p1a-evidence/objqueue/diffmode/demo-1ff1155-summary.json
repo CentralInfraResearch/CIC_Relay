@@ -1,0 +1,54 @@
+{
+ "run": 51207552914,
+ "pull_request": 3,
+ "catalogue": 3256,
+ "selected": 222,
+ "tasks": [
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.interactionDigests#part2/2"
+   ],
+   "mutants": 65
+  },
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.interactionDigests#part1/2"
+   ],
+   "mutants": 65
+  },
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.finish"
+   ],
+   "mutants": 58
+  },
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.relationClaim"
+   ],
+   "mutants": 19
+  },
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.fullAcceptance"
+   ],
+   "mutants": 12
+  },
+  {
+   "objects": [
+    "go:centralrelay/pkg/o1verify.InteractionsDigest",
+    "go:centralrelay/pkg/o1verify.sha"
+   ],
+   "mutants": 3
+  }
+ ],
+ "statuses": {
+  "KILLED": 188,
+  "LIVED": 14,
+  "NOT COVERED": 20
+ },
+ "epochs": {
+  "1": 6
+ },
+ "tests_covering_nothing": []
+}

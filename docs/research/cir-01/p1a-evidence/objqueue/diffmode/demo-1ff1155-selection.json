@@ -1,0 +1,21 @@
+{
+ "base": "b9d0a7ef43ffc1a7896740e44da597e48e1fa533",
+ "full": false,
+ "head": "a088b1c30ff1cbf66a294ac03339d9c3f8a7f82e",
+ "include": [
+  "pkg/o1verify/*.go"
+ ],
+ "objects": {
+  "go:centralrelay/pkg/o1verify.finish": "pkg/o1verify/o1verify.go: a changed line",
+  "go:centralrelay/pkg/o1verify.relationClaim": "pkg/o1verify/relations.go: a changed line"
+ },
+ "packages": {},
+ "reasons": [],
+ "schema": "object-diff-selection/1",
+ "tests": {
+  "pkg/o1verify": [
+   "TestARelationReadFromAnUnestablishedEffectiveConfigIsNotShown",
+   "TestTheRelationClaimNamesWhatWasNotShown"
+  ]
+ }
+}

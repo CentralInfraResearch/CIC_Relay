@@ -345,3 +345,48 @@ Evidencia: `p1a-evidence/objqueue/`.
 - **A túlélők túlnyomó részét a visszatérési alak adja, nem a tesztek hiánya.** Egy olyan alak, amelyben elutasításnál nincs visszaadott szelet (például `(ledger, *refusal)`), 102 ekvivalens mutánst szüntetne meg.
 - **Ez éles kódmódosítás egy biztonságkritikus ellenőrzőben**, ezért nem ebben a forkban történik. A gazdának szóló javaslat, a fenti számokkal (HOLD).
 - **Az ekvivalens-lista** (`[[mutation.expect]]`) nincs felvéve. A 117 tétel egyenkénti átnézése nyitott.
+
+### 9.4 Diff-mód (prototípus): objektumok a diffből, a `mutation-pr` mellett
+
+**Felépítés:**
+- **`scripts/object_diff.py`** a `mutation_plan.py` kiválasztását szűkíti, a szabályait változatlanul hagyja (változott fájlok, eszkaláció, a tesztváltozás package-e):
+  - egy függvényen belüli változás csak azt az objektumot jelöli ki;
+  - egy változott tesztfüggvény a munkamenet lefedettségi térképe alapján azokat az objektumokat jelöli ki, amelyeket a saját package-ében lefed;
+  - a teljes package-re visszalép:
+    - testdata vagy törölt fájl esetén;
+    - ha egy tesztsegéd változott;
+    - ha egy függvény eltűnt;
+    - ha egy függvényen kívüli sor módosult vagy törlődött (az import és a sima komment kivétel, a `//go:` direktíva nem).
+
+    Tiszta hozzáadás (új fájl, új deklaráció, új mező) nem lép vissza.
+- **A plan job** egyszer számolja a térképet, és megosztja; a workerek átveszik. A workerek száma a becsült időből adódik.
+
+**Offline, valódi upstream commitokon** (go-mutants mindkét oldalon, csak a kiválasztás finomsága különbözik):
+
+| Commit | Package | Package-mód | Objektum-mód | Arány |
+|---|---|---|---|---|
+| 949818f | `pkg/controlledwrite` | 1369 | 771 (20 objektum) | 56% |
+| 6168dbd | `pkg/approvalledger` | 1589 | 1290 (35 objektum) | 81% |
+| 1ff1155 | `pkg/o1verify` | 3256 | 222 (6 objektum) | 7% |
+| e99eb60 | `cmd/relay` | 7521 | 1 | ~0% |
+| 2494a2d | 3 package | – | – | a commit saját tesztjei pirosak, egyik mód sem mér |
+
+- **Az utolsó 7 upstream Go-commit mindegyike tesztet is változtatott.** A „tesztváltozás esetén a teljes package” szabály ezért semmit nem nyerne; a nyereség a tesztfüggvény-szintű vetítésből jön.
+- **`e99eb60`:** a változott e2e teszt `CIC_ORACLE_MODULE` nélkül kihagyja magát, így a mérési környezetben semmit nem fed le, a `mutation-pr` package-módjában sem. A diff-mód ezt kiírja (`tests_covering_nothing`, „NOT MEASURABLE HERE”), nem nyeli el.
+
+**GitHub-összevetés ugyanazon a valódi változáson** (demo PR #3: az upstream `1ff1155` visszajátszva, azonos patch-id):
+
+| | `mutation-pr` (gremlins, package) | `cir01-objqueue` diff-mód (go-mutants, objektum) |
+|---|---|---|
+| Mért mutáns | 701 (a teljes `pkg/o1verify`, gremlins-katalógus) | 222 a 3256-ból (7 objektum, 6 feladat) |
+| Eredmény | efficacy 94,39% | efficacy 93,07%, mind epoch 1 |
+| Falióra | 10,7 perc | 7,6 perc |
+| Runner-idő | kb. 9,2 perc (egy gremlins-shard 8 perc) | kb. 6,9 perc (plan 3,6 + 1 worker 3,0 + finalize) |
+
+- **A diff-módban a fix költség dominál.** A plan előkészítése és a térkép kb. 2,5 perc, a worker előkészítése 84 s; maga a mérés kb. 1,5 perc. A package-módú go-mutants ugyanerre 3256 mutánst mérne.
+- **A két efficacy nem vethető össze közvetlenül:** más eszköz, más mutánshalmaz.
+
+**Nyitott:**
+- **A plan és a worker kétszer készít elő.** Egy workeres feladatnál a plan maga is mérhetne.
+- **A szelekció helyessége a lefedettségen múlik.** Egy kihagyott vagy hibásan futó teszt itt ugyanúgy láthatatlan, mint a mérésben.
+- **Eszközváltás (D11) és upstream-bevezetés:** HOLD.
