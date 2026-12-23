@@ -1,0 +1,91 @@
+{
+ "schema": "cir01-k3-probe/1",
+ "rows": [
+  {
+   "change": "directive //go:noinline -> //go:nosplit",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "directive removed",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "doc comment text",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "comment in body",
+   "Reader_own_moved": true,
+   "Reader_key_moved": true,
+   "TestReader_key_moved": true,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "init body",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "SetMode body (a writer)",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": true,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "var initializer",
+   "Reader_own_moved": false,
+   "Reader_key_moved": true,
+   "TestReader_key_moved": true,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "const value",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": true
+  },
+  {
+   "change": "build constraint added",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "new init writing mode",
+   "Reader_own_moved": false,
+   "Reader_key_moved": false,
+   "TestReader_key_moved": false,
+   "UsesTable_key_moved": false
+  },
+  {
+   "change": "go:embed data file content",
+   "Reader_key_moved": false,
+   "Reader_opaque": [
+    "go:embed in the file"
+   ]
+  },
+  {
+   "observation": "edges of the package var mode",
+   "deps": [],
+   "init_deps": [
+    [
+     "probe/p.mode"
+    ]
+   ]
+  }
+ ]
+}

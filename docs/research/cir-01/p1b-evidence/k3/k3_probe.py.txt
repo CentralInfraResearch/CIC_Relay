@@ -1,0 +1,58 @@
+"""K3 probe (CIR-01 P1B.3a): which source changes move the typeddeps own hash and the merkle.py key.
+
+Run: python3 k3_probe.py.txt <probe dir with base/ and run.sh> <out.json>. base/ is probe_p.go.txt (+ _test, data.txt).
+typeddeps and merkle.py are the pinned Forms tools, unchanged (scripts/forms_tools.lock.json).
+"""
+import json, shutil, subprocess, sys
+from pathlib import Path
+
+P, OUT = Path(sys.argv[1]), sys.argv[2]
+src = (P / "base/p/p.go").read_text()
+noembed = src.replace('import _ "embed"\n\n', "").replace("//go:embed data.txt\nvar data string\n\n", "").replace("mode + data", "mode")
+
+
+def mk(name, text, extra=None):
+    d = P / name
+    if d.exists():
+        shutil.rmtree(d)
+    shutil.copytree(P / "base", d)
+    (d / "p/p.go").write_text(text)
+    if extra:
+        extra(d)
+    subprocess.run([str(P / "run.sh"), str(d)], check=True)
+    keys = json.load(open(str(d) + ".keys.json"))["keys"]
+    nodes = {n["id"]: n for n in json.load(open(str(d) + ".graph.json"))["nodes"]}
+    return keys, nodes
+
+
+bk, bn = mk("b2", noembed)
+V = {
+    "directive //go:noinline -> //go:nosplit": noembed.replace("//go:noinline", "//go:nosplit"),
+    "directive removed": noembed.replace("//\n//go:noinline\n", ""),
+    "doc comment text": noembed.replace("Reader reads state", "Reader returns state"),
+    "comment in body": noembed.replace("a comment in the body", "another comment"),
+    "init body": noembed.replace('mode = "b"', 'mode = "z"'),
+    "SetMode body (a writer)": noembed.replace("mode = m }", 'mode = m + "!" }'),
+    "var initializer": noembed.replace('var mode = "a"', 'var mode = "x"'),
+    "const value": noembed.replace("const Limit = 3", "const Limit = 4"),
+    "build constraint added": "//go:build linux\n\n" + noembed,
+    "new init writing mode": noembed + '\nfunc init() { mode = "w" }\n',
+}
+rows = []
+for k, t in V.items():
+    kk, nn = mk("v", t)
+    r = "probe/p.Reader"
+    rows.append({"change": k,
+                 "Reader_own_moved": nn.get(r, {}).get("src_sha256") != bn[r]["src_sha256"],
+                 "Reader_key_moved": kk.get(r) != bk[r],
+                 "TestReader_key_moved": kk.get("probe/p.TestReader") != bk["probe/p.TestReader"],
+                 "UsesTable_key_moved": kk.get("probe/p.UsesTable") != bk["probe/p.UsesTable"]})
+ek, en = mk("b1", src)
+xk, xn = mk("v", src, lambda d: (d / "p/data.txt").write_text("changed\n"))
+rows.append({"change": "go:embed data file content", "Reader_key_moved": xk["probe/p.Reader"] != ek["probe/p.Reader"],
+             "Reader_opaque": en["probe/p.Reader"].get("opaque")})
+rows.append({"observation": "edges of the package var mode", "deps": bn["probe/p.mode"]["deps"],
+             "init_deps": bn["probe/p.init@p.go:11"]["deps"] if "probe/p.init@p.go:11" in bn else
+             [n["deps"] for i, n in bn.items() if ".init@" in i]})
+json.dump({"schema": "cir01-k3-probe/1", "rows": rows}, open(OUT, "w"), indent=1)
+print(json.dumps(rows, indent=1))

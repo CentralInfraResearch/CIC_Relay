@@ -1,0 +1,10 @@
+package p
+
+import "testing"
+
+func TestReader(t *testing.T) {
+	SetMode("c")
+	if Reader() == "" {
+		t.Fatal("empty")
+	}
+}

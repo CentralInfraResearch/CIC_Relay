@@ -1,0 +1,4 @@
+#!/bin/bash
+# keys of the probe module in directory $1 -> $1.keys.json (typeddeps -tests, then merkle.py, unchanged)
+X=/tmp/claude-1000/s/640956621512/scratchpad/p1b/xenv
+cd "$1" && env -i HOME=$HOME bash -c ". $X/env.sh && export GOFLAGS=-mod=mod && exec $X/forms/bin/typeddeps -tests . ./..." > "$1.graph.json" && /usr/bin/python3 $X/forms/tools/proof-plan/merkle.py "$1.graph.json" > "$1.keys.json"

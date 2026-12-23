@@ -169,16 +169,49 @@ A YAML így a deklarált modell forrása marad, és nem kell span- vagy hashmez�
 - **Az `ev` soha nem bemenete egy kulcsnak.** A merkle-ci `runtime_evidence` szabályát követjük („must not be supplied to predict”, `mci:tools/runtime_evidence.py:4-5`).
 - **Egy besorolás érvényességéhez mind a három kell:** az objektum `own` és `in` egyezése, az `env` egyezése, és egy hivatkozott `ev`, illetve evidenciafájl.
 
-### 4.3 A saját hash kiegészítése (K3, a P1B.3a eredménye tölti ki)
+### 4.3 A saját hash kiegészítése (K3, a P1B.3a eredménye)
 
-**Vizsgálandó esetek:**
-- a deklaráció fölötti fordítói direktívák (`//go:noinline`, `//go:nosplit`, `//go:linkname`, `//go:embed`, `//go:generate`);
-- a fájlszintű `//go:build` és a `// +build`;
-- a package-szintű `var` inicializáló kifejezése;
-- a `func init()`, amelyre nem mutat él;
-- a tranzitív globális állapot: egy függvény, amely egy package-változót olvas, és egy másik, amely azt írja.
+**Az empirikus próba** (`p1b-evidence/k3/`) egy próbamodulon méri, mitől mozdul a typeddeps saját hashe és a `merkle.py` kulcsa. A próbaszkript, a forrás és az eredmény is ott van (`k3-probe.json`).
 
-**Az eredményt ide írjuk**, esetenként egy kontrollal, amely megmutatja, hogy a kulcs mozdul.
+| Változtatás | Saját hash | A `Reader` kulcsa | Megállapítás |
+|---|---|---|---|
+| `//go:noinline` → `//go:nosplit`, vagy a direktíva törlése | nem | nem | **Rés.** A deklaráció fölötti direktíva a doc-kommentben van, és a span (`func`-tól a törzs végéig) kihagyja. |
+| doc-komment szövege | nem | nem | Helyes: a doc-komment nem szemantikus |
+| komment a törzsben | igen | igen | Konzervatív: fölösleges érvénytelenítés, de nem hibás átvitel |
+| `init()` törzse, vagy egy új `init`, amely a package-állapotot írja | nem | nem, a teszté sem | **Rés.** A package-változónak nincs éle az őt író `init` felé, és az `init`-re senki nem mutat. |
+| egy író függvény (`SetMode`) törzse | nem | nem; az őt hívó teszté igen | A teszt kulcsa elkapja, ha a teszt lezárásában van; egy másik teszt által hagyott állapotot nem |
+| a package-változó inicializálója | – | igen | Helyes: a `var` spec spanja az inicializálót is tartalmazza |
+| konstans értéke | – | a használóké igen | Helyes |
+| `//go:build` hozzáadása | nem | nem | Azonos környezetben ugyanaz a kód fordul. Az `object-id/1` `@build`-je változik: `OBJECT_GONE`, konzervatív. Ha a fájl kiesik, a csomópontok eltűnnek. |
+| `go:embed` adatfájl | – | nem | A typeddeps a fájl összes csomópontját opaque-ra állítja, ezért UNVERIFIABLE (7. pont) |
+
+**A Relay valós adatai:**
+- A 60 expect-objektum lezárásában 90 package-változó van, objektumonként 0–73.
+- Köztük van egy **cserélhető tesztkampó**: a `canonicaljson.ToJSONImpl` (`SetToJSONMock`).
+- A lezárásban egy `init` van: `approvalledger.init@ledger.go:697`. TestMain egy van: `realizationrel.TestMain`, de az nem a mért package-ek tesztjeit futtatja.
+- **A mért package-ek tesztjeinek futásidejű bemenetei:**
+  - fájlolvasás literális útvonalról (`../o1verify/testdata/...`, `../../pkg/cidag/testdata/vectors.json`, `testdata/...`);
+  - fájlolvasás a teszt által `t.TempDir()`-be írt fájlból (`dir_test.go:31`, `ledger_delete_test.go:39`);
+  - környezeti változó (`M5_DUMP_PACKAGE`, `M5_VECTORS_YAML`);
+  - külső parancs (`hostsign/arch_test.go:23`, `go list -deps`, `cmd.Dir = "../.."`);
+  - loopback hálózat a teszt saját `httptest` szerveréhez (`hostsign/engine_test.go:587`).
+
+**A szabályok.** A `merkle.py` nem változik; a kiegészítés a gráf bemenetén, dokumentáltan történik:
+
+| # | Szabály | Mit zár le |
+|---|---|---|
+| R1 | **Direktívák a saját hashben:** ha a deklaráció fölötti kommentcsoportban `//go:` vagy `//export` sor van, a csomópont saját hashe `sha256("CICOWNv1\0" ‖ src_sha256 ‖ "\0" ‖ a direktívasorok)`. Direktíva nélkül a typeddeps értéke változatlan. | a direktíva-rés |
+| R2 | **Az init élei:** egy package minden package-szintű `var` csomópontja függ a package minden `init`-jétől (a teszt-variánsban a tesztfájlok `init`-jeitől is). Egy package minden tesztbelépési pontja függ a package `init`-jeitől és a TestMain-jétől. | az init-rés |
+| R3 | **A releváns tesztek halmaza a teljes package** (a 9.3 6. feltétele): egy mutáns verdiktje a package teljes teszt-binárisából jön, és egy, az objektumot el nem érő teszt is hagyhat maga után globális állapotot (a `ToJSONImpl`-t). Ezért a 6. feltétel a package összes tesztbelépési pontjának kulcsán áll, nem csak az elérő teszteken. | a tesztek közötti globális állapot |
+| R4 | **A futásidejű bemenetek külön, csomagonként** (D16): fájl, környezet, parancs, hálózat. A feloldhatatlan bemenet opaque, és UNVERIFIABLE. | a 6. pont adat- és környezeti sorai |
+
+**Az R3 hangossága a szelektivitás rovására megy:** egy package bármely tesztjének változása a package összes besorolását érvényteleníti.
+- A finomítás egy íráselemzés lenne (mely függvény írja a package-változót), és annak alapján csak a közös állapotot érintő tesztek számítanának.
+- Ez új megfigyelő komponens; csak akkor javasoljuk (D17), ha a mért szelektivitás ezt indokolja.
+
+**A futásidejű bemenetek (R4) két lehetséges forrása:**
+- **a)** statikus: a literális útvonal, a `t.TempDir()`-ből származó útvonal (ehhez adatfolyam-elemzés kell, ez új komponens), a literális környezetiváltozó-név, a literális `go` parancs. Minden más opaque.
+- **b)** megfigyelt: a Forms `trace.py` (`forms:tools/proof-plan/trace.py`) pinelt átvétele. Tesztenként strace alatt rögzíti a repón belül megnyitott, stat-olt és olvasott útvonalakat, a gyerekfolyamatokkal (`go list`) együtt. A temp-fájlokat csak megszámolja, a feloldhatatlan olvasás opaque. A környezeti változót és a hálózatot a strace nem látja, ezek statikusan maradnak: a literális név az `env`-be kerül, a nem loopback hálózat opaque.
 
 ## 5. A függőségi gráf
 
@@ -299,7 +332,7 @@ Egy besorolás akkor **CARRIED** (átvitt), ha az alábbi **mind** teljesül. Az
 | 3 | A lezárásban nincs INCOMPLETE vagy opaque csomópont, egyik oldalon sem | `UNVERIFIABLE_CLOSURE` |
 | 4 | `own_old = own_new` | `CODE_CHANGED` |
 | 5 | `in_old = in_new` | `DEPENDENCY_CHANGED` |
-| 6 | **`R_old(o) = R_new(o)`, és minden elérő teszt kulcsa azonos** | `TEST_SET_CHANGED` |
+| 6 | **`R_old(o) = R_new(o)`, és minden teszt kulcsa azonos.** Az R3 (4.3) szerint `R(o)` a package összes tesztbelépési pontja, a TestMain és a tesztfájlok `init`-jei; a futásidejű bemenetek (R4) is ide tartoznak | `TEST_SET_CHANGED` / `RUNTIME_INPUT_CHANGED` |
 | 7 | A lokátor pontosan egy új mutánst talál | `MUTANT_NOT_FOUND` / `MUTANT_AMBIGUOUS` |
 | 8 | A bejegyzés `validity.conditions` mezői nem hivatkoznak megváltozott tényezőre | `CONDITION_CHANGED` |
 | 9 | A bizonyítékfájlok sha256-ja egyezik (a meglévő validáció) | elutasítás, `EVIDENCE` |
@@ -322,7 +355,7 @@ Az átvitt bejegyzés új `input` mezőt kap az új kulcsokkal, és egy `carried
 | Dokumentáció, expect-lista, scheduler, más package | — | 0. Ma 337. |
 | A `ledger.go` egyik, a `parseLedger` lezárásán kívüli függvénye | — | 0. Ma a fájl mind a 122 bejegyzése új ID-t kap. |
 | A `parseLedger` törzse | 4 | A `parseLedger` 115 bejegyzése, és mindazoké, akiknek a lezárásában benne van |
-| Új teszt, amely eléri az `evidence.go` egy objektumát | 6 | Csak az elért objektumok bejegyzései |
+| Új vagy megváltozott teszt a package-ben | 6 | Az R3 miatt a package összes bejegyzése (a `pkg/m5evidence`-ben 313). Ez a szelektivitás fő korlátja; a finomítás D17. |
 | go-mutants pin vagy Go toolchain | 1 | Mind a 337, helyesen |
 
 A 60 objektumon a szelektivitás a lezárások méretén múlik. **A tényleges arányt a kontrollkorpusz méri (12. pont), nem ez a becslés.** Egy nagy SCC vagy egy széles tesztsegéd az arányt rontja, a helyességet nem.
@@ -437,6 +470,8 @@ Mindkettő `AMBIGUOUS` vagy `DECLARED_NOT_OBSERVED` lesz a riportban; a generát
 | **D13** (új) | **A typeddeps Go 1.27.2-t igényel, a Relay pinje `go1.26.12`.** Új eszközverzió. | **a)** Go 1.27.2 csak az extractornak, ellenőrzött checksummal; a mérés `go1.26.12`-n marad. A gráf a 1.27-es `go/types`-ból jön; az eltérés a kontrollkorpuszon mérendő. **b)** A typeddeps fordítása `go1.26.12`-vel, a `go` direktíva leszállításával, ha a forrás engedi. Ez a Forms-eszköz módosítása, ezért nem javaslom. Az **a)**-t javaslom. |
 | **D14** (új) | Az expect-lista sémája `mutation-expect/2` (`scope: "object"`), a `carry` lépés auditált átírással | GO, csak riport, a 9.3 szerint |
 | **D15** (új) | Új kontrollkorpusz-ág a forkban (`research/cir-01-p1b-corpus`), a 20+ beültetett változtatással | GO, csak a forkban |
+| **D16** (új, a P1B.3a után) | A tesztek futásidejű fájl- és parancsbemeneteinek forrása (R4) | **b)**: a Forms `trace.py` pinelt átvétele, a strace verziója az `env`-ben rögzítve. Ez új eszközfüggés (strace 6.19 a gépen; a GitHub runneren telepítendő), ezért külön döntés. Az **a)** új adatfolyam-elemző komponenst igényelne. |
+| **D17** (új, a P1B.3a után) | Az R3 finomítása íráselemzéssel | Most nem. Az R3 konzervatív és helyes; a finomításról a mért szelektivitás alapján döntsünk. |
 | D10 (HOLD) | Mérés kihagyása egy CARRIED besorolás vagy egy kiválasztatlan teszt miatt | HOLD marad. A P1B ehhez csak az evidenciát adja. |
 
 ## 15. Bizonyítási határok
