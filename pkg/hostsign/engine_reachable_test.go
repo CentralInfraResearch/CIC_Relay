@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"strings"
@@ -220,6 +221,26 @@ func TestABrokenResponseBodyIsATransportError(t *testing.T) {
 	require.NotNil(t, resp.Failure, out)
 	assert.Equal(t, CodeTransportError, resp.Failure.Code)
 	assert.Equal(t, "response could not be read", resp.Failure.Detail)
+}
+
+// A body read that ends at the request's deadline is a timeout, not a transport error (engine.go: errors.Is DeadlineExceeded).
+func TestABodyReadPastTheDeadlineIsATimeout(t *testing.T) {
+	r := newRig(t, func(c *Config) {
+		c.Doer = funcDoer(func(*http.Request) (*http.Response, error) {
+			return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(deadlineReader{}), ContentLength: -1}, nil
+		})
+	})
+	resp, out := r.do(t, baseReq())
+	require.NotNil(t, resp.Failure, out)
+	assert.Equal(t, CodeTimeout, resp.Failure.Code)
+	assert.Equal(t, "request timed out", resp.Failure.Detail)
+}
+
+// deadlineReader fails every read with the deadline of the request's context, wrapped as a transport would.
+type deadlineReader struct{}
+
+func (deadlineReader) Read([]byte) (int, error) {
+	return 0, fmt.Errorf("read body: %w", context.DeadlineExceeded)
 }
 
 // --- the marker and the record ------------------------------------------------------------------------------------

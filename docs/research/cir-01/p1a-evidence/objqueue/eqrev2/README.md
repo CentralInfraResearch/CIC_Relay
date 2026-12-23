@@ -69,3 +69,7 @@ Az `m5evidence`-ben:
 **A 3 ellenőrző-oldali eltérés reprodukáló tesztet kapott:** `pkg/m5evidence/known_discrepancy_test.go`, `TestKnownDiscrepancy…`.
 - A tesztek a **jelenlegi** viselkedést rögzítik, hogy egy változása látszódjon.
 - Hogy a viselkedés helyes-e, az a tulajdonos döntése (D11, HOLD), nem a teszteké.
+
+**A 7. kör után nyitott 2 mutáns lezárva.** Mindkettőt az eredeti kódon átmenő, a kézzel, az AST szerint alkalmazott mutánson elbukó teszt öli meg:
+- `facts.go:138` (`4d95219f90`): `TestARefusedUnclosedUpdateIsNotHeld`. Egy elutasított (412), NOT_EFFECTED, nem lezárt update ellenőrzött, és `Held == false`. A mutáns `(!creates || EFFECTED) && !closed` mellett `Held == true`.
+- `hostsign/engine.go:533` (`5b5d91ce`): `TestABodyReadPastTheDeadlineIsATimeout`. A válasz olvasása a határidőn túl TIMEOUT, nem TRANSPORT_ERROR.

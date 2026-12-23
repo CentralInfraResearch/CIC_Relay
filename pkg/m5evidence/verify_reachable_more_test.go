@@ -384,6 +384,44 @@ func TestWriteClosingOnABundle(t *testing.T) {
 // TestWriteClosingOfARefusedUpdate: an update the provider refused (412), resolved NOT_EFFECTED, has no state to close.
 func TestWriteClosingOfARefusedUpdate(t *testing.T) {
 	w := newEqWr(t)
+	wrmRefusedAt(t, wrmVerify(w.refusedUpdate(t), w.pol), m5evidence.ReasonWriteHeldNotClosed, "closing")
+}
+
+// A refused update resolved NOT_EFFECTED and not closed verifies, and holds nothing: Held needs an update that took effect and is not closed
+// (facts.go: !creates && EFFECTED && !closed; the and-to-or mutant of its first && holds it).
+func TestARefusedUnclosedUpdateIsNotHeld(t *testing.T) {
+	w := newEqWr(t)
+	files := w.refusedUpdate(t)
+	for _, name := range []string{"close_decision.json", "close_approval.json", "state.bin", "state_authz.json"} {
+		delete(files, name)
+	}
+	var kept []string // the ledger without the release of the update; rechain links what is left
+	released := 0
+	for _, l := range strings.Split(strings.TrimSuffix(string(files["ledger.log"]), "\n"), "\n") {
+		if strings.Contains(l, `"state":"RELEASED"`) && strings.Contains(l, "update_vcn") {
+			released++
+			continue
+		}
+		kept = append(kept, l)
+	}
+	require.Equal(t, 1, released)
+	files["ledger.log"] = []byte(strings.Join(kept, "\n") + "\n")
+	files = rechain(t, files, func([]string) {})
+	files = wrmRecord(t, files, false, false, func(m map[string]any) {
+		for _, k := range []string{"close_approval_digest", "close_decision_digest", "close_evidence_digest", "closed_at", "state_interaction_digest", "state_authz_digest"} { // writeResCloseKeys
+			delete(m, k)
+		}
+	})
+	res, f := m5evidence.VerifyFacts(m5evidence.KindWriteResolution, fstest.MapFS(toMapFS(files)), w.pol)
+	require.True(t, res.Accepted, "%s: %s (after %v)", res.Code, res.Detail, res.Checks)
+	require.Equal(t, "NOT_EFFECTED", f.Outcome)
+	require.False(t, f.Held)
+	require.False(t, f.WriteResolutionHeld())
+}
+
+// refusedUpdate is the package of w with its update refused by the provider (412) and resolved NOT_EFFECTED, re-signed under bundle 6.
+func (w *eqWr) refusedUpdate(t *testing.T) map[string][]byte {
+	t.Helper()
 	files := copyFiles(w.files)
 	var rec hostsign.Record
 	require.NoError(t, json.Unmarshal(files["request_record.json"], &rec))
@@ -418,10 +456,9 @@ func TestWriteClosingOfARefusedUpdate(t *testing.T) {
 			}
 		}
 	})
-	files = wrmRecord(t, files, false, true, func(m map[string]any) {
+	return wrmRecord(t, files, false, true, func(m map[string]any) {
 		m["interaction_digest"], m["resolution_approval_digest"], m["resolution_decision_digest"], m["resolution_evidence_digest"] = dg, apd, rdd, hexOf(ev)
 	})
-	wrmRefusedAt(t, wrmVerify(files, w.pol), m5evidence.ReasonWriteHeldNotClosed, "closing")
 }
 
 // eqReissueDelete re-issues the delete of good with its Decision changed by mut, signed by the world's approver, and everything that names

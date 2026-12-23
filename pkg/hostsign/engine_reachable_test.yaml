@@ -31,6 +31,12 @@ objects:
   description: ''
   implements: []
   references: []
+- name: deadlineReader
+  kind: struct
+  description: deadlineReader fails every read with the deadline of the request's
+    context, wrapped as a transport would.
+  implements: []
+  references: []
 - name: funcDoer
   kind: type
   description: ''
@@ -173,6 +179,22 @@ objects:
   calls:
   - assert.Equal
   - require.NotNil
+- name: TestABodyReadPastTheDeadlineIsATimeout
+  kind: func
+  description: 'A body read that ends at the request''s deadline is a timeout, not
+    a transport error (engine.go: errors.Is DeadlineExceeded).'
+  references:
+  - require.NotNil
+  - assert.Equal
+  calls:
+  - assert.Equal
+  - require.NotNil
+- name: Read
+  kind: method
+  receiver: deadlineReader
+  description: ''
+  references: []
+  calls: []
 - name: TestAMarkerThatCannotTakeOrSealStopsTheRead
   kind: func
   description: ''
