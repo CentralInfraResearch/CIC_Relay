@@ -31,7 +31,7 @@ func main() {
 }
 
 // usage is printed for a missing or unknown command.
-const usage = "usage: cidag build [FILE] | cidag verify [FILE] | cidag template WORKFLOW [ID] (CIR-01 corpus C03)\n"
+const usage = "usage: cidag build [FILE] | cidag verify [FILE] | cidag template WORKFLOW [ID]\n"
 
 // Run executes one command and returns the exit status.
 func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
