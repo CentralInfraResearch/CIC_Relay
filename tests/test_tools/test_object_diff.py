@@ -161,9 +161,40 @@ def test_a_changed_test_function_is_named_for_the_covering_map(repo, objinventor
     assert s["include"] == ["p/*.go"]
 
 
-def test_a_changed_test_helper_reaches_the_whole_package(repo, objinventory):
+def test_a_changed_test_helper_stands_for_the_tests_that_reach_it(repo, objinventory):
     change(repo, "p/p_test.go", "return 1", "return 2")
-    assert "test helper helper changed" in sel(repo, objinventory)["packages"]["p"]
+    s = sel(repo, objinventory)
+    assert s["packages"] == {} and s["tests"] == {
+        "p": ["TestB"]
+    }  # TestA does not call helper
+
+
+def test_a_helper_held_by_a_package_level_var_reaches_the_whole_package(
+    repo, objinventory
+):
+    change(
+        repo,
+        "p/p_test.go",
+        "func helper() int",
+        "var pick = helper\n\nfunc helper() int",
+    )
+    git(repo, "reset", "-q", "--soft", "HEAD~1")
+    git(repo, "commit", "-q", "-m", "a var holds the helper")
+    change(repo, "p/p_test.go", "return 1", "return 2")
+    assert "package-level var names helper" in sel(repo, objinventory)["packages"]["p"]
+
+
+def test_testmain_reaches_the_whole_package(repo, objinventory):
+    change(
+        repo,
+        "p/p_test.go",
+        "func helper() int",
+        "func TestMain(m *testing.M) { m.Run() }\n\nfunc helper() int",
+    )
+    git(repo, "reset", "-q", "--soft", "HEAD~1")
+    git(repo, "commit", "-q", "-m", "TestMain")
+    change(repo, "p/p_test.go", "{ m.Run() }", "{ _ = m.Run() }")
+    assert "TestMain changed" in sel(repo, objinventory)["packages"]["p"]
 
 
 def test_a_dependency_change_escalates_to_every_package(repo, objinventory):

@@ -103,7 +103,19 @@ objects:
   description: ''
   references: []
   calls: []
-- name: test_a_changed_test_helper_reaches_the_whole_package
+- name: test_a_changed_test_helper_stands_for_the_tests_that_reach_it
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_a_helper_held_by_a_package_level_var_reaches_the_whole_package
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_testmain_reaches_the_whole_package
   kind: function
   decorators: []
   description: ''

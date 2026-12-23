@@ -109,9 +109,24 @@ objects:
   calls:
   - texts.items
   - f.endswith
-  - tests.add
+  - os.path.dirname
   - om.file_objects
   - TEST_FUNC.match
+  - tests.add
+  - helpers.add
+- name: tests_reaching
+  kind: function
+  decorators: []
+  description: The test functions of package d that reach the changed test helpers, by name
+    and transitively.
+  references: []
+  calls:
+  - f.endswith
+  - reached.add
+  - TEST_FUNC.match
+  - os.path.dirname
+  - decl.get
+  - fn.get
 - name: select
   kind: function
   decorators: []

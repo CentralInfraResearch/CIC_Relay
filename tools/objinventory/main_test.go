@@ -190,8 +190,11 @@ func TestDeclsAreTheTopLevelDeclarationsThatAreNotFunctions(t *testing.T) {
 	if fmt.Sprint(got) != fmt.Sprint(want) {
 		t.Fatalf("decls %v, want %v", got, want)
 	}
-	if len(f.Funcs) != 1 || f.Funcs[0].Name != "F" {
+	if len(f.Funcs) != 1 || f.Funcs[0].Name != "F" || fmt.Sprint(f.Funcs[0].Refs) != "[b]" {
 		t.Fatalf("funcs %+v", f.Funcs)
+	}
+	if fmt.Sprint(f.Decls[2].Refs) != "[A Sprint b fmt]" {
+		t.Fatalf("var refs %v", f.Decls[2].Refs)
 	}
 	if len(dumpFile(p, false, false).Decls) != 0 {
 		t.Fatal("without -decls there are none")

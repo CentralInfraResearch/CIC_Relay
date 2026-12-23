@@ -29,6 +29,7 @@ import (
 	"go/token"
 	"io"
 	"os"
+	"sort"
 	"strings"
 )
 
@@ -49,6 +50,9 @@ type Func struct {
 	End   Pos `json:"end"`
 	// Regions are the regions inside the function (with -regions only).
 	Regions []Region `json:"regions,omitempty"`
+	// Refs are the identifiers the body names, sorted and unique (with -decls only): by name, so a superset of
+	// what it calls, for the diff mode to find the tests that reach a changed test helper.
+	Refs []string `json:"refs,omitempty"`
 }
 
 // Region is a part of a function body: a case clause, or a statement of the function body or of a loop body.
@@ -76,6 +80,25 @@ type Decl struct {
 	Kind  string `json:"kind"`
 	Start Pos    `json:"start"`
 	End   Pos    `json:"end"`
+	// Refs are the identifiers the declaration names, sorted and unique.
+	Refs []string `json:"refs,omitempty"`
+}
+
+// refsOf lists the identifiers under n, sorted and unique (a selector's field or method name included).
+func refsOf(n ast.Node) []string {
+	seen := map[string]bool{}
+	ast.Inspect(n, func(x ast.Node) bool {
+		if id, ok := x.(*ast.Ident); ok && id.Name != "_" {
+			seen[id.Name] = true
+		}
+		return true
+	})
+	out := make([]string, 0, len(seen))
+	for k := range seen {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // Dump is the whole output.
@@ -131,7 +154,7 @@ func dumpFile(path string, regions, decls bool) File {
 		if !ok {
 			if gd, isGen := d.(*ast.GenDecl); isGen && decls {
 				s, e := fset.Position(gd.Pos()), fset.Position(gd.End())
-				out.Decls = append(out.Decls, Decl{Kind: gd.Tok.String(), Start: Pos{s.Line, s.Column}, End: Pos{e.Line, e.Column}})
+				out.Decls = append(out.Decls, Decl{Kind: gd.Tok.String(), Start: Pos{s.Line, s.Column}, End: Pos{e.Line, e.Column}, Refs: refsOf(gd)})
 			}
 			continue
 		}
@@ -147,6 +170,9 @@ func dumpFile(path string, regions, decls bool) File {
 		} else if fd.Name.Name == "init" && fd.Recv == nil {
 			inits++
 			fn.Kind, fn.Ord = "init", inits
+		}
+		if decls && fd.Body != nil {
+			fn.Refs = refsOf(fd.Body)
 		}
 		if regions && fd.Body != nil {
 			fn.Regions = regionsOf(fset, fd.Body)

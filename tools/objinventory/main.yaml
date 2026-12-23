@@ -58,6 +58,12 @@ objects:
   description: Dump is the whole output.
   implements: []
   references: []
+- name: refsOf
+  kind: func
+  description: refsOf lists the identifiers under n, sorted and unique (a selector's
+    field or method name included).
+  references: []
+  calls: []
 - name: recvName
   kind: func
   description: 'recvName returns the base type name of a receiver expression: T, *T,

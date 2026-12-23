@@ -9,7 +9,7 @@ of a test or testdata change).
 Per package mutation_plan selected:
 
 * the whole package when the change can reach every object of it:
-  - a test file, or a file under testdata/, changed (a test change changes the result of the objects it covers);
+  - a file under testdata/ changed (any test may read it);
   - a file was deleted, or a file is not parseable on one side;
   - a line outside every function changed that is not an import, a blank line or a plain comment
     (a const, a var, a type, a `package` clause, a `//go:` directive, a build constraint);
@@ -18,15 +18,16 @@ Per package mutation_plan selected:
 * otherwise the objects (object-id/1, the identity of the queue) whose span holds a changed line, on either side
   of the diff: at the head the changed lines, at the base the removed ones;
 * and for a changed test FUNCTION (Test*, Fuzz*, Example*), its name: the plan resolves it through the covering
-  map of the prepared session to the objects of this package whose mutants it covers (resolve_tests). A changed
-  test helper, a deleted test or a testdata change still reaches the whole package.
+  map of the prepared session to the objects of this package whose mutants it covers (selected_mutants);
+* a changed test HELPER stands for the test functions that reach it by name, transitively (tests_reaching);
+  the whole package when a package-level declaration of the tests names it, or TestMain or an init changes or
+  reaches it. A deleted test or a testdata change still reaches the whole package.
 
 On escalation (go_full: dependencies, build or mutation configuration, the gate logic) every package of the root
 module is selected, as in mutation-pr.
 
 Output (object-diff-selection/1): full, reasons, packages {dir: why}, objects {object-id: why}, tests {dir: [test
-function names]}, include (the
-go-mutants include patterns of every package that holds a selected object or is selected whole).
+function names]}, include (the go-mutants include patterns of every package that holds a selected object or is selected whole).
 """
 
 from __future__ import annotations
@@ -193,6 +194,7 @@ def package_reach(
     inv_new = inventory(objinventory, {f: h for f, (_, h) in texts.items() if h})
     reached: dict[str, str] = {}
     tests: set[str] = set()
+    helpers: set[str] = set()
     for f, (o, h) in texts.items():
         assert h is not None
         hs = hunks(base, head, f, root)
@@ -216,13 +218,71 @@ def package_reach(
             }
             for oid in sorted(hit):
                 fn = names[oid]
-                if fn["kind"] != "func" or not TEST_FUNC.match(fn["name"]):
-                    return f"{f}: test helper {fn['name']} changed", {}, set()
-                tests.add(fn["name"])
+                if fn["kind"] == "init" or fn["name"] == "TestMain":
+                    return (
+                        f"{f}: {fn['name']} changed (it runs for every test)",
+                        {},
+                        set(),
+                    )
+                if fn["kind"] == "func" and TEST_FUNC.match(fn["name"]):
+                    tests.add(fn["name"])
+                else:
+                    helpers.add(fn["name"])
             continue
         for oid in hit:
             reached[oid] = f"{f}: a changed line"
+    if helpers:
+        d = os.path.dirname(fs[0])
+        why, users = tests_reaching(head, d, helpers, objinventory, root)
+        if why:
+            return why, {}, set()
+        tests |= users
     return None, reached, tests
+
+
+def tests_reaching(
+    head: str, d: str, helpers: set[str], objinventory: str, root: str
+) -> tuple[str | None, set[str]]:
+    """The test functions of package d that reach the changed test helpers, by name and transitively.
+
+    Over the test files of the package at head: a function reaches a name its body names (objinventory -decls refs),
+    and whatever reaches a function that reaches a helper reaches it too. By name, so a superset (a method of the
+    same name, a shadowed identifier). The whole package instead when a package-level declaration of the test files
+    names a reached helper (a var may hold it and hand it to any test), or TestMain reaches one.
+    """
+    files = [
+        f
+        for f in git("ls-tree", "--name-only", head, f"{d}/", root=root).splitlines()
+        if f.endswith("_test.go") and os.path.dirname(f) == d
+    ]
+    inv = inventory(objinventory, {f: show(head, f, root) or "" for f in files})
+    funcs = [fn for f in files for fn in inv[f]["funcs"]]
+    reached = set(helpers)
+    grew = True
+    while grew:
+        grew = False
+        for fn in funcs:
+            if fn["name"] not in reached and reached & set(fn.get("refs", [])):
+                reached.add(fn["name"])
+                grew = True
+    for f in files:
+        for decl in inv[f].get("decls", []):
+            named = reached & set(decl.get("refs", []))
+            if decl["kind"] != "import" and named:
+                return (
+                    f"{f}: a package-level {decl['kind']} names {sorted(named)[0]}",
+                    set(),
+                )
+    if "TestMain" in reached:
+        return f"{d}: TestMain reaches a changed test helper", set()
+    users = {
+        fn["name"]
+        for fn in funcs
+        if fn["kind"] == "func"
+        and TEST_FUNC.match(fn["name"])
+        and fn["name"] in reached
+    }
+    return None, users
 
 
 def select(
