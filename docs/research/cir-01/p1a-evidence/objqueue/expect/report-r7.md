@@ -25,4 +25,6 @@ ACCEPTED classifications take 0 LIVED mutants out: evaluated efficacy **95.33%**
 | NON_TERMINATING/PROPOSED | 7 |
 | UNRESOLVED | 6 |
 
+STALE: 0 classifications made on another input; they are not carried over (a new input needs each reason re-checked, per object only with P1B).
+
 Problems: 0 entries of mutants that did not survive.

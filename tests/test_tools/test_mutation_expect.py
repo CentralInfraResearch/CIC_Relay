@@ -135,6 +135,18 @@ def test_a_changed_input_hash_makes_the_entry_stale(root):
     rep = me.report(doc(entry(root, 2, "EQUIVALENT", "ACCEPTED")), final, ts, OWNER)
     row = next(r for r in rep["survivors"] if r["id"] == mid(2))
     assert row["verdict"] == "STALE" and rep["evaluated"]["excluded_lived"] == 0
+    assert rep["evaluated"]["stale"] == 1 and "STALE: 1" in me.markdown(rep)
+
+
+def test_the_validity_of_a_classification_is_reported_with_it(root):
+    final, ts = run()
+    v = {
+        "environment": "linux/amd64 (64-bit int)",
+        "conditions": ["sha256 is collision resistant"],
+    }
+    d = doc(entry(root, 2, "CONTRACT_EQUIVALENT", validity=v))
+    me.validate(d, root)
+    assert me.report(d, final, ts, OWNER)["survivors"][0]["validity"] == v
 
 
 def test_another_tool_or_another_object_makes_the_entry_stale(root):
@@ -214,6 +226,15 @@ def test_the_schema_refuses_an_unknown_category_and_an_undecided_acceptance(root
         dict(
             entry(root, 2, "EQUIVALENT"),
             input={"scope": "object", "input_merkle_hash": H, "tree": TREE},
+        ),
+        entry(
+            root, 2, "CONTRACT_EQUIVALENT"
+        ),  # an equivalence by contract names the conditions it rests on
+        entry(
+            root,
+            2,
+            "EQUIVALENT",
+            validity={"environment": "linux/amd64", "conditions": []},
         ),
     ):
         with pytest.raises(me.ExpectError) as x:

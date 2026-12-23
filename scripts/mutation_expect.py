@@ -162,6 +162,8 @@ def report(doc: dict, final: dict, taskset: dict, owner: dict[str, str | None]) 
         else:
             row["verdict"] = e["category"]
             row["review"] = e["review"]
+            if "validity" in e:
+                row["validity"] = e["validity"]
         rows.append(row)
 
     problems = [
@@ -173,6 +175,7 @@ def report(doc: dict, final: dict, taskset: dict, owner: dict[str, str | None]) 
         for mid in sorted(by_id)
         if mid in measured and measured[mid]["status"] not in SURVIVING
     ]
+    stale = sum(1 for r in rows if r["verdict"] == "STALE")
     statuses = Counter(m["status"] for m in measured.values())
     killed, lived = statuses.get("KILLED", 0), statuses.get("LIVED", 0)
     excluded = sum(
@@ -203,6 +206,7 @@ def report(doc: dict, final: dict, taskset: dict, owner: dict[str, str | None]) 
             "efficacy": efficacy(killed, lived - excluded),
             "timed_out": statuses.get("TIMED OUT", 0),
             "verdicts": dict(sorted(verdicts.items())),
+            "stale": stale,
         },
         "problems": problems,
         "survivors": rows,
@@ -234,6 +238,9 @@ def markdown(rep: dict) -> str:
         "|---|---|",
         *(f"| {k} | {v} |" for k, v in ev["verdicts"].items()),
         "",
+        f"STALE: {ev['stale']} classifications made on another input; they are not carried over (a new "
+        "input needs each reason re-checked, per object only with P1B).",
+        "",
         f"Problems: {len(rep['problems'])} entries of mutants that did not survive.",
     ]
     return "\n".join(lines) + "\n"
@@ -257,11 +264,17 @@ def main(argv: list[str] | None = None) -> int:
         "validate", help="check the list against its schema and evidence"
     )
     v.add_argument("--expect", required=True)
-    v.add_argument("--evidence-root", default=".", help="where the evidence paths resolve")
+    v.add_argument(
+        "--evidence-root", default=".", help="where the evidence paths resolve"
+    )
     r = sub.add_parser("report", help="the raw and the evaluated result of one run")
     r.add_argument("--expect", required=True)
-    r.add_argument("--root", required=True, help="a checkout of the run's tree (attribution)")
-    r.add_argument("--evidence-root", default=".", help="where the evidence paths resolve")
+    r.add_argument(
+        "--root", required=True, help="a checkout of the run's tree (attribution)"
+    )
+    r.add_argument(
+        "--evidence-root", default=".", help="where the evidence paths resolve"
+    )
     r.add_argument("--final", required=True)
     r.add_argument("--taskset", required=True)
     r.add_argument("--catalogue", required=True)

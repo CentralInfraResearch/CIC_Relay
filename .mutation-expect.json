@@ -161,7 +161,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "06206607bfada91a52d408a95d1bafb89c39c2ea48f20c51750508f56a711fd1",
@@ -368,7 +374,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "11101c9812d47997fd26f130698aa5be901f011b1d54c748f70bbf06cf9744c7",
@@ -506,7 +518,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "1481623e14d8071b0cd690d77276a9ee6f9c92c43fa7e015e7cf332d2cd51585",
@@ -851,7 +869,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "1cec76e27a91724fa494fa2a92ac712c6ef569016f46c27c307343be8343fe49",
@@ -1035,7 +1059,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest",
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "203e632acfbf8af44c34af9ff919aac61ecd8a1bfff7ad7b1b871956f475bb49",
@@ -1173,7 +1204,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "248374e9777eefca3befa91f1e0304518e7e2277a19f55d4cf8e1e882ea86c1b",
@@ -1242,7 +1279,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "27a4b019dd579a1c516ca013d1033b7d32354f1ccd690529756df967f8dec9c0",
@@ -1265,7 +1308,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest",
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "28a0020a05b423f59592ae93d0bb252703aae50a9eb281124660091df0f18fb6",
@@ -1472,7 +1522,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "2ae63b2ade6e566c5172a699ed363ca01355b0650e7b8efe5092983857fa1a89",
@@ -1587,7 +1643,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "2e11d1be14fcce318528891cfb86cee6da50414154da4aeeb9ff6e506b8b62a7",
@@ -2001,7 +2063,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "3c8edcefb4156a63d88e6cd8bef4f0c29f8e9a03baaab84efc3ef2d9b1c4d106",
@@ -2162,7 +2230,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "449b561de719b616c008c791328e078066d09459f4b2b694604c7f655f6d6fb1",
@@ -2185,7 +2259,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "4557a0c9f8918ae8e2984869d15f0a5b5145b220340b3f4b7ef2a10e3b78202e",
@@ -2208,7 +2288,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "4607d8c804234ac56f33a1d9977c35f071e9f7e8e001508929419f2a6f38211f",
@@ -2231,7 +2317,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "46d36d38288fd881ca93074b7de48bff9c4b88e263c7c802ee95abe76a5b13c2",
@@ -2392,7 +2484,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "4e82bb461552891fed73bb4312f15143d59d7aa164b5f05b6109be4b1de55b58",
@@ -2461,7 +2559,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "4eb2d71814017c38ca1fba0d41e563ed7f934c004c8a5197bc73a53d75a3fb57",
@@ -2576,7 +2680,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "525c917ae77d8c131ecaaccbcb46fcbcc9ca396ff48ddf01f7e77ddc5d5ff5a2",
@@ -2691,7 +2801,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "5623fc3bdf7d65559480a8766469214a6e7e7942bc96d6f0259d44fdbbe23472",
@@ -2737,7 +2853,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "5700fa0b8263099ba571f36d3690948aec64fb463d75f2e34c43f1eca60eff25",
@@ -2829,7 +2951,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "59d9572de269dabfa01c75928ae15d713e90df067ae195b6d90193dae62ff09a",
@@ -2898,7 +3026,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "5d970ca056552ec49521191abaff6d258ac7ea7a0da39a584be1d9ad7711c111",
@@ -3151,7 +3285,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "61be59d36b8427c5c119847eb23ab0da4fea17a6fae91530a657e35e9e8295c8",
@@ -3174,7 +3314,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest",
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "61f4053dcbab5bc07fa3955a7fe613449c240c114d56456d289f4e72617145f2",
@@ -3450,7 +3597,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "680baeb714a18c1a9901e8e4760266df2bf1c98a6ea924b55eb35367c37784c3",
@@ -3473,7 +3626,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "68868b0b0b1ea13bc1345670bb8636bcb4e7c2faff87fe01580f285e5a861637",
@@ -3611,7 +3770,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the public API cannot produce the input; only a direct call to the unexported function does"
+    ]
+   }
   },
   {
    "mutant_id": "6b55efac90ec5d7452086cb11403bde750899a383903794b503b917f9dfb679d",
@@ -3657,7 +3822,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "6dcc296bc11399842b2897c115a6920dc5c6133fafd1b952328a61f89a9dcf90",
@@ -3680,7 +3851,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "6dde02bd2320e0e9f0ed0eda843c9ddb5ecd650c09affdc669dfb3074f38961e",
@@ -3749,7 +3926,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "708d84b6b3610f8d4b318bcbd06bc806ef8ee09fec871744d7f84a21272615e4",
@@ -3933,7 +4116,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "76aa22e50213c41bbd800ec7551854e2f7b22380ef962c6b0738beb8288ebd9d",
@@ -3979,7 +4168,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "7716f0d110d0fafca7514f2849803894b0c32bba6cc46b03a80579b3cd78e021",
@@ -4025,7 +4220,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "7930424fba4005b2bd2764751115f0d93e449a04feb73b45c01b99b7634d1a0c",
@@ -4071,7 +4272,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "7b1a56bffaf4c3f68997d64f128d98bff2fa53f77a032f1841a6a513ce8fbbf4",
@@ -4140,7 +4347,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "7ccf307b1abcb2622cfd584eb4fbcb4cce3ea60ee57f90760b4830f2ec40afab",
@@ -4232,7 +4445,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "7fe6d16f396f170cc8ae0a6320af3ea983af349c458bcebc77105a7c8b14bb1f",
@@ -4462,7 +4681,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest",
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "853c1c3ed1a88cffeb34419f6e52e18fe33f97aa691ad52e31d514f92b69735b",
@@ -4531,7 +4757,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "87aff15a253eb593355a382dcbbde3646a42776e92bbfee61da9a7d0a2f6acbc",
@@ -4738,7 +4970,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "8d6987ade3ddbb46b742bbb2b6a3671626e1198bb9eb72bac3edb8e7de026fcc",
@@ -4784,7 +5022,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "8ebffc2134d1b7e9bf74d0fbe9d7180a0a3a382a17d695e8cc009fa527ce5f91",
@@ -4853,7 +5097,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "94dd4e6288ce1e2a39932b469fa5db75bb9a8c4d38a26d2ec7be6c7fb54bfc7e",
@@ -4899,7 +5149,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "9591d23dee6d59d01ce1c9279e15d9dbf46229599f5fc3f31b317fad6e20827c",
@@ -5014,7 +5270,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "99f159d6200e94ede8ff932d8e565d218e1ae950c3e270ed1c68caab3b187fcc",
@@ -5060,7 +5322,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "9c5a822003b8ad2f42edd570f62b3fc491fd763bc5b8b1e6f6af80b4a00708e2",
@@ -5129,7 +5397,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "9ee91bcc06f8d6d9e1edef26b43d3f19bf6e4bfa5ddc454e1f73ba1b5c851784",
@@ -5290,7 +5564,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "a69ed4e4f51f09ab8c0c3aa749f11af8f8f653afafc6e821e607aa5aa5d4192c",
@@ -5382,7 +5662,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "aa7341e126ed603a6884910a2125fbaf50571bbee1584759c7f685a8c77f77b3",
@@ -5428,7 +5714,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "aaa8508448d3bbb0e242f45931bfb6a39b33c1adfc5371a9c57b74de1d63eb14",
@@ -5635,7 +5927,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)",
+     "int is 64 bits: on a 32-bit int (386, arm) Sscanf fails above 2^31-1 and the span is reachable"
+    ]
+   }
   },
   {
    "mutant_id": "b10c0606abb08d3d2255a3dd361673f1079b51a7bea1ffe7269b24a964732ff1",
@@ -5658,7 +5957,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "b10f85bbb3860e9b57794197f79fa813c123553cf3272ccfe374cf5b6e65f036",
@@ -6072,7 +6377,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "c963e0688199e216ecf941245a3d7749021b7c13391f2d233a35b8e6597e4478",
@@ -6256,7 +6567,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "ccb20db0dfd9d64cb74b51e1ad0ad2cd44a68af502a9e39c84d9b9de2b3c58c1",
@@ -6440,7 +6757,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "d3426957e89211abdba5a3ef0086cb7c606da4e4f43913892c1fe216a1fffd44",
@@ -6463,7 +6786,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "d505864c8af6434ec84324d6efba1253365da009be31b18b440d922df2cc2d63",
@@ -6693,7 +7022,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
      "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   },
   {
    "mutant_id": "dbe90357e0dde8e945bdac275eac2438e5da65bc7a24566dc309045a523ffcf8",
@@ -7245,7 +7580,13 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest"
+    ]
+   }
   },
   {
    "mutant_id": "f104ba9de0ab1c7e636787f19248c198923fe98002e2812d1d2ee1f7df84aa36",
@@ -7751,7 +8092,14 @@
      "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
      "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
-   ]
+   ],
+   "validity": {
+    "environment": "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run",
+    "conditions": [
+     "sha256 is collision resistant: two different canonical documents never share a digest",
+     "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+    ]
+   }
   }
  ]
 }

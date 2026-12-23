@@ -17,6 +17,9 @@ Every classification is PROPOSED: the review found it, the owner has not accepte
                                                                                -> EQUIVALENT
   notcovered/*-verdicts.json reachable-only-by-collision                       -> CONTRACT_EQUIVALENT
 A survivor of the run with none of these stays out of the list: the report shows it UNRESOLVED.
+
+It refuses to overwrite a list whose entries name another run input: a classification is never re-bound to a new
+hash without its reason checked again (the old entries stay, and the report shows them STALE).
 """
 
 import hashlib
@@ -28,6 +31,11 @@ sys.path.insert(0, "scripts")
 import object_mutation as om  # noqa: E402
 
 EV = Path("docs/research/cir-01/p1a-evidence/objqueue")
+ENV = "linux/amd64 (64-bit int), Go 1.26.12, the git tree of the run"
+COLLISION = "sha256 is collision resistant: two different canonical documents never share a digest"
+INTERNAL = "the public API cannot produce the input; only a direct call to the unexported function does"
+REACHABILITY = "the reachability argument of the evidence holds on the run's tree (callers and earlier checks as cited)"
+INT64 = "int is 64 bits: on a 32-bit int (386, arm) Sscanf fails above 2^31-1 and the span is reachable"
 COLLISION_OR_INTERNAL = {
     "751a14a7", "f0e9e31e", "d2370b79", "cbc5898f", "54fed4d8", "59ca4413",  # sha256 collision only
     "6aee1e9f",  # intList, an internal call only
@@ -45,15 +53,21 @@ def main(run_dir: str, root: str, out: str) -> None:
     cat = json.loads((run / "objqueue-plan/catalogue.json").read_text())
     inv = json.loads((run / "objqueue-plan/inventory.json").read_text())
     final = json.loads((run / "objqueue-final/final.json").read_text())
-    owner = om.attribute(om.catalogue_mutants(cat), inv, "centralrelay", root)
     (h,) = {t["input_merkle_hash"] for t in ts["tasks"]}
     run_input = {"scope": "run", "input_merkle_hash": h, "tree": ts["tree"]}
     tools = {k: ts["tools"][k] for k in ("go-mutants", "objmutexec_go_sum")}
 
-    src: dict[str, tuple[str, str, Path]] = {}  # id -> (category, reason, evidence file)
+    if Path(out).exists():
+        old = json.loads(Path(out).read_text())
+        if any(e["input"] != run_input for e in old.get("entries", [])):
+            sys.exit(f"{out} holds classifications of another run input: not re-bound without a re-review")
 
-    def take(mid: str, category: str, reason: str, f: Path) -> None:
-        src.setdefault(mid, (category, reason, f))
+    owner = om.attribute(om.catalogue_mutants(cat), inv, "centralrelay", root)
+
+    src: dict[str, tuple[str, str, Path, list[str] | None]] = {}  # id -> (category, reason, evidence, conditions)
+
+    def take(mid: str, category: str, reason: str, f: Path, conditions: list[str] | None = None) -> None:
+        src.setdefault(mid, (category, reason, f, conditions))
 
     f = EV / "equivalents-parseLedger.json"
     for r in json.loads(f.read_text()):
@@ -65,7 +79,8 @@ def main(run_dir: str, root: str, out: str) -> None:
                 take(r["id"], "EQUIVALENT", r["evidence"], f)
             elif r["verdict"] == "killed" and r["id"][:8] in COLLISION_OR_INTERNAL:
                 take(r["id"], "CONTRACT_EQUIVALENT", "killed only by a simulated sha256 collision or an internal call "
-                     "the public API cannot make (owner decision 2026-12-23); " + r["evidence"], f)
+                     "the public API cannot make (owner decision 2026-12-23); " + r["evidence"], f,
+                     [INTERNAL if r["id"][:8] == "6aee1e9f" else COLLISION])
             elif r["verdict"] == "killed-detail-only":
                 take(r["id"], "ACCEPTED_DIFFERENCE", "only the reported detail differs; " + r["evidence"], f)
     for f in sorted((EV / "notcovered").glob("*-verdicts.json")):
@@ -73,25 +88,28 @@ def main(run_dir: str, root: str, out: str) -> None:
             if r["verdict"] == "unreachable-verified" or (
                 r["verdict"] == "unverified" and "equivalent" in r["evidence"].lower()
             ):
-                take(r["id"], "EQUIVALENT", r["evidence"], f)
+                take(r["id"], "EQUIVALENT", r["evidence"], f,
+                     [REACHABILITY] + ([INT64] if r["id"][:8] == "b0cc6e13" else []))
             elif r["verdict"] == "reachable-only-by-collision":
-                take(r["id"], "CONTRACT_EQUIVALENT", "only a sha256 collision or a test hook reaches it; " + r["evidence"], f)
+                take(r["id"], "CONTRACT_EQUIVALENT", "only a sha256 collision or a test hook reaches it; " + r["evidence"], f,
+                     [COLLISION, REACHABILITY])
     for name, category in (("mechanical.json", "EQUIVALENT"), ("timeouts.json", "NON_TERMINATING")):
         f = EV / "expect" / name
         for r in json.loads(f.read_text())["mutants"]:
-            src[r["id"]] = (category, r["reason"], f)
+            src[r["id"]] = (category, r["reason"], f, None)
 
     entries = []
     for m in sorted(final["mutants"], key=lambda m: m["id"]):
         if m["status"] not in ("LIVED", "TIMED OUT", "NOT COVERED") or m["id"] not in src:
             continue
-        category, reason, f = src[m["id"]]
+        category, reason, f, conditions = src[m["id"]]
         if (category == "NON_TERMINATING") != (m["status"] == "TIMED OUT"):
             continue  # the measurement contradicts the source: left to the report as UNRESOLVED
         entries.append({
             "mutant_id": m["id"], "object_id": owner[m["id"]] or f"unattributed:{m['path']}", "rule": m["rule"],
             "input": run_input, "tool": tools, "category": category, "review": "PROPOSED",
             "reason": reason[:600], "evidence": [{"path": str(f), "sha256": sha(f)}],
+            **({"validity": {"environment": ENV, "conditions": conditions}} if conditions else {}),
         })
     doc = {
         "schema": "mutation-expect/1",

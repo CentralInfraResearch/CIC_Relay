@@ -19,6 +19,7 @@
 | `category` | `EQUIVALENT`, `CONTRACT_EQUIVALENT`, `ACCEPTED_DIFFERENCE`, `UNSTABLE`, `NON_TERMINATING` vagy `UNRESOLVED` |
 | `review` | `PROPOSED` vagy `ACCEPTED`; az `ACCEPTED`-hez `decided_by` kell |
 | `reason`, `evidence` | indoklás, és a bizonyítékfájl útvonala a sha256-jával |
+| `validity` | a környezet (`linux/amd64`, 64 bites `int`, Go 1.26.12, a futás fája) és azok a feltételek, amelyeken az érvelés áll; a `CONTRACT_EQUIVALENT`-hez kötelező |
 
 ## Érvényességi tartomány
 
@@ -26,6 +27,16 @@
 - Egy besorolás ezért csak arra a futásra érvényes, amelyik pontosan ugyanazzal a bemenettel (fával) és ugyanazokkal az eszközökkel fut.
 - Bármilyen változás után minden besorolás `STALE` lesz.
 - A szelektív érvényességhez, vagyis hogy egy besorolás máshol történt változás után is érvényes maradjon, a P1B objektumszintű Merkle-mechanizmusa kell. Ez itt nincs meg.
+
+**Nincs automatikus átkötés.** A builder nem ír felül olyan listát, amelynek bejegyzései más futásbemenetre hivatkoznak.
+- Új hashre egy besorolás csak úgy kerülhet át, ha az indoklását újra ellenőrizték.
+- Addig a régi bejegyzések megmaradnak, és a riport `STALE`-ként mutatja őket.
+- A P1B előtt ez azt jelenti, hogy minden új futás után minden bejegyzés `STALE`. A listát kézzel nem építjük újra minden futásra.
+
+**Az érvényességi feltételek:**
+- **A 45 elérhetetlen, illetve elérhető, de ekvivalens NOT COVERED besorolás** az érvelésben idézett hívókon és korábbi ellenőrzéseken áll. A `b0cc6e13` ráadásul a 64 bites `int`-en is.
+- **Az 5 ütközéses** besorolás a sha256 ütközésállóságára épül. Ezért `CONTRACT_EQUIVALENT`, nem abszolút ekvivalens.
+- **Az `eqrev` 7 szerződéses** besorolásából 6 az ütközésállóságra épül, egy (`6aee1e9f`) arra, hogy a publikus API nem állít elő ilyen bemenetet.
 
 ## Mit utasít el, és mit jelent
 
