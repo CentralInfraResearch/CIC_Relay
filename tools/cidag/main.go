@@ -31,7 +31,7 @@ func main() {
 }
 
 // usage is printed for a missing or unknown command.
-const usage = "usage: cidag build [FILE] | cidag verify [FILE] | cidag template WORKFLOW [ID]\n"
+const usage = "usage: cidag build [FILE] | cidag verify [FILE] | cidag template WORKFLOW [ID] (CIR-01 corpus C03)\n"
 
 // Run executes one command and returns the exit status.
 func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
@@ -56,8 +56,7 @@ func readInput(args []string, stdin io.Reader) ([]byte, error) {
 	if len(args) > 1 {
 		return nil, errors.New("too many arguments")
 	}
-	fromStdin := len(args) == 0 || args[0] == "-"
-	if fromStdin {
+	if len(args) == 0 || args[0] == "-" {
 		return io.ReadAll(stdin)
 	}
 	return os.ReadFile(args[0])
