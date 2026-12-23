@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -181,9 +183,9 @@ func TestASharedCoveringMapRoundTripsAndIsRefusedForAnotherSession(t *testing.T)
 }
 
 func TestAFailedVerificationSaysWhichTestFailed(t *testing.T) {
-	out := "ok  \tm/a\t0.004s\n--- FAIL: TestX (0.10s)\n    x_test.go:12: got 1\nFAIL\nFAIL\tm/b\t0.2s\nok  \tm/c\t0.1s\n"
+	out := "ok  \tm/a\t0.004s\n--- FAIL: TestX (0.10s)\n    x_test.go:12: got 1\nFAIL\nFAIL\tm/b\t0.2s\nok  \tm/c\t0.1s\n# m/d\nd/d.go:3:9: undefined: y\nFAIL\tm/d [build failed]\n# m/e\ncompile: writing output: disk quota exceeded\n"
 	err := withVerificationOutput(fmt.Errorf("wrap: %w", &gomutants.VerificationError{ExitCode: 1, Output: []byte(out)}))
-	for _, want := range []string{"--- FAIL: TestX", "x_test.go:12: got 1", "FAIL\tm/b"} {
+	for _, want := range []string{"--- FAIL: TestX", "x_test.go:12: got 1", "FAIL\tm/b", "# m/d", "d/d.go:3:9: undefined: y", "compile: writing output: disk quota exceeded"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Fatalf("%q missing from %q", want, err)
 		}
@@ -227,5 +229,37 @@ func TestAFlakyVerificationIsPreparedOnceMore(t *testing.T) {
 		if err == nil || calls != 1 {
 			t.Fatalf("%v is not retried (%d calls)", e, calls)
 		}
+	}
+}
+
+// A real go-mutants session over a module whose test fails on its first run only: serve prepares again in a fresh
+// workspace (a workspace is prepared once) and says so on the ready line.
+func TestServeRetriesAFlakyVerificationInAFreshWorkspace(t *testing.T) {
+	root := t.TempDir()
+	files := map[string]string{
+		"go.mod":    "module flaky\n\ngo 1.26\n",
+		"a.go":      "package flaky\n\n// F is positive.\nfunc F(x int) bool { return x > 0 }\n",
+		"a_test.go": "package flaky\n\nimport (\n\t\"os\"\n\t\"testing\"\n)\n\nfunc TestF(t *testing.T) {\n\tif !F(1) || F(0) {\n\t\tt.Fatal(\"F\")\n\t}\n\tm := os.Getenv(\"OBJMUTEXEC_FLAKY_MARKER\")\n\tif m == \"\" {\n\t\treturn\n\t}\n\tif _, err := os.Stat(m); err != nil {\n\t\t_ = os.WriteFile(m, nil, 0o600)\n\t\tt.Fatal(\"the first run fails\")\n\t}\n}\n",
+	}
+	for name, body := range files {
+		if err := os.WriteFile(filepath.Join(root, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	marker := filepath.Join(t.TempDir(), "ran")
+	var out, stderr bytes.Buffer
+	in := strings.NewReader("{\"compute\":true}\n")
+	t.Setenv("OBJMUTEXEC_FLAKY_MARKER", marker) // absent: the first test run fails and creates it
+	err := serveLogging(context.Background(), root, []string{"a.go"}, "all", 1, in, &out, &stderr)
+	if err != nil {
+		t.Fatalf("serve: %v\n%s", err, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "preparing once more") || !strings.Contains(stderr.String(), "the first run fails") {
+		t.Fatalf("the first failure is logged: %q", stderr.String())
+	}
+	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
+	var ready Ready
+	if err := json.Unmarshal([]byte(lines[len(lines)-1]), &ready); err != nil || !ready.PrepareRetried {
+		t.Fatalf("the ready line says prepare_retried: %v %q", err, lines[len(lines)-1])
 	}
 }

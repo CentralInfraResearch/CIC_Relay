@@ -202,21 +202,29 @@ objects:
   description: serve prepares one go-mutants session for root, writes the prepared
     line, takes the setup line (a shared covering map or compute), writes the ready
     line, then answers one request per input line until the input ends.
+  references: []
+  calls: []
+- name: serveLogging
+  kind: func
+  description: serveLogging is serve with the log of a retried preparation written
+    to log.
   references:
-  - gomutants.Open
+  - gomutants.Workspace
   - gomutants.Session
+  - gomutants.Open
   - gomutants.PrepareOptions
+  - gomutants.Workspace.Close
   calls:
   - Buffer
   - Bytes
   - Catalog
-  - Close
   - CoveringTests
   - Encode
   - Milliseconds
   - Prepare
   - Scan
   - gomutants.Open
+  - gomutants.Workspace.Close
 - name: main
   kind: func
   description: main runs `objmutexec serve` with its flags; any error ends the process

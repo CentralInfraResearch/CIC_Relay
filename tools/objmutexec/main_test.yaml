@@ -87,3 +87,10 @@ objects:
   - gomutants.VerificationError
   calls:
   - Error
+- name: TestServeRetriesAFlakyVerificationInAFreshWorkspace
+  kind: func
+  description: 'A real go-mutants session over a module whose test fails on its first
+    run only: serve prepares again in a fresh workspace (a workspace is prepared once)
+    and says so on the ready line.'
+  references: []
+  calls: []

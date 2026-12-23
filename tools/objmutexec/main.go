@@ -358,7 +358,7 @@ func coveringPackages(covering map[string][]gomutants.TestRef) []string {
 }
 
 // failingLines keeps the lines of a go test output that say what failed: FAIL, panic, and the test's own messages.
-var failingLines = regexp.MustCompile(`(?m)^(?:FAIL|--- FAIL|panic:|\s+\S+_test\.go:\d+:|\s+Error:).*$`)
+var failingLines = regexp.MustCompile(`(?m)^(?:FAIL|--- FAIL|panic:|\s+\S+_test\.go:\d+:|\s+Error:|# \S+|\S+\.go:\d+:\d+: |(?:compile|link|\S+/link): ).*$`)
 
 // withVerificationOutput adds to a failed instrumented verification what failed. go-mutants' message keeps only the
 // first output line, often an `ok` of a package that passed, which does not say which test failed (round 3, w2).
@@ -393,15 +393,32 @@ func prepareRetrying[T any](prepare func() (T, error), log io.Writer) (s T, retr
 // serve prepares one go-mutants session for root, writes the prepared line, takes the setup line (a shared covering
 // map or compute), writes the ready line, then answers one request per input line until the input ends.
 func serve(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out io.Writer) error {
-	ws, err := gomutants.Open(ctx, root)
-	if err != nil {
-		return err
-	}
-	defer ws.Close()
+	return serveLogging(ctx, root, include, profile, jobs, in, out, os.Stderr)
+}
+
+// serveLogging is serve with the log of a retried preparation written to log.
+func serveLogging(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out, log io.Writer) error {
 	t0 := time.Now()
+	// every attempt opens its own workspace: go-mutants prepares a workspace once ("workspace has already been
+	// prepared"), so the retry of a flaky verification needs a fresh one; a failed attempt's workspace is closed
+	var ws *gomutants.Workspace
+	defer func() {
+		if ws != nil {
+			ws.Close()
+		}
+	}()
 	s, retried, err := prepareRetrying(func() (*gomutants.Session, error) {
-		return ws.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
-	}, os.Stderr)
+		if ws != nil {
+			ws.Close()
+			ws = nil
+		}
+		w, err := gomutants.Open(ctx, root)
+		if err != nil {
+			return nil, err
+		}
+		ws = w
+		return w.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
+	}, log)
 	if err != nil {
 		return err
 	}
