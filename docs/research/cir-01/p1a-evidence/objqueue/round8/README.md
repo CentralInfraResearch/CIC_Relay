@@ -1,6 +1,8 @@
-# A 8. kör (51389853450, `c34274e`): baseline-jelölt
+# A 8. kör (51389853450, `c34274e`): kutatási referencia-baseline
 
-**Baseline-jelölt, nem elfogadott baseline.** A rögzítéséről a tulajdonos dönt. A `.mutation-baseline.json` és a meglévő kapuk változatlanok.
+**Elfogadva (tulajdonos, 2026-12-23): ez a CIR-01 kutatási referencia-baseline-ja** (`research-baseline.json`).
+- A production mutation baseline-t nem cseréli le.
+- A `.mutation-baseline.json` és a meglévő kapuk változatlanok.
 
 **A futás:**
 - 18 job, mind zöld, a falióra 11,5 perc;
@@ -48,4 +50,4 @@ Ezek csak hozzáadnak: egyik sem lazít kaput, nem hagy ki ellenőrzést, és ne
 
 Az expect-riport: `../expect/report-r8.md`. A lista a 7. kör bemenetére készült, ezért minden bejegyzés STALE. A lista ezen a futáson nem épült újra. Az átkötéshez az indoklásokat újra kellene ellenőrizni; objektumszintű érvényességhez a P1B kell.
 
-A jelölt adatai: `baseline-candidate.json` (package-enkénti státuszok, a futás bemenete, a `final.json` sha256-ja).
+A baseline adatai: `research-baseline.json` (package-enkénti státuszok, a futás bemenete, a `final.json` sha256-ja).

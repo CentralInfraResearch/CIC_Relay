@@ -319,7 +319,7 @@ Evidencia: `p1a-evidence/objqueue/`.
 | 5. (51331443312, PR-forgalom nélkül) | `69e1bfc` | 16 | 1 | 8,5 perc | 12,5 perc | elfogadva, mind epoch 1 |
 | 6. (51361824688) | `f83c8f4` | 15 (w8 kiesett) | 1 | 8,9 perc | 12,8 perc | elfogadva, mind epoch 1 |
 | 7. (51378580444) | `ddcd0a4` | 16 | 1 | 6,9 perc | 10,6 perc | elfogadva, mind epoch 1 |
-| 8. (51389853450) | `c34274e` | 16 | 1 | – | 11,5 perc | elfogadva, mind epoch 1; baseline-jelölt |
+| 8. (51389853450) | `c34274e` | 16 | 1 | – | 11,5 perc | elfogadva, mind epoch 1; kutatási referencia-baseline |
 
 - **Egyezés a CLI-vel a teljes katalóguson:** a változatlan package-ek (`hostsign`, `principal`, `cidag`) számai pontosan egyeznek a CLI 8 shardos GitHub-futásáéval. Az `m5evidence` 80,72%-ról 91,31%-ra nőtt (nyers, ekvivalens-kizárás nélkül), az ágensek tesztjeiből.
 - **Megismételhetőség:** a 2. és a 4. kör mutánsonként azonos. A 3. egy mutánsban tér el, az 5. háromban:
@@ -336,7 +336,7 @@ Evidencia: `p1a-evidence/objqueue/`.
     - `facts.go:138` (`4d95219f90`): egy nem lezárt, NOT_EFFECTED update öli meg;
     - `hostsign/engine.go:533` (`5b5d91ce`): eddig NOT COVERED volt, az új tesztek lefedik, de nem ölik meg.
   - Egyik worker sem kellett újrapróbálásra (`prepare_retried`); a kör minden jobja zöld.
-- **A 8. kör baseline-jelölt (`c34274e`, `p1a-evidence/objqueue/round8/README.md`):**
+- **A 8. kör a kutatási referencia-baseline (`c34274e`, elfogadva 2026-12-23, `p1a-evidence/objqueue/round8/README.md`):**
   - Mind a 7 elfogadási feltétel teljesül. A 6 újonnan tesztelt mutáns KILLED, regresszió nincs.
   - A 7 TIMED OUT mindkét kísérlete megvan (38,5 s, majd 77 s).
   - Az expect-lista 337 bejegyzése STALE; nincs automatikus átkötés.

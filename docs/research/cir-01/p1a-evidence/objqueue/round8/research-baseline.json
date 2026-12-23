@@ -1,7 +1,7 @@
 {
- "schema": "cir01-baseline-candidate/1",
- "status": "CANDIDATE",
- "comment": "Round 8 as a baseline candidate: not adopted; the decision to record it is the owner's. Raw measurement, no expect-list exclusion.",
+ "schema": "cir01-research-baseline/1",
+ "status": "RESEARCH_REFERENCE",
+ "comment": "Round 8, accepted by the owner on 2026-12-23 as the CIR-01 research reference baseline. It does not replace the production mutation baseline (.mutation-baseline.json) or any gate. Raw measurement, no expect-list exclusion.",
  "run": {
   "id": 51389853450,
   "commit": "c34274e",
@@ -46,5 +46,6 @@
  "retimed": {
   "TIMED OUT": 7
  },
- "final_json_sha256": "708a907948ea3011167b9cbbedf221d14d01ef3ca159a21be52217009a744b22"
+ "final_json_sha256": "708a907948ea3011167b9cbbedf221d14d01ef3ca159a21be52217009a744b22",
+ "decided_by": "owner, 2026-12-23"
 }
