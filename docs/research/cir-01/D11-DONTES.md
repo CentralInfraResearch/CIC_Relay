@@ -48,7 +48,7 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 - **A maradék 272 túlélő** (`p1a-evidence/objqueue/eqrev2/README.md`): a go-mutants mérése szerint **199 megölhető**, 72 ekvivalens, 1 nyitott.
   - Az előző kör 94%-os ekvivalens-aránya nem általánosítható. A `hostsign/policy.go` 55 túlélőjéből 51-et megölt egy teszt.
   - Három ellenőrző-oldali eltérés került elő: az üres `expected_relations`, az érvénytelen UTF-8 kulcs és a `/` a `resource_id`-ben. Ezekről külön döntés kell.
-  - Döntve (2026-12-23): a gyilkos tesztek bekerültek a package-ekbe.
+  - Döntve (2026-12-23): a gyilkos tesztek bekerültek a package-ekbe. A 7. körben 282 túlélő maradt (efficacy 95,33%): 280 ekvivalens és 2 nyitott.
   - A 3 eltérés reprodukáló tesztet kapott (`pkg/m5evidence/known_discrepancy_test.go`). Ezek a jelenlegi viselkedést rögzítik; a javításuk upstream döntés, HOLD.
 - **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.

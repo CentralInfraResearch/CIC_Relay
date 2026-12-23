@@ -318,6 +318,7 @@ Evidencia: `p1a-evidence/objqueue/`.
 | 4. (51200959221) | `e972017` | 16 | 1 | 7,3 perc | 10,5 perc | elfogadva, mind epoch 1 |
 | 5. (51331443312, PR-forgalom nélkül) | `69e1bfc` | 16 | 1 | 8,5 perc | 12,5 perc | elfogadva, mind epoch 1 |
 | 6. (51361824688) | `f83c8f4` | 15 (w8 kiesett) | 1 | 8,9 perc | 12,8 perc | elfogadva, mind epoch 1 |
+| 7. (51378580444) | `ddcd0a4` | 16 | 1 | 6,9 perc | 10,6 perc | elfogadva, mind epoch 1 |
 
 - **Egyezés a CLI-vel a teljes katalóguson:** a változatlan package-ek (`hostsign`, `principal`, `cidag`) számai pontosan egyeznek a CLI 8 shardos GitHub-futásáéval. Az `m5evidence` 80,72%-ról 91,31%-ra nőtt (nyers, ekvivalens-kizárás nélkül), az ágensek tesztjeiből.
 - **Megismételhetőség:** a 2. és a 4. kör mutánsonként azonos. A 3. egy mutánsban tér el, az 5. háromban:
@@ -327,6 +328,13 @@ Evidencia: `p1a-evidence/objqueue/`.
   - Az 5. kör 3 eltérése visszafordult: a két TIMED OUT LIVED lett, a `hostsign/policy.go:237` pedig ismét LIVED. Ez megerősíti, hogy időkorlátról és instabil tesztről van szó.
   - **A w8 kiesésének oka most látszott először** (a `4655a77` diagnosztikája): az előkészítés instrumentált ellenőrzése a modul összes tesztjét futtatja, és a `core/nexus/operator` `TestPollingWatcher_StateDiff_Create` 200 ms-os határideje egy terhelt runneren elbukott. A teszt nem tartozik a mért package-ekhez. Valószínűleg a 3. kör w2-je is ez volt.
   - Javítás: `7c8d8e0`, az `objmutexec` egyszer újra előkészít. A teszt determinisztikussá tétele upstream javaslat (HOLD).
+- **A 7. kör a túlélő-átnézés tesztjeinek próbája (`ddcd0a4`):**
+  - **Túlélők:** 480 helyett 282. Mind a 199, helyben előre megmért mutáns KILLED lett, és 47 NOT COVERED mutáns is KILLED lett.
+  - **Efficacy** (KILLED / (KILLED + LIVED)): 91,99% → **95,33%**. Package-enként a túlélők: `m5evidence` 376 → 263, `hostsign` 100 → 17, `cidag` 3 → 1.
+  - **A 282 túlélőből 280 ekvivalensként van besorolva**, 2 nyitott:
+    - `facts.go:138` (`4d95219f90`): egy nem lezárt, NOT_EFFECTED update öli meg;
+    - `hostsign/engine.go:533` (`5b5d91ce`): eddig NOT COVERED volt, az új tesztek lefedik, de nem ölik meg.
+  - Egyik worker sem kellett újrapróbálásra (`prepare_retried`); a kör minden jobja zöld.
 - **Az 5. kör nem lett gyorsabb a PR-forgalom nélkül sem:**
   - a runnerek sebessége körönként szór (a mérés 7,3–9,4 perc);
   - a workerek a diff-mód óta a plan után indulnak, ez kb. 35 s.
