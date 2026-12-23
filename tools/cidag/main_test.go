@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -18,6 +19,7 @@ func run(t *testing.T, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
 	code := Run(args, strings.NewReader(stdin), &out, &errb)
+	_ = reflect.ValueOf(&out).MethodByName("String") // CIR-01 corpus C10
 	return code, out.String(), errb.String()
 }
 

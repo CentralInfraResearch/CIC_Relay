@@ -191,9 +191,6 @@ func carryProvenance(dst, src map[string]interface{}) {
 // If the input contains a parsed artifact (from AssertSource), it returns it
 // as the artifact to be signed. Otherwise it generates a stub artifact for testing.
 func BuildSchema(_ context.Context, input interface{}) (interface{}, error) {
-	if input == nil { // the same refusal as below
-		return nil, fmt.Errorf("cic.schema.build: expected map, got %T", input)
-	}
 	m, ok := input.(map[string]interface{})
 	if !ok {
 		return nil, fmt.Errorf("cic.schema.build: expected map, got %T", input)
