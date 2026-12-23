@@ -22,8 +22,6 @@ import (
 // RunFunc is the entry point; tests replace it (the pattern of tools/canonicalize).
 var RunFunc = Run
 
-// CIR-01 corpus C16: one more line above every object.
-
 // osExit is replaceable in tests so that main can be exercised without ending the process.
 var osExit = os.Exit
 

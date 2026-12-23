@@ -1,6 +1,6 @@
 ---
 package: main
-description: 'Command cidag builds and verifies the Merkle DAG of a CI process (docs/hu/CI-MERKLE-DAG-CONTRACT.md).
+description: 'Command cidag builds and verifies the Merkle DAG of a CI process (docs/hu/CI-MERKLE-DAG-CONTRACT.md). (CIR-01 corpus C17)
   cidag build [FILE] {"template":..., "evidence":...} -> the bundle (objects, roots,
   CI root) cidag verify [FILE] a bundle -> "OK <ci_root>", or the refusal and its
   class (exit 1) cidag template WORKFLOW [ID] the template of a GitHub Actions workflow
