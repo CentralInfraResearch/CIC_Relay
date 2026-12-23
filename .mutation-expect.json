@@ -17,7 +17,7 @@
    },
    "category": "EQUIVALENT",
    "review": "PROPOSED",
-   "reason": "effected[ap] is set only by REQUESTED (requires mk.deletes, and deletes requires a non-empty object, ledger.go:162) or under mk.object != \"\" in RESOLVED (ledger.go:368); pendingObj[x]=ap is set only together with effected[ap] (ledger.go:314-315, 369-370). So (object==\"\" xor !effected) with pendingObj==ap cannot occur.",
+   "reason": "effected[ap] is set only by REQUESTED (requires mk.deletes, and deletes requires a non-empty object, ledger.go:161) or under mk.object != \"\" in RESOLVED (ledger.go:368); pendingObj[x]=ap is set only together with effected[ap] (ledger.go:314-315, 369-370). So (object==\"\" xor !effected) with pendingObj==ap cannot occur.",
    "evidence": [
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/C-verdicts.json",
