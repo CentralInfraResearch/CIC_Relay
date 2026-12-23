@@ -1,0 +1,19 @@
+#!/bin/bash
+# CIR-01 P1B.6 determinism (criterion 13, K-INV5): bash determinism.sh.txt <relay checkout> <work root> <out dir>
+set -u
+R=$1; W=$2; O=$3; mkdir -p $O
+E=$R/docs/research/cir-01/p1b-evidence/select/tree.py.txt
+for s in a b; do git -C $R worktree remove --force $W/trees/det-$s 2>/dev/null; git -C $R worktree add -q --detach $W/trees/det-$s c34274e; done
+# D2: two independent pipelines, other seeds
+PYTHONHASHSEED=7 $W/venv/bin/python $E $R $W/trees/det-a $W/det/a RECONSTRUCTED > $O/pipeline-a.log 2>&1
+PYTHONHASHSEED=11 $W/venv/bin/python $E $R $W/trees/det-b $W/det/b RECONSTRUCTED > $O/pipeline-b.log 2>&1
+# D1: object_keys.py on the inputs of run a under eight seeds
+M=$(python3 -c "import json;print(' '.join(json.load(open('$W/det/a/meta.json'))['keyed']))")
+for seed in 0 1 2 3 42 1000 123456 4294967295; do
+  PYTHONHASHSEED=$seed $W/venv/bin/python $R/scripts/object_keys.py --root $W/trees/det-a --graph $W/det/a/graph.json \
+    --correspondence $W/det/a/corr.json --runtime $W/det/a/rt.json --identity $R/docs/research/cir-01/p1b-evidence/extractor-identity.json \
+    --forms $W/forms --env $W/menv.sh --module centralrelay --tree 39709cb3651ed22ba13860694e805d1324b1c449 --mode RECONSTRUCTED \
+    --out $W/det/keys-seed-$seed.json $M
+done
+( cd $W/det; sha256sum a/keys.json b/keys.json keys-seed-*.json a/graph.json b/graph.json a/table.json b/table.json a/rt.json b/rt.json a/cat.json b/cat.json ) > $O/sha256.txt
+cat $O/sha256.txt

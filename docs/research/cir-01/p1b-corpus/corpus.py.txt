@@ -1,0 +1,122 @@
+"""CIR-01 P1B.6 control corpus: 20 planted changes, each applied ALONE to the base tree.
+
+    python3 -I corpus.py.txt apply <tree dir> <case>     apply one case to a checkout of the base
+    python3 -I corpus.py.txt list                         the cases, one per line
+
+Every edit is an exact replacement that must match once, or a new file; nothing else changes. The branch
+research/cir-01-objqueue-p1b-corpus holds the base and then one commit per case whose TREE is base + that case only
+(the history is linear, the trees are not cumulative): each push is one FULL run of cir01-objqueue.
+"""
+import sys
+from pathlib import Path
+
+B_KILLS = Path(__file__).resolve().parents[1] / "p1a-evidence/objqueue/eqrev/B-kills_internal_test.go.txt"
+
+CASES = {
+    # 1. object and dependency
+    "C01": ("object body, behaviour kept (KP1)", [
+        ("pkg/principal/principal.go", "\tcase TypeHuman, TypeService, TypeAgent, TypeSharedBearer:\n",
+         "\tcase TypeSharedBearer, TypeAgent, TypeService, TypeHuman:\n")]),
+    "C02": ("a callee in the closure, behaviour kept (KP2)", [
+        ("tools/cidag/main.go", "\tif len(args) == 0 || args[0] == \"-\" {\n\t\treturn io.ReadAll(stdin)\n",
+         "\tfromStdin := len(args) == 0 || args[0] == \"-\"\n\tif fromStdin {\n\t\treturn io.ReadAll(stdin)\n")]),
+    "C03": ("a constant in the closure (KP3)", [
+        ("tools/cidag/main.go", "| cidag template WORKFLOW [ID]\\n\"\n", "| cidag template WORKFLOW [ID] (CIR-01 corpus C03)\\n\"\n")]),
+    "C04": ("a new, unused implementation of error (KP12: the interface edges of every err.Error() call)", [
+        ("pkg/principal/principal.go", "// ValidType reports whether t is one of the known principal types.\n",
+         "// refusal is an error that names a recorded principal string which names nobody (CIR-01 corpus C04).\n"
+         "type refusal string\n\n// Error returns the refused string.\nfunc (r refusal) Error() string { return \"principal: names nobody: \" + string(r) }\n\n"
+         "// ValidType reports whether t is one of the known principal types.\n")]),
+    # 2. tests and test helpers
+    "C05": ("a new internal test that kills the CONTRACT_EQUIVALENT mutant 6aee1e9f (KP4)", [
+        ("pkg/m5evidence/eqrev_b_kills_internal_test.go", None, "@B_KILLS")]),
+    "C06": ("a test helper body, behaviour kept (KP5)", [
+        ("tools/cidag/main_test.go", "\tcode := Run(args, strings.NewReader(stdin), &out, &errb)\n",
+         "\tin := strings.NewReader(stdin)\n\tcode := Run(args, in, &out, &errb)\n")]),
+    "C07": ("a test removed (KP6)", [
+        ("tools/cidag/main_test.go", "DELETE_FUNC:TestWriterFailure", None)]),
+    "C08": ("a TestMain added (KP7)", [
+        ("tools/cidag/main_test.go", "func run(t *testing.T, stdin string, args ...string) (int, string, string) {\n",
+         "// TestMain runs the package's tests (CIR-01 corpus C08).\nfunc TestMain(m *testing.M) { os.Exit(m.Run()) }\n\n"
+         "func run(t *testing.T, stdin string, args ...string) (int, string, string) {\n")]),
+    # 3. reflection and dynamic calls
+    "C09": ("a function reached only through reflect.Value.Call (a cabinet.NativeFunctions value), behaviour kept", [
+        ("core/modules/schemacompile/schemacompile.go",
+         "func BuildSchema(_ context.Context, input interface{}) (interface{}, error) {\n\tm, ok := input.(map[string]interface{})\n",
+         "func BuildSchema(_ context.Context, input interface{}) (interface{}, error) {\n\tif input == nil { // the same refusal as below\n"
+         "\t\treturn nil, fmt.Errorf(\"cic.schema.build: expected map, got %T\", input)\n\t}\n\tm, ok := input.(map[string]interface{})\n")]),
+    "C10": ("a by-name reflection (MethodByName) in a test helper", [
+        ("tools/cidag/main_test.go", "\t\"path/filepath\"\n", "\t\"path/filepath\"\n\t\"reflect\"\n"),
+        ("tools/cidag/main_test.go", "\treturn code, out.String(), errb.String()\n",
+         "\t_ = reflect.ValueOf(&out).MethodByName(\"String\") // CIR-01 corpus C10\n\treturn code, out.String(), errb.String()\n")]),
+    "C11": ("a field of a struct that decodeClientBody inspects by reflection (TYPE_INSPECTION domain)", [
+        ("cmd/relay/compile_handler.go", "\tSourceAssertion string `json:\"source_assertion,omitempty\"`",
+         "\tNote            string `json:\"note,omitempty\"` // CIR-01 corpus C11\n\tSourceAssertion string `json:\"source_assertion,omitempty\"`")]),
+    # 4. runtime and environment inputs
+    "C12": ("a testdata file of another package read by the tests (KP8)", [
+        ("pkg/cidag/testdata/vectors.json", "{\n \"canon\": [\n", "{\n \"canon\":  [\n")]),
+    "C13": ("a test helper starts an external program (runtime input)", [
+        ("tools/cidag/main_test.go", "\t\"os\"\n", "\t\"os\"\n\t\"os/exec\"\n"),
+        ("tools/cidag/main_test.go", "\tdata, err := os.ReadFile(filepath.Join(\"..\", \"..\", \"pkg\", \"cidag\", \"testdata\", \"vectors.json\"))\n",
+         "\tif err := exec.Command(\"true\").Run(); err != nil { // CIR-01 corpus C13\n\t\tt.Fatal(err)\n\t}\n"
+         "\tdata, err := os.ReadFile(filepath.Join(\"..\", \"..\", \"pkg\", \"cidag\", \"testdata\", \"vectors.json\"))\n")]),
+    "C14": ("a comment in an embedded file (go:embed content)", [
+        ("cmd/relay/embedded/workflows/default.yaml", "apiVersion: relay.cic.com/v1\n",
+         "# CIR-01 corpus C14: a comment in an embedded file\napiVersion: relay.cic.com/v1\n")]),
+    # 5. semantically irrelevant
+    "C15": ("documentation only (K-INV1)", [
+        ("docs/research/cir-01/p1b-corpus/C15.md", None, "# C15\n\nA documentation-only change of the CIR-01 control corpus.\n")]),
+    "C16": ("a comment line above the objects of a file: every position moves (K-INV4)", [
+        ("tools/cidag/main.go", "// osExit is replaceable in tests", "// CIR-01 corpus C16: one more line above every object.\n\n// osExit is replaceable in tests")]),
+    "C17": ("a descriptive field of a companion YAML (K-INV6, the documented conservative deviation)", [
+        ("tools/cidag/main.yaml", "DESCRIPTION", None)]),
+    # 6. damaged evidence and graph integrity
+    "C18": ("a line number of a citation in the expect list moved by one (the citation still names a line)", [
+        (".mutation-expect.json", "ledger.go:161)", "ledger.go:162)")]),
+    "C19": ("a comment line in a test file only (the stale graph of the base must not pass as this tree's)", [
+        ("pkg/hostsign/record_test.go", "package hostsign", "// CIR-01 corpus C19\npackage hostsign")]),
+    "C20": ("one record of a bound evidence file edited (the whole-file sha256 binding)", [
+        ("docs/research/cir-01/p1a-evidence/objqueue/eqrev/C-verdicts.json", "No other caller (grep). So c != nil always holds there.",
+         "No other caller (grep). So c != nil always holds there (CIR-01 corpus C20).")]),
+}
+
+
+def delete_func(text, name):
+    start = text.index("\nfunc %s(" % name)
+    # include the doc comment block directly above
+    lines = text[:start].split("\n")
+    while lines and lines[-1].startswith("//"):
+        lines.pop()
+    head = "\n".join(lines)
+    end = text.index("\n}\n", start) + 3
+    return head + "\n" + text[end:]
+
+
+def apply(tree, case):
+    _, edits = CASES[case]
+    for path, old, new in edits:
+        p = Path(tree) / path
+        if old is None:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(B_KILLS.read_text() if new == "@B_KILLS" else new)
+            continue
+        t = p.read_text()
+        if old.startswith("DELETE_FUNC:"):
+            t = delete_func(t, old.split(":", 1)[1])
+        elif old == "DESCRIPTION":
+            i = t.index("description:")
+            j = t.index("\n", i)
+            t = t[:j] + " (CIR-01 corpus C17)" + t[j:]
+        else:
+            if t.count(old) != 1:
+                raise SystemExit("%s %s: the edit matches %d times" % (case, path, t.count(old)))
+            t = t.replace(old, new)
+        p.write_text(t)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "list":
+        for c, (what, _) in CASES.items():
+            print(c, what)
+    else:
+        apply(sys.argv[2], sys.argv[3])
