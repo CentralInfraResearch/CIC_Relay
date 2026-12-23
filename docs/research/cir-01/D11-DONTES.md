@@ -39,6 +39,8 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - A névalapú egyezés túlbecsül. Pontosabb csak típusinformációval lenne.
 - **Kihagyott tesztek:** egy önmagát kihagyó teszt (például `CIC_ORACLE_MODULE` nélkül) a mérésben láthatatlan, mindkét eszköznél. A diff-mód kiírja az ilyet; a mérési környezetnek kell eldöntenie, futnak-e ezek a tesztek.
 - **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
-- **Ekvivalensek:** a `parseLedger` 117 és a többi package túlélőinek egyenkénti átnézése. Ebből lesz a `[[mutation.expect]]` lista.
+- **Ekvivalensek:** a `parseLedger` 117 túlélőjéből 111 igazoltan ekvivalens (`p1a-evidence/objqueue/equivalents-parseLedger.md`), 6 az ágens indoklásán áll.
+  - A többi package túlélőit még tételesen át kell nézni.
+  - Ebből lesz a `[[mutation.expect]]` lista.
 - **Időmérés:** egy teljes kör nyugodt runner-helyzetben, PR-forgalom nélkül. Az eddigi körök a PR-ellenőrzésekkel osztoztak a runnereken.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

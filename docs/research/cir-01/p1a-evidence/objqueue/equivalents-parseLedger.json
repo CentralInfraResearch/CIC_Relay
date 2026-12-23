@@ -1,0 +1,821 @@
+[
+ {
+  "id": "215b2a1a43cfb60a49b8beff6908d3163e5d0bf81c8af5a2f550f6cef1f92508",
+  "line": 71,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 71: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "a1cc6548324fc44ac4e29c0c41eab92d9e1f076ae20f74b9351d2b9749b2f83a",
+  "line": 71,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 71: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f104ba9de0ab1c7e636787f19248c198923fe98002e2812d1d2ee1f7df84aa36",
+  "line": 110,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 110: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f7ab71c67f48393fb994b17210c85f1e034cdce6a54c0e813ed0dd3e053b36cc",
+  "line": 110,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 110: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "d7bcdccc680367b649b9b8a72bf63ebddd72e0db53fd768de14064716f644a8c",
+  "line": 114,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 114: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ddc64577bedebf756aa84e15d083bf0c6f30e8568db83b803d761c63b07b2b30",
+  "line": 114,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 114: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "61f4053dcbab5bc07fa3955a7fe613449c240c114d56456d289f4e72617145f2",
+  "line": 134,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 134: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "e1515b52336a453914ede08bfc2c1322b476771137eacf8e6ac15a4322d5ffe9",
+  "line": 134,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 134: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "165973bc89e746bca751e3622a32910f99ee1e018f8545b0fed38b5e24820ffe",
+  "line": 141,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 141: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "c82ccee5be28b5cddac7d543dbac8c8b1289f85c06fe42f04e6976f110f9462f",
+  "line": 141,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 141: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "699d85938891ba77b97ca61e41676bad650779cda4a1d781b485079d4f2ec415",
+  "line": 144,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 144: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f736ae8b9d41b4a5e4b04eebe93ec58eb24e5d949e0ae14132da5d8dbf5007d7",
+  "line": 144,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 144: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "616730cd61ea2293b7ac0af0e58ff109a8d9e15996a795c2e79029138ef5ac76",
+  "line": 147,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 147: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "aae9dd2325a9d47125dca45366f0f8744131e270c8ef5a49f8522ab6bcec307a",
+  "line": 147,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 147: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "15337db9ec5059baf03fae78d4d52b310768bf37d2a782885b6b27ac1dfdf3fe",
+  "line": 150,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 150: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "b282ea764bfaa7fc287068d4432c10ea50e2266b89938dbc42cef0ee050d6770",
+  "line": 150,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 150: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "2ae63b2ade6e566c5172a699ed363ca01355b0650e7b8efe5092983857fa1a89",
+  "line": 153,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 153: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "e7094a328e8db2d4c6bed34ca65d69b92519134c37c246e36e6196c59a86c69c",
+  "line": 153,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 153: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "06206607bfada91a52d408a95d1bafb89c39c2ea48f20c51750508f56a711fd1",
+  "line": 156,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 156: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "1f580826d7998799b8146edc127d5e9894770e47384cc1c083cb2e0868c06c2a",
+  "line": 156,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 156: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "042e6c738de8aeeb3db4e54c3225cc874f3131cfa734930df9dfd898af10c41c",
+  "line": 158,
+  "rule": "or-to-and",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 158 or-to-and: line 158 'st == RESERVED && !e.creates || e.deletes' -> '&&' (textually x1 || x2 && x3 || x4): it differs only when x2 (a RESERVED non-create with refs) holds, and every such entry is already refused at line 155 (refs on a RESERVED entry need a realization, a realization on a RESERVED entry needs creates)"
+ },
+ {
+  "id": "18c156821d4bd26877b49e0999045d44ef6df1a2478145f0d013d33f644a4545",
+  "line": 159,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 159: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "d15a1fd880dbd115da68f0d7f85f367a009febb969e4a6b0fb606ea1d9c7ae49",
+  "line": 159,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 159: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "0bdd5c5e5c35825b84a140d70d5d8c12292ea2eb38ffdafd392f2a477b1d367e",
+  "line": 162,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 162: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "2a1be46e7ede7774bd026a2af55bb1214208f08f516b0d55695ad27ccb028968",
+  "line": 162,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 162: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "641886de19bc14744e0e3da1fd2b405ea7e7159ef1fdb59916f82c11e7548ea7",
+  "line": 168,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 168: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "99f159d6200e94ede8ff932d8e565d218e1ae950c3e270ed1c68caab3b187fcc",
+  "line": 168,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 168: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "805dea1386c4c82c8e873702aa20afa7cdfc3a3bf3cb5201a0a5d58e8019a06e",
+  "line": 171,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 171: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f1692d94fed8d3a5b5587896a1d8901b98da935d746329ff120b290f66c3be31",
+  "line": 171,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 171: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "2091b482232d86ca170975bcd92a535978f3fa600eac3cfa90b366ec0144b17c",
+  "line": 176,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 176: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "cad5adf4a457271d6966128c8b1f6de73871ce9602eef574dd28b966d33003b6",
+  "line": 176,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 176: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "1f832720110086af4549f82ef3ac6bf76848e0a5887cac21c7e441298bff68c9",
+  "line": 179,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 179: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "40e4f44733e4edcb96e26738b47d7d72ff0a6b1ade3ffc65402188739534f97f",
+  "line": 179,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 179: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "65d2c63e67647fada306ce28a1906d4ace7c411c6a70ef52520cff0e4f603877",
+  "line": 182,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 182: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ac430c3dbf489db6f4cb045052eab1eccd0ea38c80cb9b366fd4835f53a449b4",
+  "line": 182,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 182: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "c9a7d95a0ad15eb9aecb8b24fdfc3f14b3a4ed59f68852a9d3e93099bb65f293",
+  "line": 185,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 185: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "fcef251606abb0af07049021db5bb7e498117f2b7252c5875f4ea54fc5e6468b",
+  "line": 185,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 185: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "d1d6cb9208f3da9c9ac36b56d42594b8a32f95e691b29dd6caece394aa290bf0",
+  "line": 187,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 187 condition-to-true: line 187 forced true: the object-lock loop then looks up held[\"\"]; the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "60aa377ed403d89dff4478925878626fddd87b1f7f428bd04d932cbee3598196",
+  "line": 190,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 190: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "8d6987ade3ddbb46b742bbb2b6a3671626e1198bb9eb72bac3edb8e7de026fcc",
+  "line": 190,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 190: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "b16fe2994098943da2e9741d9a9f2c9300cfa24ded309b2060e0af14b033991d",
+  "line": 197,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 197: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f3c230e61e499c859f59acced33644d43e90d9c41bcbd5831d0e940de91ca49b",
+  "line": 197,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 197: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "11101c9812d47997fd26f130698aa5be901f011b1d54c748f70bbf06cf9744c7",
+  "line": 200,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 200: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "1cec76e27a91724fa494fa2a92ac712c6ef569016f46c27c307343be8343fe49",
+  "line": 200,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 200: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "6509133487398fae5d3ddd4eab9419077109118766a958fd50bcd6362a1ad2b4",
+  "line": 204,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 204: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "725342e0fcc054cef489a57dfca73e55266005ff64320fe97ad87069dce374fb",
+  "line": 204,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 204: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "750df62e15da127f22d68a6e70ceb1b79a1ffec830fb3fe4a4966883bdfe55a8",
+  "line": 210,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 210: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "cb6486b9a15fe9f573f7de92f3fd82d7ac8bcde5954451c6a26f0f8e0d4f2a3c",
+  "line": 210,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 210: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "1e60c0455165da6883e881d88314abe0cfe51358b0a3d4f1617b4d40e0c10d9c",
+  "line": 213,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 213: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "a615a1bc3a78ef9871f6d03773139b8a18e53034ec4e40382727376cf708b637",
+  "line": 213,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 213: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "525c917ae77d8c131ecaaccbcb46fcbcc9ca396ff48ddf01f7e77ddc5d5ff5a2",
+  "line": 216,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 216: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "d7b260c7df30b55982b84b53f7e854f11d3b6efb065c92e1a2848ab9c20fdcfe",
+  "line": 216,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 216: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "57758e4c96b3ed0e4b7965c32db3fc10bf0f0cd00ccc8284b3e5807fbabed132",
+  "line": 219,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 219: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "59f44e4cd3bc5ec091ee755a1e1be6ac41ddfcb423dc3e78135344ceb44a578c",
+  "line": 219,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 219: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "089ca2afd08e9fc49d0177208eea4dc8e623a1e707e2e7e1aeb4c19e8b4f523f",
+  "line": 222,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 222: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "3e3d4c74db14147861ac6eea08d297cda7fa2dd457acb4729c5768601ba2d735",
+  "line": 222,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 222: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "96408f9a6ccbbb128a316f84ddad70bd721bbfc93286ec349fcc0d8642fbbef0",
+  "line": 225,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 225: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "a541ce1b60135f8d2465d05ab02abee18b19840ff504fee679cc7b64f674425e",
+  "line": 225,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 225: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "3469eb1108370958f977631d2098c49401b2618d227d78afbc71b7fe04ecdb0d",
+  "line": 228,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 228: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "48762e246205e14726b5de3e75654a438f666fe5fd662551d21a5d3c340e8ce1",
+  "line": 228,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 228: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "71238b2b18bfb80965ec6195f6dfd5ef1eecc948d21cf9d7517e6bb716bb8ec7",
+  "line": 235,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres parents lista, a dependent() nem talál benne semmit",
+  "reason": "line 235 condition-to-true: line 235 forced true: parents[ap] = strings.Fields(\"\") is empty for a create without refs, so dependent() finds nothing in it"
+ },
+ {
+  "id": "18fa1f5a26abd88b142fbf488f7619668fc58000e6cebb6bda162f185360ffe2",
+  "line": 238,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 238 condition-to-true: line 238 forced true: busyObj[\"\"] is written for a reservation without object; the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "5700fa0b8263099ba571f36d3690948aec64fb463d75f2e34c43f1eca60eff25",
+  "line": 242,
+  "rule": "or-to-and",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 242 or-to-and: line 242 first '||' -> '&&': differs only when the state is neither COMPLETED nor RESOLVED while occupied[target] == approval; occupied is set to an approval only by its 2xx COMPLETED, its EFFECTED RESOLVED (state COMPLETED/RESOLVED, never changed after) or its ADOPTED entry, and for ADOPTED creates[] is false so the mutant's conjunction is still true"
+ },
+ {
+  "id": "c58198c02f2b3bcce42f073946d987d209f9615314b798daab2b19fef6301c72",
+  "line": 242,
+  "rule": "or-to-and",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 242 or-to-and: line 242 second '||' -> '&&' (textually x1 || x2 && x3 || x4): differs only for a non-create in state COMPLETED/RESOLVED with occupied[target] == approval; occupied is set for a COMPLETED/RESOLVED approval only when creates[] is true (lines 317, 375)"
+ },
+ {
+  "id": "b8cf093b49d369cc834da9f3da0a6601e24a1709be03c48e66b785c3a9d799ce",
+  "line": 243,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 243: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "fbee849b2e4e9a614e755fba482626ec671afb2591a0e4451d40240ea6913a1c",
+  "line": 243,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 243: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "52c9aabb3fc13cd9dc1f17808f58e0cc7fe01a8bc3c73b5dd6c3b77a33768346",
+  "line": 246,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 246: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ff81b596201a0c5a66e5a4405a0556e6ee18b8438f771e5b8d9bf2df3261c184",
+  "line": 246,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 246: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "04ea9089092f7b62d2912876e63ae57680baa98e74c862d3a3b0161c1119610f",
+  "line": 250,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 250: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "e30239e3c5411009ff4b93b2257650cea017fad3db220a1d06b42eb111d27673",
+  "line": 250,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 250: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "5d970ca056552ec49521191abaff6d258ac7ea7a0da39a584be1d9ad7711c111",
+  "line": 258,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 258: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "7ccf307b1abcb2622cfd584eb4fbcb4cce3ea60ee57f90760b4830f2ec40afab",
+  "line": 258,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 258: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "4f23633212845e990d8bcd746a64117c9a84b29dea179ad4a825b484b83a2437",
+  "line": 262,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 262: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ab1b9ac1b2f80182217b324d4d163d3746f649457b0409ae31e297ece23ca0c4",
+  "line": 262,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 262: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "035ca52c43eae6ad5504d31ce5c24b38e93c8d45b226588cfb303c3bb38d826f",
+  "line": 265,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 265: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "aafbbc8aea859efae2d314c8ad10ac24b9916835d6ebfeb576fe23e24e0287c1",
+  "line": 265,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 265: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "3c8edcefb4156a63d88e6cd8bef4f0c29f8e9a03baaab84efc3ef2d9b1c4d106",
+  "line": 270,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 270: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "4eb2d71814017c38ca1fba0d41e563ed7f934c004c8a5197bc73a53d75a3fb57",
+  "line": 270,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 270: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "62e7c8253d20271246bc6c5880302070db5961150c26492981fd1a87e0574721",
+  "line": 276,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 276: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "f348e85d14bda956e7ae95c3285e20388c7b642e7631231fc5f7a1ff62c21c8a",
+  "line": 276,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 276: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "5ef8c01a75aca4a374118723e729d6497541b42c021825bc99f611d8605301e5",
+  "line": 279,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 279: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "632540524f9051fe0c9f5a625bd6f029e3be19e76232a73067e6e3d6d1c34555",
+  "line": 279,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 279: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "bbd89f8d66a9e7ff8a13fa2fedfa5e513b01e68f9d0c4a3f6a739fa497b8882d",
+  "line": 283,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 283: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ef13787260d1c1b54f81ea0579fb019d732bb86844bf741a484767d118b89e57",
+  "line": 283,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 283: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "7cf3a89ee8905024391f2fc449a5ac28d65bc0c44e15a836b14b075147e0a9e0",
+  "line": 287,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres parents lista, a dependent() nem talál benne semmit",
+  "reason": "line 287 condition-to-true: line 287 forced true: parents[ap] = strings.Fields(\"\") is empty for an adoption without refs, so dependent() finds nothing in it"
+ },
+ {
+  "id": "25b3826cdeba30b5fb467bfdc43ceee5b42c16cefc5718afc5d19d935e7fdd37",
+  "line": 298,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 298: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "366b5419a1f97673459bc6c908aea26a2e3f25ccc0cdf865e8f0e3e9a9c4e3c6",
+  "line": 298,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 298: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "85fbe3ebea4dcbd23740604875b6b776fff5eb0228fd72d1e00f320f0024fcc6",
+  "line": 302,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 302: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "8a63ba8c6356bb821b86f02d6c9eb951a791b6010f9188acd7e2f8a6aad80e86",
+  "line": 302,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 302: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "fa73a7c4db31bab5e24e18c3fba98ef60388fbad169a4386637ba40b0bc27e5f",
+  "line": 306,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 306 condition-to-true: line 306 forced true: delete(busyObj, \"\") for a write without object; the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "f8e2b57a868720958fd3899f101641e8fc8146a30a6920dc5fdfea9f55e850f6",
+  "line": 311,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 311 condition-to-true: line 311 forced true: blockedObj[\"\"] is written for an UNCERTAIN write without object; the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "8ebffc2134d1b7e9bf74d0fbe9d7180a0a3a382a17d695e8cc009fa527ce5f91",
+  "line": 322,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 322: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "feaeccb9d0fa2966d56f76a949ad52079f3dcc6e07fff8df96eafac59be8b156",
+  "line": 322,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 322: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "a5b6d6b55d30fdf1ad919efcf11f19202d3d14ff9bd0432488968278aadf92b1",
+  "line": 325,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 325: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "e6007c66a3c800c25b89c40560515f0987c492dd291c23b3e78cf01b9605b5f2",
+  "line": 325,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 325: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "41a94fea435bf5735c31e0f882186401c4d64663420bf44ba5e66a52ddec09f1",
+  "line": 329,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 329 condition-to-true: line 329 forced true: delete(busyObj, \"\") for a refused write without object; the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "001e24a6c8237786e23594b00f169b192625da5366a0c2197a0343b36ba8f0f6",
+  "line": 334,
+  "rule": "or-to-and",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 334 or-to-and: line 334 'mk.object == \"\" || !effected' -> '&&': with mk.object == \"\" effected is never set (REQUESTED requires a delete, which has an object; RESOLVED sets it only under mk.object != \"\"), and with !effected alone pendingObj[obj] != approval also holds (pendingObj is set only together with effected), so the condition stays true"
+ },
+ {
+  "id": "cb3e31f3102e4a03f38407f3edb1c72a0a0578727146413c0780e00c33a0d393",
+  "line": 335,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 335: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "ff9cb10eb15ce68ca5f73a7f97f35287acb75dc9cd92f865512d91ac07a633c7",
+  "line": 335,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 335: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "68ea47125a1522508ddab177777a97ce92b6f1c4c568583ecb0b07a976d35dd7",
+  "line": 338,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 338: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "feb8a51245ec153c645a52f27b3c1e057bc709acaaf0851a05b85c7948d4f723",
+  "line": 338,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 338: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "b3ef72e997983e7d2fdfd2e7db823041cbc552e9f3afbde59ac8d739ca49581b",
+  "line": 341,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 341: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "c963e0688199e216ecf941245a3d7749021b7c13391f2d233a35b8e6597e4478",
+  "line": 341,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 341: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "89b82d94c0780512256cd9c2f8fb34ab098e67b08dfd365893374fb6c18b81e0",
+  "line": 343,
+  "rule": "delete-assignment",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 343 delete-assignment: line 343 RELEASED not recorded in state: the approval stays REQUESTED; state is read only for 'seen' (present either way), == RESERVED, == UNCERTAIN and == COMPLETED/RESOLVED, none of which REQUESTED or RELEASED satisfy"
+ },
+ {
+  "id": "3adc77ff65fa348ae2454ea6984145c64ce208e19269372248e65139ba56d9e6",
+  "line": 349,
+  "rule": "and-to-or",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 349 and-to-or: line 349 '&&' -> '||': same as the forced-true mutant: the only extra case runs delete(boundObj, \"\"), a no-op since boundObj keys are non-empty objects"
+ },
+ {
+  "id": "2d0485ac9a182482d5e29f08c85b07fc11620aef0d9637692df10cdc85dacd2a",
+  "line": 349,
+  "rule": "condition-to-true",
+  "verdict": "igazolt: üres kulcs, az objektumzár-lekérdezések őrzöttek (189, 202, 281)",
+  "reason": "line 349 condition-to-true: line 349 forced true: without the delete mark mk.creator is \"\" (line 161 forbids a creator on a non-delete), so b = boundTo[\"\"] = \"\" and delete(boundObj, \"\") is a no-op (boundObj keys are non-empty objects); with the mark and b == \"\" it is the same no-op"
+ },
+ {
+  "id": "7b80d829dc91fbf0eee7d2d4fbfc38cb0d527512150a7e8b165cd8233ce31e2f",
+  "line": 354,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 354: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "96964b8b8081ebfed56010c673d1228df4ab7984b99ac4315a511f61f1823922",
+  "line": 354,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 354: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "32c01102fe69afcc10f03b9d6ca0729463aa90213294b536de528363d5398953",
+  "line": 357,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 357: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "cd5580efb641fafd59bcac0b4e68ffc04e2e36cdb0ccfc1f2e1384e9e18bc0bb",
+  "line": 357,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 357: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "295962e19526b75033dcbba62f5e9037d6e65a2e4fa50972956e2a3ee8551aff",
+  "line": 360,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 360: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "d15648a76bc6a6cbc969758bd010914f3ed793a092c93ba35a5b661d40b4fcf1",
+  "line": 360,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 360: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "1304503ae0ad6324f2e63ef9931f7b39a6900d4c9ad722b117546259c651115a",
+  "line": 363,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 363: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "c92415ff8cbe2834c9f64808d93fcd0191accb208c40c5ce82b523740bb8dc79",
+  "line": 363,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 363: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "16af1c26d96aa55f9a9d6a589a129b53279ff023e38eda45e6466e68890379a5",
+  "line": 368,
+  "rule": "condition-to-true",
+  "verdict": "az ágens indoklása (soron átívelő invariáns), nem igazolt külön",
+  "reason": "line 368 condition-to-true: line 368 forced true: for a resolved write without object it deletes blockedObj[\"\"] and, if EFFECTED, sets effected[ap] and pendingObj[\"\"]; effected is read only in RELEASED after mk.object == \"\" already refused, and the empty string is never a key that is looked up: busyObj/blockedObj/pendingObj are read only for a non-empty object (line 189 is guarded by e.object != \"\", refs keys come from strings.Fields, BOUND/ADOPTED objects are non-empty by lines 143/146, RELEASED reads pendingObj only after mk.object == \"\" short-circuits), so writing or deleting the \"\" key changes no verdict"
+ },
+ {
+  "id": "04288d84239b5b9d3174f0c2c301c5bbc4adea923cd4a49490916f4b30204909",
+  "line": 379,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 379: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ },
+ {
+  "id": "add8c97f79d81d35139f057b4a4094b7ff0fdc7d72842162ebbcc519e3750cd6",
+  "line": 379,
+  "rule": "return-empty-slice",
+  "verdict": "igazolt: elutasító return, mindkét hívó eldobja a szeleteket",
+  "reason": "line 379: returns an empty slice instead of nil next to a non-nil refusal; every caller discards the slices on a refusal (parseLedger: ledgerBase and LedgerBindings return on rf != nil; ledgerBase: stepLedger, adoption/binding/create/delete/write-resolution verifiers and facts.go return on rf != nil)"
+ }
+]
