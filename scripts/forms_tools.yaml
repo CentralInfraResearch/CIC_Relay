@@ -1,0 +1,90 @@
+---
+module: forms_tools
+description: 'CIR-01 P1B (research fork): the Forms tools (typeddeps, merkle.py), taken over
+  pinned and unchanged.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: LOCK
+  kind: const
+  description: ''
+  references: []
+- name: TYPEDDEPS
+  kind: const
+  description: ''
+  references: []
+- name: ToolsError
+  kind: class
+  decorators: []
+  description: The tools cannot be had as locked.
+  references: []
+  calls: []
+  methods: []
+- name: lock
+  kind: function
+  decorators: []
+  description: The lock document.
+  references: []
+  calls:
+  - json.loads
+  - LOCK.read_text
+- name: sha256
+  kind: function
+  decorators: []
+  description: Hex sha256 of bytes.
+  references: []
+  calls:
+  - hashlib.sha256
+- name: verify
+  kind: function
+  decorators: []
+  description: Refuse a directory whose locked files are missing or not the locked bytes.
+  references: []
+  calls:
+  - f.is_file
+  - f.read_bytes
+- name: fetch
+  kind: function
+  decorators: []
+  description: Write the locked files from the git objects of the locked commit (not the working
+    tree), then verify.
+  references: []
+  calls:
+  - subprocess.run
+  - dst.parent.mkdir
+  - dst.write_bytes
+  - res.stderr.decode
+- name: build
+  kind: function
+  decorators: []
+  description: Build typeddeps twice and return its identity; refuse a build that is not reproducible.
+  references: []
+  calls:
+  - tempfile.TemporaryDirectory
+  - dest.parent.mkdir
+  - dest.write_bytes
+  - dest.chmod
+  - out.parent.mkdir
+  - subprocess.run
+  - bins.append
+  - out.read_bytes
+  - res.stderr.strip
+- name: main
+  kind: function
+  decorators: []
+  description: fetch | verify | build.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_subparsers
+  - sub.add_parser
+  - f.add_argument
+  - v.add_argument
+  - b.add_argument
+  - p.parse_args
+  - __doc__.splitlines
+  - json.dumps

@@ -1,0 +1,102 @@
+---
+module: extractor_check
+description: 'CIR-01 P1B.2a (research fork): the extractor toolchain selects what the measurement
+  toolchain selects.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: REPORT_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: FIELDS
+  kind: const
+  description: ''
+  references: []
+- name: CONTEXT
+  kind: const
+  description: ''
+  references: []
+- name: ROOTS
+  kind: const
+  description: ''
+  references: []
+- name: run_in
+  kind: function
+  decorators: []
+  description: The stdout of a command run in a clean shell with only the environment file
+    sourced.
+  references: []
+  calls:
+  - subprocess.run
+  - json.dumps
+  - Path.home
+  - res.stderr.strip
+- name: decode_stream
+  kind: function
+  decorators: []
+  description: The concatenated JSON objects of `go list -json`.
+  references: []
+  calls:
+  - text.strip
+  - json.JSONDecoder
+  - dec.raw_decode
+  - out.append
+- name: relative
+  kind: function
+  decorators: []
+  description: A path (or a list of paths) under one of the environment's own cache roots,
+    named relative to it.
+  references: []
+  calls:
+  - roots.items
+  - v.startswith
+  - r.rstrip
+- name: view
+  kind: function
+  decorators: []
+  description: '({import path: the compared fields} for the non-standard packages, [standard
+    import paths]).'
+  references: []
+  calls:
+  - p.get
+  - std.append
+  - d.startswith
+- name: snapshot
+  kind: function
+  decorators: []
+  description: What one toolchain selects for the patterns, and its build context.
+  references: []
+  calls:
+  - json.loads
+- name: compare
+  kind: function
+  decorators: []
+  description: The differences that make the extractor's selection not the measurement's.
+  references: []
+  calls:
+  - diffs.append
+- name: standard_difference
+  kind: function
+  decorators: []
+  description: 'The standard-library closure of the two toolchains, apart: it differs between
+    Go versions by construction and is not part of the graph (a standard package enters a
+    key by its id only). The standard packages the measured and the module packages import
+    directly are compared above, in Imports / TestImports / XTestImports.'
+  references: []
+  calls: []
+- name: main
+  kind: function
+  decorators: []
+  description: Compare the two toolchains on the given packages; exit 1 on any difference.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - json.dumps
+  - __doc__.splitlines
