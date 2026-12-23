@@ -1,4 +1,3 @@
-# CIR-01 corpus C14: a comment in an embedded file
 apiVersion: relay.cic.com/v1
 kind: Workflow
 identity:
