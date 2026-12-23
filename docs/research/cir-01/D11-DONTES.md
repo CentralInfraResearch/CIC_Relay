@@ -51,5 +51,8 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - Döntve (2026-12-23): a gyilkos tesztek bekerültek a package-ekbe. A 7. körben 282 túlélő maradt (efficacy 95,33%): 280 ekvivalens és 2 nyitott.
   - A 3 eltérés reprodukáló tesztet kapott (`pkg/m5evidence/known_discrepancy_test.go`). Ezek a jelenlegi viselkedést rögzítik; a javításuk upstream döntés, HOLD.
 - **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
+- **Expect-lista (prototípus, csak riport):** `.mutation-expect.json` és `scripts/mutation_expect.py`, leírása: `p1a-evidence/objqueue/expect/README.md`.
+  - A 7. kör 280 LIVED túlélője és 7 lefagyása javasolt (PROPOSED) besorolást kapott. Elfogadott besorolás nincs, ezért a nyers és az értékelt efficacy egyaránt 95,33%.
+  - Az `input_merkle_hash` futásszintű, így minden besorolás csak a saját futására érvényes. Szelektív érvényességhez a P1B kell.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

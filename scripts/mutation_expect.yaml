@@ -1,0 +1,130 @@
+---
+module: mutation_expect
+description: 'CIR-01 (research fork): the mutation expect list, a REPORT beside a measured
+  run of the object queue.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: SCHEMA_PATH
+  kind: const
+  description: ''
+  references: []
+- name: REPORT_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: SURVIVING
+  kind: const
+  description: ''
+  references: []
+- name: EQUIVALENCE_LIKE
+  kind: const
+  description: ''
+  references: []
+- name: ExpectError
+  kind: class
+  decorators: []
+  description: 'A list that cannot be used: code is the reason class, the message says which
+    entry.'
+  references: []
+  calls: []
+  methods:
+  - name: __init__
+    description: ''
+- name: sha256_file
+  kind: function
+  decorators: []
+  description: The hex sha256 of a file's bytes.
+  references: []
+  calls:
+  - hashlib.sha256
+  - path.read_bytes
+- name: load
+  kind: function
+  decorators: []
+  description: The expect list at path, checked against its schema and its evidence under
+    root.
+  references: []
+  calls:
+  - json.loads
+- name: validate
+  kind: function
+  decorators: []
+  description: Refuse a document the schema refuses, a duplicated mutant or evidence that
+    does not hold.
+  references: []
+  calls:
+  - json.loads
+  - SCHEMA_PATH.read_text
+  - jsonschema.validate
+  - seen.add
+  - f.is_file
+  - f.read_text
+- name: check_catalogue
+  kind: function
+  decorators: []
+  description: Refuse a classification of a mutant the run's catalogue does not hold.
+  references: []
+  calls: []
+- name: efficacy
+  kind: function
+  decorators: []
+  description: KILLED / (KILLED + LIVED) in percent, None without either.
+  references: []
+  calls: []
+- name: report
+  kind: function
+  decorators: []
+  description: The raw result of the run and, apart from it, the result as the expect list
+    evaluates it.
+  references: []
+  calls:
+  - hashes.pop
+  - measured.items
+  - by_id.get
+  - m.get
+  - rows.append
+  - statuses.get
+  - owner.get
+  - final.get
+  - measured.values
+  - statuses.items
+  - verdicts.items
+  - r.get
+- name: markdown
+  kind: function
+  decorators: []
+  description: 'The report as Markdown: the raw result first, then the evaluated one, then
+    what needs attention.'
+  references: []
+  calls: []
+- name: tree_of
+  kind: function
+  decorators: []
+  description: The git tree of HEAD at root.
+  references: []
+  calls:
+  - subprocess.run
+- name: main
+  kind: function
+  decorators: []
+  description: 'validate: check an expect list; report: the raw and the evaluated result of
+    a run.'
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_subparsers
+  - sub.add_parser
+  - v.add_argument
+  - r.add_argument
+  - p.parse_args
+  - json.loads
+  - ts.get
+  - om.attribute
+  - om.catalogue_mutants
+  - json.dumps
+  - __doc__.splitlines

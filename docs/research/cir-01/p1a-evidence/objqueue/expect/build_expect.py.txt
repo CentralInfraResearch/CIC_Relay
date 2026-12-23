@@ -1,0 +1,97 @@
+"""Builds the PROPOSED classifications of .mutation-expect.json from the review evidence, for one measured run.
+
+Run (from the repository root, with a checkout of the run's tree at ROOT):
+  python docs/research/cir-01/p1a-evidence/objqueue/expect/build_expect.py.txt \
+      RUN_DIR ROOT .mutation-expect.json
+RUN_DIR holds objqueue-plan/ (taskset, catalogue, inventory) and objqueue-final/final.json of the run.
+
+Every classification is PROPOSED: the review found it, the owner has not accepted it. The source of each category:
+  equivalents-parseLedger.json "igazolt" rows, eqrev/*-verdicts.json and eqrev2/*-verdicts.json
+  equivalent-verified rows, mechanical.json                                    -> EQUIVALENT
+  eqrev/B-verdicts.json collision-only and internal-only kills (owner, 2026-12-23: "a 7 legyen ekvivalens")
+                                                                               -> CONTRACT_EQUIVALENT
+  eqrev2 killed-detail-only rows the go-mutants check measured LIVED (map-order dependent detail)
+                                                                               -> ACCEPTED_DIFFERENCE
+  timeouts.json                                                                -> NON_TERMINATING
+A survivor of the run with none of these stays out of the list: the report shows it UNRESOLVED.
+"""
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "scripts")
+import object_mutation as om  # noqa: E402
+
+EV = Path("docs/research/cir-01/p1a-evidence/objqueue")
+COLLISION_OR_INTERNAL = {
+    "751a14a7", "f0e9e31e", "d2370b79", "cbc5898f", "54fed4d8", "59ca4413",  # sha256 collision only
+    "6aee1e9f",  # intList, an internal call only
+}
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def main(run_dir: str, root: str, out: str) -> None:
+    run = Path(run_dir)
+    ts = json.loads((run / "objqueue-plan/taskset.json").read_text())
+    ts = ts.get("taskset", ts)
+    cat = json.loads((run / "objqueue-plan/catalogue.json").read_text())
+    inv = json.loads((run / "objqueue-plan/inventory.json").read_text())
+    final = json.loads((run / "objqueue-final/final.json").read_text())
+    owner = om.attribute(om.catalogue_mutants(cat), inv, "centralrelay", root)
+    (h,) = {t["input_merkle_hash"] for t in ts["tasks"]}
+    run_input = {"scope": "run", "input_merkle_hash": h, "tree": ts["tree"]}
+    tools = {k: ts["tools"][k] for k in ("go-mutants", "objmutexec_go_sum")}
+
+    src: dict[str, tuple[str, str, Path]] = {}  # id -> (category, reason, evidence file)
+
+    def take(mid: str, category: str, reason: str, f: Path) -> None:
+        src.setdefault(mid, (category, reason, f))
+
+    f = EV / "equivalents-parseLedger.json"
+    for r in json.loads(f.read_text()):
+        if r["verdict"].startswith("igazolt"):
+            take(r["id"], "EQUIVALENT", r["verdict"] + "; " + r["reason"], f)
+    for f in sorted((EV / "eqrev").glob("*-verdicts.json")) + sorted((EV / "eqrev2").glob("*-verdicts.json")):
+        for r in json.loads(f.read_text()):
+            if r["verdict"] == "equivalent-verified":
+                take(r["id"], "EQUIVALENT", r["evidence"], f)
+            elif r["verdict"] == "killed" and r["id"][:8] in COLLISION_OR_INTERNAL:
+                take(r["id"], "CONTRACT_EQUIVALENT", "killed only by a simulated sha256 collision or an internal call "
+                     "the public API cannot make (owner decision 2026-12-23); " + r["evidence"], f)
+            elif r["verdict"] == "killed-detail-only":
+                take(r["id"], "ACCEPTED_DIFFERENCE", "only the reported detail differs; " + r["evidence"], f)
+    for name, category in (("mechanical.json", "EQUIVALENT"), ("timeouts.json", "NON_TERMINATING")):
+        f = EV / "expect" / name
+        for r in json.loads(f.read_text())["mutants"]:
+            src[r["id"]] = (category, r["reason"], f)
+
+    entries = []
+    for m in sorted(final["mutants"], key=lambda m: m["id"]):
+        if m["status"] not in ("LIVED", "TIMED OUT") or m["id"] not in src:
+            continue
+        category, reason, f = src[m["id"]]
+        if (category == "NON_TERMINATING") != (m["status"] == "TIMED OUT"):
+            continue  # the measurement contradicts the source: left to the report as UNRESOLVED
+        entries.append({
+            "mutant_id": m["id"], "object_id": owner[m["id"]] or f"unattributed:{m['path']}", "rule": m["rule"],
+            "input": run_input, "tool": tools, "category": category, "review": "PROPOSED",
+            "reason": reason[:600], "evidence": [{"path": str(f), "sha256": sha(f)}],
+        })
+    doc = {
+        "schema": "mutation-expect/1",
+        "comment": "CIR-01 research fork, report only (scripts/mutation_expect.py). Every classification is PROPOSED "
+                   "and valid for the run input it names only (run-level input_merkle_hash; per-object validity "
+                   "needs P1B). Built by docs/research/cir-01/p1a-evidence/objqueue/expect/build_expect.py.txt.",
+        "entries": entries,
+    }
+    Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    print(len(entries), "classifications")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

@@ -1,0 +1,154 @@
+---
+module: test_tools.test_mutation_expect
+description: 'Tests of scripts/mutation_expect.py: the expect list is report only, and refuses
+  or reports what does not hold.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: mid
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: H
+  kind: const
+  description: ''
+  references: []
+- name: TREE
+  kind: const
+  description: ''
+  references: []
+- name: TOOLS
+  kind: const
+  description: ''
+  references: []
+- name: OWNER
+  kind: const
+  description: ''
+  references: []
+- name: run
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: root
+  kind: function
+  decorators:
+  - pytest.fixture
+  description: ''
+  references: []
+  calls:
+  - ev.write_text
+  - json.dumps
+- name: entry
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - e.update
+  - OWNER.get
+  - hashlib.sha256
+  - ev.read_bytes
+- name: doc
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_the_raw_result_stays_the_measurement_and_only_accepted_entries_count
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.validate
+  - copy.deepcopy
+  - me.report
+  - me.markdown
+- name: test_an_unlisted_survivor_is_unresolved
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report
+- name: test_a_changed_input_hash_makes_the_entry_stale
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report
+- name: test_another_tool_or_another_object_makes_the_entry_stale
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report
+- name: test_an_entry_of_a_killed_mutant_is_reported_as_outdated
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report
+- name: test_a_category_the_measurement_contradicts_is_a_mismatch
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report
+- name: test_a_foreign_mutant_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pytest.raises
+  - me.report
+- name: test_a_duplicated_entry_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pytest.raises
+  - me.validate
+- name: test_broken_evidence_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - other.write_text
+  - pytest.raises
+  - me.validate
+  - hashlib.sha256
+  - other.read_bytes
+- name: test_the_schema_refuses_an_unknown_category_and_an_undecided_acceptance
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pytest.raises
+  - me.validate
+- name: test_the_cli_validates_and_refuses
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - p.write_text
+  - json.dumps
+  - me.main
+  - capsys.readouterr

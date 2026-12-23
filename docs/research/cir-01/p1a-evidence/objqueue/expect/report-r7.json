@@ -1,0 +1,2642 @@
+{
+ "schema": "mutation-expect-report/1",
+ "run": {
+  "input": {
+   "scope": "run",
+   "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+   "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+  },
+  "tools": {
+   "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+   "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+  },
+  "plan_digest": "sha256:50fd0ade2ec4ecaf6e39e9f7fb1b8313e595d7ed0951af8a022665b0d7b1e885"
+ },
+ "raw": {
+  "statuses": {
+   "KILLED": 5758,
+   "LIVED": 282,
+   "NOT COVERED": 54,
+   "TIMED OUT": 7
+  },
+  "efficacy": 95.33,
+  "retimed": {}
+ },
+ "evaluated": {
+  "note": "only ACCEPTED classifications count; the raw result above is the measurement",
+  "excluded_lived": 0,
+  "efficacy": 95.33,
+  "timed_out": 7,
+  "verdicts": {
+   "ACCEPTED_DIFFERENCE/PROPOSED": 4,
+   "CONTRACT_EQUIVALENT/PROPOSED": 7,
+   "EQUIVALENT/PROPOSED": 269,
+   "NON_TERMINATING/PROPOSED": 7,
+   "UNRESOLVED": 2
+  }
+ },
+ "problems": [],
+ "survivors": [
+  {
+   "id": "001e24a6c8237786e23594b00f169b192625da5366a0c2197a0343b36ba8f0f6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 334,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "00cf3c5b1dc0bfc6fe86dbc420b0383303b3242491fae0f630277db5edc5fd29",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepSet",
+   "path": "pkg/m5evidence/set.go",
+   "line": 52,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0222a1d5d862d7f470d8ee9507e90dd8f53a4b3eb81031c7aacaf78b50b76deb",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseKeys",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 590,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "035ca52c43eae6ad5504d31ce5c24b38e93c8d45b226588cfb303c3bb38d826f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 265,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "04288d84239b5b9d3174f0c2c301c5bbc4adea923cd4a49490916f4b30204909",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 379,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "04ea9089092f7b62d2912876e63ae57680baa98e74c862d3a3b0161c1119610f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 250,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "06206607bfada91a52d408a95d1bafb89c39c2ea48f20c51750508f56a711fd1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 156,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "077e22c54bc7285df55143dba9544090f68b025a62aa0994a8d367d6b0862156",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.withHeld",
+   "path": "pkg/hostsign/policy.go",
+   "line": 521,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "089ca2afd08e9fc49d0177208eea4dc8e623a1e707e2e7e1aeb4c19e8b4f523f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 222,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0a88f88637c0c2ed1b872e6a0ed9c6a98acd2dae21471331731f1606de2c3fde",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 499,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0bdd5c5e5c35825b84a140d70d5d8c12292ea2eb38ffdafd392f2a477b1d367e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 162,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0da664ab5be51779a17fd704ef233810de70acd6ebcc072a0fbf041b69830483",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 554,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0f660e5297c5f488aa2b473b2e365702cdd22c4b32aaf8241a8d4a3722f189fc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Log.setRelated",
+   "path": "pkg/hostsign/related.go",
+   "line": 19,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0fa52d2646f99a5d4cb9030e0b94aad132e58cf03e663b687a4a8f9243840757",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 567,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "11101c9812d47997fd26f130698aa5be901f011b1d54c748f70bbf06cf9744c7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 200,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "11e1b524b6054b9222bfe401d5b2a1586de7934848ad4702f73e72a7b5c5785f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.canonicalDigest",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 189,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1304503ae0ad6324f2e63ef9931f7b39a6900d4c9ad722b117546259c651115a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 363,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "13323a977924f815e88e916300e6d5e4927f9f8c00776cc24fd94e5455218641",
+   "status": "LIVED",
+   "object": "go:centralrelay/tools/cidag.runTemplate",
+   "path": "tools/cidag/main.go",
+   "line": 142,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "13c85832adc92730c92393a27536b51771b6d25c9a1ecd3dd6e54a0b2f2c620e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.recordVersion",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 461,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1481623e14d8071b0cd690d77276a9ee6f9c92c43fa7e015e7cf332d2cd51585",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 560,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "14d6fe222754e27da0680266d79cad25edc22408194e9fead2dcb6b00dbca6c9",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 573,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "15337db9ec5059baf03fae78d4d52b310768bf37d2a782885b6b27ac1dfdf3fe",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 150,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "165973bc89e746bca751e3622a32910f99ee1e018f8545b0fed38b5e24820ffe",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 141,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "16af1c26d96aa55f9a9d6a589a129b53279ff023e38eda45e6466e68890379a5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 368,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "176379333e3973684434ddd026b5f88d716ab572dd23dafdce6edbe6f4ec2665",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.ledgerInt",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 61,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "185d77e848c577fa802aff2e36687eee8e3a60d2af88c96004a45ae70143fc66",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 211,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "186f080bf27ab24112af4ec52a59d182e698ff13361c29f7e0e9066f069dfd2c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 672,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "18c156821d4bd26877b49e0999045d44ef6df1a2478145f0d013d33f644a4545",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 159,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "18fa1f5a26abd88b142fbf488f7619668fc58000e6cebb6bda162f185360ffe2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 238,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "19358dfd37a1ca44b4e9ae08c9b3161b1f208deabfd5e9d60235bae3fccabb4c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 419,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "19a9301c328a4e75ba36a3e0eb583d138fb7e54698f64ad058cf3ab10f1e9e76",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 558,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1ba6c41e4245e0ca0cd7049a9b5cbc32a484302cfeabd77ad7777454f5d5c0da",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.resolveCreateReferences",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 548,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1c0a63fae37e80a8300328bd1d47450761909f14c9838f73071afe080079cb6f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.validateRelated",
+   "path": "pkg/hostsign/policy.go",
+   "line": 537,
+   "verdict": "ACCEPTED_DIFFERENCE",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1cec76e27a91724fa494fa2a92ac712c6ef569016f46c27c307343be8343fe49",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 200,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1d852a8ac7d8cf3b666d1a9fe229ff7b31a620b4ae6a53a59fc3902ae0041f95",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 896,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1e60c0455165da6883e881d88314abe0cfe51358b0a3d4f1617b4d40e0c10d9c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 213,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1e75e0831375786dfa0847f37a3c1f4e7df7e9f0f8bf1bf30cfe9647bef66849",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 524,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1e829a7aa4d6e8ed8ca28adb42ef6ae0ab8a7aaf874afbc7cdbc2004cf05ad32",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseObservation",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 733,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1f580826d7998799b8146edc127d5e9894770e47384cc1c083cb2e0868c06c2a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 156,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "1f832720110086af4549f82ef3ac6bf76848e0a5887cac21c7e441298bff68c9",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 179,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "203e632acfbf8af44c34af9ff919aac61ecd8a1bfff7ad7b1b871956f475bb49",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.UniqueKeys",
+   "path": "pkg/hostsign/select.go",
+   "line": 93,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2091b482232d86ca170975bcd92a535978f3fa600eac3cfa90b366ec0144b17c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 176,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "20a9957b7de52c9901f4d192b0ca0e2c0fe36d81edfbe1cab0e56dfb76c0c197",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 629,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "211732812fffbf1dd84ff1a37523a4ac65d2a1fd8a343b8566f77c825f6e9b24",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteAbsence",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 621,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "215b2a1a43cfb60a49b8beff6908d3163e5d0bf81c8af5a2f550f6cef1f92508",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 71,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "248374e9777eefca3befa91f1e0304518e7e2277a19f55d4cf8e1e882ea86c1b",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteRecord",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 294,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "25b3826cdeba30b5fb467bfdc43ceee5b42c16cefc5718afc5d19d935e7fdd37",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 298,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "28a0020a05b423f59592ae93d0bb252703aae50a9eb281124660091df0f18fb6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.ResponseHeadersDocument",
+   "path": "pkg/hostsign/headers.go",
+   "line": 30,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "28cf25d42d39e73795ec8d6fc7c39e9fb93e4c9e76a5c2e721c681fb94dfeb1d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 566,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "28e840acd004748403e43ae51c2a07413a3b9c1431a241361e3dced7ce16da3a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 672,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "28f6e2932fc98d21f732c996f01a0e295cc2a8c2dd131e45b56a18462622567f",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/hostsign.UniqueKeys",
+   "path": "pkg/hostsign/select.go",
+   "line": 103,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "292caebe91aa69a941f0e83fa05c0d233586c9220b621af5af26b4d761ef95df",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 429,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "295962e19526b75033dcbba62f5e9037d6e65a2e4fa50972956e2a3ee8551aff",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 360,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2960449d0b7b585c0c0494ba2e8c80d76930c32a6d554b30c60cb820dc098357",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 571,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2a1be46e7ede7774bd026a2af55bb1214208f08f516b0d55695ad27ccb028968",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 162,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2ae63b2ade6e566c5172a699ed363ca01355b0650e7b8efe5092983857fa1a89",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 153,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2c856617d06098d74b7d66c01c779f286a4968d4d259ff55f70482aaf3ff663e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 419,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2d0485ac9a182482d5e29f08c85b07fc11620aef0d9637692df10cdc85dacd2a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 349,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2d0490e8bb4db2d8853cc1ea1f32aae6fa29fd7b068271ff48433a5514e212f7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseKeys",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 583,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2e11d1be14fcce318528891cfb86cee6da50414154da4aeeb9ff6e506b8b62a7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 349,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2e1f49abdc2d8ebe88dee8c053bf0034da7e542fb371f045a18200312dc2a265",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/principal.AuthenticatedRecord",
+   "path": "pkg/principal/principal.go",
+   "line": 38,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2fa86078fba2e33b649a96257fa067a45ebf6a12a6cee8b33feb446614ad55f4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 699,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "31066b402b862f657271d4864fa4ca63c73b62cfc9ad6f4e8510dc1a2c9f5987",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 425,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "32c01102fe69afcc10f03b9d6ca0729463aa90213294b536de528363d5398953",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 357,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3469eb1108370958f977631d2098c49401b2618d227d78afbc71b7fe04ecdb0d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 228,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "34ce786af45ec638a808a7807cf96f9bdf30ce29d6063b3a85a649df85a494b5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteExecution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 458,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "361f6e42d3a7792bd0199ad506e19d18897ea346771b2f43cb8e93e366c51204",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
+   "path": "pkg/m5evidence/facts.go",
+   "line": 126,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "366b5419a1f97673459bc6c908aea26a2e3f25ccc0cdf865e8f0e3e9a9c4e3c6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 298,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "367d8deddb733a7be10b26542de2e9c2ebd943d076e70ac0e3470656b5f77141",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.ledgerBase",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 426,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "369d029465b145e90a7375e37e7ed58623f126f11887fca19e3d80f40bd9652e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 215,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3778a8f8f9f239fd4209408211449966bff17137fcd44fe451153ac702df88df",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 518,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "37a782ec2efa76235433a979909aa8be7bdfea56928d965d17846ebb516ce4f0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 355,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "385906a5c27254a2bafc8223a45f1fc7f61c0145ebfe0c220583f936d45608c2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.pinnedRequest",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 371,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "38beec7fb0b473e57b91ced2d65989856d43d759eb5bf7432f0fb6ea1add0bd5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.validateRelated",
+   "path": "pkg/hostsign/policy.go",
+   "line": 537,
+   "verdict": "ACCEPTED_DIFFERENCE",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3a60a6bd2d1c8ce01a29c288dfced4dc92133e0788fec7c2b97206aead4080c7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepAdoption",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 211,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3adc77ff65fa348ae2454ea6984145c64ce208e19269372248e65139ba56d9e6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 349,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3c8edcefb4156a63d88e6cd8bef4f0c29f8e9a03baaab84efc3ef2d9b1c4d106",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 270,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3e3d4c74db14147861ac6eea08d297cda7fa2dd457acb4729c5768601ba2d735",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 222,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "3e867d31f8d5d9016bd64ae67986ab3c16bd197980d5bc7663b10b41c3dbd66e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 215,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4012d610057709853379d775e1dc4c60f8ef9b9d55912cec8498ddc870e94604",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.recordVersion",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 465,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "40e4f44733e4edcb96e26738b47d7d72ff0a6b1ade3ffc65402188739534f97f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 179,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "41a94fea435bf5735c31e0f882186401c4d64663420bf44ba5e66a52ddec09f1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 329,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "46d36d38288fd881ca93074b7de48bff9c4b88e263c7c802ee95abe76a5b13c2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 712,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4787afcc92478244d808b55ad6cbac9de2eb035db7d3856be71fcbd9c9623af8",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 712,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "48762e246205e14726b5de3e75654a438f666fe5fd662551d21a5d3c340e8ce1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 228,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4909920fb320a1f1ce2ce9cdf7afef619c62c104d9db54254b9182b006eef225",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 465,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "499de1bd8d10ebadee1f73473703615ffd4f457299fdd2f12248ac0a6c457bba",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 587,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4bc6788951656ac37d1c077d87a450d65f36e0b0c49d697733ce2d2b6245888d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 506,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4d95219f90605ea5ed06363dc7b7ed091614917ca18b4a68def289c2439a61ba",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
+   "path": "pkg/m5evidence/facts.go",
+   "line": 138,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
+   "id": "4e82bb461552891fed73bb4312f15143d59d7aa164b5f05b6109be4b1de55b58",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 561,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4e881f1b5d1bf2dee5c859ef3ec55c9f7a44552ece14c54bd35a6fec233e4f04",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 724,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4eb2d71814017c38ca1fba0d41e563ed7f934c004c8a5197bc73a53d75a3fb57",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 270,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4f16018ccc9189cdb573234114553355f2f73ce87dfb69db0e738b457e567299",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 269,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4f23633212845e990d8bcd746a64117c9a84b29dea179ad4a825b484b83a2437",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 262,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5066f84731e83c5883a7d4cd75fcb18cd6c68869c8a5797697d3d5551e6e7c03",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.intList",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 156,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "525c917ae77d8c131ecaaccbcb46fcbcc9ca396ff48ddf01f7e77ddc5d5ff5a2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 216,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "52c9aabb3fc13cd9dc1f17808f58e0cc7fe01a8bc3c73b5dd6c3b77a33768346",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 246,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "542fa839a7d30ebc0bb706bc7c0d21e7a69d2bcb591bf8b4d780084ce6774eaf",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 699,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "548b816aea71886e5f0a48c3fa37bb097e0ed67c17179d7e1744653ea212fb05",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 541,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "54fed4d8d6ba4651dcbe991123f8a5ddea85cf2b9187fa1464539d83c33da77f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 566,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5623fc3bdf7d65559480a8766469214a6e7e7942bc96d6f0259d44fdbbe23472",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.ledgerBase",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 432,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5700fa0b8263099ba571f36d3690948aec64fb463d75f2e34c43f1eca60eff25",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 242,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "57758e4c96b3ed0e4b7965c32db3fc10bf0f0cd00ccc8284b3e5807fbabed132",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 219,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "593c9265a5b3b4c0b0d0ad2b14dfbebb87d5e66212784d46ae884a7002674741",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 269,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "59ca44139c3930acf31b714551d05f41ce234c7b07666f0aa619c608337ebf36",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 566,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "59d9572de269dabfa01c75928ae15d713e90df067ae195b6d90193dae62ff09a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.read",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 346,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "59f44e4cd3bc5ec091ee755a1e1be6ac41ddfcb423dc3e78135344ceb44a578c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 219,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5b5d91ce8171ec5ec2e8ef0947bea6acc104bfc4c448d706cf78d766c9df832a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 533,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
+   "id": "5d970ca056552ec49521191abaff6d258ac7ea7a0da39a584be1d9ad7711c111",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 258,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5e1c1e20d6250d8346f0d8c5960c6ab40f9c32ae0fbbe20593aa02c56e762cc4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 699,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5e46ec9f57a4cc8a88af0adc2471597b1c600b0385f5a61dd61d3eb15a5ad6e6",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 55,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5e50826ca74704cd289bca056205298bb65fc1f044483482ad6c1c1378fa6db1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
+   "path": "pkg/m5evidence/facts.go",
+   "line": 145,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5ef8c01a75aca4a374118723e729d6497541b42c021825bc99f611d8605301e5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 279,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "5fc9d71659c7e24e8ee0307458600d437df96626a4b2093eb4e103d4772c7d43",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseObservation",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 740,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "60aa377ed403d89dff4478925878626fddd87b1f7f428bd04d932cbee3598196",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 190,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "60c2532986f845c8d8bccc92a569ee425f53ca689aed118f2d8d061621c2a0ee",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepExecution",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 930,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "60d3855042aed57172479a55baf3bee41519954b0387a97c9f6c85c7911713be",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepExecution",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 933,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "616730cd61ea2293b7ac0af0e58ff109a8d9e15996a795c2e79029138ef5ac76",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 147,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "61f4053dcbab5bc07fa3955a7fe613449c240c114d56456d289f4e72617145f2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 134,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "626de644eb387d638cd4a8153eea864ccf3a1b1cb03922d9bf711eb461ce5e19",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 70,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "62e02d00b1b251deeaf3376e6391610bb00de944522d7bebf225765dccb62bd2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteExecution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 461,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "62e7c8253d20271246bc6c5880302070db5961150c26492981fd1a87e0574721",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 276,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "632540524f9051fe0c9f5a625bd6f029e3be19e76232a73067e6e3d6d1c34555",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 279,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "640ebe9437c6c35b92eccadff84469e68162d1d232a90a0eef657d03b0e51d65",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.requestJudge",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 382,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "641886de19bc14744e0e3da1fd2b405ea7e7159ef1fdb59916f82c11e7548ea7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 168,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6509133487398fae5d3ddd4eab9419077109118766a958fd50bcd6362a1ad2b4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 204,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "65d2c63e67647fada306ce28a1906d4ace7c411c6a70ef52520cff0e4f603877",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 182,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "661b95677bf3c55ebe08f5f78c15d88e92a3eccded4d4155f5224377e60458ee",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 471,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6645c8bdee12b99e899cc26e5666a9aee3ecc4f46862d9cab263ba926d39daec",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteAbsence",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 628,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "68868b0b0b1ea13bc1345670bb8636bcb4e7c2faff87fe01580f285e5a861637",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 672,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "68ea47125a1522508ddab177777a97ce92b6f1c4c568583ecb0b07a976d35dd7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 338,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "69187efb71e9b9a712cea20c154388fb8a7d37c51a3ee518df4f3d894443fc0d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 528,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "699d85938891ba77b97ca61e41676bad650779cda4a1d781b485079d4f2ec415",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 144,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6a6ec721344b9c8d48c3e5133c0b744bef3b145de707816cbc2c706ee2a355db",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 554,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6aee1e9fe397ce9a5ce6ae7a8cc458acee23d83fd33246dc161e9446b6f36563",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.intList",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 159,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6b55efac90ec5d7452086cb11403bde750899a383903794b503b917f9dfb679d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepAdoptionLedger",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 277,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6dde02bd2320e0e9f0ed0eda843c9ddb5ecd650c09affdc669dfb3074f38961e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 566,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6e9da2553ae9395ec9caae4d7bea587bfae3a2fd120f9229b1e89899344f872d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 589,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "708d84b6b3610f8d4b318bcbd06bc806ef8ee09fec871744d7f84a21272615e4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 212,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "71238b2b18bfb80965ec6195f6dfd5ef1eecc948d21cf9d7517e6bb716bb8ec7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 235,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "725342e0fcc054cef489a57dfca73e55266005ff64320fe97ad87069dce374fb",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 204,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "737515d53642f83851c7d941a76efd9af72b73262a566508b680a304f602b073",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.ResponseHeadersDocument",
+   "path": "pkg/hostsign/headers.go",
+   "line": 52,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "74b17672355fcabcce16e57effa2cba13ee69ffcbeca237fe3f89512ca7faafa",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 63,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "74f700fab6d815c6fba10610d7e461df10a901e4b9d4316a4f1f277d546010f4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 517,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "750df62e15da127f22d68a6e70ceb1b79a1ffec830fb3fe4a4966883bdfe55a8",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 210,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "751a14a74f397a5f85b5082b3eb450f29af1a128627c4c33f14bc8046bd6b658",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 509,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "76aa22e50213c41bbd800ec7551854e2f7b22380ef962c6b0738beb8288ebd9d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 572,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7716f0d110d0fafca7514f2849803894b0c32bba6cc46b03a80579b3cd78e021",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 474,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7930424fba4005b2bd2764751115f0d93e449a04feb73b45c01b99b7634d1a0c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 699,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7b1a56bffaf4c3f68997d64f128d98bff2fa53f77a032f1841a6a513ce8fbbf4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.validateRelated",
+   "path": "pkg/hostsign/policy.go",
+   "line": 537,
+   "verdict": "ACCEPTED_DIFFERENCE",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7b80d829dc91fbf0eee7d2d4fbfc38cb0d527512150a7e8b165cd8233ce31e2f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 354,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7ccf307b1abcb2622cfd584eb4fbcb4cce3ea60ee57f90760b4830f2ec40afab",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 258,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7cf3a89ee8905024391f2fc449a5ac28d65bc0c44e15a836b14b075147e0a9e0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 287,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7d5fe0cb1f72a58f7f627657ca1db2ee4af60cf16cdb2a1756ee0a38af752b57",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 369,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7fe6d16f396f170cc8ae0a6320af3ea983af349c458bcebc77105a7c8b14bb1f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 584,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "805dea1386c4c82c8e873702aa20afa7cdfc3a3bf3cb5201a0a5d58e8019a06e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 171,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "80e6553c0db0426970e88bc686ad96e8193125162dc461933360194a5c84827d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.ledgerInt",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 60,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "825a4ec8c4a82e19dd403f2d3c80e3bab402de81e2bb365a27419ebfe9ab66f6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.ledgerBase",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 437,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "82c3d78a389a24e71b654b19ae75f427868abd515c44d99b635975b8a311e7f6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 211,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "82f8b8bdd862eb1e4d4be93451002cd36240bbe629b5f3772abefc8a1a8482bf",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteAbsence",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 623,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "831ecd50a07191d87b0f2aa2628ff048286fa8cf7d5a7d224175b9fa4d69c2c6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBinding",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 171,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8367df2c8957e0b12a036c258987c56c79af5d69e61a001b3fae2cf54038e507",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 223,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "83ee4dc7f571149184ab064052bfc909eb1323e0c12be2cf5f23467a98491cdd",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 666,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "853c1c3ed1a88cffeb34419f6e52e18fe33f97aa691ad52e31d514f92b69735b",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 57,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "85fbe3ebea4dcbd23740604875b6b776fff5eb0228fd72d1e00f320f0024fcc6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 302,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "87aff15a253eb593355a382dcbbde3646a42776e92bbfee61da9a7d0a2f6acbc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 526,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8868625308e39f5bbedeb271684b1ff32ccea2c37304d97be3b311660a941b29",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 880,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "89167659293fc73bbb1ca55f9e379a488601e7eab001b5bd2cc75c22ae273f68",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepMonotone",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 602,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "89781ae1fd4e08875f6b50f3c868d61e2e886266365a455ccfe19bd32838b42f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 527,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "89b82d94c0780512256cd9c2f8fb34ab098e67b08dfd365893374fb6c18b81e0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 343,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8a63ba8c6356bb821b86f02d6c9eb951a791b6010f9188acd7e2f8a6aad80e86",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 302,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8c8a920a13529755844c0756d71ac47bf20bdb7cbfa01b0dd800923c69454195",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.Validate",
+   "path": "pkg/hostsign/policy.go",
+   "line": 303,
+   "verdict": "ACCEPTED_DIFFERENCE",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8c8ed14efaea431ec2bc985da90debcdb8d5f4c47f9b4717588df9981e4d65c0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 535,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8d6987ade3ddbb46b742bbb2b6a3671626e1198bb9eb72bac3edb8e7de026fcc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 190,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8ebffc2134d1b7e9bf74d0fbe9d7180a0a3a382a17d695e8cc009fa527ce5f91",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 322,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8f342d61a64eadb0479ddeb73a34e931fd6cbe49ecfa7f13b311c2fc9bdd5fd7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 416,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "94dd4e6288ce1e2a39932b469fa5db75bb9a8c4d38a26d2ec7be6c7fb54bfc7e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseObservation",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 736,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9591d23dee6d59d01ce1c9279e15d9dbf46229599f5fc3f31b317fad6e20827c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 712,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "96408f9a6ccbbb128a316f84ddad70bd721bbfc93286ec349fcc0d8642fbbef0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 225,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "96964b8b8081ebfed56010c673d1228df4ab7984b99ac4315a511f61f1823922",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 354,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "996563add3a138008d26067e587450229cc5a09b7b47cbd3e6440f6e32e6f477",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.checkGrant",
+   "path": "pkg/m5evidence/resolution_v1.go",
+   "line": 75,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "99f159d6200e94ede8ff932d8e565d218e1ae950c3e270ed1c68caab3b187fcc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 168,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9c5a822003b8ad2f42edd570f62b3fc491fd763bc5b8b1e6f6af80b4a00708e2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 522,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9c67c9374a0dabd62cc8c3de27f9cdb41f4eec0d808f7df00b60ba507c48fad0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteRecord",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 298,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9ee91bcc06f8d6d9e1edef26b43d3f19bf6e4bfa5ddc454e1f73ba1b5c851784",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.pinnedRequest",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 371,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a1cc6548324fc44ac4e29c0c41eab92d9e1f076ae20f74b9351d2b9749b2f83a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 71,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a541ce1b60135f8d2465d05ab02abee18b19840ff504fee679cc7b64f674425e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 225,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a58854294e0e2488d50d6f8fd5efcedeffaedb49ed6bb306254216cbbdf580d0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepAdoptionLedger",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 274,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a5b6d6b55d30fdf1ad919efcf11f19202d3d14ff9bd0432488968278aadf92b1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 325,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a615a1bc3a78ef9871f6d03773139b8a18e53034ec4e40382727376cf708b637",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 213,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a69ed4e4f51f09ab8c0c3aa749f11af8f8f653afafc6e821e607aa5aa5d4192c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.NewLogFrom",
+   "path": "pkg/hostsign/record.go",
+   "line": 254,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a91b5f1572722d38c144952832bfa0e6892455c73233a719a5e50e9f541f47ef",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 410,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "a977de70297b3f2bd730efd3c416d2f3a57934e2d06fd5d46f3d7e59542990ea",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 215,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "aa7341e126ed603a6884910a2125fbaf50571bbee1584759c7f685a8c77f77b3",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.checkGrant",
+   "path": "pkg/m5evidence/resolution_v1.go",
+   "line": 81,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "aaa8508448d3bbb0e242f45931bfb6a39b33c1adfc5371a9c57b74de1d63eb14",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 584,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "aae9dd2325a9d47125dca45366f0f8744131e270c8ef5a49f8522ab6bcec307a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 147,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "aafbbc8aea859efae2d314c8ad10ac24b9916835d6ebfeb576fe23e24e0287c1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 265,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ab1b9ac1b2f80182217b324d4d163d3746f649457b0409ae31e297ece23ca0c4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 262,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ac430c3dbf489db6f4cb045052eab1eccd0ea38c80cb9b366fd4835f53a449b4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 182,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ad6a9a5f06e29a0cb3ffed4230a9b561995d6f5b7de7480aaf6aea241b9ebca0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 519,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "add8c97f79d81d35139f057b4a4094b7ff0fdc7d72842162ebbcc519e3750cd6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 379,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ade7e5a4525948d8469f1b7183b9b6279351c52f9140ea54017c870b59d69217",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.Validate",
+   "path": "pkg/hostsign/policy.go",
+   "line": 250,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b10f85bbb3860e9b57794197f79fa813c123553cf3272ccfe374cf5b6e65f036",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepResolutionLedger",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 486,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b16fe2994098943da2e9741d9a9f2c9300cfa24ded309b2060e0af14b033991d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 197,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b18b36e798cfa863924d4d086e0995f67b2202fee82e6f30ee854775757fddb5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepAdoption",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 178,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b23119aeed8aa88dd6254031eb66c89fd267e15344a4be07dbcf4b4a7e060849",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 269,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b282ea764bfaa7fc287068d4432c10ea50e2266b89938dbc42cef0ee050d6770",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 150,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b3ef72e997983e7d2fdfd2e7db823041cbc552e9f3afbde59ac8d739ca49581b",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 341,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b5b6f97832569b2d881549e30e8b3b9643352db3ba86185e4fadd4e9c0dbb60c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.mustMarshal",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 651,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b8cf093b49d369cc834da9f3da0a6601e24a1709be03c48e66b785c3a9d799ce",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 243,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b983c168764cd1e6547d8bd9e60a6c87fa2f986d1108435e23401c7c0db68ab0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 474,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "bbd89f8d66a9e7ff8a13fa2fedfa5e513b01e68f9d0c4a3f6a739fa497b8882d",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 283,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c2c4f4bdba009ab9e68f80c7fc15b8c2fe95616c778b106c2dd1738a5b756033",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.stringList",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 167,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c2cde4cf6edcadcc02eb9195d1c082a5b5e1c305c861a9f6b2205363b1399eab",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 363,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c5c9e78ba8c7289260fc8bbaab7d9ef4ff4c5d4d5565d4c755f9cf0751020aad",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 208,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c65d6e9b749dae3318c645406a84957b72f89b2438d6761a5a9310e71adf17b0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 690,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c7062d1309b5a3271a30c115328735c1c2ab1cf9e93fd719972e546bd6a38b49",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepOriginalAttempt",
+   "path": "pkg/m5evidence/resolution_v1.go",
+   "line": 130,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c82ccee5be28b5cddac7d543dbac8c8b1289f85c06fe42f04e6976f110f9462f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 141,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c92415ff8cbe2834c9f64808d93fcd0191accb208c40c5ce82b523740bb8dc79",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 363,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c963e0688199e216ecf941245a3d7749021b7c13391f2d233a35b8e6597e4478",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 341,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c9a7d95a0ad15eb9aecb8b24fdfc3f14b3a4ed59f68852a9d3e93099bb65f293",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 185,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c9e2a2f27653564ed9a1f3a1a00bb04fa31e6f889cd51edaeab0c5966b66b7a6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 523,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cad5adf4a457271d6966128c8b1f6de73871ce9602eef574dd28b966d33003b6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 176,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cb3e31f3102e4a03f38407f3edb1c72a0a0578727146413c0780e00c33a0d393",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 335,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cb6486b9a15fe9f573f7de92f3fd82d7ac8bcde5954451c6a26f0f8e0d4f2a3c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 210,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cbbfb15e81e4b7574bdab1ef27d6df0bdfe4c21937e6ccfc9439518be401e413",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseObservation",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 744,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cbc5898fd3ce6ac5390c7ab47ef26f3b2b5e4729f28121cb40cddcda9c5a6919",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 563,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ccb20db0dfd9d64cb74b51e1ad0ad2cd44a68af502a9e39c84d9b9de2b3c58c1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 573,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "cd5580efb641fafd59bcac0b4e68ffc04e2e36cdb0ccfc1f2e1384e9e18bc0bb",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 357,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d0e88561e24118f902f21c33d2474e94645829550e8055e32a51f9305ba8981a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 884,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d15648a76bc6a6cbc969758bd010914f3ed793a092c93ba35a5b661d40b4fcf1",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 360,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d1569e0062bc5983116e13b37194c2e53f22c482d6411263a830c5e68f4c607a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 573,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d15a1fd880dbd115da68f0d7f85f367a009febb969e4a6b0fb606ea1d9c7ae49",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 159,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d1d6cb9208f3da9c9ac36b56d42594b8a32f95e691b29dd6caece394aa290bf0",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 187,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d2370b79e3106fe84644a48e6fe065d03443c0f461455e2609ffff3a3dabcdc5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 563,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d505864c8af6434ec84324d6efba1253365da009be31b18b440d922df2cc2d63",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
+   "path": "pkg/m5evidence/facts.go",
+   "line": 122,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d557895a1297498abf3c5547e60f9451bfa9709af4a0abf0eb2a5b05dfe95c2e",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 211,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d643e710f99f470242173554a539343cee45fb4ed5972bfbe2445db32c1af8f3",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.UniqueKeys",
+   "path": "pkg/hostsign/select.go",
+   "line": 93,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d6d8f74af0288aea74845d4dc66f2299653c98da59aaa0a2d784f76c67cb04ff",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkRevokesDigest",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 855,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d6ff43c09219c9c64e35c9aeed531cc8e3bc8ac06046737bf6751bf529ea08dc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 278,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d7b260c7df30b55982b84b53f7e854f11d3b6efb065c92e1a2848ab9c20fdcfe",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 216,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d7bcdccc680367b649b9b8a72bf63ebddd72e0db53fd768de14064716f644a8c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 114,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d8ccbefd20443c9a7a26b4803f0fafd67dce587c6f2cef11db71a1762e5de678",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 496,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "d9fa6f38cae2b8474f095ecc8de7467f2dbacc28e69cdc5d379e358af96e8ead",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.checkNumberToken",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 40,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "dbe90357e0dde8e945bdac275eac2438e5da65bc7a24566dc309045a523ffcf8",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
+   "path": "pkg/m5evidence/facts.go",
+   "line": 156,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "dd0e312d61a4db96a527310f72246028829478c987f849545c71ac8760956214",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.pinnedRequest",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 365,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ddc64577bedebf756aa84e15d083bf0c6f30e8568db83b803d761c63b07b2b30",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 114,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "dedd273f9730ba85f8635fb1516fa06c9db7f6ea1e5d9954d07fb359d6b0c88b",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/hostsign.asciiLine",
+   "path": "pkg/hostsign/record.go",
+   "line": 88,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "df847d434d96ef721e35c61905f33c8502b926bafd473828efdb9bdb4ac96b43",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/hostsign.SelectUnique",
+   "path": "pkg/hostsign/select.go",
+   "line": 52,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e06649e426c16f02da84f4377b6daccce19d92e84a1b5d036fd7cf8ab835dc2c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkAdoptedParents",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 301,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e1515b52336a453914ede08bfc2c1322b476771137eacf8e6ac15a4322d5ffe9",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 134,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e30239e3c5411009ff4b93b2257650cea017fad3db220a1d06b42eb111d27673",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 250,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e39fb1cead041136e620f8b039e12b370b33a08ecf83b21a2c49e9c1d3cb5212",
+   "status": "TIMED OUT",
+   "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 68,
+   "verdict": "NON_TERMINATING",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e430758f977793399820e9f5628f00ec08fcef2610a20ad79c6abd5f14d4db7c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 573,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e5ebb90906e03c0deec718faf2d0c178069da406e0db98b735ee5d0f686fef81",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 684,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e6007c66a3c800c25b89c40560515f0987c492dd291c23b3e78cf01b9605b5f2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 325,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e63c767d74d7ab7613f5eb4045564074d2e85b2f480e54ffe436cb1848402b2f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 200,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e6e6bc6c58aaee32758017d9be6f15b550f7df155eea08308eb5644ec0afc84f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 474,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "e7094a328e8db2d4c6bed34ca65d69b92519134c37c246e36e6196c59a86c69c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 153,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "eb444554ad700652bd150131a6b319a8260e2a602fb2a0a78e3a48026adfdd51",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseCreatePins",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 123,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "eb73105490c66fbda7b4318692a46527b94d46150cf52148085c4d2ab54a38ca",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 475,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ed26f7acee1f8a277265a23bd4752d1e8f56794e74dcb0cbd628e5ef612e7e89",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepAdoption",
+   "path": "pkg/m5evidence/adoption_verify.go",
+   "line": 215,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ed30cac58c49b578b934f50667d270fc060288cc75423c459ce959b81d8cfb59",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 672,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ed562c370e7f6ac70d6d02bcdcf3b37fc507a9dfce38d25578e716fbdb2c9aa2",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 118,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "edafc114d5bc2f662c41e76010b50d3acc7984b4cdb8b4f46402c1302dfa221f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 633,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ef13787260d1c1b54f81ea0579fb019d732bb86844bf741a484767d118b89e57",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 283,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ef91c0d62d02dd82d468259a0bbcc79960de1792e3808491a162555e826b7f04",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 500,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f0e9e31e72b2678de85538d3781e4975072cb2378ccb0b7e1e43c7e12242e976",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 509,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f104ba9de0ab1c7e636787f19248c198923fe98002e2812d1d2ee1f7df84aa36",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 110,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f1692d94fed8d3a5b5587896a1d8901b98da935d746329ff120b290f66c3be31",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 171,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f1fc26c6c859b2324c2ceb61784d866d1bd253ab0c1decfa442b2c1676bcf2a5",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 732,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f329569b02ec99a08c78a593b6eff835b373ec2504afdba015df2d56cdba81e6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 150,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f348e85d14bda956e7ae95c3285e20388c7b642e7631231fc5f7a1ff62c21c8a",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 276,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f3c230e61e499c859f59acced33644d43e90d9c41bcbd5831d0e940de91ca49b",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 197,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f6490b0f49c69fc041ebf6953233a9abc961192e8adee5cca51b0a80e29dac97",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 211,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f685ca399b53a2a764ca6d3e13bd4106ef7d06578c74a139184f43594e06f738",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 530,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f736ae8b9d41b4a5e4b04eebe93ec58eb24e5d949e0ae14132da5d8dbf5007d7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 144,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f7ab71c67f48393fb994b17210c85f1e034cdce6a54c0e813ed0dd3e053b36cc",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 110,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f8aff01a3cd3d535ad53527eecfa4a1d282415a95869f7b46c4e807f8a000378",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.ledgerBase",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 440,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "f8e2b57a868720958fd3899f101641e8fc8146a30a6920dc5fdfea9f55e850f6",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 311,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "fa73a7c4db31bab5e24e18c3fba98ef60388fbad169a4386637ba40b0bc27e5f",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 306,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "fb14169857d900c53e6e9961f4176d0bd1028faf8768b63a90bf18b753a7e3e4",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 215,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "fb64f7a9673a265de53ef1033b614688d9b5ddcaf916da56cd3318486e69ce60",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.ledgerInt",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 64,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "fbee849b2e4e9a614e755fba482626ec671afb2591a0e4451d40240ea6913a1c",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 243,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "fcef251606abb0af07049021db5bb7e498117f2b7252c5875f4ea54fc5e6468b",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 185,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "feaeccb9d0fa2966d56f76a949ad52079f3dcc6e07fff8df96eafac59be8b156",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 322,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "feb8a51245ec153c645a52f27b3c1e057bc709acaaf0851a05b85c7948d4f723",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 338,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ff81b596201a0c5a66e5a4405a0556e6ee18b8438f771e5b8d9bf2df3261c184",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 246,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ff9cb10eb15ce68ca5f73a7f97f35287acb75dc9cd92f865512d91ac07a633c7",
+   "status": "LIVED",
+   "object": "go:centralrelay/pkg/m5evidence.parseLedger",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 335,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  }
+ ]
+}
