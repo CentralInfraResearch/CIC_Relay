@@ -386,7 +386,20 @@ Evidencia: `p1a-evidence/objqueue/`.
 - **A diff-módban a fix költség dominál.** A plan előkészítése és a térkép kb. 2,5 perc, a worker előkészítése 84 s; maga a mérés kb. 1,5 perc. A package-módú go-mutants ugyanerre 3256 mutánst mérne.
 - **A két efficacy nem vethető össze közvetlenül:** más eszköz, más mutánshalmaz.
 
+**A plan maga mér, ha egy worker elég** (`7491195`; demo PR #3, run 51318154688):
+
+| | plan + 1 worker | a plan maga mér |
+|---|---|---|
+| Falióra | 7,6 perc | 5,0 perc |
+| Runner-idő | kb. 6,9 perc | kb. 4,6 perc |
+| Eredmény | 188 / 14 / 20 | 188 / 14 / 20 (azonos), mind epoch 1 |
+
+A mérés maga 48,6 s volt; a többi előkészítés (57 s), lefedettségi térkép (56 s) és kontrollfutás (24 s).
+
+**Mellékhatás a leállító lépésen:**
+- **Mi történt:** a demo ágak újraírása két PR-eseményt indított ugyanarra a commitra. Az első esemény `mutation-pr`-jét a saját `concurrency` csoportja leállította. A `completeness` jobja ezért elbukott, és a `!cancelled()` feltétel ott nem lett igaz, így leállította a második esemény összes ellenőrzését.
+- **A javítás (`e80e470`):** az akció előbb a saját futását kérdezi meg. Ha ott van leállított job, a bukás a leállítás következménye, és nem állít le semmit.
+
 **Nyitott:**
-- **A plan és a worker kétszer készít elő.** Egy workeres feladatnál a plan maga is mérhetne.
 - **A szelekció helyessége a lefedettségen múlik.** Egy kihagyott vagy hibásan futó teszt itt ugyanúgy láthatatlan, mint a mérésben.
 - **Eszközváltás (D11) és upstream-bevezetés:** HOLD.
