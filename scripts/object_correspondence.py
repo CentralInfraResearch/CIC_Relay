@@ -242,6 +242,7 @@ def correspond(root: Path, dirs: list[str], graph: dict, module: str) -> dict:
 
 
 def _count(items) -> dict[str, int]:
+    """How often each item occurs."""
     out: dict[str, int] = defaultdict(int)
     for i in items:
         out[i] += 1

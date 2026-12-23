@@ -312,6 +312,7 @@ CITATION = re.compile(r"\b([\w./-]+\.go):(\d+(?:-\d+)?(?:,\s*\d+(?:-\d+)?)*)")
 
 
 def _h(v: Any) -> str:
+    """sha256 of the canonical JSON (sorted keys) of a value."""
     return hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()
 
 
@@ -759,6 +760,7 @@ def carry(
 
 
 def _read(path: str) -> Any:
+    """A JSON document, gzip-compressed when the path ends in .gz."""
     raw = Path(path).read_bytes()
     return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
 

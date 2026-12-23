@@ -25,7 +25,7 @@ objects:
 - name: _calls
   kind: function
   decorators: []
-  description: ''
+  description: The attribute calls in a node, in ast.walk order, each once.
   references: []
   calls:
   - ast.walk
@@ -33,7 +33,7 @@ objects:
 - name: _decorators
   kind: function
   decorators: []
-  description: ''
+  description: The decorators of a definition, as source.
   references: []
   calls:
   - ast.unparse

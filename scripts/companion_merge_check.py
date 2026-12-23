@@ -32,6 +32,7 @@ REPORT_SCHEMA = "cir01-companion-merge/1"
 
 
 def _key(o: dict) -> tuple[str, str]:
+    """The (receiver, name) a companion object is matched by."""
     return (o.get("receiver") or "", o.get("name", ""))
 
 

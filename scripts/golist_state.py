@@ -93,6 +93,7 @@ def _bytes(s: str) -> bytes:
 
 
 def _str(s: str) -> str:
+    """An strace string as text: the escapes decoded, invalid UTF-8 replaced."""
     return _bytes(s).decode("utf-8", "replace")
 
 

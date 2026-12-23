@@ -140,7 +140,7 @@ objects:
 - name: _h
   kind: function
   decorators: []
-  description: ''
+  description: sha256 of the canonical JSON (sorted keys) of a value.
   references: []
   calls:
   - hashlib.sha256
@@ -293,7 +293,7 @@ objects:
 - name: _read
   kind: function
   decorators: []
-  description: ''
+  description: A JSON document, gzip-compressed when the path ends in .gz.
   references: []
   calls:
   - json.loads

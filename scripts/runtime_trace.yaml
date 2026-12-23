@@ -108,7 +108,7 @@ objects:
 - name: _unescape
   kind: function
   decorators: []
-  description: ''
+  description: An strace string with its backslash escapes decoded.
   references: []
   calls:
   - s.encode
@@ -159,16 +159,19 @@ objects:
   - name: __init__
     description: ''
   - name: cwd_of
-    description: ''
+    description: The working directory of a process; the first process seen starts in the
+      test's directory.
   - name: _child
-    description: ''
+    description: 'A new process: it shares its parent''s directory state or starts with a
+      copy.'
   - name: _resolve
     description: (full path, the raw path argument) of a path call; full is None when it cannot
       be resolved.
   - name: feed
-    description: ''
+    description: 'One strace line: keep it, follow directory changes, record execs, network
+      and kills.'
   - name: _done
-    description: ''
+    description: 'A finished call: apply its effect when it succeeded.'
 - name: classify_outside
   kind: function
   decorators: []

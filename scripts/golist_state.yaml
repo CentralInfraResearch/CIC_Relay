@@ -69,7 +69,7 @@ objects:
 - name: _str
   kind: function
   decorators: []
-  description: ''
+  description: 'An strace string as text: the escapes decoded, invalid UTF-8 replaced.'
   references: []
   calls: []
 - name: identify

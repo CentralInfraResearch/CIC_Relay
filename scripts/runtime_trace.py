@@ -118,6 +118,7 @@ def strace_version() -> str:
 
 
 def _unescape(s: str) -> str:
+    """An strace string with its backslash escapes decoded."""
     return s.encode().decode("unicode_escape")
 
 
@@ -149,6 +150,7 @@ class Walk:
         self.rewritten: list[str] = []
 
     def cwd_of(self, pid: str) -> str | None:
+        """The working directory of a process; the first process seen starts in the test's directory."""
         if pid not in self.fs:
             if self.first_pid is None:
                 self.first_pid = pid
@@ -162,6 +164,7 @@ class Walk:
         return self.fs_cwd[self.fs[pid]]
 
     def _child(self, parent: str, child: str, shares_fs: bool) -> None:
+        """A new process: it shares its parent's directory state or starts with a copy."""
         pcwd = self.cwd_of(parent)
         if shares_fs:
             self.fs[child] = self.fs[parent]
@@ -188,6 +191,7 @@ class Walk:
         return os.path.normpath(os.path.join(base, raw)), raw
 
     def feed(self, line: str) -> None:
+        """One strace line: keep it, follow directory changes, record execs, network and kills."""
         self.rewritten.append(line)
         m = LINE.match(line)
         if not m:
@@ -233,6 +237,7 @@ class Walk:
                 self.paths.append((call, "<unresolved>", rest))
 
     def _done(self, pid: str, call: str, args: str) -> None:
+        """A finished call: apply its effect when it succeeded."""
         ret = RET.search(args)
         rv = ret.group(1) if ret else ""
         ok = bool(rv) and not rv.startswith("-")

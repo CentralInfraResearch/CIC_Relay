@@ -36,6 +36,7 @@ def _name(n: ast.AST) -> str | None:
 
 
 def _calls(node: ast.AST) -> list[str]:
+    """The attribute calls in a node, in ast.walk order, each once."""
     out: list[str] = []
     for n in ast.walk(node):
         if isinstance(n, ast.Call):
@@ -48,6 +49,7 @@ def _calls(node: ast.AST) -> list[str]:
 def _decorators(
     node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef,
 ) -> list[str]:
+    """The decorators of a definition, as source."""
     return [ast.unparse(d) for d in node.decorator_list]
 
 

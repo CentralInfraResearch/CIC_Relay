@@ -121,7 +121,7 @@ objects:
 - name: _count
   kind: function
   decorators: []
-  description: ''
+  description: How often each item occurs.
   references: []
   calls: []
 - name: main

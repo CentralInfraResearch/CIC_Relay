@@ -20,7 +20,7 @@ objects:
 - name: _key
   kind: function
   decorators: []
-  description: ''
+  description: The (receiver, name) a companion object is matched by.
   references: []
   calls:
   - o.get
