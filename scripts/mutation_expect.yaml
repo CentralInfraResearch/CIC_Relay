@@ -109,6 +109,200 @@ objects:
   references: []
   calls:
   - subprocess.run
+- name: SELECT_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: BIND_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: CARRY_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: CONDITIONS
+  kind: const
+  description: ''
+  references: []
+- name: ORDER
+  kind: const
+  description: ''
+  references: []
+- name: TOOL_COMPONENTS
+  kind: const
+  description: ''
+  references: []
+- name: CITATION
+  kind: const
+  description: ''
+  references: []
+- name: _h
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - hashlib.sha256
+  - json.dumps
+- name: keys_for_tree
+  kind: function
+  decorators: []
+  description: 'KN8: the object-keys/1 document if it describes `tree`, else ExpectError (the
+    evaluation then is FULL).'
+  references: []
+  calls:
+  - doc.get
+- name: package_of
+  kind: function
+  decorators: []
+  description: The import path of an object's package, from its file.
+  references: []
+  calls: []
+- name: reaching_packages
+  kind: function
+  decorators: []
+  description: 'A1: every module package whose test binary holds pkg (pkg itself included
+    when it has tests).'
+  references: []
+  calls:
+  - keys.get
+- name: _callers
+  kind: function
+  decorators: []
+  description: 'A3: the non-test nodes that reach node over the graph''s edges, transitively;
+    None if node is not in it.'
+  references: []
+  calls:
+  - seen.discard
+  - n.get
+  - stack.pop
+  - rev.get
+  - seen.add
+  - stack.append
+  - rev.setdefault
+- name: _caller_state
+  kind: function
+  decorators: []
+  description: 'A3: {caller node: its own source hash}; None if the node is not in the graph.'
+  references: []
+  calls:
+  - n.get
+- name: _citations
+  kind: function
+  decorators: []
+  description: 'A4: the graph nodes whose span holds a line the entry''s reason or validity
+    cites, and the citations that resolve to no node or to an ambiguous file. A bare file
+    name is looked up in the object''s own directory first.'
+  references: []
+  calls:
+  - CITATION.findall
+  - ranges.split
+  - entry.get
+  - bad.append
+  - found.update
+  - files.setdefault
+  - f.endswith
+  - r.strip
+  - n.get
+- name: bind
+  kind: function
+  decorators: []
+  description: The object-scope input (mutation-expect/2) of one entry, on the tree it was
+    classified on.
+  references: []
+  calls:
+  - rec.get
+  - unbound.append
+  - inp.update
+  - k.get
+- name: _oid_of
+  kind: function
+  decorators: []
+  description: The object id of a graph node in a key document ('' when the node is not a
+    keyed object).
+  references: []
+  calls:
+  - keys.setdefault
+  - idx.get
+- name: evaluate
+  kind: function
+  decorators: []
+  description: 'One entry against the new tree: CARRIED, or the first violated condition (9.3
+    + 9.3a) and all of them.'
+  references: []
+  calls:
+  - old.get
+  - entry.get
+  - v.sort
+  - v.append
+  - new_idx.get
+  - new_tests.get
+  - ml.locate
+  - validity.get
+  - f.is_file
+  - ORDER.index
+  - obj.get
+  - r.startswith
+  - k.get
+  - ot.get
+  - f.get
+  - parts.get
+  - hit.get
+- name: select
+  kind: function
+  decorators: []
+  description: The selective evaluation of every entry (mutation-expect-select/1), report
+    only.
+  references: []
+  calls:
+  - bound.get
+  - rows.append
+  - verdicts.get
+  - by.get
+  - verdicts.items
+  - first.items
+- name: carry
+  kind: function
+  decorators: []
+  description: 'The audited carry step (D14): a NEW expect document in which every CARRIED
+    entry is rebound to the new tree, with carried_from naming its old mutant and input, the
+    selection report and who carried it. Category, review, decided_by, reason and evidence
+    are kept as they are; an entry that is not CARRIED is copied unchanged. Returns (doc,
+    audit).'
+  references: []
+  calls:
+  - sel.get
+  - rows.get
+  - ni.pop
+  - out.append
+  - audit.append
+  - ni.get
+  - old.get
+- name: _read
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - json.loads
+  - path.endswith
+  - gzip.decompress
+- name: _p1b5
+  kind: function
+  decorators: []
+  description: bind / select / carry; every output is written whole or not at all.
+  references: []
+  calls:
+  - json.dumps
+  - json.loads
+  - out.items
+  - inputs.values
+  - i.get
+  - unbound.items
+  - r.get
+  - hashlib.sha256
+  - out.get
 - name: main
   kind: function
   decorators: []
@@ -121,7 +315,10 @@ objects:
   - sub.add_parser
   - v.add_argument
   - r.add_argument
+  - s.add_argument
+  - c.add_argument
   - p.parse_args
+  - x.add_argument
   - json.loads
   - ts.get
   - om.attribute

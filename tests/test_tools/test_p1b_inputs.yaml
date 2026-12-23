@@ -155,3 +155,26 @@ objects:
   - json.dumps
   - oc.main
   - capsys.readouterr
+- name: _cmc
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - spec.loader.exec_module
+- name: test_merge_check_refuses_a_changed_manual_field_and_a_name_collision
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - cmc.compare
+- name: test_merge_check_reports_every_dropped_declaration_and_relation
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - cmc.compare

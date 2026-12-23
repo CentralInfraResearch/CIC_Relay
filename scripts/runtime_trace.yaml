@@ -137,18 +137,20 @@ objects:
   - self._done
   - c.group
   - self._resolve
+  - ret.group
   - self._child
   - rest.startswith
   - os.path.join
   - self.paths.append
-  - ret.group
+  - rv.startswith
   - r.group
-  - line.replace
   - FD_PATH.match
+  - line.replace
   - d.group
   - f.group
   - self.execs.append
   - re.search
+  - q.group
   - self.network.append
   - fam.group
   - addr.group

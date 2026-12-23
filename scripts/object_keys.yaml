@@ -17,6 +17,10 @@ objects:
   kind: const
   description: ''
   references: []
+- name: EXECUTOR_DIR
+  kind: const
+  description: ''
+  references: []
 - name: DIRECTIVE
   kind: const
   description: ''
@@ -113,6 +117,30 @@ objects:
   - memo.items
   - n.get
   - reasons.add
+- name: executor_files
+  kind: function
+  decorators: []
+  description: 'R5: the mutation executor''s non-test Go files; none is a missing component
+    (main.go is named, so it counts).'
+  references: []
+  calls:
+  - d.glob
+  - f.is_file
+  - f.name.endswith
+- name: module_test_packages
+  kind: function
+  decorators: []
+  description: 'R5: every module package with test files, as directories relative to the module
+    root.'
+  references: []
+  calls:
+  - subprocess.run
+  - r.stdout.splitlines
+  - line.rsplit
+  - out.append
+  - os.environ.get
+  - os.path.relpath
+  - root.resolve
 - name: env_key
   kind: function
   decorators: []
@@ -142,10 +170,19 @@ objects:
   - os.environ.get
   - x.startswith
   - x.endswith
+- name: module_of
+  kind: function
+  decorators: []
+  description: The import path in closures whose directory is rel (pkg/hostsign -> centralrelay/pkg/hostsign).
+  references: []
+  calls:
+  - p.split
 - name: build
   kind: function
   decorators: []
-  description: The object-keys/1 document.
+  description: 'The object-keys/1 document. `typed`: an EXPERIMENTAL go-list-output/1 document
+    (D18b, report only); its package gets an extra `experimental_typed` entry beside, never
+    instead of, the primary file-level keys.'
   references: []
   calls:
   - merkle.keys
@@ -153,12 +190,15 @@ objects:
   - row.get
   - bad.get
   - reasons.append
+  - typed.get
   - p.split
+  - tr.get
   - objects.items
   - comp.values
   - runtime_doc.get
   - d.startswith
   - objects.values
+  - bad2.get
 - name: KeysError
   kind: class
   decorators: []

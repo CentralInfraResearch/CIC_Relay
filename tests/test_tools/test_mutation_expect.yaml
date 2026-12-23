@@ -86,6 +86,15 @@ objects:
   references: []
   calls:
   - me.report
+  - me.markdown
+- name: test_the_validity_of_a_classification_is_reported_with_it
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.validate
+  - me.report
 - name: test_another_tool_or_another_object_makes_the_entry_stale
   kind: function
   decorators: []
@@ -152,3 +161,10 @@ objects:
   - json.dumps
   - me.main
   - capsys.readouterr
+- name: test_a_not_covered_mutant_is_classified_and_kept_out_of_both_efficacies
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - me.report

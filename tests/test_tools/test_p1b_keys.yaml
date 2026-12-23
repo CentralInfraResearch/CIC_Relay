@@ -130,3 +130,10 @@ objects:
   calls:
   - env.write_text
   - ok.env_key
+- name: test_directives_of_a_line_past_the_file_are_none
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ok.directives

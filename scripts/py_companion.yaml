@@ -1,0 +1,71 @@
+---
+module: py_companion
+description: 'CIR-01 (research fork): the companion YAML of a Python file of this fork, generated
+  from its source.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: _first
+  kind: function
+  decorators: []
+  description: The first paragraph of a docstring, on one line.
+  references: []
+  calls: []
+- name: _name
+  kind: function
+  decorators: []
+  description: The dotted name of an attribute chain, None if it does not end in a plain name.
+  references: []
+  calls:
+  - parts.append
+- name: _calls
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ast.walk
+  - out.append
+- name: _decorators
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ast.unparse
+- name: companion
+  kind: function
+  decorators: []
+  description: The companion document of a Python source.
+  references: []
+  calls:
+  - ast.parse
+  - ast.get_docstring
+  - objects.append
+  - t.id.lstrip
+- name: dump
+  kind: function
+  decorators: []
+  description: The YAML text, in the layout of the existing companions.
+  references: []
+  calls:
+  - yaml.safe_dump
+- name: main
+  kind: function
+  decorators: []
+  description: Write, or with --check compare, the companion of one Python file.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - f.with_suffix
+  - out.write_text
+  - f.read_text
+  - out.is_file
+  - __doc__.splitlines
+  - out.read_text

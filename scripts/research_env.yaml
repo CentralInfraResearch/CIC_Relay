@@ -1,0 +1,194 @@
+---
+module: research_env
+description: 'CIR-01 (research fork): rebuild and verify the P1B working environment from
+  scripts/research_env.lock.json.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: REPO
+  kind: const
+  description: ''
+  references: []
+- name: LOCK
+  kind: const
+  description: ''
+  references: []
+- name: DL
+  kind: const
+  description: ''
+  references: []
+- name: EnvError
+  kind: class
+  decorators: []
+  description: The environment is not the locked one.
+  references: []
+  calls: []
+  methods: []
+- name: lock
+  kind: function
+  decorators: []
+  description: The lock document.
+  references: []
+  calls:
+  - json.loads
+  - LOCK.read_text
+- name: sha256_file
+  kind: function
+  decorators: []
+  description: Hex sha256 of a file.
+  references: []
+  calls:
+  - hashlib.sha256
+  - h.hexdigest
+  - p.open
+  - h.update
+  - f.read
+- name: paths
+  kind: function
+  decorators: []
+  description: The directories of the layout.
+  references: []
+  calls: []
+- name: goroot
+  kind: function
+  decorators: []
+  description: The GOROOT of the measurement or the extractor toolchain.
+  references: []
+  calls: []
+- name: go_env
+  kind: function
+  decorators: []
+  description: The process environment of one toolchain (nothing inherited but HOME and a
+    minimal PATH).
+  references: []
+  calls:
+  - os.environ.get
+  - env.update
+- name: env_file
+  kind: function
+  decorators: []
+  description: A sourceable environment file.
+  references: []
+  calls:
+  - env.items
+- name: run
+  kind: function
+  decorators: []
+  description: Run a command; refuse on failure.
+  references: []
+  calls:
+  - subprocess.run
+- name: fetch_go
+  kind: function
+  decorators: []
+  description: Download (or reuse) the archive, check its sha256, extract it as the GOROOT.
+  references: []
+  calls:
+  - dest.exists
+  - dest.parent.mkdir
+  - shutil.rmtree
+  - tempfile.TemporaryDirectory
+  - tarfile.open
+  - t.extractall
+  - arc.is_file
+  - url.startswith
+  - urllib.request.urlopen
+  - arc.write_bytes
+  - r.read
+- name: fill_modules
+  kind: function
+  decorators: []
+  description: Download the module graph of cwd once, through the proxy, checked by go.sum
+    and the checksum database.
+  references: []
+  calls:
+  - tempfile.TemporaryDirectory
+  - shutil.copy
+- name: build_twice
+  kind: function
+  decorators: []
+  description: go build twice into two paths; refuse unless the binaries are equal.
+  references: []
+  calls:
+  - tempfile.TemporaryDirectory
+  - out.append
+  - o.read_bytes
+- name: install_twice
+  kind: function
+  decorators: []
+  description: go install module@version (its own go.mod and go.sum, checked by the checksum
+    database) twice; equal or refused.
+  references: []
+  calls:
+  - tempfile.TemporaryDirectory
+  - out.append
+- name: gomutants_version
+  kind: function
+  decorators: []
+  description: The go-mutants version tools/objmutexec/go.mod requires.
+  references: []
+  calls:
+  - re.search
+  - m.group
+- name: bootstrap
+  kind: function
+  decorators: []
+  description: Rebuild every component; return the sha256 of the tools built (to be pinned
+    when the lock has null).
+  references: []
+  calls:
+  - sys.path.insert
+  - forms_tools.fetch
+  - forms_tools.build
+  - shutil.rmtree
+  - hashlib.sha256
+- name: pinned_requirements
+  kind: function
+  decorators: []
+  description: '{normalised name: version} of a pip-compile requirements file.'
+  references: []
+  calls:
+  - re.match
+  - req.read_text
+  - m.group
+  - re.sub
+- name: verify
+  kind: function
+  decorators: []
+  description: 'Every mismatch against the lock (empty: the environment is the locked one).'
+  references: []
+  calls:
+  - tools.items
+  - sys.path.insert
+  - re.search
+  - forms_tools.verify
+  - py.is_file
+  - bad.append
+  - subprocess.run
+  - gob.is_file
+  - f.is_file
+  - m.group
+  - arc.is_file
+  - have.get
+  - f.read_text
+  - re.sub
+  - x.partition
+  - frz.split
+- name: main
+  kind: function
+  decorators: []
+  description: bootstrap | verify.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - ap.add_subparsers
+  - sub.add_parser
+  - b.add_argument
+  - ap.parse_args
+  - built.items
+  - __doc__.splitlines
+  - json.dumps

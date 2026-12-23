@@ -1,0 +1,85 @@
+---
+module: test_tools.test_research_env
+description: 'CIR-01: the research environment bootstrap and the Python companion generator.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: SCRIPTS
+  kind: const
+  description: ''
+  references: []
+- name: _load
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - spec.loader.exec_module
+- name: _doc
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - json.loads
+- name: test_lock_pins_every_tool_and_both_toolchains
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - re_.lock
+- name: test_toolchain_environments_are_apart
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - re_.go_env
+  - re_.env_file
+- name: test_verify_refuses_an_empty_environment
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - re_.verify
+  - b.startswith
+- name: test_verify_refuses_an_altered_tool
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - re_.paths
+  - re_.verify
+- name: test_pinned_requirements
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - f.write_text
+  - re_.pinned_requirements
+- name: test_companion_of_a_source
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pc.companion
+  - pc.dump
+- name: test_companion_generator_reproduces_its_own_companion
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pc.dump
+  - pc.companion
