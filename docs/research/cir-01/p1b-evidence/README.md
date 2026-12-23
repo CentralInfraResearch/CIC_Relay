@@ -215,3 +215,69 @@ A `controls.py.txt` minden kontroll várt eredményét a futtatás előtt rögz�
 - **KT6b:** egy nem bejárt feltételes olvasás fájlja nem mozdít semmit. Ez helyes, mert a feltétel (a `flag` hiánya) rögzítve van.
 - **Ami ebből nem következik:** az, hogy minden lehetséges út meg van figyelve.
 - **KN8** (más fára szóló dokumentum) egységteszt (`for_tree`). A felhasználó oldalon a P1B.5 köti be.
+
+## P1B.4 — a mutáns-lokátor (N9, K6)
+
+**Eszköz:** `scripts/mutant_locator.py` (`mutant-locator/1`, a kereséshez `mutant-locate/1`).
+
+**A lokátor mezői:** `(object_id, object_src_sha256, rule, rule_version, rel_start, rel_end, sha256(original), sha256(replacement), ordinal)`.
+- **A `rel_*` mezők** a mutáns bájt-offsetjei az objektum deklarációjának elejétől, az objinventory spanja szerint.
+- **A span ellenőrzött:** mind a 209 objektumnál bájtra azonos azzal a szakasszal, amelynek sha256-ját a typeddeps `src_sha256`-ként adja. Ha nem egyezik, az eredmény `OBJECT_SPAN_MISMATCH`.
+- **Az `object_src_sha256` mező** gépileg köti a lokátort a „csak változatlan `own` mellett” előfeltételhez. A `locate` megváltozott objektumban soha nem keres (`OBJECT_CHANGED`).
+
+**Eredmény az `1901aff` fáján** (`locator/table.json.gz`; a Go-forrás azonos a `9813487`-ével):
+
+| | |
+|---|---|
+| Katalógus (go-mutants `e9c9682eed15`, `--profile all`, a 4 package) | 6101 mutáns |
+| ATTRIBUTED | 6101 |
+| UNVERIFIABLE_UNATTRIBUTED (`OUTSIDE_OBJECTS` / `SPAN_CUTS_OBJECT` / `AMBIGUOUS_OBJECT` / `OBJECT_SPAN_MISMATCH`) | 0 / 0 / 0 / 0 |
+| Elszámolás (attribuált + nem attribuált = katalógus) | teljes |
+| Bijekció a go-mutants ID-kkel | teljesül: 6101 lokátor 6101 mutánsra, 1-nél nagyobb ordinal nincs |
+| Egyezés a meglévő attribúcióval (`object_mutation.attribute`) | 6101/6101 |
+| A 337 expect-bejegyzés | mind ATTRIBUTED, és mind a bejegyzésben rögzített objektumba esik |
+
+**A katalógus kihagyásai nem mutánsok.** A go-mutants a package-változók inicializálóit és a konstans-deklarációkat nem katalogizálja (`skips`: `package-var-init`, `const-decl`). Ezek nem kerülnek mérésre, ezért elszámolni sem kell őket. A riport közli őket.
+
+**A kontrollok** (`locator/controls.py.txt`, a várt eredmény a futtatás előtt rögzítve; 4/4 átment):
+
+| # | Beavatkozás | Eredmény |
+|---|---|---|
+| L-OLD | Az expect-bejegyzések fája (`629d49c`, egy git tree-objektum; `git archive`-val visszaépítve, RECONSTRUCTED). A lokátorait a mostani fában keressük. | mind a 337 FOUND |
+| K-INV3 | Egy, minden objektumon kívüli függvény a `ledger.go`-ban | mind a 6101 régi mutáns FOUND; a `ledger.go` 780 mutánsa **új go-mutants ID-val**; minden más ID változatlan |
+| L-CHG | Egy bájt a `parseLedger` törzsében | a `parseLedger` 673 mutánsa OBJECT_CHANGED (nem keressük); a `ledger.go` többi 107 mutánsa FOUND új ID-val; más nem változik |
+| L-GONE | A `parseLedger` átnevezése | 673 OBJECT_GONE; 64 OBJECT_CHANGED (a hívók törzse változott) |
+
+A KN7 (egy lokátor két mutánsra illeszkedik: `MUTANT_AMBIGUOUS`) egységteszt. A `table()` maga elutasítja a nem bijektív táblát, így ilyen eset csak hibás bemenetből jöhet (`tests/test_tools/test_p1b_locator.py`).
+
+## D18b vizsgálat — a `go list` kimenete tipizált, megfigyelt állapotobjektumként (csak riport)
+
+A tulajdonos kérésére külön vizsgálat, általános stat-kivétel nélkül. **Az `object_keys`-ben nem változott semmi** (`golist/study.py.txt`, `golist/study.json`).
+
+**A hostsign tesztjei négy `go` gyereket indítanak**, mind a repó gyökerében (`cmd.Dir = "../.."`): `go list -buildvcs=false -deps -f {{.ImportPath}}` a `./cmd/relay`, a `./core/...`, a `./pkg/hostsign` és a `./pkg/hostsign/ociprofile` mintára. A teszt a gyerektől pontosan a kombinált kimenetet és a kilépési kódot olvassa (`arch_test.go:21-28`, `CombinedOutput`).
+
+**Az állapotobjektum** (`go-list-output/1`): `{argv, cwd a repóhoz képest, exit, sha256(kombinált kimenet)}`. Úgy kapjuk, hogy a megfigyelt parancsot **a kulcsolt fán újrafuttatjuk**, a mérési környezettel.
+
+| # | Beavatkozás | Várt | Eredmény |
+|---|---|---|---|
+| K-INV6 | egy companion YAML leírása | nem változik | nem változik (a mai `runtime_trace` szerint mozdul) |
+| K-INV4 | komment a `ledger.go`-ban | nem változik | nem változik |
+| G-POS1 | a `pkg/hostsign` eggyel több package-et importál | változik | változik: `./pkg/hostsign`, `./pkg/hostsign/ociprofile` |
+| G-POS2 | `//go:build ignore` a `core/cabinet/profile_gate.go`-n | változik | **ELBUKOTT, és így marad.** A kontroll előfeltétele hamis volt: a `core/...` a hostsignt a `pkg/evalhost`-on át is eléri, így a változatlan kimenet helyes. |
+| G-POS2b | (az első futás után felvéve; az előfeltétel kézzel ellenőrizve) `//go:build ignore` mindkét importálón (`core/cabinet`, `pkg/evalhost`) | változik | változik: `./core/...`, `./cmd/relay` |
+
+**Amit a vizsgálat mutat:** a tipizált állapot azokra a változásokra mozdul, amelyek a teszt szempontjából számítanak, a K-INV6 és a K-INV4 esetén pedig nem mozdul.
+
+**A javasolt szabály (D18b) feltételei** — döntésre vár, nincs bevezetve:
+1. **Csak tipizált parancsformára vonatkozik:** `go list`, és csak az engedett, olvasó flagekkel (`-buildvcs=false`, `-deps`, `-f`, `-json`). Minden más gyerekfolyamat a mai módon, fájlszinten marad megfigyelve.
+2. **Az állapotot a kulcsolt fán újrafuttatással állítjuk elő, kétszer;** ha a két futás eltér, UNVERIFIABLE. A toolchain és a környezet az `env` része.
+3. **A gyerek részfájának megfigyelése továbbra is fut,** és ezt követeli meg:
+   - ne írjon a repóba;
+   - ne indítson a toolchainen kívüli programot;
+   - ne legyen hálózata.
+   
+   Csak az olvasásai cserélődnek az állapotobjektumra.
+4. **A tesztfolyamat saját olvasásai változatlanul fájlszinten kerülnek a kulcsba.**
+5. **Bizonyítási határ:** a szabály azon a strukturális feltételen áll, hogy a teszt a gyerekből csak a kimenetet és a kilépési kódot olvassa. Ezt a megfigyelés támasztja alá: a gyerek nem ír semmit, amit a szülő olvas. Bizonyítani nem bizonyítja.
+
+**A várható hatás:** a hostsign runtime-kulcsa a gyerek 1301 útvonala helyett 4 állapotobjektumból és a szülő saját olvasásaiból állna. Ezt a szelektivitás P1B.7-es mérése számszerűsítené.

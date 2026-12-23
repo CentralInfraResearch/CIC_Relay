@@ -1,0 +1,116 @@
+---
+module: mutant_locator
+description: 'CIR-01 P1B.4 (research fork): the object-bound mutant locator, mutant-locator/1.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: LOCATE_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: REASONS
+  kind: const
+  description: ''
+  references: []
+- name: LocatorError
+  kind: class
+  decorators: []
+  description: The catalogue and inventory cannot give a locator table.
+  references: []
+  calls: []
+  methods: []
+- name: sha
+  kind: function
+  decorators: []
+  description: Hex sha256.
+  references: []
+  calls:
+  - hashlib.sha256
+  - b.encode
+- name: offset
+  kind: function
+  decorators: []
+  description: Byte offset of a 1-based (line, byte column) position.
+  references: []
+  calls:
+  - starts.append
+- name: objects_of
+  kind: function
+  decorators: []
+  description: '{file: [(object_id, start byte, end byte, src sha256, span check)]} from an
+    objinventory document.'
+  references: []
+  calls:
+  - inventory.get
+  - f.get
+  - object_model.go_object_id
+  - rows.append
+  - fn.get
+  - fn.setdefault
+  - node_sha.get
+- name: table
+  kind: function
+  decorators: []
+  description: The locator of every catalogued mutant, the accounting and the bijection check.
+  references: []
+  calls:
+  - mutants.items
+  - groups.values
+  - catalogue.get
+  - rec.update
+  - mutants.values
+  - objs.get
+  - objs.values
+  - span_checks.items
+  - reasons.items
+  - reasons.values
+  - r.get
+- name: locator_key
+  kind: function
+  decorators: []
+  description: The locator as one canonical string.
+  references: []
+  calls:
+  - json.dumps
+  - fields.append
+- name: locate
+  kind: function
+  decorators: []
+  description: 'Find each old locator in a new locator table: FOUND with the new id, or why
+    not.'
+  references: []
+  calls:
+  - out.append
+  - rec.get
+  - index.get
+- name: node_hashes
+  kind: function
+  decorators: []
+  description: '{(file, line): src_sha256} of the func and method nodes of a typeddeps graph.'
+  references: []
+  calls: []
+- name: main
+  kind: function
+  decorators: []
+  description: 'table: the locator table of a tree; locate: old locators in a new table.'
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_subparsers
+  - sub.add_parser
+  - t.add_argument
+  - lo.add_argument
+  - p.parse_args
+  - json.loads
+  - rows.append
+  - json.dumps
+  - __doc__.splitlines
+  - r.get

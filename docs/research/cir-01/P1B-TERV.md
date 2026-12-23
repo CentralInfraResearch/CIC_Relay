@@ -57,6 +57,14 @@
 - a generátor nem törölhet észrevétlenül deklarált objektumot vagy szemantikai kapcsolatot;
 - az elavult deklarációkat külön kell riportolni.
 
+### 0.2 Harmadik döntéskör (2026-12-23, a P1B.3 után)
+
+- **D18 az eredeti formájában HOLD.** A csak stat-olt fájl típusának és létezésének hash-elése nem elegendő, mert a stat többi metaadata is befolyásolhatja a végrehajtást. **Általános kivétel a stat műveletekre nem vezethető be.**
+- **A K-INV6 dokumentált, konzervatív irányú eltérés marad; az elfogadási kritériuma nem módosítható utólag.**
+- **Külön vizsgálandó:** a `go list` kimenetének tipizált, megfigyelt állapotobjektumként való reprezentálása (D18b, 4.4).
+- **P1B.4 (mutáns-lokátor): GO.** A D18-tól független feladatok folytathatók.
+- HOLD: D17, D10, upstream integráció, production kapuváltás, claim státuszemelés.
+
 **A tulajdonos kötelező architekturális elvei**, és hogy a terv hol teljesíti őket:
 
 | # | Elv | Hol |
@@ -510,6 +518,7 @@ Mindkettő `AMBIGUOUS` vagy `DECLARED_NOT_OBSERVED` lesz a riportban; a generát
 | **D16** (új, a P1B.3a után) | A tesztek futásidejű fájl- és parancsbemeneteinek forrása (R4) | **b)**: a Forms `trace.py` pinelt átvétele, a strace verziója az `env`-ben rögzítve. Ez új eszközfüggés (strace 6.19 a gépen; a GitHub runneren telepítendő), ezért külön döntés. Az **a)** új adatfolyam-elemző komponenst igényelne. |
 | **D17** (új, a P1B.3a után) | Az R3 finomítása íráselemzéssel | Most nem. Az R3 konzervatív és helyes; a finomításról a mért szelektivitás alapján döntsünk. |
 | **D18** (új, a P1B.3 után) | A csak stat-olt (meg nem nyitott) útvonal kulcsa a megfigyelőben: a tartalma (most), vagy a típusa és a létezése | A K-INV6 mutatta meg: a hostsign `go list`-je 434 YAML-t stat-ol, így egy leírás változása érvényteleníti a hostsign besorolásait. A javaslat: a típus és a létezés, egy KT-kontrollal, amely a stat eredményén ágazó tesztet UNVERIFIABLE-ként vagy mozdulóként mutatja. Új bizalmi feltételezés, ezért külön döntés. A mostani változat konzervatív. |
+| **D18b** (a 0.2 kérésére, a vizsgálat után) | A `go list` gyerekfolyamat tipizált, megfigyelt állapotobjektumként (`go-list-output/1`) a fájlszintű trace helyett | A vizsgálat (`p1b-evidence/golist/`) 5 kontrollból 4-et teljesített; a G-POS2 hibás előfeltétel miatt bukott el, ez dokumentálva van. A szabály öt feltétele a `p1b-evidence/README.md`-ben. Bevezetése új bizalmi feltételezés (a teszt csak a kimenetet olvassa), ezért külön döntés. |
 | D10 (HOLD) | Mérés kihagyása egy CARRIED besorolás vagy egy kiválasztatlan teszt miatt | HOLD marad. A P1B ehhez csak az evidenciát adja. |
 
 ## 15. Bizonyítási határok

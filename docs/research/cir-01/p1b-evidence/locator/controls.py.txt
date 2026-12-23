@@ -1,0 +1,143 @@
+"""CIR-01 P1B.4 locator controls on real trees. Expected outcomes fixed here before the run (K5).
+
+    python3 -I controls.py.txt <relay checkout> <scratch dir> <out.json>
+
+Each tree gets the catalogue (go-mutants list, the pinned version), the inventory (tools/objinventory) and the typeddeps
+graph (the extractor environment, for the span check), then scripts/mutant_locator.py table.
+
+  L-OLD     the tree of the 337 expect entries (629d49c), reconstructed; its locators located in the current tree
+            expected: all 337 FOUND
+  K-INV3    a function added outside every object in pkg/m5evidence/ledger.go
+            expected: every old mutant FOUND; every ledger.go mutant FOUND under a NEW go-mutants id; no other id changes
+  L-CHG     one byte in the body of parseLedger
+            expected: every parseLedger mutant OBJECT_CHANGED (never located), every other ledger.go mutant FOUND with a
+            new id, nothing else changes
+  L-GONE    parseLedger renamed
+            expected: every parseLedger mutant OBJECT_GONE
+"""
+import json, os, subprocess, sys
+from collections import Counter
+from pathlib import Path
+
+REPO, SCR, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+MENV, XENV, PY = SCR / "menv.sh", SCR / "xenv", sys.executable
+INC = ["pkg/m5evidence/*.go", "pkg/hostsign/*.go", "tools/cidag/*.go", "pkg/principal/*.go"]
+PL = "go:centralrelay/pkg/m5evidence.parseLedger"
+
+
+def sh(cmd, cwd, env=None, out=None):
+    if env:
+        cmd = ["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec "$@"', str(env), *cmd]
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(" ".join(map(str, cmd))[:300] + ": " + r.stderr[-600:])
+    if out:
+        Path(out).write_text(r.stdout)
+    return r.stdout
+
+
+def tables(tree, work):
+    work.mkdir(parents=True, exist_ok=True)
+    args = []
+    for i in INC:
+        args += ["--include", i]
+    sh(["go-mutants", "list", "--json", "--profile", "all", *args], tree, MENV, work / "cat.json")
+    files = sorted(str(p.relative_to(tree)) for i in INC for p in tree.glob(i) if not p.name.endswith("_test.go"))
+    sh([str(SCR / "loc/objinventory"), *files], tree, MENV, work / "inv.json")
+    dirs = sh(["go", "list", "-deps", "-test", "-f", "{{.ImportPath}}", "./pkg/m5evidence", "./pkg/hostsign",
+               "./pkg/principal", "./tools/cidag"], tree, MENV)
+    ds = sorted({"./" + l.split(" [")[0].removeprefix("centralrelay/").removesuffix("_test") for l in dirs.splitlines()
+                 if l.startswith("centralrelay/") and not l.split(" [")[0].endswith(".test")})
+    sh([str(XENV / "forms/bin/typeddeps"), "-tests", ".", *ds], tree, XENV / "env.sh", work / "graph.json")
+    sh([PY, str(REPO / "scripts/mutant_locator.py"), "table", "--root", str(tree), "--catalogue", str(work / "cat.json"),
+        "--inventory", str(work / "inv.json"), "--graph", str(work / "graph.json"), "--out", str(work / "table.json")], REPO)
+    return json.loads((work / "table.json").read_text())
+
+
+def locate(old_t, new_t, work, ids=None):
+    (work / "ids.txt").write_text("\n".join(ids or []))
+    args = ["--ids", str(work / "ids.txt")] if ids else []
+    sh([PY, str(REPO / "scripts/mutant_locator.py"), "locate", "--old", str(old_t), "--new", str(new_t), *args,
+        "--out", str(work / "locate.json")], REPO)
+    return json.loads((work / "locate.json").read_text())
+
+
+def worktree(rev, path):
+    if path.exists():
+        subprocess.run(["git", "worktree", "remove", "--force", str(path)], cwd=REPO)
+    sh(["git", "worktree", "add", "-q", "--detach", str(path), rev], REPO)
+
+
+res = {}
+W = SCR / "loc-work"
+cur = SCR / "loc-cur"
+worktree("HEAD", cur)
+try:
+    base = tables(cur, W / "base")
+    res["base"] = {k: base[k] for k in ("accounting", "bijection", "object_span_check")}
+    ledger = {m for m, r in base["mutants"].items() if r["path"] == "pkg/m5evidence/ledger.go"}
+    pl = {m for m, r in base["mutants"].items() if r.get("locator", {}).get("object_id") == PL}
+
+    old = SCR / "loc-old"
+    # the expect entries name a git TREE object (the run's measured tree), not a commit: extract it as it is
+    if old.exists():
+        subprocess.run(["rm", "-rf", str(old)])
+    old.mkdir()
+    arch = subprocess.run(["git", "archive", "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"], cwd=REPO, capture_output=True, check=True)
+    subprocess.run(["tar", "-x", "-C", str(old)], input=arch.stdout, check=True)
+    try:
+        ot = tables(old, W / "old")
+        expect_ids = [e["mutant_id"] for e in json.loads((REPO / ".mutation-expect.json").read_text())["entries"]]
+        L = locate(W / "old/table.json", W / "base/table.json", W / "old", expect_ids)
+        ok = {"all 337 FOUND": L["counts"] == {"FOUND": 337}}
+        res["L-OLD"] = {"checks": ok, "pass": all(ok.values()), "counts": L["counts"],
+                        "found_with_a_new_id": L["found_with_a_new_id"],
+                        "old": {k: ot[k] for k in ("accounting", "bijection", "object_span_check")}}
+    finally:
+        subprocess.run(["rm", "-rf", str(old)])
+
+    def variant(cid, change, expect):
+        change(cur)
+        try:
+            nt = tables(cur, W / cid)
+            L = locate(W / "base/table.json", W / cid / "table.json", W / cid)
+            rows = {r["old_id"]: r for r in L["rows"]}
+            ok = expect(rows, nt)
+            res[cid] = {"checks": ok, "pass": all(ok.values()), "counts": L["counts"],
+                        "found_with_a_new_id": L["found_with_a_new_id"],
+                        "new": {k: nt[k] for k in ("accounting", "bijection", "object_span_check")}}
+        finally:
+            sh(["git", "checkout", "--", "."], cur)
+        print(cid, res[cid]["pass"], flush=True)
+
+    def add_func(t):
+        p = t / "pkg/m5evidence/ledger.go"
+        p.write_text(p.read_text() + "\nfunc ctlUnused() int { return 1 }\n")
+
+    variant("K-INV3", add_func, lambda rows, nt: {
+        "every old mutant FOUND": all(r["status"] == "FOUND" for r in rows.values()),
+        "every ledger.go mutant has a new id": all(not rows[m]["same_id"] for m in ledger),
+        "no other id changes": all(rows[m]["same_id"] for m in rows if m not in ledger)})
+
+    def edit_pl(t):
+        p = t / "pkg/m5evidence/ledger.go"
+        s = "func parseLedger(raw []byte) ([]ledgerEntry, []string, *refusal) {\n"
+        p.write_text(p.read_text().replace(s, s + "\t_ = 0\n", 1))
+
+    variant("L-CHG", edit_pl, lambda rows, nt: {
+        "every parseLedger mutant OBJECT_CHANGED": all(rows[m]["status"] == "OBJECT_CHANGED" for m in pl),
+        "every other ledger.go mutant FOUND with a new id": all(rows[m]["status"] == "FOUND" and not rows[m]["same_id"] for m in ledger - pl),
+        "nothing else changes": all(rows[m]["status"] == "FOUND" and rows[m]["same_id"] for m in rows if m not in ledger)})
+
+    def rename_pl(t):
+        for p in (t / "pkg/m5evidence").glob("*.go"):
+            p.write_text(p.read_text().replace("parseLedger(", "parseLedgerCtl("))
+
+    variant("L-GONE", rename_pl, lambda rows, nt: {
+        "every parseLedger mutant OBJECT_GONE": all(rows[m]["status"] == "OBJECT_GONE" for m in pl)})
+finally:
+    subprocess.run(["git", "worktree", "remove", "--force", str(cur)], cwd=REPO)
+rows = [(k, v["pass"]) for k, v in res.items() if k != "base"]
+res["summary"] = {"controls": len(rows), "passed": sum(p for _, p in rows), "failed": [k for k, p in rows if not p]}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps(res["summary"]))

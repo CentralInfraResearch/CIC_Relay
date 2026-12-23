@@ -1,0 +1,117 @@
+"""CIR-01 D18b study (report only, nothing in object_keys changes): the go list child of the hostsign tests as a TYPED
+observed state object instead of the files it touches.
+
+    python3 -I study.py.txt <relay checkout> <scratch dir> <out.json>
+
+1. The hostsign test binary runs under strace (-f, execve and chdir, full strings): every `go` child gives its argv and
+   its working directory. The parent's own file reads are not part of this study (they stay with runtime_trace).
+2. The state object of one child, go-list-output/1: {argv, cwd relative to the repository, exit code, sha256 of the
+   combined output}. The test reads exactly that (exec.Cmd.CombinedOutput, arch_test.go:21-28).
+3. Each child is replayed on variant trees and the state objects compared. Expected outcomes fixed before the run (K5):
+
+   K-INV6   a companion YAML description             state unchanged   (runtime_trace today: moves, K-INV6 failed)
+   K-INV4   a comment in pkg/m5evidence/ledger.go    state unchanged
+   G-POS1   pkg/hostsign imports one more package    state CHANGES for the ./pkg/hostsign queries
+   G-POS2   a //go:build ignore on a file that holds the only import of a package by core/...      state CHANGES
+            (FAILED in the first run, and kept: its precondition was false; core/... also reaches pkg/hostsign through
+            pkg/evalhost, so the unchanged output was right. Added after that run, precondition checked by hand first:)
+   G-POS2b  //go:build ignore on the non-test files of core/cabinet and pkg/evalhost that import pkg/hostsign (the
+            only two importers in the closure of core/..., go list -deps -f '{{.ImportPath}} {{join .Imports " "}}')
+            state CHANGES for ./core/...
+"""
+import hashlib, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+REPO, SCR, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+MENV = SCR / "menv.sh"
+
+
+def sh(cmd, cwd, check=True):
+    r = subprocess.run(["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec "$@"', str(MENV), *cmd],
+                       cwd=cwd, capture_output=True)
+    if check and r.returncode:
+        raise RuntimeError(" ".join(cmd)[:200] + r.stderr.decode()[-500:])
+    return r
+
+
+def children(tree):
+    """[(argv, cwd relative to tree)] of the go children of the hostsign tests."""
+    d = Path(tempfile.mkdtemp())
+    sh(["go", "test", "-c", "-o", str(d / "h.test"), "./pkg/hostsign"], tree)
+    sh(["strace", "-f", "-qq", "-s", "65535", "-o", str(d / "t"), "-e", "trace=execve,chdir", str(d / "h.test"),
+        "-test.count=1"], tree / "pkg/hostsign")
+    cwd, out = {}, []
+    for line in open(d / "t"):
+        m = re.match(r"^(\d+) (chdir|execve)\((.*)", line)
+        if not m or " = -" in line:
+            continue
+        pid, call, rest = m.groups()
+        if call == "chdir":
+            cwd[pid] = os.path.normpath(os.path.join(str(tree / "pkg/hostsign"), re.match(r'"([^"]*)"', rest).group(1)))
+        elif rest.startswith('"') and re.match(r'"[^"]*/go"', rest):
+            argv = json.loads("[" + re.search(r"\[(.*?)\]", rest).group(1) + "]")
+            out.append((argv, os.path.relpath(cwd.get(pid, str(tree / "pkg/hostsign")), tree)))
+    return sorted({(tuple(a), c) for a, c in out})
+
+
+def state(tree, argv, cwd):
+    r = sh(list(argv), tree / cwd, check=False)
+    return {"argv": list(argv), "cwd": cwd, "exit": r.returncode,
+            "output_sha256": hashlib.sha256(r.stdout + r.stderr).hexdigest()}
+
+
+def worktree(path):
+    subprocess.run(["git", "worktree", "remove", "--force", str(path)], cwd=REPO, capture_output=True)
+    subprocess.run(["git", "worktree", "add", "-q", "--detach", str(path), "HEAD"], cwd=REPO, check=True)
+
+
+wt = SCR / "golist-wt"
+worktree(wt)
+res = {}
+try:
+    kids = children(wt)
+    res["children"] = [{"argv": list(a), "cwd": c} for a, c in kids]
+    base = [state(wt, a, c) for a, c in kids]
+    res["base"] = base
+
+    def edit(rel, old, new):
+        p = wt / rel
+        t = p.read_text()
+        assert old in t, (rel, old)
+        p.write_text(t.replace(old, new, 1))
+
+    core_file = None
+    for p in sorted((wt / "core").rglob("*.go")):
+        if not p.name.endswith("_test.go") and '"centralrelay/pkg/hostsign"' in p.read_text():
+            core_file = p
+            break
+    variants = [
+        ("K-INV6", lambda: edit("pkg/m5evidence/ledger.yaml", "description: ledgerEntry is one decoded line",
+                                "description: ledgerEntry is one decoded (ctl) line"), "unchanged"),
+        ("K-INV4", lambda: edit("pkg/m5evidence/ledger.go", "func parseLedger(raw []byte)",
+                                "// a control comment\n\nfunc parseLedger(raw []byte)"), "unchanged"),
+        ("G-POS1", lambda: (wt / "pkg/hostsign/ctl_import.go").write_text(
+            'package hostsign\n\nimport _ "centralrelay/pkg/strictjson"\n'), "changes"),
+        ("G-POS2", lambda: core_file.write_text("//go:build ignore\n\n" + core_file.read_text()) if core_file else None,
+         "changes"),
+        ("G-POS2b", lambda: [p.write_text("//go:build ignore\n\n" + p.read_text()) for p in
+                             (wt / "core/cabinet/profile_gate.go", *[q for q in sorted((wt / "pkg/evalhost").glob("*.go"))
+                              if not q.name.endswith("_test.go") and '"centralrelay/pkg/hostsign"' in q.read_text()])],
+         "changes"),
+    ]
+    for cid, change, want in variants:
+        change()
+        try:
+            st = [state(wt, a, c) for a, c in kids]
+            moved = [s["argv"][-1] for s, b in zip(st, base) if s != b]
+            ok = (not moved) if want == "unchanged" else bool(moved)
+            res[cid] = {"expected": want, "moved_queries": moved, "pass": ok}
+        finally:
+            subprocess.run(["git", "checkout", "--", "."], cwd=wt, check=True)
+            subprocess.run(["git", "clean", "-fdq"], cwd=wt, check=True)
+        print(cid, res[cid]["pass"], flush=True)
+    res["G-POS2"]["file"] = str(core_file.relative_to(wt)) if core_file else None
+finally:
+    subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=REPO)
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps({k: v["pass"] for k, v in res.items() if isinstance(v, dict) and "pass" in v}), len(res["children"]))
