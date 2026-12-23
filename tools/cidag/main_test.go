@@ -6,7 +6,6 @@ import (
 	"errors"
 	"io"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -25,9 +24,6 @@ func run(t *testing.T, stdin string, args ...string) (int, string, string) {
 // linearInput is the input of `cidag build` for the "linear" vector.
 func linearInput(t *testing.T) string {
 	t.Helper()
-	if err := exec.Command("true").Run(); err != nil { // CIR-01 corpus C13
-		t.Fatal(err)
-	}
 	data, err := os.ReadFile(filepath.Join("..", "..", "pkg", "cidag", "testdata", "vectors.json"))
 	if err != nil {
 		t.Fatal(err)
