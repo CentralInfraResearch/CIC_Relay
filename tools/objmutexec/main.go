@@ -107,12 +107,14 @@ type Request struct {
 
 // Verdict is the measured state of one mutant.
 type Verdict struct {
-	ID         string `json:"id"`
-	Status     string `json:"status"`
-	Outcome    string `json:"outcome,omitempty"`
-	KilledBy   string `json:"killed_by,omitempty"`
-	Widened    bool   `json:"widened,omitempty"`
-	DurationMS int64  `json:"duration_ms"`
+	ID       string `json:"id"`
+	Status   string `json:"status"`
+	Outcome  string `json:"outcome,omitempty"`
+	KilledBy string `json:"killed_by,omitempty"`
+	Widened  bool   `json:"widened,omitempty"`
+	// Retimed: an execution timed out and was run once more with retime x the timeout; Status is the second run's.
+	Retimed    bool  `json:"retimed,omitempty"`
+	DurationMS int64 `json:"duration_ms"`
 }
 
 // Response answers one request.
@@ -135,6 +137,26 @@ type executor struct {
 	covering map[string][]gomutants.TestRef
 	timeout  time.Duration
 	jobs     int
+	retime   int // the timeout factor of the second run of a timed-out execution; below 2 nothing is run again
+}
+
+// retimeFactor is the timeout factor of the one repeated run of a timed-out execution (executor.exec).
+const retimeFactor = 2
+
+// exec runs one execution of the mutant, and once more with retime x the timeout when it timed out: a timeout on a
+// loaded runner is not a verdict (round 5: two survivors timed out on a slow worker and lived in rounds 4 and 6), a
+// mutant that hangs again is (rounds 2-7: seven removed loop increments, every round). Status is the second run's.
+func (e *executor) exec(ctx context.Context, req gomutants.ExecRequest, v *Verdict) (gomutants.MutantResult, error) {
+	res, err := e.session.Exec(ctx, req)
+	v.DurationMS += res.Duration.Milliseconds()
+	if err != nil || res.Outcome != gomutants.OutcomeTimedOut || e.retime < 2 {
+		return res, err
+	}
+	req.Timeout *= time.Duration(e.retime)
+	v.Retimed = true
+	res, err = e.session.Exec(ctx, req)
+	v.DurationMS += res.Duration.Milliseconds()
+	return res, err
 }
 
 // testPattern is an anchored -test.run alternation of top-level test names.
@@ -178,10 +200,9 @@ func (e *executor) measure(ctx context.Context, id string) (Verdict, error) {
 	pkgs, names := byPackage(refs)
 	v := Verdict{ID: id, Status: "LIVED"}
 	for _, p := range pkgs {
-		res, err := e.session.Exec(ctx, gomutants.ExecRequest{
+		res, err := e.exec(ctx, gomutants.ExecRequest{
 			Mutant: id, Package: p, Args: []string{testPattern(names[p])}, Timeout: e.timeout,
-		})
-		v.DurationMS += res.Duration.Milliseconds()
+		}, &v)
 		if err != nil {
 			return v, fmt.Errorf("%s in %s: %w", id[:20], p, err)
 		}
@@ -205,8 +226,7 @@ func (e *executor) measure(ctx context.Context, id string) (Verdict, error) {
 	}
 	sort.Strings(whole)
 	for _, p := range whole {
-		res, err := e.session.Exec(ctx, gomutants.ExecRequest{Mutant: id, Package: p, Timeout: e.timeout})
-		v.DurationMS += res.Duration.Milliseconds()
+		res, err := e.exec(ctx, gomutants.ExecRequest{Mutant: id, Package: p, Timeout: e.timeout}, &v)
 		if err != nil {
 			return v, fmt.Errorf("%s in %s (whole binary): %w", id[:20], p, err)
 		}
@@ -423,7 +443,7 @@ func serveLogging(ctx context.Context, root string, include []string, profile st
 		return err
 	}
 	cat := s.Catalog()
-	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs}
+	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs, retime: retimeFactor}
 	ready := Ready{
 		Schema: "objmutexec-ready/2", CatalogDigest: cat.Digest, WorkspaceDigest: cat.WorkspaceDigest,
 		PreparedDigest: cat.PreparedDigest, Toolchain: cat.Toolchain, PrepareMS: time.Since(t0).Milliseconds(),

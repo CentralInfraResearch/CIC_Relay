@@ -263,3 +263,49 @@ func TestServeRetriesAFlakyVerificationInAFreshWorkspace(t *testing.T) {
 		t.Fatalf("the ready line says prepare_retried: %v %q", err, lines[len(lines)-1])
 	}
 }
+
+// timeoutSession times out every execution whose timeout is below slow, and answers outcome otherwise.
+type timeoutSession struct {
+	slow    time.Duration
+	outcome gomutants.Outcome
+	calls   []time.Duration
+	mu      sync.Mutex
+}
+
+func (s *timeoutSession) Exec(_ context.Context, r gomutants.ExecRequest) (gomutants.MutantResult, error) {
+	s.mu.Lock()
+	s.calls = append(s.calls, r.Timeout)
+	s.mu.Unlock()
+	if r.Timeout < s.slow {
+		return gomutants.MutantResult{Outcome: gomutants.OutcomeTimedOut, Duration: r.Timeout}, nil
+	}
+	return gomutants.MutantResult{Outcome: s.outcome, Duration: time.Second}, nil
+}
+
+func TestATimedOutExecutionIsRunOnceMoreWithALongerTimeout(t *testing.T) {
+	ref := []gomutants.TestRef{{Package: "m/p", Name: "TestX"}}
+	newE := func(s *timeoutSession, retime int) *executor {
+		return &executor{session: s, accepted: map[string]bool{"a": true}, pkgOf: map[string]string{"a": "m/p"},
+			covering: map[string][]gomutants.TestRef{"a": ref}, timeout: 10 * time.Second, jobs: 1, retime: retime}
+	}
+	// slow on a loaded runner: the second run, with twice the timeout, decides
+	s := &timeoutSession{slow: 15 * time.Second, outcome: gomutants.OutcomeKilled}
+	v, err := newE(s, 2).measure(context.Background(), "a")
+	if err != nil || v.Status != "KILLED" || !v.Retimed || len(s.calls) != 2 || s.calls[1] != 20*time.Second {
+		t.Fatalf("slow kill: %+v %v %v", v, err, s.calls)
+	}
+	s = &timeoutSession{slow: 15 * time.Second, outcome: gomutants.OutcomeSurvived}
+	if v, _ = newE(s, 2).measure(context.Background(), "a"); v.Status != "LIVED" || !v.Retimed {
+		t.Fatalf("a slow survivor lives: %+v %v", v, s.calls)
+	}
+	// a hang hangs again: TIMED OUT after the second run, and no third
+	s = &timeoutSession{slow: time.Hour, outcome: gomutants.OutcomeKilled}
+	if v, _ = newE(s, 2).measure(context.Background(), "a"); v.Status != "TIMED OUT" || !v.Retimed || len(s.calls) != 2 {
+		t.Fatalf("a hang: %+v %v", v, s.calls)
+	}
+	// retime below 2: nothing is run again
+	s = &timeoutSession{slow: time.Hour, outcome: gomutants.OutcomeKilled}
+	if v, _ = newE(s, 0).measure(context.Background(), "a"); v.Status != "TIMED OUT" || v.Retimed || len(s.calls) != 1 {
+		t.Fatalf("no retime: %+v %v", v, s.calls)
+	}
+}

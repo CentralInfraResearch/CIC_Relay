@@ -16,6 +16,13 @@ objects:
   references:
   - gomutants.Outcome
   - gomutants.ExecRequest
+- name: timeoutSession
+  kind: struct
+  description: timeoutSession times out every execution whose timeout is below slow,
+    and answers outcome otherwise.
+  implements: []
+  references:
+  - gomutants.Outcome
 - name: Exec
   kind: method
   receiver: fake
@@ -93,4 +100,23 @@ objects:
     run only: serve prepares again in a fresh workspace (a workspace is prepared once)
     and says so on the ready line.'
   references: []
+  calls: []
+- name: Exec
+  kind: method
+  receiver: timeoutSession
+  description: ''
+  references:
+  - gomutants.ExecRequest
+  - gomutants.MutantResult
+  - gomutants.OutcomeTimedOut
+  calls:
+  - Lock
+  - Unlock
+- name: TestATimedOutExecutionIsRunOnceMoreWithALongerTimeout
+  kind: func
+  description: ''
+  references:
+  - gomutants.TestRef
+  - gomutants.OutcomeKilled
+  - gomutants.OutcomeSurvived
   calls: []

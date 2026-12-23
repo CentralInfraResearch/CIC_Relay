@@ -102,6 +102,21 @@ objects:
   description: Set appends one value.
   references: []
   calls: []
+- name: exec
+  kind: method
+  receiver: executor
+  description: 'exec runs one execution of the mutant, and once more with retime x
+    the timeout when it timed out: a timeout on a loaded runner is not a verdict (round
+    5: two survivors timed out on a slow worker and lived in rounds 4 and 6), a mutant
+    that hangs again is (rounds 2-7: seven removed loop increments, every round).
+    Status is the second run''s.'
+  references:
+  - gomutants.ExecRequest
+  - gomutants.MutantResult
+  - gomutants.OutcomeTimedOut
+  calls:
+  - Exec
+  - Milliseconds
 - name: testPattern
   kind: func
   description: testPattern is an anchored -test.run alternation of top-level test
@@ -124,9 +139,7 @@ objects:
   - gomutants.OutcomeKilled
   - gomutants.OutcomeTimedOut
   - gomutants.OutcomeSurvived
-  calls:
-  - Exec
-  - Milliseconds
+  calls: []
 - name: serveOne
   kind: method
   receiver: executor
@@ -241,4 +254,9 @@ objects:
   kind: var
   description: 'failingLines keeps the lines of a go test output that say what failed:
     FAIL, panic, and the test''s own messages.'
+  references: []
+- name: retimeFactor
+  kind: const
+  description: retimeFactor is the timeout factor of the one repeated run of a timed-out
+    execution (executor.exec).
   references: []

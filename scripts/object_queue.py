@@ -669,6 +669,7 @@ def worker(
                         "id": v["id"],
                         "status": v["status"],
                         "duration_ms": v.get("duration_ms", 0),
+                        **({"retimed": True} if v.get("retimed") else {}),
                     }
                     for v in resp["mutants"]
                 ],
@@ -737,6 +738,7 @@ def finalize(log: GitRefLog, ts: dict, policy: dict, catalogue: dict) -> dict:
                 "outcome": STATUS_OUTCOME[v["status"]],
                 "uncovered": v["status"] == "NOT COVERED",
                 "duration_ms": v.get("duration_ms", 0),
+                "retimed": bool(v.get("retimed")),
                 "worker": st["result"]["worker"],
             }
     if sorted(seen) != planned_ids(ts):
@@ -751,6 +753,8 @@ def finalize(log: GitRefLog, ts: dict, policy: dict, catalogue: dict) -> dict:
         "tasks": len(ts["tasks"]),
         "epochs": {str(k): v for k, v in sorted(epochs.items())},
         "statuses": dict(Counter(m["status"] for m in seen.values())),
+        # a timed-out execution is run once more with a longer timeout (objmutexec exec): the status after it
+        "retimed": dict(Counter(m["status"] for m in seen.values() if m["retimed"])),
         "workers": {k[:-5]: v.get("ready") for k, v in workers.items()},
         "corrupt_records": len(log.corrupt),
         "mutants": [seen[i] for i in sorted(seen)],
