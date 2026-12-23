@@ -40,7 +40,8 @@ import object_mutation as om  # noqa: E402  (attribution to object-id/1)
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "mutation_expect.schema.json"
 REPORT_SCHEMA = "mutation-expect-report/1"
-SURVIVING = ("LIVED", "TIMED OUT")
+# the statuses a classification is about: a mutant no test killed
+SURVIVING = ("LIVED", "TIMED OUT", "NOT COVERED")
 # the categories that, ACCEPTED, take a LIVED mutant out of the evaluated efficacy's denominator
 EQUIVALENCE_LIKE = ("EQUIVALENT", "CONTRACT_EQUIVALENT", "ACCEPTED_DIFFERENCE")
 

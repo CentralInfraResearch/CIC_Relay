@@ -230,3 +230,16 @@ def test_the_cli_validates_and_refuses(root, capsys):
     )
     assert me.main(["validate", "--expect", str(p), "--evidence-root", str(root)]) == 1
     assert "REFUSED DUPLICATE" in capsys.readouterr().err
+
+
+def test_a_not_covered_mutant_is_classified_and_kept_out_of_both_efficacies(root):
+    final, ts = run()
+    final["mutants"].append(
+        {"id": mid(5), "status": "NOT COVERED", "path": "p/a.go", "line": 5}
+    )
+    ts["catalogue_ids"].append(mid(5))
+    owner = dict(OWNER, **{mid(5): "go:m/p.X"})
+    rep = me.report(doc(entry(root, 5, "EQUIVALENT", "ACCEPTED")), final, ts, owner)
+    row = next(r for r in rep["survivors"] if r["id"] == mid(5))
+    assert row["status"] == "NOT COVERED" and row["verdict"] == "EQUIVALENT"
+    assert rep["raw"]["efficacy"] == rep["evaluated"]["efficacy"] == 33.33

@@ -1,0 +1,127 @@
+[
+ {
+  "id": "1ccc252a60dfeb9a08571d89da118347ef99ab99d30f60d8a9ea2afc45bf985b",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). A second BOUND entry for A is refused at ledger.go:242 because boundTo[A] was set to the first BOUND's object (ledger.go:255), which is non-empty (ledger.go:146). So stepBindingLedger (binding_verify.go:199-202) never sees bound != nil twice. Prior claim confirmed (the refusal code is LEDGER_CORRUPT from parseLedger via ledgerBase)."
+ },
+ {
+  "id": "8d7b92ef58e38e09c37e282eb06acf8a985d8f498854e26f7f538352ec79f9fe",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). fin is the only COMPLETED or RESOLVED entry of A (both need a prior RESERVED/UNCERTAIN state that is left by the transition). BOUND of A requires creates[A] and occupied[target]==A (ledger.go:242); occupied[x]=A is set only by COMPLETED of a create with a 2xx status (ledger.go:316-317) or RESOLVED EFFECTED of a create (ledger.go:375-377) (ADOPTED sets it for a fresh approval that can then never be RESERVED, so creates[A] stays false). Hence with bound != nil, fin is COMPLETED 2xx or RESOLVED EFFECTED and effected (binding_verify.go:210) is true. Prior claim confirmed."
+ },
+ {
+  "id": "3c099c9ad8e24fa7a37e942d45ecb4a951009a71b0bd6200c82f33dc9acf63cd",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). RESERVED precedes the single COMPLETED/RESOLVED of A, which precedes BOUND (BOUND needs that state). With dense seq, res.seq < fin.seq < bound.seq always; binding_verify.go:215-216 never fires. Prior claim confirmed."
+ },
+ {
+  "id": "2aa4ed8b84d9e85c64addc2623c28a1b3c9c67473ef3e76dc7e94bca17c1f692",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). In the resolved branch res, unc, rsv are the unique RESERVED, UNCERTAIN, RESOLVED entries of A, which the state machine forces in that order, so delete_verify.go:672 is never true. Prior claim confirmed."
+ },
+ {
+  "id": "680baeb714a18c1a9901e8e4760266df2bf1c98a6ea924b55eb35367c37784c3",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). Non-resolved: req is the unique REQUESTED (needs state RESERVED, so after res) and rel the unique RELEASED (needs effected[A], set only by that REQUESTED since RESOLVED/UNCERTAIN entries are refused by the loop at delete_verify.go:654-656). Resolved: req.seq = rsv.seq (delete_verify.go:675); REQUESTED is impossible (state never RESERVED again after UNCERTAIN, and the loop refuses it), so effected comes from RESOLVED EFFECTED and RELEASED follows it; res < rsv holds as above. delete_verify.go:699 never fires. Prior claim confirmed."
+ },
+ {
+  "id": "4e88cf8a293e3cc5d5b7a36bad510309d0f3c92a8bc9773f201dc20cafb9079c",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). res, unc, rsv in stepWriteLedger are the unique RESERVED, UNCERTAIN, RESOLVED entries of A (write_resolution_verify.go:548-561), forced in that order, so write_resolution_verify.go:573 is never true. Prior claim confirmed."
+ },
+ {
+  "id": "8cbf3b29245bfc47784e6886ac238049dff2cf2c0117882263a685289dff9737",
+  "verdict": "unreachable-verified",
+  "evidence": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the dense line number (ledger.go:167). RELEASED of A needs effected[A] (ledger.go:334); REQUESTED of A is impossible once UNCERTAIN exists (both need state RESERVED) and any REQUESTED is refused by the loop's default (write_resolution_verify.go:558-559), so effected[A] comes from the RESOLVED EFFECTED entry, so rel.seq > rsv.seq and write_resolution_verify.go:584 never fires. Prior claim confirmed."
+ },
+ {
+  "id": "202dfbadc4ff9581512650a0b22d891b398640d2873594a4714a19f2456ff108",
+  "verdict": "reachable-only-by-collision",
+  "evidence": "The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; the constants are pairwise distinct). The main Approval is verified with VerifyDelete / Verify / VerifyCreate (evidence.go:521-530), never with the kind of the resolution or closing, so the decision digests differ unless sha256 collides. ApprovalDigest = sha256(Payload.Canonical()) (objects.go:289-302) which contains decision_digest, and verifyKind requires p.DecisionDigest == decDigest (verify.go:224), so equal approval digests imply equal decision digests, again a collision. Only a sha256 collision or the canonicaljson.SetToJSONMock test hook (canonicaljson.go:34, used by approval's ToJSON) reaches it. Here the delete's Approval (KindDeleteDecision) vs the resolution's (KindResolutionDecision), delete_verify.go:509."
+ },
+ {
+  "id": "ffe541f5cccd399da81a7f064d8465ee21dc6a37da99db80b0636c624205b6e6",
+  "verdict": "reachable-only-by-collision",
+  "evidence": "The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; the constants are pairwise distinct). The main Approval is verified with VerifyDelete / Verify / VerifyCreate (evidence.go:521-530), never with the kind of the resolution or closing, so the decision digests differ unless sha256 collides. ApprovalDigest = sha256(Payload.Canonical()) (objects.go:289-302) which contains decision_digest, and verifyKind requires p.DecisionDigest == decDigest (verify.go:224), so equal approval digests imply equal decision digests, again a collision. Only a sha256 collision or the canonicaljson.SetToJSONMock test hook (canonicaljson.go:34, used by approval's ToJSON) reaches it. Here the delete's Approval (KindDeleteDecision) vs the closing's (KindAbsenceClose), delete_verify.go:563."
+ },
+ {
+  "id": "84bb871abe1437fd8efd5de86abb15a24f7d5343aad317d20d7b71d20dd05b3f",
+  "verdict": "reachable-only-by-collision",
+  "evidence": "The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; the constants are pairwise distinct). The main Approval is verified with VerifyDelete / Verify / VerifyCreate (evidence.go:521-530), never with the kind of the resolution or closing, so the decision digests differ unless sha256 collides. ApprovalDigest = sha256(Payload.Canonical()) (objects.go:289-302) which contains decision_digest, and verifyKind requires p.DecisionDigest == decDigest (verify.go:224), so equal approval digests imply equal decision digests, again a collision. Only a sha256 collision or the canonicaljson.SetToJSONMock test hook (canonicaljson.go:34, used by approval's ToJSON) reaches it. Here the resolution's Approval (KindResolutionDecision) vs the closing's (KindAbsenceClose), delete_verify.go:566."
+ },
+ {
+  "id": "27a4b019dd579a1c516ca013d1033b7d32354f1ccd690529756df967f8dec9c0",
+  "verdict": "reachable-only-by-collision",
+  "evidence": "The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; the constants are pairwise distinct). The main Approval is verified with VerifyDelete / Verify / VerifyCreate (evidence.go:521-530), never with the kind of the resolution or closing, so the decision digests differ unless sha256 collides. ApprovalDigest = sha256(Payload.Canonical()) (objects.go:289-302) which contains decision_digest, and verifyKind requires p.DecisionDigest == decDigest (verify.go:224), so equal approval digests imply equal decision digests, again a collision. Only a sha256 collision or the canonicaljson.SetToJSONMock test hook (canonicaljson.go:34, used by approval's ToJSON) reaches it. Here the write's Approval (KindDecision or KindCreateDecision; writeResolutionRun sets neither ddec nor rdec, write_resolution_verify.go:221) vs the resolution's (KindResolutionDecision), write_resolution_verify.go:419."
+ },
+ {
+  "id": "61be59d36b8427c5c119847eb23ab0da4fea17a6fae91530a657e35e9e8295c8",
+  "verdict": "reachable-only-by-collision",
+  "evidence": "The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; the constants are pairwise distinct). The main Approval is verified with VerifyDelete / Verify / VerifyCreate (evidence.go:521-530), never with the kind of the resolution or closing, so the decision digests differ unless sha256 collides. ApprovalDigest = sha256(Payload.Canonical()) (objects.go:289-302) which contains decision_digest, and verifyKind requires p.DecisionDigest == decDigest (verify.go:224), so equal approval digests imply equal decision digests, again a collision. Only a sha256 collision or the canonicaljson.SetToJSONMock test hook (canonicaljson.go:34, used by approval's ToJSON) reaches it. Here the update's (KindDecision) and the resolution's (KindResolutionDecision) Approvals vs the closing's (KindUpdateClose), write_resolution_verify.go:474-475."
+ },
+ {
+  "id": "5202c3c784575c8b1d536a59c822772bc8c9fbc778de5ac7367761a602e01f83",
+  "verdict": "unreachable-verified",
+  "evidence": "ParseResolutionDecision (approval/create.go:197-246) already parsed the same bytes r.files[\"resolution_decision.json\"] successfully inside approval.VerifyResolution at delete_verify.go:498 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail."
+ },
+ {
+  "id": "4557a0c9f8918ae8e2984869d15f0a5b5145b220340b3f4b7ef2a10e3b78202e",
+  "verdict": "unreachable-verified",
+  "evidence": "ParseResolutionDecision (approval/create.go:197-246) already parsed the same bytes r.files[\"resolution_decision.json\"] successfully inside approval.VerifyResolution at write_resolution_verify.go:407 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail."
+ },
+ {
+  "id": "6dcc296bc11399842b2897c115a6920dc5c6133fafd1b952328a61f89a9dcf90",
+  "verdict": "unreachable-verified",
+  "evidence": "ParseAbsenceClose (approval/delete.go:219-268) already parsed the same bytes r.files[\"close_decision.json\"] successfully inside approval.VerifyAbsenceClose at delete_verify.go:551 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail."
+ },
+ {
+  "id": "998219da60cfda2ad32406a6fd744faec31f6781051f94aa1c5798c960f716f6",
+  "verdict": "unreachable-verified",
+  "evidence": "ParseUpdateClose (approval/update_close.go:37-84) already parsed the same bytes r.files[\"close_decision.json\"] successfully inside approval.VerifyUpdateClose at write_resolution_verify.go:462 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail."
+ },
+ {
+  "id": "5d5207b3416046ee2493164b413b75e303f12a2f8a0b481f4b38c32191fa7ab5",
+  "verdict": "unreachable-verified",
+  "evidence": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyResolution returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseResolutionDecision, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (create.go:197-246); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run."
+ },
+ {
+  "id": "aa84d822b39f43eb58bf00121c7b314b811ebf5dc27a85a93b2fdc370b29bca0",
+  "verdict": "unreachable-verified",
+  "evidence": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyResolution returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseResolutionDecision, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (create.go:197-246); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run."
+ },
+ {
+  "id": "56a8c1377409a9b4d45a35d1e314cf5a15edb0bf5951d0310c28de434faca39f",
+  "verdict": "unreachable-verified",
+  "evidence": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyAbsenceClose returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseAbsenceClose, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (delete.go:219-268); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run."
+ },
+ {
+  "id": "4e3d84eaf370a6749effff1ead2c8ef97545aa7ab18358be3357b6ca644b58dd",
+  "verdict": "unreachable-verified",
+  "evidence": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyUpdateClose returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseUpdateClose, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (update_close.go:37-84); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run."
+ },
+ {
+  "id": "a65595d72caf4e76ab2947c88a9e7cfa77c61ae6dec40c127b39810261cb913b",
+  "verdict": "unreachable-verified",
+  "evidence": "obs comes from parseObservation (evidence.go:742) = realizationrel.ParseObserved, which returns normalizeObserved(m) (scs.go:187-197): every path passed validConcrete and every value is the output of normalizeValue(v,0) (values.go:102-155), i.e. nil/bool/valid-UTF-8 string/int64 within +-2^53-1/[]any/map with valid UTF-8 keys, depth <= 32. ObservedDigest (runtime.go:10-20) re-runs normalizeObserved on that same map at the same depth 0, which is idempotent on its own output, then canonicaljson.ToJSONOriginal (not the mockable ToJSON), whose writer only fails on json.Marshal errors that cannot occur for these types (canonicaljson.go:42-80). So the error branch at delete_verify.go:349-351 is unreachable. Prior claim confirmed."
+ },
+ {
+  "id": "b0cc6e13ca0812168818f74fd06770759effbb0fc3647014ea2e85684860de54",
+  "verdict": "unreachable-verified",
+  "evidence": "intList is called only from parseDeletePins (delete_verify.go:122) and parseWriteRequestPins (write_resolution_verify.go:90), both only from ParsePolicy (evidence.go:96-131) on the value of decodeObject(raw). decodeStrict checks every raw number token with checkNumberToken (jsonx.go:32-45, scanRawNumbers jsonx.go:48-72) and decodeValue again on every json.Number (jsonx.go:146-150): the token matches ^-?(0|[1-9][0-9]*)$ and fits +-(2^53-1). fmt.Sscanf(%d) into an int of such a token never errors on a 64-bit int (amd64/arm64, the platforms the mutation run uses). Caveat: on a 32-bit int platform (GOARCH=386/arm) a token above 2^31-1 would make Sscanf fail, so the span is reachable there. Prior claim confirmed for 64-bit."
+ },
+ {
+  "id": "b10c0606abb08d3d2255a3dd361673f1079b51a7bea1ffe7269b24a964732ff1",
+  "verdict": "unreachable-verified",
+  "evidence": "The RequestOf closure is built in stepDeleteAbsence (delete_verify.go:621-627) and passed only to judge.JudgeAbsence(r.ddec, r.apRef.ApprovalDigest, ...) (delete_verify.go:629). JudgeAbsence calls j.RequestOf exactly once, with its deleteApproval argument (resolutionjudge/absence.go:153), which is r.apRef.ApprovalDigest, so a == r.apRef.ApprovalDigest always holds and the `return \"\", false` is never reached. Prior claim confirmed."
+ },
+ {
+  "id": "67a347991c243741102831823bf2cf3de285742b5fe19a180d5d1aa8c8cf4b81",
+  "verdict": "unreachable-verified",
+  "evidence": "x is a member of the policy object decoded by decodeObject (evidence.go:97 -> parseCreatePins). decodeStrict yields only nil, bool, string (raw was checked as valid UTF-8, jsonx.go:80), json.Number tokens validated by checkNumberToken (jsonx.go:146-150), []any and map[string]any. json.Marshal of such a value never fails (json.Number passes isValidNumber for these canonical integer tokens), so create_verify.go:122-125 never returns. Prior claim confirmed."
+ },
+ {
+  "id": "c962f5c1c63d1d8bed5ba4c5314eed2a96f48ccd8e51fcb1ceb5e64ba7df180a",
+  "verdict": "unreachable-verified",
+  "evidence": "No prior claim. At create_verify.go:257-270, scsDigest = sha256(json.Marshal(decodeStrict(scs.json))) (jsonx.go:183-193) and shared = scs.Digest() = sha256(canonicaljson.ToJSONOriginal({kind,changes,preserve})) (scs.go:136-160). (1) scs.Digest cannot error: ParseSCS already ran normalize() on the same values (scs.go:107), and the writer cannot fail on closed-form values. (2) The bytes agree: scsShape/changeShape (scs.go:29-35) admit exactly the members kind/changes/preserve and from/to, which Canonical rebuilds (an absent from/to is omitted in both); both encoders sort map keys bytewise and use json.Marshal for strings and keys (same HTML and U+2028 escaping, same U+FFFD for a lone surrogate); numbers are the single canonical integer spelling in both (json.Number token vs int64 of the same token, both limited to 2^53-1); invalid UTF-8 and duplicate keys are refused by decodeStrict before ParseSCS runs; realizationrel's depth limit 32 per value is laxer than m5evidence's 32 from the root. ToJSONOriginal is used directly, so SetToJSONMock does not reach it. Checked with a temporary internal probe (removed) over tricky inputs (<>&, U+2028/2029, \\ud800, escaped kind spelling, max safe int, nested null/arrays): digests equal."
+ }
+]

@@ -20,9 +20,9 @@ ACCEPTED classifications take 0 LIVED mutants out: evaluated efficacy **95.33%**
 | Survivor verdict | Mutants |
 |---|---|
 | ACCEPTED_DIFFERENCE/PROPOSED | 4 |
-| CONTRACT_EQUIVALENT/PROPOSED | 7 |
-| EQUIVALENT/PROPOSED | 269 |
+| CONTRACT_EQUIVALENT/PROPOSED | 12 |
+| EQUIVALENT/PROPOSED | 314 |
 | NON_TERMINATING/PROPOSED | 7 |
-| UNRESOLVED | 2 |
+| UNRESOLVED | 6 |
 
 Problems: 0 entries of mutants that did not survive.

@@ -141,6 +141,29 @@
    ]
   },
   {
+   "mutant_id": "0518c4762d9399e136262098ea809d78ebe66b86a80d8b6404aa1b421b7e914a",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.recordVersion",
+   "rule": "false-to-true",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "recordVersion's non-json.Number branch: recordVersion is called only from stepApproval (evidence.go:476) and checkRevokesDigest (evidence.go:852). r.record is assigned only by the record steps, each after `m[\"bundle_version\"].(json.Number)` refuses otherwise (evidence.go:441, adoption_verify.go:114, binding_verify.go:110, create_verify.go:232/421, delete_verify.go:309, write_resolution_verify.go:288); in every step list the record step precedes approval-chain (evidence.go:304-305, adoption_verify.go:78-79, binding_verify.go:74-75, create_verify.go:195-196/384-385, delete_verify.go:262-263, wri",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "06206607bfada91a52d408a95d1bafb89c39c2ea48f20c51750508f56a711fd1",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -325,6 +348,29 @@
    ]
   },
   {
+   "mutant_id": "10dbc5a39451f05ac5b3ec8fcd47d45c873dd6fdcfc2fc1d198c1686acf8b9d8",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "checkSent's self-check (evidence.go:885): exp.CanonicalPRRDigest = canonicalPRRDigest(canonicaljson.ToJSONOriginal(body)) (derive.go:141-144); the verifier's is canonicalPRRDigest(json.Marshal(body)). On the closed form both produce identical bytes: map keys sorted bytewise, strings and keys escaped by json.Marshal in both (canonicaljson writeJSONString), int64 via json.Marshal in canonicaljson's default branch, nil/bool/[]any/map identical.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "11101c9812d47997fd26f130698aa5be901f011b1d54c748f70bbf06cf9744c7",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -436,6 +482,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/D-verdicts.json",
      "sha256": "51146d993d38928deedddacda36090315d4038d6b0819d9f5d2c8c74159b4335"
+    }
+   ]
+  },
+  {
+   "mutant_id": "13f1155261020666d5710282fe524483c37039fe25298311d4bf4161b332540e",
+   "object_id": "go:centralrelay/pkg/m5evidence.mustMarshal",
+   "rule": "return-empty-slice",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "mustMarshal's error branch (evidence.go:652): callers pass am[\"payload\"] and m[\"observed\"] (values of decodeStrict: nil/bool/string/json.Number already profile-checked/[]any/map[string]any) and a []string (evidence.go:632,742,862). json.Marshal cannot fail on these (no floats NaN, no unsupported types, json.Number literal valid). Also equivalent: nil and []byte{} are both empty to canonicalDigest/ParseObserved/sha256Hex.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -762,6 +831,29 @@
    ]
   },
   {
+   "mutant_id": "1ccc252a60dfeb9a08571d89da118347ef99ab99d30f60d8a9ea2afc45bf985b",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "1cec76e27a91724fa494fa2a92ac712c6ef569016f46c27c307343be8343fe49",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -923,6 +1015,29 @@
    ]
   },
   {
+   "mutant_id": "202dfbadc4ff9581512650a0b22d891b398640d2873594a4714a19f2456ff108",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "only a sha256 collision or a test hook reaches it; The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; th",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "203e632acfbf8af44c34af9ff919aac61ecd8a1bfff7ad7b1b871956f475bb49",
    "object_id": "go:centralrelay/pkg/hostsign.UniqueKeys",
    "rule": "nil-error-branch",
@@ -1038,6 +1153,29 @@
    ]
   },
   {
+   "mutant_id": "22d8cc52971ae909ac5160f2e3755a4f6432222d24724c324e25b6a7060a51cd",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.checkRevokesDigest",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "checkRevokesDigest's AdmitHistorical error (evidence.go:856): every step list runs it (directly or via stepRecordClaims/stepCreateClaims/stepDeleteClaims) after approval-chain, where stepApproval established curDigest == r.pol.PinnedCurrentBundleDigest (evidence.go:486), read bundles/<curVer>.json (evidence.go:498, cached in r.files by run.read evidence.go:342-349, never overwritten) and AdmitHistorical(curRaw, curVer, curDigest) succeeded (evidence.go:502). checkRevokesDigest calls the same pure function (trustbundle.go:412-427: digest, parse, version) with the same bytes, the same version (r",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "248374e9777eefca3befa91f1e0304518e7e2277a19f55d4cf8e1e882ea86c1b",
    "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteRecord",
    "rule": "true-to-false",
@@ -1080,6 +1218,52 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "25f611d92b9dbac6e0cf1406d90a82bb061d977d6fc21a868bdff46db5566c60",
+   "object_id": "go:centralrelay/pkg/hostsign.ResponseHeadersDocument",
+   "rule": "return-empty-slice",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "headers.go:53: json.Marshal of map[string]any holding strings, nil, []any of strings and nested maps (headers.go:28-50) cannot fail (invalid UTF-8 in a string is replaced, not an error). Also equivalent: callers only hash the bytes (headersDigest) or add them as evidence; nil and []byte{} are both empty.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
+   "mutant_id": "27a4b019dd579a1c516ca013d1033b7d32354f1ccd690529756df967f8dec9c0",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "only a sha256 collision or a test hook reaches it; The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; th",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -1268,6 +1452,29 @@
    ]
   },
   {
+   "mutant_id": "2aa4ed8b84d9e85c64addc2623c28a1b3c9c67473ef3e76dc7e94bca17c1f692",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "2ae63b2ade6e566c5172a699ed363ca01355b0650e7b8efe5092983857fa1a89",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -1356,6 +1563,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/D-verdicts.json",
      "sha256": "51146d993d38928deedddacda36090315d4038d6b0819d9f5d2c8c74159b4335"
+    }
+   ]
+  },
+  {
+   "mutant_id": "2d8dd3bf804b2efe57827cbcf6d9528b56df71ad2eeb31e6bca9ceb0f610d450",
+   "object_id": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "jsonx.go:119: in decodeValue the key Token is read only when dec.More() is true in state tokenObjectStart/tokenObjectComma. encoding/json Decoder.Token (GOROOT encoding/json/stream.go:370-466) in those states returns only a string ('\"' case at :436-447), consumes ',' (-> tokenObjectKey), and returns a SyntaxError for every other byte ('[' '{' and literals: tokenValueAllowed false; ']' needs array states; '}' in tokenObjectKey needs ObjectStart/ObjectComma; ':' needs ObjectColon). A non-string key token never comes back.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -1751,6 +1981,29 @@
    ]
   },
   {
+   "mutant_id": "3c099c9ad8e24fa7a37e942d45ecb4a951009a71b0bd6200c82f33dc9acf63cd",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "3c8edcefb4156a63d88e6cd8bef4f0c29f8e9a03baaab84efc3ef2d9b1c4d106",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -1885,6 +2138,98 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "43e0bf54c32c6e73fe9a29f47a7c2b95dfddeb400f82413b05d7ea17c6b5eef8",
+   "object_id": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "jsonx.go:148 'unexpected delimiter': decodeValue's Token is called at a value position: top level (tokenTopValue), after More() in an array (tokenArrayStart with next byte not ]/}, or tokenArrayComma -> ',' -> tokenArrayValue), or after a key (tokenObjectColon -> ':' -> tokenObjectValue). Decoder.Token returns Delim(']') only in tokenArrayStart/tokenArrayComma and Delim('}') only in tokenObjectStart/tokenObjectComma (stream.go:386-413); none of those is a value state reached here (More() excludes the ArrayStart ']' case). So only '[' or '{' delimiters arrive.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
+   "mutant_id": "449b561de719b616c008c791328e078066d09459f4b2b694604c7f655f6d6fb1",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "checkSent's canonicalBytes(exp.Value) error (evidence.go:881): exp comes from realizationrel.Derive/DeriveCreate, whose Value is the body map built in deriveFor from normalized observed/SCS values (derive.go:110-145; deriveMember inserts only closed-form values). json.Marshal cannot fail on nil/bool/string/int64/[]any/map[string]any.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
+   "mutant_id": "4557a0c9f8918ae8e2984869d15f0a5b5145b220340b3f4b7ef2a10e3b78202e",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "ParseResolutionDecision (approval/create.go:197-246) already parsed the same bytes r.files[\"resolution_decision.json\"] successfully inside approval.VerifyResolution at write_resolution_verify.go:407 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
+   "mutant_id": "4607d8c804234ac56f33a1d9977c35f071e9f7e8e001508929419f2a6f38211f",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:542: parse(decision.json) runs only after verify(approval.json, decision.json) succeeded at evidence.go:532; each verify/parse pair is the same kind (Verify/ParseDecision, VerifyAdopt/ParseAdopt, VerifyDelete/ParseDeleteDecision, VerifyCreate/ParseCreateDecision, VerifyResolution/ParseResolutionDecision; evidence.go:522-531 and approval/verify.go:116, adopt.go:151, create.go:164/279, delete.go:193), and verifyKind already called that same pure parser on the same bytes r.files[\"decision.json\"] and returned on its error (verify.go:141-143). The parsers read nothing but raw.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -2027,6 +2372,29 @@
    ]
   },
   {
+   "mutant_id": "4e3d84eaf370a6749effff1ead2c8ef97545aa7ab18358be3357b6ca644b58dd",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyUpdateClose returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseUpdateClose, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (update_close.go:37-84); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "4e82bb461552891fed73bb4312f15143d59d7aa164b5f05b6109be4b1de55b58",
    "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
    "rule": "or-to-and",
@@ -2069,6 +2437,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
+    }
+   ]
+  },
+  {
+   "mutant_id": "4e88cf8a293e3cc5d5b7a36bad510309d0f3c92a8bc9773f201dc20cafb9079c",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -2161,6 +2552,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
+    }
+   ]
+  },
+  {
+   "mutant_id": "5202c3c784575c8b1d536a59c822772bc8c9fbc778de5ac7367761a602e01f83",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "ParseResolutionDecision (approval/create.go:197-246) already parsed the same bytes r.files[\"resolution_decision.json\"] successfully inside approval.VerifyResolution at delete_verify.go:498 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -2303,6 +2717,29 @@
    ]
   },
   {
+   "mutant_id": "56a8c1377409a9b4d45a35d1e314cf5a15edb0bf5951d0310c28de434faca39f",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyAbsenceClose returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseAbsenceClose, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (delete.go:219-268); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "5700fa0b8263099ba571f36d3690948aec64fb463d75f2e34c43f1eca60eff25",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "or-to-and",
@@ -2437,6 +2874,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "5d5207b3416046ee2493164b413b75e303f12a2f8a0b481f4b38c32191fa7ab5",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyResolution returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseResolutionDecision, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (create.go:197-246); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -2667,6 +3127,52 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "619eea9c9be09c6abee6e18e702ece9fb9dc7cbd474d6165f163896f46869157",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:685 canonicalDigest(observe1.json) runs after parseObservation(observe1.json) succeeded (evidence.go:679), whose first step decodeObject = decodeStrict on the same bytes (evidence.go:731, jsonx.go:166). canonicalDigest is decodeStrict (same pure function, same bytes -> succeeds) then json.Marshal of the decoded value, which never fails (jsonx.go:184-194).",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
+   "mutant_id": "61be59d36b8427c5c119847eb23ab0da4fea17a6fae91530a657e35e9e8295c8",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "only a sha256 collision or a test hook reaches it; The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; th",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -2924,6 +3430,52 @@
    ]
   },
   {
+   "mutant_id": "67a347991c243741102831823bf2cf3de285742b5fe19a180d5d1aa8c8cf4b81",
+   "object_id": "go:centralrelay/pkg/m5evidence.parseCreatePins",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "x is a member of the policy object decoded by decodeObject (evidence.go:97 -> parseCreatePins). decodeStrict yields only nil, bool, string (raw was checked as valid UTF-8, jsonx.go:80), json.Number tokens validated by checkNumberToken (jsonx.go:146-150), []any and map[string]any. json.Marshal of such a value never fails (json.Number passes isValidNumber for these canonical integer tokens), so create_verify.go:122-125 never returns. Prior claim confirmed.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
+   "mutant_id": "680baeb714a18c1a9901e8e4760266df2bf1c98a6ea924b55eb35367c37784c3",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "68868b0b0b1ea13bc1345670bb8636bcb4e7c2faff87fe01580f285e5a861637",
    "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
    "rule": "condition-to-false",
@@ -3085,6 +3637,52 @@
    ]
   },
   {
+   "mutant_id": "6bc4512be7fa352fee7c930d2c36e75896212e80e235b47cb37e58effbb28b52",
+   "object_id": "go:centralrelay/pkg/m5evidence.mapRealization",
+   "rule": "return-empty-string",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "mapRealization's CodeNumberProfile case (evidence.go:815): a realizationrel number refusal comes only from checkNumber (via scanNumbers/normalizeValue on json.Number) or normalizeValue on float/int64 (values.go:49-58,114-127). m5evidence's realizationrel calls that reach mapRealization (evidence.go:691,710,744,763,872,956; create_verify.go:267,342,346,560; delete_verify.go:350; resolution_v1.go:150,154) receive either raw bytes already accepted by m5evidence's decodeStrict under the identical profile (scs.json at evidence.go:701/create_verify.go:258 before ParseSCS; contract.json at evidence.g",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
+   "mutant_id": "6dcc296bc11399842b2897c115a6920dc5c6133fafd1b952328a61f89a9dcf90",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "ParseAbsenceClose (approval/delete.go:219-268) already parsed the same bytes r.files[\"close_decision.json\"] successfully inside approval.VerifyAbsenceClose at delete_verify.go:551 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "6dde02bd2320e0e9f0ed0eda843c9ddb5ecd650c09affdc669dfb3074f38961e",
    "object_id": "go:centralrelay/pkg/m5evidence.run.parseHistory",
    "rule": "condition-to-true",
@@ -3127,6 +3725,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/C-verdicts.json",
      "sha256": "fc37e3f94632676af9bfad8745b52ee09b2fbc77ca2af909428300cf9d1e29c7"
+    }
+   ]
+  },
+  {
+   "mutant_id": "7055d1b37de52a8e23e7266790f613655e1150d6cea1e9d437bada814492f7a2",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:691 realizationrel.ObservedDigest(obs): obs is the output of realizationrel.ParseObserved (evidence.go:742), i.e. normalizeObserved's closed form (scs.go:187-196). ObservedDigest re-runs normalizeObserved on it (runtime.go:11): the keys passed validConcrete, the values are nil/bool/valid-UTF-8 string/int64 within +-2^53-1/[]any/map with valid-UTF-8 keys at the same depth, all of which normalizeValue accepts again (values.go:102-155). canonicalBytes = canonicaljson.ToJSONOriginal into a bytes.Buffer (values.go:181) cannot fail on the closed form (int64 via json.Marshal).",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -3338,6 +3959,29 @@
    ]
   },
   {
+   "mutant_id": "76c78310f7be54460845a4ebd32f70c356aa1ee5ea9f450c6eec30eb47a89b6f",
+   "object_id": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "rule": "return-empty-slice",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "engine.go:497: method = strings.ToUpper(rq.Method) (engine.go:353); reaching :497 requires ValidateTargetIn to have returned \"\" at engine.go:439, which refuses CodePolicyMethod when ObservationOnly && method is not GET/HEAD (policy.go:408), with the ObservationOnly of the same policy (withHeld copies it). http.NewRequestWithContext keeps a non-empty method unchanged (engine.go:492), so httpReq.Method is GET or HEAD whenever ObservationOnly holds.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "7716f0d110d0fafca7514f2849803894b0c32bba6cc46b03a80579b3cd78e021",
    "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
    "rule": "condition-to-false",
@@ -3361,6 +4005,29 @@
    ]
   },
   {
+   "mutant_id": "785e75d01453af70a672ab2a5a2e280a6e6ddccaadf325e3dc6ed7b99e9b0451",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:630 decodeObject(approval.json) in stepDigests runs only after stepApproval's verify succeeded, i.e. after approval.ParseApproval accepted the same bytes (approval/verify.go:137). ParseApproval runs strictjson.Scan with the closed approvalShape (duplicates, unknown keys, trailing data refused; depth bounded by the shape) and json.Unmarshal into approvalWire. What decodeObject refuses beyond that: (a) invalid UTF-8: outside strings it is a JSON syntax error; inside a string encoding/json substitutes U+FFFD and every string member is then refused (kind exact, digests/nonce ASCII rege",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "7930424fba4005b2bd2764751115f0d93e449a04feb73b45c01b99b7634d1a0c",
    "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
    "rule": "lt-to-le",
@@ -3380,6 +4047,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
+    }
+   ]
+  },
+  {
+   "mutant_id": "7a5d27140ec1f0351c51a42f08c8a9b5833d5abff84683187b16d0ae5255b99b",
+   "object_id": "go:centralrelay/pkg/m5evidence.canonicalDigest",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "jsonx.go:190 canonicalDigest's canonicalBytes error: v is a decodeStrict result (nil/bool/string valid UTF-8/json.Number in the profile/[]any/map[string]any); canonicalBytes is json.Marshal (jsonx.go:172), which cannot fail on it (json.Number literal is a valid number).",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -3426,6 +4116,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "7ccc7290e93b5a0ae0283216dbe2a9337d162e9a7751a68b46bdd5cd69706d08",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepOriginalAttempt",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "resolution_v1.go:131 (code == \"\" fallback after approval.VerifyCreate at resolution_v1.go:127): every error of approval.Verify/VerifyAdopt/VerifyDelete/VerifyCreate/VerifyResolution carries a code: they are verifyKind (approval/verify.go:136) over ParseApproval/Parse*Decision; verifyKind returns only ParseApproval/parse errors (verify.go:139,143) or fail/malformed/decisionMalformed (all *Error with a constant non-empty approvalid code, verify.go:31, objects.go:89,94); every return of the Parse functions is malformed(...)/decisionMalformed(...) or a parseTime error built with those (objects.go:",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -3495,6 +4208,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
+    }
+   ]
+  },
+  {
+   "mutant_id": "7e04aaa50892c5c1ca7d1bec76c77855bda0c7ac4ada37728cfed30028a68d1f",
+   "object_id": "go:centralrelay/pkg/m5evidence.mapRealization",
+   "rule": "return-empty-string",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "mapRealization's CodeSentNotSerialization case (evidence.go:821): the only producer of that code is realizationrel.VerifySent (derive.go:443, inside VerifySent at derive.go:430). m5evidence never calls VerifySent (its realizationrel calls are Admit, Compare, Derive, DeriveCreate, ObservedDigest, ParseObserved, ParseSCS, PostStateMatches, CodeOf, plus SCS.WithCorrelation/WithResolved/Digest); Compare's error is only compared with CodeCompareReservedPath (evidence.go:904-906), never mapped.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -3706,6 +4442,29 @@
    ]
   },
   {
+   "mutant_id": "84bb871abe1437fd8efd5de86abb15a24f7d5343aad317d20d7b71d20dd05b3f",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "only a sha256 collision or a test hook reaches it; The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; th",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "853c1c3ed1a88cffeb34419f6e52e18fe33f97aa691ad52e31d514f92b69735b",
    "object_id": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
    "rule": "delete-incdec",
@@ -3748,6 +4507,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "8716de5e5101c13a4127f28220150be9a7516712f88dbf0eb8123dab95dab801",
+   "object_id": "go:centralrelay/pkg/hostsign.Policy.withHeld",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "REACHABLE but EQUIVALENT: withHeld's copy loop (policy.go:523) runs when HeldBindings names the id and Held says so; its only caller is engine.go:439, which immediately calls ValidateTargetIn on the result. ValidateTargetIn reads p.Bindings only at p.Bindings[in.ResourceID] (policy.go:411), and that key is set at policy.go:525 regardless; the other bindings the mutant drops are never read (relatedPathDenial/templateFor are OperationPolicy methods without access to p). Full hostsign suite passes under the mutant.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -3936,6 +4718,29 @@
    ]
   },
   {
+   "mutant_id": "8cbf3b29245bfc47784e6886ac238049dff2cf2c0117882263a685289dff9737",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "8d6987ade3ddbb46b742bbb2b6a3671626e1198bb9eb72bac3edb8e7de026fcc",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -3955,6 +4760,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "8d7b92ef58e38e09c37e282eb06acf8a985d8f498854e26f7f538352ec79f9fe",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "parseLedger (ledger.go:69-385) admits per approval digest A at most one RESERVED (ledger.go:177-179: a second is ApprovalReused), a transition COMPLETED/UNCERTAIN/REQUESTED only from state RESERVED (ledger.go:297-299, once, since the state then leaves RESERVED), RESOLVED only from UNCERTAIN (ledger.go:353), BOUND only from COMPLETED/RESOLVED of a create not yet bound (ledger.go:242), RELEASED only when effected[A] and pendingObj[obj]==A (ledger.go:334), which only REQUESTED (ledger.go:313-315) or RESOLVED EFFECTED (ledger.go:370-373) set and RELEASED clears (ledger.go:343); seq must equal the ",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -4005,6 +4833,29 @@
    ]
   },
   {
+   "mutant_id": "92455f076f901ff184447e77263c51b362b36e948380e6db32a8981981869b09",
+   "object_id": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "jsonx.go:151: decodeStrict runs scanRawNumbers on the whole raw before decoding (jsonx.go:84-86), which applies checkNumberToken to every maximal run starting with '-' or a digit outside strings, ending at whitespace , ] } or EOF. In JSON the decoder accepts, a number literal is followed only by those bytes or EOF, and strings are skipped identically (escape-aware), so every json.Number the decoder yields (UseNumber keeps the literal spelling) is a token checkNumberToken already accepted; the same pure function cannot fail on it again.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "94dd4e6288ce1e2a39932b469fa5db75bb9a8c4d38a26d2ec7be6c7fb54bfc7e",
    "object_id": "go:centralrelay/pkg/m5evidence.parseObservation",
    "rule": "return-empty-map",
@@ -4024,6 +4875,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/D-verdicts.json",
      "sha256": "51146d993d38928deedddacda36090315d4038d6b0819d9f5d2c8c74159b4335"
+    }
+   ]
+  },
+  {
+   "mutant_id": "957774cda1fef0325b9aec9f5bc303499dfa539746656b2f9ec2d30be5167562",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "rule": "false-to-true",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "REACHABLE but EQUIVALENT (no test can kill it). Span reached by a history entry {\"version\":-1,...}: the token passes the numeric profile, fmt.Sscanf(\"%d\") into uint64 fails (fmt scanUint->scanNumber accepts no sign, GOROOT fmt/scan.go:588-592) and leaves v == 0. With ok forced true, the same condition at evidence.go:571 is still true through `v == 0`, giving the same code and the same detail (the detail does not depend on ok). The only Sscanf failures possible on a profile-checked token (^-?(0|[1-9][0-9]*)$, |n|<=2^53-1) are negative values, all of which leave v = 0. Test TestNCX_AHistoryVersi",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -4120,6 +4994,29 @@
    ]
   },
   {
+   "mutant_id": "998219da60cfda2ad32406a6fd744faec31f6781051f94aa1c5798c960f716f6",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "ParseUpdateClose (approval/update_close.go:37-84) already parsed the same bytes r.files[\"close_decision.json\"] successfully inside approval.VerifyUpdateClose at write_resolution_verify.go:462 (verifyKind calls parse() at approval/verify.go:139, and any error returns before ref). The parser is a pure function of the bytes (strictjson.Scan, json.Unmarshal, regexp, time.Parse; no global state, no canonicaljson hook), and r.files is not modified in between, so the second call cannot fail.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "99f159d6200e94ede8ff932d8e565d218e1ae950c3e270ed1c68caab3b187fcc",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -4139,6 +5036,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "9c326ac56e912e1cf55369ba68886555e47c2701d209b630a58812a59d0d5d9d",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:536 (code == \"\" fallback after verify in verifyApproval): every error of approval.Verify/VerifyAdopt/VerifyDelete/VerifyCreate/VerifyResolution carries a code: they are verifyKind (approval/verify.go:136) over ParseApproval/Parse*Decision; verifyKind returns only ParseApproval/parse errors (verify.go:139,143) or fail/malformed/decisionMalformed (all *Error with a constant non-empty approvalid code, verify.go:31, objects.go:89,94); every return of the Parse functions is malformed(...)/decisionMalformed(...) or a parseTime error built with those (objects.go:108; grep of approval/*.go",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -4185,6 +5105,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev/B-verdicts.json",
      "sha256": "f815799a66650f59a50c20808868eded2c98290df0f805ac01f578ba1f657d44"
+    }
+   ]
+  },
+  {
+   "mutant_id": "9eb0ff46a363cf3e062691566ba2c92487eb4f9439b6b9d1938a8fda1c524753",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:713: scs.Digest() error or shared != scsDigest. ParseSCS ended with a successful s.normalize() (scs.go:93-95), so Digest's normalize (scs.go:139) on the unchanged value succeeds and canonicaljson cannot fail on the closed form. Bytes are equal: scsDigest = sha256(json.Marshal(decodeStrict(scs.json))); shared = sha256(canonicaljson.ToJSONOriginal({kind,changes,preserve})). scsShape/changeShape are closed (scs.go:29-35), so the document holds exactly kind (== KindSCS), changes {path:{from?,to?}} and preserve; HasFrom/HasTo follow key presence (scs.go:73-83), null kept as null. Both e",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -4327,6 +5270,29 @@
    ]
   },
   {
+   "mutant_id": "a65595d72caf4e76ab2947c88a9e7cfa77c61ae6dec40c127b39810261cb913b",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "obs comes from parseObservation (evidence.go:742) = realizationrel.ParseObserved, which returns normalizeObserved(m) (scs.go:187-197): every path passed validConcrete and every value is the output of normalizeValue(v,0) (values.go:102-155), i.e. nil/bool/valid-UTF-8 string/int64 within +-2^53-1/[]any/map with valid UTF-8 keys, depth <= 32. ObservedDigest (runtime.go:10-20) re-runs normalizeObserved on that same map at the same depth 0, which is idempotent on its own output, then canonicaljson.ToJSONOriginal (not the mockable ToJSON), whose writer only fails on json.Marshal errors that cannot o",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "a69ed4e4f51f09ab8c0c3aa749f11af8f8f653afafc6e821e607aa5aa5d4192c",
    "object_id": "go:centralrelay/pkg/hostsign.NewLogFrom",
    "rule": "lt-to-le",
@@ -4396,6 +5362,29 @@
    ]
   },
   {
+   "mutant_id": "a9febf5bc8d224657ab49197ee390d1cdfd1d7fdaf8f2be114db13ac4125e869",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "REACHABLE but EQUIVALENT: same span and argument as 957774cd (deleting `ok = false` leaves ok true; v stays 0 after the failed Sscanf, so `v == 0` at evidence.go:571 refuses with identical code and detail). Covered by TestNCX_AHistoryVersionThatDoesNotScanIsRefused; full m5evidence suite passes under the mutant.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "aa7341e126ed603a6884910a2125fbaf50571bbee1584759c7f685a8c77f77b3",
    "object_id": "go:centralrelay/pkg/m5evidence.checkGrant",
    "rule": "return-empty-map",
@@ -4415,6 +5404,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/G-verdicts.json",
      "sha256": "9a95c93348994ab3f4bb0dbab253d6e808f68f567c8e425dae849c8c83a8a513"
+    }
+   ]
+  },
+  {
+   "mutant_id": "aa84d822b39f43eb58bf00121c7b314b811ebf5dc27a85a93b2fdc370b29bca0",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "rule": "delete-assignment",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "approval.CodeOf(err) is \"\" only for an error that is not *approval.Error (verify.go:36-42). Every error approval.VerifyResolution returns comes from verifyKind (verify.go:135-233): ParseApproval returns only malformed(...) or parseTime(..., malformed) (objects.go:245-284); the parse closure is ParseResolutionDecision, whose every return is decisionMalformed(...) or parseTime(..., decisionMalformed) (create.go:197-246); the remaining returns are malformed/fail/decisionMalformed (verify.go:144-231). All carry a code, so the code==\"\" branch and its assignment never run.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -4599,6 +5611,52 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/E-verdicts.json",
      "sha256": "5dbf17c227b696a459a5c125f327241ed1eb7cee31d17c214d93dd26449c6c7b"
+    }
+   ]
+  },
+  {
+   "mutant_id": "b0cc6e13ca0812168818f74fd06770759effbb0fc3647014ea2e85684860de54",
+   "object_id": "go:centralrelay/pkg/m5evidence.intList",
+   "rule": "return-err-to-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "intList is called only from parseDeletePins (delete_verify.go:122) and parseWriteRequestPins (write_resolution_verify.go:90), both only from ParsePolicy (evidence.go:96-131) on the value of decodeObject(raw). decodeStrict checks every raw number token with checkNumberToken (jsonx.go:32-45, scanRawNumbers jsonx.go:48-72) and decodeValue again on every json.Number (jsonx.go:146-150): the token matches ^-?(0|[1-9][0-9]*)$ and fits +-(2^53-1). fmt.Sscanf(%d) into an int of such a token never errors on a 64-bit int (amd64/arm64, the platforms the mutation run uses). Caveat: on a 32-bit int platform",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
+   "mutant_id": "b10c0606abb08d3d2255a3dd361673f1079b51a7bea1ffe7269b24a964732ff1",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteAbsence",
+   "rule": "false-to-true",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "The RequestOf closure is built in stepDeleteAbsence (delete_verify.go:621-627) and passed only to judge.JudgeAbsence(r.ddec, r.apRef.ApprovalDigest, ...) (delete_verify.go:629). JudgeAbsence calls j.RequestOf exactly once, with its deleteApproval argument (resolutionjudge/absence.go:153), which is r.apRef.ApprovalDigest, so a == r.apRef.ApprovalDigest always holds and the `return \"\", false` is never reached. Prior claim confirmed.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   },
@@ -4994,6 +6052,29 @@
    ]
   },
   {
+   "mutant_id": "c962f5c1c63d1d8bed5ba4c5314eed2a96f48ccd8e51fcb1ceb5e64ba7df180a",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "No prior claim. At create_verify.go:257-270, scsDigest = sha256(json.Marshal(decodeStrict(scs.json))) (jsonx.go:183-193) and shared = scs.Digest() = sha256(canonicaljson.ToJSONOriginal({kind,changes,preserve})) (scs.go:136-160). (1) scs.Digest cannot error: ParseSCS already ran normalize() on the same values (scs.go:107), and the writer cannot fail on closed-form values. (2) The bytes agree: scsShape/changeShape (scs.go:29-35) admit exactly the members kind/changes/preserve and from/to, which Canonical rebuilds (an absent from/to is omitted in both); both encoders sort map keys bytewise and us",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
+    }
+   ]
+  },
+  {
    "mutant_id": "c963e0688199e216ecf941245a3d7749021b7c13391f2d233a35b8e6597e4478",
    "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
    "rule": "return-empty-slice",
@@ -5362,6 +6443,29 @@
    ]
   },
   {
+   "mutant_id": "d3426957e89211abdba5a3ef0086cb7c606da4e4f43913892c1fe216a1fffd44",
+   "object_id": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "Same span as 76c78310 (engine.go:497): ValidateTargetIn at engine.go:439 (policy.go:408) has already refused every non-GET/HEAD method under ObservationOnly, and httpReq.Method == method (engine.go:492).",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
+    }
+   ]
+  },
+  {
    "mutant_id": "d505864c8af6434ec84324d6efba1253365da009be31b18b440d922df2cc2d63",
    "object_id": "go:centralrelay/pkg/m5evidence.VerifyFacts",
    "rule": "and-to-or",
@@ -5565,6 +6669,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/eqrev2/G-verdicts.json",
      "sha256": "9a95c93348994ab3f4bb0dbab253d6e808f68f567c8e425dae849c8c83a8a513"
+    }
+   ]
+  },
+  {
+   "mutant_id": "dbb71ed328d2dc1fe45d006d246dc83b747c99a90ba611d493cf669ad12d1793",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "evidence.go:634 canonicalDigest(mustMarshal(am[\"payload\"])): am was decoded by decodeObject (strings valid UTF-8, json.Number tokens already in the profile, depth<=32, no duplicates). json.Marshal of such a value never fails and re-emits each json.Number verbatim, strings as valid UTF-8, same nesting, unique keys; ParseApproval guarantees payload is an object. decodeStrict of that output therefore succeeds and canonicalBytes (json.Marshal) of it cannot fail.",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/X-verdicts.json",
+     "sha256": "a5859517aae70c1d3913a0ed26b86be4c872c3131b52e2d9b735bd5391431b79"
     }
    ]
   },
@@ -6600,6 +7727,29 @@
     {
      "path": "docs/research/cir-01/p1a-evidence/objqueue/equivalents-parseLedger.json",
      "sha256": "3bf269c38a1fe520f6d9bc09754d781537e4660e3abb6ec90e0098d610e0ad64"
+    }
+   ]
+  },
+  {
+   "mutant_id": "ffe541f5cccd399da81a7f064d8465ee21dc6a37da99db80b0636c624205b6e6",
+   "object_id": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "rule": "return-nil",
+   "input": {
+    "scope": "run",
+    "input_merkle_hash": "sha256:7982596d900665b5d71364a9c83beed2792fa175fe5baa1b2b471fbdb2ff81de",
+    "tree": "629d49cfe8f023f4e7b0cd9e4a29d327e60ef8b2"
+   },
+   "tool": {
+    "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+    "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+   },
+   "category": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED",
+   "reason": "only a sha256 collision or a test hook reaches it; The refused condition needs ref.ApprovalDigest == r.apRef.ApprovalDigest or ref.DecisionDigest == r.apRef.DecisionDigest (or the same vs the resolution's ref). verifyKind (approval/verify.go:220-226) sets DecisionDigest = sha256 of the canonical bytes of the parsed Decision, and every Canonical writes its own distinct kind first-class member (KindDecision/KindCreateDecision objects.go:198/create.go:134, KindDeleteDecision delete.go:155, KindResolutionDecision create.go:253, KindAbsenceClose delete.go:275, KindUpdateClose update_close.go:89; th",
+   "evidence": [
+    {
+     "path": "docs/research/cir-01/p1a-evidence/objqueue/notcovered/Y-verdicts.json",
+     "sha256": "37c076ad90675b8ee5285433494bab76bc0039ec1e4341e24dd678d902a180f3"
     }
    ]
   }

@@ -46,19 +46,22 @@
 
 ## A 7. kör javasolt besorolása
 
-**A lista:** `.mutation-expect.json`, 287 bejegyzés, mind **PROPOSED**. A `build_expect.py.txt` állítja elő a bizonyítékfájlokból.
+**A lista:** `.mutation-expect.json`, 337 bejegyzés, mind **PROPOSED**. A `build_expect.py.txt` állítja elő a bizonyítékfájlokból.
+
+A riport a LIVED és a TIMED OUT mellett a NOT COVERED mutánsokat is besorolja. A NOT COVERED egyik efficacyba sem számít bele.
 
 | Kategória | Mutáns | Forrás |
 |---|---|---|
-| EQUIVALENT | 269 | `equivalents-parseLedger.json` („igazolt”), `eqrev/`, `eqrev2/` (equivalent-verified), `mechanical.json` |
-| CONTRACT_EQUIVALENT | 7 | `eqrev/B-verdicts.json`: csak sha256-ütközéssel vagy belső hívással ölhető. A tulajdonos 2026-12-23-án ekvivalensnek mondta; itt mégis PROPOSED. |
+| EQUIVALENT | 314 | `equivalents-parseLedger.json` („igazolt”), `eqrev/`, `eqrev2/` (equivalent-verified), `mechanical.json`, `notcovered/` (45) |
+| CONTRACT_EQUIVALENT | 12 | `eqrev/B-verdicts.json`, 7 mutáns: csak sha256-ütközéssel vagy belső hívással ölhető. A tulajdonos 2026-12-23-án ekvivalensnek mondta; itt mégis PROPOSED. |
+| | | `notcovered/Y-verdicts.json`, 5 mutáns: csak ütközéssel ölhető. |
 | ACCEPTED_DIFFERENCE | 4 | `eqrev2/E-verdicts.json`: csak a map-sorrendtől függő részletszöveg más |
 | NON_TERMINATING | 7 | `timeouts.json`: mind az 5 teljes körben TIMED OUT, a kódban lefagyás |
 
 **A 7. kör riportja** (`report-r7.md`):
 - nyers efficacy: 95,33%;
 - értékelt efficacy: 95,33%, mert nincs elfogadott besorolás;
-- 2 UNRESOLVED: a 7. kör után írt tesztek ezeket megölik.
+- 6 UNRESOLVED: 2 LIVED és 4 NOT COVERED. Mind a hatot a 7. kör után írt tesztek ölik meg.
 
 **A besorolások nincsenek elfogadva:**
 - Az EQUIVALENT bejegyzések egy része ágensi átnézésből jön. Az ágensek kódhelyre vezették vissza az invariánst, de ezt tételesen senki nem auditálta.

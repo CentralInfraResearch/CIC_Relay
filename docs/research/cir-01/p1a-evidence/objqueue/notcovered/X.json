@@ -1,0 +1,292 @@
+[
+ {
+  "id": "0518c4762d9399e136262098ea809d78ebe66b86a80d8b6404aa1b421b7e914a",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 462,
+  "column": 13,
+  "start_byte": 19626,
+  "end_byte": 19631,
+  "rule": "false-to-true",
+  "source_line": "return 0, false"
+ },
+ {
+  "id": "10dbc5a39451f05ac5b3ec8fcd47d45c873dd6fdcfc2fc1d198c1686acf8b9d8",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 885,
+  "column": 10,
+  "start_byte": 36859,
+  "end_byte": 36983,
+  "rule": "return-nil",
+  "source_line": "return refuse(ReasonSelfCheckFailed, \"the derived canonical_prr_digest differs between the independent and the shared computation\")"
+ },
+ {
+  "id": "13f1155261020666d5710282fe524483c37039fe25298311d4bf4161b332540e",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 652,
+  "column": 10,
+  "start_byte": 26998,
+  "end_byte": 27001,
+  "rule": "return-empty-slice",
+  "source_line": "return nil"
+ },
+ {
+  "id": "22d8cc52971ae909ac5160f2e3755a4f6432222d24724c324e25b6a7060a51cd",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 856,
+  "column": 10,
+  "start_byte": 35753,
+  "end_byte": 35801,
+  "rule": "return-nil",
+  "source_line": "return refuse(approvalid.CodeBundleMismatch, \"%v\", err)"
+ },
+ {
+  "id": "25f611d92b9dbac6e0cf1406d90a82bb061d977d6fc21a868bdff46db5566c60",
+  "path": "pkg/hostsign/headers.go",
+  "line": 53,
+  "column": 10,
+  "start_byte": 2166,
+  "end_byte": 2169,
+  "rule": "return-empty-slice",
+  "source_line": "return nil // unreachable for strings, maps and nil"
+ },
+ {
+  "id": "2d8dd3bf804b2efe57827cbcf6d9528b56df71ad2eeb31e6bca9ceb0f610d450",
+  "path": "pkg/m5evidence/jsonx.go",
+  "line": 119,
+  "column": 18,
+  "start_byte": 3319,
+  "end_byte": 3359,
+  "rule": "return-err-to-nil",
+  "source_line": "return nil, errors.New(\"object key is not a string\")"
+ },
+ {
+  "id": "3fd0f96ffb033e7178b2818e423e79cae85cb7fcbac55734675867680765b5f0",
+  "path": "pkg/hostsign/engine.go",
+  "line": 534,
+  "column": 11,
+  "start_byte": 21810,
+  "end_byte": 21857,
+  "rule": "return-empty-slice",
+  "source_line": "return fail(CodeTimeout, \"request timed out\", &status)"
+ },
+ {
+  "id": "43e0bf54c32c6e73fe9a29f47a7c2b95dfddeb400f82413b05d7ea17c6b5eef8",
+  "path": "pkg/m5evidence/jsonx.go",
+  "line": 148,
+  "column": 15,
+  "start_byte": 3933,
+  "end_byte": 3967,
+  "rule": "return-err-to-nil",
+  "source_line": "return nil, errors.New(\"unexpected delimiter\")"
+ },
+ {
+  "id": "449b561de719b616c008c791328e078066d09459f4b2b694604c7f655f6d6fb1",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 881,
+  "column": 10,
+  "start_byte": 36683,
+  "end_byte": 36757,
+  "rule": "return-nil",
+  "source_line": "return refuse(ReasonSelfCheckFailed, \"the derived body does not encode: %v\", err)"
+ },
+ {
+  "id": "4607d8c804234ac56f33a1d9977c35f071e9f7e8e001508929419f2a6f38211f",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 542,
+  "column": 10,
+  "start_byte": 23016,
+  "end_byte": 23067,
+  "rule": "return-nil",
+  "source_line": "return refuse(approvalid.CodeDecisionMalformed, \"%v\", err)"
+ },
+ {
+  "id": "54aa1f26c3a022ac043de54a4fe9881e7743ecc79b1f66a3ebfb95cc3a37bc74",
+  "path": "pkg/hostsign/policy.go",
+  "line": 472,
+  "column": 13,
+  "start_byte": 22802,
+  "end_byte": 22807,
+  "rule": "false-to-true",
+  "source_line": "return \"\", false"
+ },
+ {
+  "id": "619eea9c9be09c6abee6e18e702ece9fb9dc7cbd474d6165f163896f46869157",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 685,
+  "column": 10,
+  "start_byte": 28166,
+  "end_byte": 28226,
+  "rule": "return-nil",
+  "source_line": "return numberRefusal(\"observe1.json\", err, ReasonEvidenceMalformed)"
+ },
+ {
+  "id": "6bc4512be7fa352fee7c930d2c36e75896212e80e235b47cb37e58effbb28b52",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 815,
+  "column": 10,
+  "start_byte": 33738,
+  "end_byte": 33762,
+  "rule": "return-empty-string",
+  "source_line": "return ReasonNumberNotSupported"
+ },
+ {
+  "id": "7055d1b37de52a8e23e7266790f613655e1150d6cea1e9d437bada814492f7a2",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 691,
+  "column": 11,
+  "start_byte": 28567,
+  "end_byte": 28620,
+  "rule": "return-nil",
+  "source_line": "return refuse(mapRealization(err), \"observe1.json: %v\", err)"
+ },
+ {
+  "id": "76c78310f7be54460845a4ebd32f70c356aa1ee5ea9f450c6eec30eb47a89b6f",
+  "path": "pkg/hostsign/engine.go",
+  "line": 497,
+  "column": 10,
+  "start_byte": 20419,
+  "end_byte": 20464,
+  "rule": "return-empty-slice",
+  "source_line": "return deny(CodePolicyMethod, \"observation profile\")"
+ },
+ {
+  "id": "785e75d01453af70a672ab2a5a2e280a6e6ddccaadf325e3dc6ed7b99e9b0451",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 630,
+  "column": 10,
+  "start_byte": 26138,
+  "end_byte": 26207,
+  "rule": "return-nil",
+  "source_line": "return numberRefusal(\"approval.json\", err, approvalid.CodeApprovalMalformed)"
+ },
+ {
+  "id": "7a5d27140ec1f0351c51a42f08c8a9b5833d5abff84683187b16d0ae5255b99b",
+  "path": "pkg/m5evidence/jsonx.go",
+  "line": 190,
+  "column": 14,
+  "start_byte": 5155,
+  "end_byte": 5158,
+  "rule": "return-err-to-nil",
+  "source_line": "return \"\", err"
+ },
+ {
+  "id": "7ccc7290e93b5a0ae0283216dbe2a9337d162e9a7751a68b46bdd5cd69706d08",
+  "path": "pkg/m5evidence/resolution_v1.go",
+  "line": 131,
+  "column": 4,
+  "start_byte": 7005,
+  "end_byte": 7035,
+  "rule": "delete-assignment",
+  "source_line": "code = ReasonEvidenceMalformed"
+ },
+ {
+  "id": "7e04aaa50892c5c1ca7d1bec76c77855bda0c7ac4ada37728cfed30028a68d1f",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 821,
+  "column": 10,
+  "start_byte": 34028,
+  "end_byte": 34051,
+  "rule": "return-empty-string",
+  "source_line": "return ReasonBodyBytesMismatch"
+ },
+ {
+  "id": "8716de5e5101c13a4127f28220150be9a7516712f88dbf0eb8123dab95dab801",
+  "path": "pkg/hostsign/policy.go",
+  "line": 523,
+  "column": 5,
+  "start_byte": 24801,
+  "end_byte": 24813,
+  "rule": "delete-assignment",
+  "source_line": "bound[k] = v"
+ },
+ {
+  "id": "92455f076f901ff184447e77263c51b362b36e948380e6db32a8981981869b09",
+  "path": "pkg/m5evidence/jsonx.go",
+  "line": 151,
+  "column": 16,
+  "start_byte": 4056,
+  "end_byte": 4059,
+  "rule": "return-err-to-nil",
+  "source_line": "return nil, err"
+ },
+ {
+  "id": "957774cda1fef0325b9aec9f5bc303499dfa539746656b2f9ec2d30be5167562",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 568,
+  "column": 10,
+  "start_byte": 23961,
+  "end_byte": 23966,
+  "rule": "false-to-true",
+  "source_line": "ok = false"
+ },
+ {
+  "id": "9ba5bf973b3acbb4aae4def4ca6e0112c9d0d10b9b958a4331dc48b4447d2ccb",
+  "path": "pkg/hostsign/engine.go",
+  "line": 534,
+  "column": 11,
+  "start_byte": 21810,
+  "end_byte": 21857,
+  "rule": "return-nil",
+  "source_line": "return fail(CodeTimeout, \"request timed out\", &status)"
+ },
+ {
+  "id": "9c326ac56e912e1cf55369ba68886555e47c2701d209b630a58812a59d0d5d9d",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 536,
+  "column": 4,
+  "start_byte": 22864,
+  "end_byte": 22894,
+  "rule": "delete-assignment",
+  "source_line": "code = ReasonEvidenceMalformed"
+ },
+ {
+  "id": "9eb0ff46a363cf3e062691566ba2c92487eb4f9439b6b9d1938a8fda1c524753",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 713,
+  "column": 10,
+  "start_byte": 29569,
+  "end_byte": 29675,
+  "rule": "return-nil",
+  "source_line": "return refuse(ReasonSelfCheckFailed, \"the SCS digest differs between the independent and the shared computation\")"
+ },
+ {
+  "id": "a9febf5bc8d224657ab49197ee390d1cdfd1d7fdaf8f2be114db13ac4125e869",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 568,
+  "column": 5,
+  "start_byte": 23956,
+  "end_byte": 23966,
+  "rule": "delete-assignment",
+  "source_line": "ok = false"
+ },
+ {
+  "id": "bf7878559a979adccb3c57ce120650467fabf252e6911316f8e744027512bd48",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 168,
+  "column": 10,
+  "start_byte": 8488,
+  "end_byte": 8491,
+  "rule": "return-empty-slice",
+  "source_line": "return nil"
+ },
+ {
+  "id": "d3426957e89211abdba5a3ef0086cb7c606da4e4f43913892c1fe216a1fffd44",
+  "path": "pkg/hostsign/engine.go",
+  "line": 497,
+  "column": 10,
+  "start_byte": 20419,
+  "end_byte": 20464,
+  "rule": "return-nil",
+  "source_line": "return deny(CodePolicyMethod, \"observation profile\")"
+ },
+ {
+  "id": "dbb71ed328d2dc1fe45d006d246dc83b747c99a90ba611d493cf669ad12d1793",
+  "path": "pkg/m5evidence/evidence.go",
+  "line": 634,
+  "column": 10,
+  "start_byte": 26299,
+  "end_byte": 26371,
+  "rule": "return-nil",
+  "source_line": "return numberRefusal(\"approval payload\", err, approvalid.CodeApprovalMalformed)"
+ }
+]

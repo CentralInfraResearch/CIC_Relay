@@ -13,6 +13,9 @@ Every classification is PROPOSED: the review found it, the owner has not accepte
   eqrev2 killed-detail-only rows the go-mutants check measured LIVED (map-order dependent detail)
                                                                                -> ACCEPTED_DIFFERENCE
   timeouts.json                                                                -> NON_TERMINATING
+  notcovered/*-verdicts.json unreachable-verified, and unverified rows the reviewer showed equivalent
+                                                                               -> EQUIVALENT
+  notcovered/*-verdicts.json reachable-only-by-collision                       -> CONTRACT_EQUIVALENT
 A survivor of the run with none of these stays out of the list: the report shows it UNRESOLVED.
 """
 
@@ -65,6 +68,14 @@ def main(run_dir: str, root: str, out: str) -> None:
                      "the public API cannot make (owner decision 2026-12-23); " + r["evidence"], f)
             elif r["verdict"] == "killed-detail-only":
                 take(r["id"], "ACCEPTED_DIFFERENCE", "only the reported detail differs; " + r["evidence"], f)
+    for f in sorted((EV / "notcovered").glob("*-verdicts.json")):
+        for r in json.loads(f.read_text()):
+            if r["verdict"] == "unreachable-verified" or (
+                r["verdict"] == "unverified" and "equivalent" in r["evidence"].lower()
+            ):
+                take(r["id"], "EQUIVALENT", r["evidence"], f)
+            elif r["verdict"] == "reachable-only-by-collision":
+                take(r["id"], "CONTRACT_EQUIVALENT", "only a sha256 collision or a test hook reaches it; " + r["evidence"], f)
     for name, category in (("mechanical.json", "EQUIVALENT"), ("timeouts.json", "NON_TERMINATING")):
         f = EV / "expect" / name
         for r in json.loads(f.read_text())["mutants"]:
@@ -72,7 +83,7 @@ def main(run_dir: str, root: str, out: str) -> None:
 
     entries = []
     for m in sorted(final["mutants"], key=lambda m: m["id"]):
-        if m["status"] not in ("LIVED", "TIMED OUT") or m["id"] not in src:
+        if m["status"] not in ("LIVED", "TIMED OUT", "NOT COVERED") or m["id"] not in src:
             continue
         category, reason, f = src[m["id"]]
         if (category == "NON_TERMINATING") != (m["status"] == "TIMED OUT"):

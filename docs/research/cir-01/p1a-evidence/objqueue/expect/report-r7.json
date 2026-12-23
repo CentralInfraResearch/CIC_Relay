@@ -29,10 +29,10 @@
   "timed_out": 7,
   "verdicts": {
    "ACCEPTED_DIFFERENCE/PROPOSED": 4,
-   "CONTRACT_EQUIVALENT/PROPOSED": 7,
-   "EQUIVALENT/PROPOSED": 269,
+   "CONTRACT_EQUIVALENT/PROPOSED": 12,
+   "EQUIVALENT/PROPOSED": 314,
    "NON_TERMINATING/PROPOSED": 7,
-   "UNRESOLVED": 2
+   "UNRESOLVED": 6
   }
  },
  "problems": [],
@@ -88,6 +88,15 @@
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 250,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "0518c4762d9399e136262098ea809d78ebe66b86a80d8b6404aa1b421b7e914a",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.recordVersion",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 462,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -164,6 +173,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "10dbc5a39451f05ac5b3ec8fcd47d45c873dd6fdcfc2fc1d198c1686acf8b9d8",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 885,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "11101c9812d47997fd26f130698aa5be901f011b1d54c748f70bbf06cf9744c7",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
@@ -205,6 +223,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.recordVersion",
    "path": "pkg/m5evidence/evidence.go",
    "line": 461,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "13f1155261020666d5710282fe524483c37039fe25298311d4bf4161b332540e",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.mustMarshal",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 652,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -335,6 +362,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "1ccc252a60dfeb9a08571d89da118347ef99ab99d30f60d8a9ea2afc45bf985b",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 201,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "1cec76e27a91724fa494fa2a92ac712c6ef569016f46c27c307343be8343fe49",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
@@ -398,6 +434,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "202dfbadc4ff9581512650a0b22d891b398640d2873594a4714a19f2456ff108",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 510,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "203e632acfbf8af44c34af9ff919aac61ecd8a1bfff7ad7b1b871956f475bb49",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/hostsign.UniqueKeys",
@@ -443,6 +488,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "22d8cc52971ae909ac5160f2e3755a4f6432222d24724c324e25b6a7060a51cd",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkRevokesDigest",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 856,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "248374e9777eefca3befa91f1e0304518e7e2277a19f55d4cf8e1e882ea86c1b",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteRecord",
@@ -458,6 +512,24 @@
    "path": "pkg/m5evidence/ledger.go",
    "line": 298,
    "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "25f611d92b9dbac6e0cf1406d90a82bb061d977d6fc21a868bdff46db5566c60",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.ResponseHeadersDocument",
+   "path": "pkg/hostsign/headers.go",
+   "line": 53,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "27a4b019dd579a1c516ca013d1033b7d32354f1ccd690529756df967f8dec9c0",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 420,
+   "verdict": "CONTRACT_EQUIVALENT",
    "review": "PROPOSED"
   },
   {
@@ -533,6 +605,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "2aa4ed8b84d9e85c64addc2623c28a1b3c9c67473ef3e76dc7e94bca17c1f692",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 673,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "2ae63b2ade6e566c5172a699ed363ca01355b0650e7b8efe5092983857fa1a89",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
@@ -565,6 +646,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.parseKeys",
    "path": "pkg/m5evidence/evidence.go",
    "line": 583,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "2d8dd3bf804b2efe57827cbcf6d9528b56df71ad2eeb31e6bca9ceb0f610d450",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 119,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -722,6 +812,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "3c099c9ad8e24fa7a37e942d45ecb4a951009a71b0bd6200c82f33dc9acf63cd",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 216,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "3c8edcefb4156a63d88e6cd8bef4f0c29f8e9a03baaab84efc3ef2d9b1c4d106",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
@@ -749,6 +848,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "3fd0f96ffb033e7178b2818e423e79cae85cb7fcbac55734675867680765b5f0",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 534,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
    "id": "4012d610057709853379d775e1dc4c60f8ef9b9d55912cec8498ddc870e94604",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.recordVersion",
@@ -772,6 +880,42 @@
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 329,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "43e0bf54c32c6e73fe9a29f47a7c2b95dfddeb400f82413b05d7ea17c6b5eef8",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 148,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "449b561de719b616c008c791328e078066d09459f4b2b694604c7f655f6d6fb1",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.checkSent",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 881,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4557a0c9f8918ae8e2984869d15f0a5b5145b220340b3f4b7ef2a10e3b78202e",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 417,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4607d8c804234ac56f33a1d9977c35f071e9f7e8e001508929419f2a6f38211f",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 542,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -839,6 +983,15 @@
    "why": "no classification"
   },
   {
+   "id": "4e3d84eaf370a6749effff1ead2c8ef97545aa7ab18358be3357b6ca644b58dd",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 466,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "4e82bb461552891fed73bb4312f15143d59d7aa164b5f05b6109be4b1de55b58",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
@@ -853,6 +1006,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
    "path": "pkg/m5evidence/delete_verify.go",
    "line": 724,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "4e88cf8a293e3cc5d5b7a36bad510309d0f3c92a8bc9773f201dc20cafb9079c",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 574,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -893,6 +1055,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "5202c3c784575c8b1d536a59c822772bc8c9fbc778de5ac7367761a602e01f83",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 507,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "525c917ae77d8c131ecaaccbcb46fcbcc9ca396ff48ddf01f7e77ddc5d5ff5a2",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
@@ -929,6 +1100,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "54aa1f26c3a022ac043de54a4fe9881e7743ecc79b1f66a3ebfb95cc3a37bc74",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.bindValue",
+   "path": "pkg/hostsign/policy.go",
+   "line": 472,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
    "id": "54fed4d8d6ba4651dcbe991123f8a5ddea85cf2b9187fa1464539d83c33da77f",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
@@ -943,6 +1123,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.ledgerBase",
    "path": "pkg/m5evidence/ledger.go",
    "line": 432,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "56a8c1377409a9b4d45a35d1e314cf5a15edb0bf5951d0310c28de434faca39f",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 555,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1008,6 +1197,15 @@
    "line": 533,
    "verdict": "UNRESOLVED",
    "why": "no classification"
+  },
+  {
+   "id": "5d5207b3416046ee2493164b413b75e303f12a2f8a0b481f4b38c32191fa7ab5",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteResolution",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 501,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
   },
   {
    "id": "5d970ca056552ec49521191abaff6d258ac7ea7a0da39a584be1d9ad7711c111",
@@ -1097,6 +1295,24 @@
    "path": "pkg/m5evidence/ledger.go",
    "line": 147,
    "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "619eea9c9be09c6abee6e18e702ece9fb9dc7cbd474d6165f163896f46869157",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 685,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "61be59d36b8427c5c119847eb23ab0da4fea17a6fae91530a657e35e9e8295c8",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 476,
+   "verdict": "CONTRACT_EQUIVALENT",
    "review": "PROPOSED"
   },
   {
@@ -1199,6 +1415,24 @@
    "review": "PROPOSED"
   },
   {
+   "id": "67a347991c243741102831823bf2cf3de285742b5fe19a180d5d1aa8c8cf4b81",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.parseCreatePins",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 124,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "680baeb714a18c1a9901e8e4760266df2bf1c98a6ea924b55eb35367c37784c3",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 700,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "68868b0b0b1ea13bc1345670bb8636bcb4e7c2faff87fe01580f285e5a861637",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
@@ -1262,6 +1496,24 @@
    "review": "PROPOSED"
   },
   {
+   "id": "6bc4512be7fa352fee7c930d2c36e75896212e80e235b47cb37e58effbb28b52",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.mapRealization",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 815,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "6dcc296bc11399842b2897c115a6920dc5c6133fafd1b952328a61f89a9dcf90",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 561,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "6dde02bd2320e0e9f0ed0eda843c9ddb5ecd650c09affdc669dfb3074f38961e",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
@@ -1276,6 +1528,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
    "path": "pkg/m5evidence/write_resolution_verify.go",
    "line": 589,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7055d1b37de52a8e23e7266790f613655e1150d6cea1e9d437bada814492f7a2",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 691,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1361,6 +1622,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "76c78310f7be54460845a4ebd32f70c356aa1ee5ea9f450c6eec30eb47a89b6f",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 497,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "7716f0d110d0fafca7514f2849803894b0c32bba6cc46b03a80579b3cd78e021",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
@@ -1370,11 +1640,29 @@
    "review": "PROPOSED"
   },
   {
+   "id": "785e75d01453af70a672ab2a5a2e280a6e6ddccaadf325e3dc6ed7b99e9b0451",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 630,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "7930424fba4005b2bd2764751115f0d93e449a04feb73b45c01b99b7634d1a0c",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteLedger",
    "path": "pkg/m5evidence/delete_verify.go",
    "line": 699,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7a5d27140ec1f0351c51a42f08c8a9b5833d5abff84683187b16d0ae5255b99b",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.canonicalDigest",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 190,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1393,6 +1681,15 @@
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 354,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7ccc7290e93b5a0ae0283216dbe2a9337d162e9a7751a68b46bdd5cd69706d08",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepOriginalAttempt",
+   "path": "pkg/m5evidence/resolution_v1.go",
+   "line": 131,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1420,6 +1717,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
    "path": "pkg/m5evidence/delete_verify.go",
    "line": 369,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "7e04aaa50892c5c1ca7d1bec76c77855bda0c7ac4ada37728cfed30028a68d1f",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.mapRealization",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 821,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1505,6 +1811,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "84bb871abe1437fd8efd5de86abb15a24f7d5343aad317d20d7b71d20dd05b3f",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 567,
+   "verdict": "CONTRACT_EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "853c1c3ed1a88cffeb34419f6e52e18fe33f97aa691ad52e31d514f92b69735b",
    "status": "TIMED OUT",
    "object": "go:centralrelay/pkg/m5evidence.scanRawNumbers",
@@ -1519,6 +1834,15 @@
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 302,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8716de5e5101c13a4127f28220150be9a7516712f88dbf0eb8123dab95dab801",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.Policy.withHeld",
+   "path": "pkg/hostsign/policy.go",
+   "line": 523,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1595,11 +1919,29 @@
    "review": "PROPOSED"
   },
   {
+   "id": "8cbf3b29245bfc47784e6886ac238049dff2cf2c0117882263a685289dff9737",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteLedger",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 585,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "8d6987ade3ddbb46b742bbb2b6a3671626e1198bb9eb72bac3edb8e7de026fcc",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 190,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "8d7b92ef58e38e09c37e282eb06acf8a985d8f498854e26f7f538352ec79f9fe",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepBindingLedger",
+   "path": "pkg/m5evidence/binding_verify.go",
+   "line": 213,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1622,11 +1964,29 @@
    "review": "PROPOSED"
   },
   {
+   "id": "92455f076f901ff184447e77263c51b362b36e948380e6db32a8981981869b09",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.decodeValue",
+   "path": "pkg/m5evidence/jsonx.go",
+   "line": 151,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "94dd4e6288ce1e2a39932b469fa5db75bb9a8c4d38a26d2ec7be6c7fb54bfc7e",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseObservation",
    "path": "pkg/m5evidence/evidence.go",
    "line": 736,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "957774cda1fef0325b9aec9f5bc303499dfa539746656b2f9ec2d30be5167562",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 568,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1667,11 +2027,38 @@
    "review": "PROPOSED"
   },
   {
+   "id": "998219da60cfda2ad32406a6fd744faec31f6781051f94aa1c5798c960f716f6",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteClosing",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 472,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "99f159d6200e94ede8ff932d8e565d218e1ae950c3e270ed1c68caab3b187fcc",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 168,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9ba5bf973b3acbb4aae4def4ca6e0112c9d0d10b9b958a4331dc48b4447d2ccb",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 534,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
+   "id": "9c326ac56e912e1cf55369ba68886555e47c2701d209b630a58812a59d0d5d9d",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.verifyApproval",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 536,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1690,6 +2077,15 @@
    "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteRecord",
    "path": "pkg/m5evidence/delete_verify.go",
    "line": 298,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "9eb0ff46a363cf3e062691566ba2c92487eb4f9439b6b9d1938a8fda1c524753",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepGates",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 713,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1748,6 +2144,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "a65595d72caf4e76ab2947c88a9e7cfa77c61ae6dec40c127b39810261cb913b",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteGates",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 350,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "a69ed4e4f51f09ab8c0c3aa749f11af8f8f653afafc6e821e607aa5aa5d4192c",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/hostsign.NewLogFrom",
@@ -1775,11 +2180,29 @@
    "review": "PROPOSED"
   },
   {
+   "id": "a9febf5bc8d224657ab49197ee390d1cdfd1d7fdaf8f2be114db13ac4125e869",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.parseHistory",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 568,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "aa7341e126ed603a6884910a2125fbaf50571bbee1584759c7f685a8c77f77b3",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.checkGrant",
    "path": "pkg/m5evidence/resolution_v1.go",
    "line": 81,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "aa84d822b39f43eb58bf00121c7b314b811ebf5dc27a85a93b2fdc370b29bca0",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepWriteResolution",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 411,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1852,6 +2275,24 @@
    "object": "go:centralrelay/pkg/hostsign.Policy.Validate",
    "path": "pkg/hostsign/policy.go",
    "line": 250,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b0cc6e13ca0812168818f74fd06770759effbb0fc3647014ea2e85684860de54",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.intList",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 160,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "b10c0606abb08d3d2255a3dd361673f1079b51a7bea1ffe7269b24a964732ff1",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteAbsence",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 626,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -1946,6 +2387,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "bf7878559a979adccb3c57ce120650467fabf252e6911316f8e744027512bd48",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.stringList",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 168,
+   "verdict": "UNRESOLVED",
+   "why": "no classification"
+  },
+  {
    "id": "c2c4f4bdba009ab9e68f80c7fc15b8c2fe95616c778b106c2dd1738a5b756033",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.stringList",
@@ -2005,6 +2455,15 @@
    "object": "go:centralrelay/pkg/m5evidence.parseLedger",
    "path": "pkg/m5evidence/ledger.go",
    "line": 363,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "c962f5c1c63d1d8bed5ba4c5314eed2a96f48ccd8e51fcb1ceb5e64ba7df180a",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepCreateGates",
+   "path": "pkg/m5evidence/create_verify.go",
+   "line": 270,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -2153,6 +2612,15 @@
    "review": "PROPOSED"
   },
   {
+   "id": "d3426957e89211abdba5a3ef0086cb7c606da4e4f43913892c1fe216a1fffd44",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/hostsign.Engine.handle",
+   "path": "pkg/hostsign/engine.go",
+   "line": 497,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
    "id": "d505864c8af6434ec84324d6efba1253365da009be31b18b440d922df2cc2d63",
    "status": "LIVED",
    "object": "go:centralrelay/pkg/m5evidence.VerifyFacts",
@@ -2230,6 +2698,15 @@
    "object": "go:centralrelay/pkg/m5evidence.checkNumberToken",
    "path": "pkg/m5evidence/jsonx.go",
    "line": 40,
+   "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "dbb71ed328d2dc1fe45d006d246dc83b747c99a90ba611d493cf669ad12d1793",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDigests",
+   "path": "pkg/m5evidence/evidence.go",
+   "line": 634,
    "verdict": "EQUIVALENT",
    "review": "PROPOSED"
   },
@@ -2636,6 +3113,15 @@
    "path": "pkg/m5evidence/ledger.go",
    "line": 335,
    "verdict": "EQUIVALENT",
+   "review": "PROPOSED"
+  },
+  {
+   "id": "ffe541f5cccd399da81a7f064d8465ee21dc6a37da99db80b0636c624205b6e6",
+   "status": "NOT COVERED",
+   "object": "go:centralrelay/pkg/m5evidence.run.stepDeleteClosing",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 564,
+   "verdict": "CONTRACT_EQUIVALENT",
    "review": "PROPOSED"
   }
  ]

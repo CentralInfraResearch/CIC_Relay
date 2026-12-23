@@ -54,5 +54,10 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 - **Expect-lista (prototípus, csak riport):** `.mutation-expect.json` és `scripts/mutation_expect.py`, leírása: `p1a-evidence/objqueue/expect/README.md`.
   - A 7. kör 280 LIVED túlélője és 7 lefagyása javasolt (PROPOSED) besorolást kapott. Elfogadott besorolás nincs, ezért a nyers és az értékelt efficacy egyaránt 95,33%.
   - Az `input_merkle_hash` futásszintű, így minden besorolás csak a saját futására érvényes. Szelektív érvényességhez a P1B kell.
+- **Az 54 NOT COVERED vizsgálata** (`p1a-evidence/objqueue/notcovered/README.md`):
+  - 4 elérhető, és teszt öli: 2 új teszt, 2-t a `71691f0` öl;
+  - 45 elérhetetlen vagy elérhető, de ekvivalens;
+  - 5 csak ütközéssel ölhető.
+  - Mind PROPOSED az expect-listában. Az expect-lista így 337 bejegyzést tartalmaz.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

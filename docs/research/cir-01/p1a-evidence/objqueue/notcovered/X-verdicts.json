@@ -1,0 +1,147 @@
+[
+ {
+  "id": "0518c4762d9399e136262098ea809d78ebe66b86a80d8b6404aa1b421b7e914a",
+  "verdict": "unreachable-verified",
+  "evidence": "recordVersion's non-json.Number branch: recordVersion is called only from stepApproval (evidence.go:476) and checkRevokesDigest (evidence.go:852). r.record is assigned only by the record steps, each after `m[\"bundle_version\"].(json.Number)` refuses otherwise (evidence.go:441, adoption_verify.go:114, binding_verify.go:110, create_verify.go:232/421, delete_verify.go:309, write_resolution_verify.go:288); in every step list the record step precedes approval-chain (evidence.go:304-305, adoption_verify.go:78-79, binding_verify.go:74-75, create_verify.go:195-196/384-385, delete_verify.go:262-263, write_resolution_verify.go:235-236) and execute stops at the first refusal (evidence.go:320). No code writes r.record[...] after. So the type assertion at evidence.go:461 always succeeds."
+ },
+ {
+  "id": "9c326ac56e912e1cf55369ba68886555e47c2701d209b630a58812a59d0d5d9d",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:536 (code == \"\" fallback after verify in verifyApproval): every error of approval.Verify/VerifyAdopt/VerifyDelete/VerifyCreate/VerifyResolution carries a code: they are verifyKind (approval/verify.go:136) over ParseApproval/Parse*Decision; verifyKind returns only ParseApproval/parse errors (verify.go:139,143) or fail/malformed/decisionMalformed (all *Error with a constant non-empty approvalid code, verify.go:31, objects.go:89,94); every return of the Parse functions is malformed(...)/decisionMalformed(...) or a parseTime error built with those (objects.go:108; grep of approval/*.go non-test for 'return nil,|return approvalid.Ref{},' that is not fail/malformed/decisionMalformed/err-from-those is empty; no errors.New/fmt.Errorf in the package). So approval.CodeOf(err) is never \"\" and the assignment never runs."
+ },
+ {
+  "id": "7ccc7290e93b5a0ae0283216dbe2a9337d162e9a7751a68b46bdd5cd69706d08",
+  "verdict": "unreachable-verified",
+  "evidence": "resolution_v1.go:131 (code == \"\" fallback after approval.VerifyCreate at resolution_v1.go:127): every error of approval.Verify/VerifyAdopt/VerifyDelete/VerifyCreate/VerifyResolution carries a code: they are verifyKind (approval/verify.go:136) over ParseApproval/Parse*Decision; verifyKind returns only ParseApproval/parse errors (verify.go:139,143) or fail/malformed/decisionMalformed (all *Error with a constant non-empty approvalid code, verify.go:31, objects.go:89,94); every return of the Parse functions is malformed(...)/decisionMalformed(...) or a parseTime error built with those (objects.go:108; grep of approval/*.go non-test for 'return nil,|return approvalid.Ref{},' that is not fail/malformed/decisionMalformed/err-from-those is empty; no errors.New/fmt.Errorf in the package). So approval.CodeOf(err) is never \"\" and the assignment never runs."
+ },
+ {
+  "id": "4607d8c804234ac56f33a1d9977c35f071e9f7e8e001508929419f2a6f38211f",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:542: parse(decision.json) runs only after verify(approval.json, decision.json) succeeded at evidence.go:532; each verify/parse pair is the same kind (Verify/ParseDecision, VerifyAdopt/ParseAdopt, VerifyDelete/ParseDeleteDecision, VerifyCreate/ParseCreateDecision, VerifyResolution/ParseResolutionDecision; evidence.go:522-531 and approval/verify.go:116, adopt.go:151, create.go:164/279, delete.go:193), and verifyKind already called that same pure parser on the same bytes r.files[\"decision.json\"] and returned on its error (verify.go:141-143). The parsers read nothing but raw."
+ },
+ {
+  "id": "957774cda1fef0325b9aec9f5bc303499dfa539746656b2f9ec2d30be5167562",
+  "verdict": "unverified",
+  "evidence": "REACHABLE but EQUIVALENT (no test can kill it). Span reached by a history entry {\"version\":-1,...}: the token passes the numeric profile, fmt.Sscanf(\"%d\") into uint64 fails (fmt scanUint->scanNumber accepts no sign, GOROOT fmt/scan.go:588-592) and leaves v == 0. With ok forced true, the same condition at evidence.go:571 is still true through `v == 0`, giving the same code and the same detail (the detail does not depend on ok). The only Sscanf failures possible on a profile-checked token (^-?(0|[1-9][0-9]*)$, |n|<=2^53-1) are negative values, all of which leave v = 0. Test TestNCX_AHistoryVersionThatDoesNotScanIsRefused (internal file) covers the span and passes on original and mutant; full package suite also passes under the mutant."
+ },
+ {
+  "id": "a9febf5bc8d224657ab49197ee390d1cdfd1d7fdaf8f2be114db13ac4125e869",
+  "verdict": "unverified",
+  "evidence": "REACHABLE but EQUIVALENT: same span and argument as 957774cd (deleting `ok = false` leaves ok true; v stays 0 after the failed Sscanf, so `v == 0` at evidence.go:571 refuses with identical code and detail). Covered by TestNCX_AHistoryVersionThatDoesNotScanIsRefused; full m5evidence suite passes under the mutant."
+ },
+ {
+  "id": "785e75d01453af70a672ab2a5a2e280a6e6ddccaadf325e3dc6ed7b99e9b0451",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:630 decodeObject(approval.json) in stepDigests runs only after stepApproval's verify succeeded, i.e. after approval.ParseApproval accepted the same bytes (approval/verify.go:137). ParseApproval runs strictjson.Scan with the closed approvalShape (duplicates, unknown keys, trailing data refused; depth bounded by the shape) and json.Unmarshal into approvalWire. What decodeObject refuses beyond that: (a) invalid UTF-8: outside strings it is a JSON syntax error; inside a string encoding/json substitutes U+FFFD and every string member is then refused (kind exact, digests/nonce ASCII regexes, times regex, strict base64 signature; objects.go:256-289); (b) a number outside the integer profile: the only number is payload.bundle_version into *uint64, where a fraction/exponent/-0/negative fails json.Unmarshal, and a value in (2^53-1, 2^64) passes ParseApproval but verifyKind refuses it as BUNDLE_MISMATCH because it exceeds view.BundleVersion (verify.go:156), which is the record's bundle_version already within the profile. So no approval.json reaches line 630 and fails decodeObject."
+ },
+ {
+  "id": "dbb71ed328d2dc1fe45d006d246dc83b747c99a90ba611d493cf669ad12d1793",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:634 canonicalDigest(mustMarshal(am[\"payload\"])): am was decoded by decodeObject (strings valid UTF-8, json.Number tokens already in the profile, depth<=32, no duplicates). json.Marshal of such a value never fails and re-emits each json.Number verbatim, strings as valid UTF-8, same nesting, unique keys; ParseApproval guarantees payload is an object. decodeStrict of that output therefore succeeds and canonicalBytes (json.Marshal) of it cannot fail."
+ },
+ {
+  "id": "13f1155261020666d5710282fe524483c37039fe25298311d4bf4161b332540e",
+  "verdict": "unreachable-verified",
+  "evidence": "mustMarshal's error branch (evidence.go:652): callers pass am[\"payload\"] and m[\"observed\"] (values of decodeStrict: nil/bool/string/json.Number already profile-checked/[]any/map[string]any) and a []string (evidence.go:632,742,862). json.Marshal cannot fail on these (no floats NaN, no unsupported types, json.Number literal valid). Also equivalent: nil and []byte{} are both empty to canonicalDigest/ParseObserved/sha256Hex."
+ },
+ {
+  "id": "619eea9c9be09c6abee6e18e702ece9fb9dc7cbd474d6165f163896f46869157",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:685 canonicalDigest(observe1.json) runs after parseObservation(observe1.json) succeeded (evidence.go:679), whose first step decodeObject = decodeStrict on the same bytes (evidence.go:731, jsonx.go:166). canonicalDigest is decodeStrict (same pure function, same bytes -> succeeds) then json.Marshal of the decoded value, which never fails (jsonx.go:184-194)."
+ },
+ {
+  "id": "7055d1b37de52a8e23e7266790f613655e1150d6cea1e9d437bada814492f7a2",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:691 realizationrel.ObservedDigest(obs): obs is the output of realizationrel.ParseObserved (evidence.go:742), i.e. normalizeObserved's closed form (scs.go:187-196). ObservedDigest re-runs normalizeObserved on it (runtime.go:11): the keys passed validConcrete, the values are nil/bool/valid-UTF-8 string/int64 within +-2^53-1/[]any/map with valid-UTF-8 keys at the same depth, all of which normalizeValue accepts again (values.go:102-155). canonicalBytes = canonicaljson.ToJSONOriginal into a bytes.Buffer (values.go:181) cannot fail on the closed form (int64 via json.Marshal)."
+ },
+ {
+  "id": "9eb0ff46a363cf3e062691566ba2c92487eb4f9439b6b9d1938a8fda1c524753",
+  "verdict": "unreachable-verified",
+  "evidence": "evidence.go:713: scs.Digest() error or shared != scsDigest. ParseSCS ended with a successful s.normalize() (scs.go:93-95), so Digest's normalize (scs.go:139) on the unchanged value succeeds and canonicaljson cannot fail on the closed form. Bytes are equal: scsDigest = sha256(json.Marshal(decodeStrict(scs.json))); shared = sha256(canonicaljson.ToJSONOriginal({kind,changes,preserve})). scsShape/changeShape are closed (scs.go:29-35), so the document holds exactly kind (== KindSCS), changes {path:{from?,to?}} and preserve; HasFrom/HasTo follow key presence (scs.go:73-83), null kept as null. Both encoders sort map keys bytewise, escape strings with json.Marshal (canonicaljson writeJSONString), and write an integer in its one canonical decimal spelling (json.Number verbatim vs int64 via json.Marshal); empty []/{} encode the same. Duplicate keys or out-of-profile numbers are refused earlier at evidence.go:701-704."
+ },
+ {
+  "id": "6bc4512be7fa352fee7c930d2c36e75896212e80e235b47cb37e58effbb28b52",
+  "verdict": "unreachable-verified",
+  "evidence": "mapRealization's CodeNumberProfile case (evidence.go:815): a realizationrel number refusal comes only from checkNumber (via scanNumbers/normalizeValue on json.Number) or normalizeValue on float/int64 (values.go:49-58,114-127). m5evidence's realizationrel calls that reach mapRealization (evidence.go:691,710,744,763,872,956; create_verify.go:267,342,346,560; delete_verify.go:350; resolution_v1.go:150,154) receive either raw bytes already accepted by m5evidence's decodeStrict under the identical profile (scs.json at evidence.go:701/create_verify.go:258 before ParseSCS; contract.json at evidence.go:751 before Admit, and contract parsing has no number check; observed = json.Marshal of profile-checked json.Number tokens) or closed-form values (int64 within range, no float) for ObservedDigest/Derive/DeriveCreate/PostStateMatches/WithCorrelation/WithResolved (string values only). intRE == intTokenRE, same -0 and +-2^53-1 rules, byte-identical raw scanners (realizationrel/values.go:32,65; jsonx.go:23,49)."
+ },
+ {
+  "id": "7e04aaa50892c5c1ca7d1bec76c77855bda0c7ac4ada37728cfed30028a68d1f",
+  "verdict": "unreachable-verified",
+  "evidence": "mapRealization's CodeSentNotSerialization case (evidence.go:821): the only producer of that code is realizationrel.VerifySent (derive.go:443, inside VerifySent at derive.go:430). m5evidence never calls VerifySent (its realizationrel calls are Admit, Compare, Derive, DeriveCreate, ObservedDigest, ParseObserved, ParseSCS, PostStateMatches, CodeOf, plus SCS.WithCorrelation/WithResolved/Digest); Compare's error is only compared with CodeCompareReservedPath (evidence.go:904-906), never mapped."
+ },
+ {
+  "id": "22d8cc52971ae909ac5160f2e3755a4f6432222d24724c324e25b6a7060a51cd",
+  "verdict": "unreachable-verified",
+  "evidence": "checkRevokesDigest's AdmitHistorical error (evidence.go:856): every step list runs it (directly or via stepRecordClaims/stepCreateClaims/stepDeleteClaims) after approval-chain, where stepApproval established curDigest == r.pol.PinnedCurrentBundleDigest (evidence.go:486), read bundles/<curVer>.json (evidence.go:498, cached in r.files by run.read evidence.go:342-349, never overwritten) and AdmitHistorical(curRaw, curVer, curDigest) succeeded (evidence.go:502). checkRevokesDigest calls the same pure function (trustbundle.go:412-427: digest, parse, version) with the same bytes, the same version (recordVersion of the unchanged record) and the same digest."
+ },
+ {
+  "id": "449b561de719b616c008c791328e078066d09459f4b2b694604c7f655f6d6fb1",
+  "verdict": "unreachable-verified",
+  "evidence": "checkSent's canonicalBytes(exp.Value) error (evidence.go:881): exp comes from realizationrel.Derive/DeriveCreate, whose Value is the body map built in deriveFor from normalized observed/SCS values (derive.go:110-145; deriveMember inserts only closed-form values). json.Marshal cannot fail on nil/bool/string/int64/[]any/map[string]any."
+ },
+ {
+  "id": "10dbc5a39451f05ac5b3ec8fcd47d45c873dd6fdcfc2fc1d198c1686acf8b9d8",
+  "verdict": "unreachable-verified",
+  "evidence": "checkSent's self-check (evidence.go:885): exp.CanonicalPRRDigest = canonicalPRRDigest(canonicaljson.ToJSONOriginal(body)) (derive.go:141-144); the verifier's is canonicalPRRDigest(json.Marshal(body)). On the closed form both produce identical bytes: map keys sorted bytewise, strings and keys escaped by json.Marshal in both (canonicaljson writeJSONString), int64 via json.Marshal in canonicaljson's default branch, nil/bool/[]any/map identical."
+ },
+ {
+  "id": "2d8dd3bf804b2efe57827cbcf6d9528b56df71ad2eeb31e6bca9ceb0f610d450",
+  "verdict": "unreachable-verified",
+  "evidence": "jsonx.go:119: in decodeValue the key Token is read only when dec.More() is true in state tokenObjectStart/tokenObjectComma. encoding/json Decoder.Token (GOROOT encoding/json/stream.go:370-466) in those states returns only a string ('\"' case at :436-447), consumes ',' (-> tokenObjectKey), and returns a SyntaxError for every other byte ('[' '{' and literals: tokenValueAllowed false; ']' needs array states; '}' in tokenObjectKey needs ObjectStart/ObjectComma; ':' needs ObjectColon). A non-string key token never comes back."
+ },
+ {
+  "id": "43e0bf54c32c6e73fe9a29f47a7c2b95dfddeb400f82413b05d7ea17c6b5eef8",
+  "verdict": "unreachable-verified",
+  "evidence": "jsonx.go:148 'unexpected delimiter': decodeValue's Token is called at a value position: top level (tokenTopValue), after More() in an array (tokenArrayStart with next byte not ]/}, or tokenArrayComma -> ',' -> tokenArrayValue), or after a key (tokenObjectColon -> ':' -> tokenObjectValue). Decoder.Token returns Delim(']') only in tokenArrayStart/tokenArrayComma and Delim('}') only in tokenObjectStart/tokenObjectComma (stream.go:386-413); none of those is a value state reached here (More() excludes the ArrayStart ']' case). So only '[' or '{' delimiters arrive."
+ },
+ {
+  "id": "92455f076f901ff184447e77263c51b362b36e948380e6db32a8981981869b09",
+  "verdict": "unreachable-verified",
+  "evidence": "jsonx.go:151: decodeStrict runs scanRawNumbers on the whole raw before decoding (jsonx.go:84-86), which applies checkNumberToken to every maximal run starting with '-' or a digit outside strings, ending at whitespace , ] } or EOF. In JSON the decoder accepts, a number literal is followed only by those bytes or EOF, and strings are skipped identically (escape-aware), so every json.Number the decoder yields (UseNumber keeps the literal spelling) is a token checkNumberToken already accepted; the same pure function cannot fail on it again."
+ },
+ {
+  "id": "7a5d27140ec1f0351c51a42f08c8a9b5833d5abff84683187b16d0ae5255b99b",
+  "verdict": "unreachable-verified",
+  "evidence": "jsonx.go:190 canonicalDigest's canonicalBytes error: v is a decodeStrict result (nil/bool/string valid UTF-8/json.Number in the profile/[]any/map[string]any); canonicalBytes is json.Marshal (jsonx.go:172), which cannot fail on it (json.Number literal is a valid number)."
+ },
+ {
+  "id": "bf7878559a979adccb3c57ce120650467fabf252e6911316f8e744027512bd48",
+  "verdict": "covered-killed",
+  "evidence": "stringList's non-array return (evidence.go:168) is reached by ParsePolicy with pinned_contract_digests/supported_derivations not arrays (evidence.go:109,113). TestNCX_APolicyListThatIsNoArrayIsNil (zz_nc_X_test.go, external package) requires the exported Policy fields to be nil as the function documents; passes on original, fails under the mutant (Expected nil, but got: []string{}). Note: the difference is only nil vs empty in the exported Policy value; every verifier consumer uses len/contains/strings.Join, so no verdict of Verify changes."
+ },
+ {
+  "id": "25f611d92b9dbac6e0cf1406d90a82bb061d977d6fc21a868bdff46db5566c60",
+  "verdict": "unreachable-verified",
+  "evidence": "headers.go:53: json.Marshal of map[string]any holding strings, nil, []any of strings and nested maps (headers.go:28-50) cannot fail (invalid UTF-8 in a string is replaced, not an error). Also equivalent: callers only hash the bytes (headersDigest) or add them as evidence; nil and []byte{} are both empty."
+ },
+ {
+  "id": "54aa1f26c3a022ac043de54a4fe9881e7743ecc79b1f66a3ebfb95cc3a37bc74",
+  "verdict": "covered-killed",
+  "evidence": "bindValue's default (policy.go:472) is reached through the exported OperationPolicy.ExpectedQuery/ExpectedQueryDigest (policy.go:489-490) with QueryBind naming a kind other than resource_id/scope. TestNCX_AQueryBoundToAnUnknownKindIsNotDetermined (hostsign zz_nc_X_test.go, external package) builds such an OperationPolicy and requires (nil,false); under the mutant ExpectedQuery returns ({k:\"\"},true) and the test fails. Caveat: Policy.Validate refuses such a policy (policy.go:278-281), so only a hand-built OperationPolicy reaches it; the engine itself never does."
+ },
+ {
+  "id": "8716de5e5101c13a4127f28220150be9a7516712f88dbf0eb8123dab95dab801",
+  "verdict": "unverified",
+  "evidence": "REACHABLE but EQUIVALENT: withHeld's copy loop (policy.go:523) runs when HeldBindings names the id and Held says so; its only caller is engine.go:439, which immediately calls ValidateTargetIn on the result. ValidateTargetIn reads p.Bindings only at p.Bindings[in.ResourceID] (policy.go:411), and that key is set at policy.go:525 regardless; the other bindings the mutant drops are never read (relatedPathDenial/templateFor are OperationPolicy methods without access to p). Full hostsign suite passes under the mutant."
+ },
+ {
+  "id": "76c78310f7be54460845a4ebd32f70c356aa1ee5ea9f450c6eec30eb47a89b6f",
+  "verdict": "unreachable-verified",
+  "evidence": "engine.go:497: method = strings.ToUpper(rq.Method) (engine.go:353); reaching :497 requires ValidateTargetIn to have returned \"\" at engine.go:439, which refuses CodePolicyMethod when ObservationOnly && method is not GET/HEAD (policy.go:408), with the ObservationOnly of the same policy (withHeld copies it). http.NewRequestWithContext keeps a non-empty method unchanged (engine.go:492), so httpReq.Method is GET or HEAD whenever ObservationOnly holds."
+ },
+ {
+  "id": "d3426957e89211abdba5a3ef0086cb7c606da4e4f43913892c1fe216a1fffd44",
+  "verdict": "unreachable-verified",
+  "evidence": "Same span as 76c78310 (engine.go:497): ValidateTargetIn at engine.go:439 (policy.go:408) has already refused every non-GET/HEAD method under ObservationOnly, and httpReq.Method == method (engine.go:492)."
+ },
+ {
+  "id": "3fd0f96ffb033e7178b2818e423e79cae85cb7fcbac55734675867680765b5f0",
+  "verdict": "covered-killed",
+  "evidence": "engine.go:534 (body read ends with context.DeadlineExceeded) is reached with a Doer whose response body fails with a wrapped DeadlineExceeded. Existing test TestABodyReadPastTheDeadlineIsATimeout (pkg/hostsign/engine_reachable_test.go:227, added in 71691f0 after the measured round) covers it; verified: passes on original, fails under the mutant ([]byte{} -> 'unexpected end of JSON input')."
+ },
+ {
+  "id": "9ba5bf973b3acbb4aae4def4ca6e0112c9d0d10b9b958a4331dc48b4447d2ccb",
+  "verdict": "covered-killed",
+  "evidence": "Same span as 3fd0f96f; existing test TestABodyReadPastTheDeadlineIsATimeout (engine_reachable_test.go:227) passes on original and fails under the return-nil mutant ('unexpected end of JSON input')."
+ }
+]
