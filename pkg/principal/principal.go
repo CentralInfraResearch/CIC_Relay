@@ -19,7 +19,7 @@ const (
 // ValidType reports whether t is one of the known principal types.
 func ValidType(t string) bool {
 	switch t {
-	case TypeHuman, TypeService, TypeAgent, TypeSharedBearer:
+	case TypeSharedBearer, TypeAgent, TypeService, TypeHuman:
 		return true
 	}
 	return false
