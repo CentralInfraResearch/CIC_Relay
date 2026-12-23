@@ -16,7 +16,6 @@ import (
 type CompileRequest struct {
 	Schema          string `json:"schema"`
 	Version         string `json:"version"`
-	Note            string `json:"note,omitempty"` // CIR-01 corpus C11
 	SourceAssertion string `json:"source_assertion,omitempty"` // developer-signed artifact YAML from CIC-Schemas
 }
 
