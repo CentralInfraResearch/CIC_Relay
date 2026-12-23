@@ -75,7 +75,7 @@ jobs:
         run: |
           BINARY=./output/dev/canonicalize make verify
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -224,7 +224,7 @@ jobs:
   # (workflow_dispatch), not on every PR, to conserve Actions minutes. Run it
   # locally before risky changes: `make mutate-all`, `make mutate-rust`.
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -303,7 +303,7 @@ jobs:
         working-directory: tools/goastdump
         run: go test ./...
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -401,7 +401,7 @@ jobs:
             --all-features --config deny.toml check advisories 2> "$RUNNER_TEMP/deny-probe.jsonl" || code=$?
           python3 scripts/cargo_deny_probe_reason.py "$code" "$RUNNER_TEMP/deny-probe.jsonl" pin-project-lite 0.2.17
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -436,7 +436,7 @@ jobs:
           CGO_ENABLED=1 CGO_LDFLAGS="-L$PWD/target/release" \
             go test -tags ffi_cgo -count=1 -v ./pkg/cicffi/...
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}

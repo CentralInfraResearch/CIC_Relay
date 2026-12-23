@@ -185,7 +185,7 @@ jobs:
           path: plan/
           if-no-files-found: error
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -254,7 +254,7 @@ jobs:
           path: go-shard-${{ matrix.shard }}.json
           if-no-files-found: warn
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -332,7 +332,7 @@ jobs:
   # does not match its digest all fail here. A skipped rust/go job is accepted only when the
   # plan says PLAN_VALID_EMPTY.
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -383,7 +383,7 @@ jobs:
   # cannot weaken the check it is judged by. (A change of this workflow file itself is
   # still run from the pull request's own version: a limit of pull_request workflows.)
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}
@@ -411,7 +411,7 @@ jobs:
           fi
           python3 /tmp/guard/baseline_guard.py --base /tmp/guard/base.json --head .mutation-baseline.json
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}

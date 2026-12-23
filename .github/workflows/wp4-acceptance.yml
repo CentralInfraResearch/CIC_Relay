@@ -65,7 +65,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}

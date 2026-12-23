@@ -44,7 +44,7 @@ jobs:
       - name: Real evaluator binary (protocol 2), real client
         run: scripts/engine_cross_repo_v2.sh engine-repo "$ENGINE_COMMIT"
       - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() }}
+        if: ${{ failure() && !cancelled() }}
         uses: ./.github/actions/cancel-siblings
         with:
           token: ${{ github.token }}

@@ -6,6 +6,11 @@
 # verdict (the commit is red whatever else runs), so the rest is cancelled here: every run of the same head SHA that
 # is not finished, except this run (its own failure must stay its conclusion) and the measurements, whose worker
 # failures are not verdicts (cir01-*, object-evidence). Needs `actions: write`.
+#
+# The callers run it with `if: failure() && !cancelled()`: a run that was cancelled (a newer push and the workflow's own
+# concurrency, or this very step of another gate) leaves jobs that fail only because their inputs are missing, e.g.
+# mutation-pr's completeness; on a24a48e that failure cancelled verify and wp4-acceptance. A cancellation is not a
+# gate's verdict, so it must not spread.
 name: cancel-siblings
 description: Cancel the unfinished workflow runs of the same commit after a gate failed
 inputs:
