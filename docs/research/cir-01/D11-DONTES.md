@@ -45,6 +45,10 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - A 12-ből 3 valódi teszthiány: egy create kettős kötése, egy pánik a csak RESERVED ledgeren, és a törlés kötés-ellenőrzése.
   - Döntve (2026-12-23): az 5 elérhető viselkedés tesztje bekerült a package-be. A 7 ütközéses és belső mutáns ekvivalens, így a jelölt 208.
   - Az ekvivalensekből lesz a `[[mutation.expect]]` lista.
+- **A maradék 272 túlélő** (`p1a-evidence/objqueue/eqrev2/README.md`): a go-mutants mérése szerint **199 megölhető**, 72 ekvivalens, 1 nyitott.
+  - Az előző kör 94%-os ekvivalens-aránya nem általánosítható. A `hostsign/policy.go` 55 túlélőjéből 51-et megölt egy teszt.
+  - Három ellenőrző-oldali eltérés került elő: az üres `expected_relations`, az érvénytelen UTF-8 kulcs és a `/` a `resource_id`-ben. Ezekről külön döntés kell.
+  - A gyilkos tesztek (8 fájl) felvétele a package-ekbe kódváltozás, ezért döntést igényel.
 - **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

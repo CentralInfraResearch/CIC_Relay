@@ -1,0 +1,212 @@
+[
+ {
+  "id": "00cf3c5b1dc0bfc6fe86dbc420b0383303b3242491fae0f630277db5edc5fd29",
+  "verdict": "equivalent-verified",
+  "evidence": "set.go:52 i>=0 only adds i==0, where lastSeq==0 (set.go:50) and every e.seq>=1 because set.go:36 refuses seq<1; so e.seq<=lastSeq is false at i==0 either way."
+ },
+ {
+  "id": "19462fe1c93a1262d75ca5bab628cd5390af18fc877f4a450f235380460cf549",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetFileNumber (internal): evidence_set.json with 1.5 -> original NUMBER_NOT_SUPPORTED via numberRefusal, mutant falls to set.go:23 EVIDENCE_MALFORMED."
+ },
+ {
+  "id": "4043bd64a83c10d7952649970f226762cb3342e913909f450d7300886a63edac",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetEntrySeqZero (internal): ledger_seq 0 -> original EVIDENCE_MALFORMED; mutant (!sok && seq<1) lets it through and panics indexing ledgerDigs[-1] at set.go:60."
+ },
+ {
+  "id": "66409d8c38d7ab8dede6006a399ffbb14f4402805ffdc5fe69656c3569cc863c",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetEntryExtraMember (internal): an execution with a 4th member -> original EVIDENCE_MALFORMED, mutant (!ok && len!=3) accepts the package."
+ },
+ {
+  "id": "f0d3876bc7d7398eb03bda60bfb134387fd9679d898f75e45550bc758fa4fb29",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetEntryBadHead (internal): ledger_head \"x\" -> original EVIDENCE_MALFORMED, mutant gives LEDGER_HEAD_REGRESSED."
+ },
+ {
+  "id": "8e2b4f967303562d5d14bdf38cf1e74a8016373cbb5d0f07690a65175046c4d6",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetDuplicateSeq (internal): two executions at the same ledger_seq/head -> original LEDGER_HEAD_REGRESSED, mutant (<) accepts."
+ },
+ {
+  "id": "a1cb5bce425c72f6a3d92b560ea6507c0503c4f5686b6ef47f1de5a2e4a41881",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetDuplicateSeq (internal): same input; mutant drops the advance check and accepts."
+ },
+ {
+  "id": "86b741d4bdac1d9639edcd9844a467f8eaa21fad6b049cb71358c3f3fbefe0d1",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HSetDuplicateSeq (internal): lastSeq stays 0, the advance check never fires, mutant accepts."
+ },
+ {
+  "id": "5bf2ab45127be885481b5a3351e27b70f1e9161f46602665992140cd73fdfb9b",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HRefusedEntryWithNegativeStatus (internal): a prior REFUSED entry with status -1; original ledgerInt rejects it (status stays 0) and accepts; mutant returns (-1,true), ledger.go:324 refuses LEDGER_CORRUPT."
+ },
+ {
+  "id": "774e059c73c34a541bb7b58fb0080dffb2be52f2fd554fc71eda49f5c7fc9a5f",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HRefusedEntryWithNegativeStatus (internal): same; mutant ledgerInt returns ok for -1 -> LEDGER_CORRUPT."
+ },
+ {
+  "id": "ac9bf7d122d6755bfe2603d18ac8cbcc385b823980f0de633f9310533e0e4e05",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HRefusedEntryWithNegativeStatus (internal): mutant assigns status -1 unconditionally -> REFUSED entry refused LEDGER_CORRUPT. Applied as `true || ok` so it compiles."
+ },
+ {
+  "id": "31043f8e4baf7a4a33eb9d9eb7319b31815b85da4506229def730dc68e785cf2",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptionRolesSorted: adoption with 7 expected_relations, VerifyFacts 30x; mutant leaves Roles in map order (nondeterministic), not member order."
+ },
+ {
+  "id": "75bcd2594ca2ed33f3acf69c10dc67db3f43395accc1d762189fe9ea5ddf593b",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptionRolesSorted: mutant comparator always true reverses map order -> Roles unsorted."
+ },
+ {
+  "id": "cb4908dfa4f51892e0a8612f04d4a440bb596e3bba63aff1cea628b2dfc9ff92",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptionRolesSorted: without the sort, Roles are in map iteration order."
+ },
+ {
+  "id": "361f6e42d3a7792bd0199ad506e19d18897ea346771b2f43cb8e93e366c51204",
+  "verdict": "equivalent-verified",
+  "evidence": "facts.go:126 sorts Roles whose Members are keys of r.adopt.ExpectedRelations (facts.go:123), and r.roles is empty for adoption: it is set only at create_verify.go:564. So Members are distinct and <= is the same as <."
+ },
+ {
+  "id": "d505864c8af6434ec84324d6efba1253365da009be31b18b440d922df2cc2d63",
+  "verdict": "equivalent-verified",
+  "evidence": "r.adopt is non-nil only in adoptionRun (adoption_verify.go:73; evidence.go:524 only reassigns it when it is already non-nil), and VerifyFacts reaches line 122 only for an accepted run. So r.adopt!=nil holds exactly when kind==KindAdoption, and || is the same as &&."
+ },
+ {
+  "id": "4d95219f90605ea5ed06363dc7b7ed091614917ca18b4a68def289c2439a61ba",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HClosedUpdateIsNotHeld: recorded closed update (e1-run) -> original Held=false; mutant !creates || (...) gives Held=true."
+ },
+ {
+  "id": "5e50826ca74704cd289bca056205298bb65fc1f044483482ad6c1c1378fa6db1",
+  "verdict": "equivalent-verified",
+  "evidence": "For a delete run r.delResRef is set only at delete_verify.go:541, inside the resolved path (stepDeleteResolution returns at :485 when !resolved). write_resolution_verify.go:442 is never run for a delete. So ApprovalDigest is \"\" whenever !r.resolved."
+ },
+ {
+  "id": "dbe90357e0dde8e945bdac275eac2438e5da65bc7a24566dc309045a523ffcf8",
+  "verdict": "equivalent-verified",
+  "evidence": "Every kind runs an unconditional ledger step that calls r.ledgerBase() and refuses on error (evidence.go:312, create_verify.go:203/392, delete_verify.go:273, write_resolution_verify.go:245, adoption_verify.go:83, binding_verify.go:79). r.execute (evidence.go:320) accepts only if every step passed. ledgerBase is a pure function of r.files ledger.log/highwater, which are cached once (evidence.go:348), so the second call at facts.go:155 cannot fail."
+ },
+ {
+  "id": "1882f139b30314c63b425cae131156d403afe7b222bb422b096fd430f7126377",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: the Decision says origin adopted, BindingEvidence=A1, but the ledger holds A1 as a create bound to the object, after an earlier adoption A0 and delete D0 of the same object/logical target. Original BINDING_NOT_PROVEN at ledger; mutant (A&&B)||(C&&D&&E) matches A0/D0 and accepts."
+ },
+ {
+  "id": "38b9a3eee58a6f1bc8a0bf5effc01d83729edc009fa0115626e60e66c32b6622",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: mutant (..)||(logical&&seq<res) matches A0/D0 entries and accepts."
+ },
+ {
+  "id": "8643dd7ab4be99fbbb3eb39dda3c85eb079aeabd4df322409bd6b5416985715c",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: mutant (..)||e.seq<res.seq is true for any earlier entry -> accepts."
+ },
+ {
+  "id": "f0ddc2a51c6e9c822901fc9291c4e46cf451804495ba7ec66419d3a47802f31f",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: mutant approval==BE || (...) matches A1 RESERVED create entry -> accepts."
+ },
+ {
+  "id": "a68c4f6cf4c2fdad9e12420dbeddd65ba6b71b11c69d49618d74a9b5bb5a198e",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: negated condition is true for any non-matching entry -> accepts."
+ },
+ {
+  "id": "c68fc264ff82c8fa14ee5712e48d5eb3d23b25b4e3717d70f522820ec57687ce",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: adopted always true -> accepts. Applied as `true || ...` so e is still used."
+ },
+ {
+  "id": "41ad9d9607d6e2038bf5a92bcb2f2d07c0cba4feffa1d2c9ddc5f52caf7db762",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: adopted-origin ledger check skipped -> accepts."
+ },
+ {
+  "id": "9ed83adbe9ec8849732f0262423719f3f91312907adb0f7ac02db8f7ed2bac29",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptedDeleteWhoseBindingIsACreate: refusal skipped -> accepts. Applied as `false && !adopted` so it compiles."
+ },
+ {
+  "id": "da8d34acb70b1fad9ba9ba768f3d285354cccea8d9c4f2d9311d60b67c6e19be",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HDeleteUnderAnotherAdoptionOfTheObject: adoption A1 (named by the Decision), delete D0, re-adoption A2, delete reserved with creator A2. Original BINDING_NOT_PROVEN at delete_verify.go:690; mutant skips it and the :720 check finds A1 -> accepts."
+ },
+ {
+  "id": "ffba29e64bbee35c4618e75e6c08c89ec44a063ae56e2e0377b3246ee2bea6b8",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HDeleteUnderAnotherAdoptionOfTheObject: for an adopted origin the mutant condition is false (create origin is already caught at :687) -> accepts."
+ },
+ {
+  "id": "c00a3ccd9165fe7f294b3fb96e3b1036de53a8b5cc1bacabcc0136440857ce63",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HDeleteOfAnotherDerivation: delete re-issued with derivation_id other, re-signed by the world approver, with request record, closing, record, ledger and proof rewired. Original DERIVATION_UNSUPPORTED at delete-gates; mutant accepts. A control re-issued without the change verifies."
+ },
+ {
+  "id": "38256233c535e85162e9d46a04546bd08486d221bf46af31aea5e630b7d2aaca",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HResolvedDeleteOfAnObjectWithASlash: resolved delete re-issued for resource_id \"thing/2\" (resourceRE allows /). DeleteRequestJudge takes the object from the last \"/\" segment of the target, so its path differs; the request step uses the whole id. Original REQUEST_RECORD_MISMATCH at resolution; mutant ignores the judge error and accepts. A control with \"thing-2\" verifies."
+ },
+ {
+  "id": "3d6b17b2b05b67eb61d676565d67b28472c1049f9f7b91e98b3b26465cd86ee9",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HWriteClosingOfAnotherDecision: e1-run closed update re-anchored on an added trust bundle 6 holding a test approver key (policy pin moved to bundle 6). A closing signed for this Approval but another update_decision_digest, or another target -> original CLOSING_MISMATCH at closing; mutant A||(B&&C) accepts."
+ },
+ {
+  "id": "1f026e79151ee173ff20bf9e0d88725eaf5a649bef19b23b22809961d6beb736",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HWriteClosingOnEvidenceThatIsNoRead: closing re-signed over state.bin = {} -> original UPDATE_STATE_NOT_SHOWN; mutant sd=\"\" -> RESOLUTION_EVIDENCE_MISMATCH."
+ },
+ {
+  "id": "b9b46ade122ea987b89613496e49186168a38a4930ea4bcdc3bfea94f0585d7d",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2HWriteClosingOnABundle: state.bin is an adoption bundle of the real state read. ReadInteractionDigest succeeds and ReadRecord fails. Both give UPDATE_STATE_NOT_SHOWN; the mutant detail is \"not shown to come after the request\" (srec.Seq=0 in JudgeUpdateState). This is the only reachable case: ReadRecord fails iff decode fails, and ReadInteractionDigest only succeeds on such input via SplitAdoption."
+ },
+ {
+  "id": "68c2b7c37ed5320da0e8b981a80360c14e57a67d5cdc2ae546e041027515baf1",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HWriteClosingOfARefusedUpdate: update re-resolved NOT_EFFECTED on a 412 request record (bundle-6 key), with a closing -> original WRITE_CLOSING_MISMATCH at closing; mutant (creates && !EFFECTED) proceeds -> LEDGER_CORRUPT at ledger. Note: a write-resolution create can never be EFFECTED (the request judge refuses it), so only the update/NOT_EFFECTED side differs."
+ },
+ {
+  "id": "4f16018ccc9189cdb573234114553355f2f73ce87dfb69db0e738b457e567299",
+  "verdict": "equivalent-verified",
+  "evidence": "scs.Digest (realizationrel/scs.go:162) fails only if normalize fails, and normalize already succeeded in ParseSCS (scs.go:93). Its output is canonicaljson.ToJSONOriginal, whose strings, keys and sorting go through json.Marshal (canonicaljson.go:82-130). That equals json.Marshal(decodeStrict(raw)) (jsonx.go:183): the same 3 keys (scsShape), canonical ints only on both sides, duplicates refused by strictjson.Unique. So err==nil and shared==scsDigest always."
+ },
+ {
+  "id": "593c9265a5b3b4c0b0d0ad2b14dfbebb87d5e66212784d46ae884a7002674741",
+  "verdict": "equivalent-verified",
+  "evidence": "Same invariant as 4f16018ccc: the self-check at create_verify.go:269 can never be true for a parsed SCS, so removing it changes nothing. Only a divergence between the two canonical encoders, which do not diverge, would kill it."
+ },
+ {
+  "id": "b23119aeed8aa88dd6254031eb66c89fd267e15344a4be07dbcf4b4a7e060849",
+  "verdict": "equivalent-verified",
+  "evidence": "Same invariant as 4f16018ccc: err is always nil and shared always equals scsDigest, so both || and && evaluate to false."
+ },
+ {
+  "id": "91148fbbbb0c66aab6cd15339b5857a2173eb2fec32fca73181dc57ce48e8b0e",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2HCreateAbsenceNotAnObject: absence [\"CICAbsenceEvidenceV0\"] (canonicalDigest accepts a non-object). Original detail \"absence.json: not a JSON object\"; mutant m=nil -> same code EVIDENCE_MALFORMED with the \"must be a CICAbsenceEvidenceV0\" detail. A number error is caught earlier by canonicalDigest, so the code cannot differ."
+ },
+ {
+  "id": "8057735eb57d5ab76ae3c86f0007c1b73c6bb1ada9c8b7f8e0e1f4e5a197e637",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HCreateParentRecreatedLater: the create refers to parent-1 bound before its reservation. Afterwards the child and the parent are deleted and a new create of the same logical name is bound to obj|parent-9. Original accepts; mutant (no break) picks the later binding -> REFERENCE_NOT_BOUND."
+ },
+ {
+  "id": "1c5b73627bbb5b4e68185b3e475bf872ffe577ed983f3b323fedc88216a73059",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptionParentRecreatedLaterOfItsKind: parent held before the adoption only by a create of another kind; after the adoption, child and parent are deleted and the parent object is re-created as the right kind. Original REFERENCE_NOT_BOUND at ledger; mutant (no break) sees the later BOUND and accepts."
+ },
+ {
+  "id": "d84cb91b24f2d237d98519764565bd9e747f28aa41e72cb43887eb09201228a2",
+  "verdict": "killed",
+  "evidence": "TestEqrev2HAdoptionRelationReadOfAnUnreferencedMember: adoption with a valid pinned relation read (subnetId) for a member that is not a reference, plus one ParentFields reference. Original accepts; mutant keeps the relation member in members -> an extra parent -> REFERENCE_NOT_BOUND."
+ }
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "0a88f88637c0c2ed1b872e6a0ed9c6a98acd2dae21471331731f1606de2c3fde",
+  "verdict": "equivalent-verified",
+  "evidence": "engine.go:492 builds httpReq from \"https://\"+rq.Host+target; http.NewRequestWithContext sets req.Host = removeEmptyPort(u.Host) = rq.Host, since hostRe (engine.go:230, checked at parse :279) admits only [a-z0-9.-]+ (no port, no userinfo) and the target starts with \"/\" (pathRe :232). Line 499 reassigns the same value; nothing between 492 and 499 changes Host."
+ },
+ {
+  "id": "0f660e5297c5f488aa2b473b2e365702cdd22c4b32aaf8241a8d4a3722f189fc",
+  "verdict": "equivalent-verified",
+  "evidence": "With id==\"\" the mutant stores \"\" instead of deleting. relatedHeld (related.go:30-35) is the only reader; it is called from engine.go:446 with id from op.relatedID(rq.Path), and ValidateTargetIn already returned CodePolicyPath unless relatedID ok (policy.go:425-427 -> relatedPathDenial :559-567 -> relatedID :570-581, which refuses len(path)<=len(prefix)+len(suffix), i.e. an empty id). So a query for \"\" never reaches relatedHeld, and for any non-empty id both a missing key and a key holding \"\" give false."
+ },
+ {
+  "id": "1bfbf056adc6b7d3931a94051ef22043cbcd03524c1d1407bd79f8a4da580dc3",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FARequestThatCannotBeBuiltIsATransportError: a policy template \"/20160918/vcns%zz/{resource_id}\" passes Validate (pathTrickRe policy.go:152 only rejects %2e/%2f/%5c); url.Parse fails on %zz, original returns failed TRANSPORT_ERROR \"request could not be built\", mutant dereferences nil httpReq and panics."
+ },
+ {
+  "id": "203e632acfbf8af44c34af9ff919aac61ecd8a1bfff7ad7b1b871956f475bb49",
+  "verdict": "equivalent-verified",
+  "evidence": "select.go:91-93: k, err := dec.Token() is always called in object-key state (after \"{\" or after a value, the \",\" moves to tokenObjectKey). Go json stream.go:436-447 returns (string, nil) for a key; every other char goes to tokenValueAllowed()==false -> tokenError (stream.go:451-453,466) returning (nil, err); peek errors return (nil, err) (:372-374). So err != nil implies k==nil, !isStr true: dropping \"err != nil\" from the || keeps the condition. Full package passes with the mutant (+ _ = err)."
+ },
+ {
+  "id": "20c81ed4c37ac3e03c470ae4d401bd172f2a02441d21e40511bd183a2a742430",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FUniqueKeysRefusesATruncatedDocument: UniqueKeys(`{\"a\":`) original false; mutant returns true from the object (inner value walk failed at EOF) and the top-level Token returns io.EOF -> true. Only via exported UniqueKeys; in the engine json.Unmarshal (related.go:64) would reject the truncated body anyway."
+ },
+ {
+  "id": "2466a6b79760ab498c11343e43697ef3a051e4b7451e92cb0a2063fa5b79e3b5",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAMarkerThatCannotTakeOrSealStopsTheRead (seal case): Marker.Seal error -> original returns REQUEST_INVALID \"the position of the host's ledger could not be recorded\"; mutant ignores it and returns a completed response."
+ },
+ {
+  "id": "2489fcdf1c5c319f874b7e317f3e29e022fc5f05529c2f3e9a69d30916b4a0e6",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueGivesNoValueWithoutAProof (\"no match\"): exported SelectUnique returns v==nil originally, json.RawMessage{} (non-nil) under the mutant. Only the nil-vs-empty value of an ok=false result differs; every caller discards v when !ok (related.go:67, resolutionjudge/relation.go:218, o1verify/effective.go:364,492)."
+ },
+ {
+  "id": "252ad13894f277126f38c5cf4056d407aa32a9a199d8265edfd4d73ee2a6f28c",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueWithoutAPatternTakesAnyMember: SelectUnique with pattern \"\" and a non-string member 7 returns (7,true) originally; mutant tries to unmarshal 7 into a string and returns false. Only via the exported function: the engine path requires a non-empty related_pattern (policy.go validateRelated) and resolutionjudge/o1verify callers then require a string."
+ },
+ {
+  "id": "2588ea3b0b4dfeca6e04b1602d7541e8bf42007c17ec80480afe875106971c1b",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FLogAppendRefusesABadRecord: NewLog().Append(Record{RecordVersion:7}) returns ErrBadValue and stores nothing; mutant stores the record and returns nil error. Also TestEqrev2FARecordThatCannotBeWrittenIsInvalid."
+ },
+ {
+  "id": "25cf00ba46fda13b5c5590c2284dffc98f1355a6fe5e6b9d15aeaa44fa082a5a",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"companion writer\"): companion read under an external-write step of its operation: code STEP_EFFECT_MISMATCH either way, denial.detail \"a companion read belongs to an external-read step\" becomes empty."
+ },
+ {
+  "id": "27f8776549d2329b650e1f1d983bae27991d1abc0e55bb5e193a19e67d7e6d70",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FTwoRelatedReadsOfOneListKeepTheirOwnIdentifiers: a policy with two related reads from one list (ATTACHED and DETACHED pick); the mutant reallocates l.related on every set, so whichever op is processed second wipes the first and one of the two reads is denied (deterministic: both are asserted completed)."
+ },
+ {
+  "id": "28a0020a05b423f59592ae93d0bb252703aae50a9eb281124660091df0f18fb6",
+  "verdict": "equivalent-verified",
+  "evidence": "headers.go:29-45: sorted is only iterated to fill map hs; each hs[n] depends only on n (and observed/observedOK), never on order or earlier entries; json.Marshal of map[string]any sorts keys (headers.go:51). Duplicate names write the same value. Full package passes with the mutant (+ _ = sort.Strings)."
+ },
+ {
+  "id": "31066b402b862f657271d4864fa4ca63c73b62cfc9ad6f4e8510dc1a2c9f5987",
+  "verdict": "equivalent-verified",
+  "evidence": "engine.go:425-431: if e.cfg.Keys != nil, ok is overwritten at :427; otherwise key stays Key{} with Signer nil, and :429 denies on key.Signer == nil whatever ok is. Same denial (KEY_REF_UNAUTHORIZED, \"\") in both."
+ },
+ {
+  "id": "3c6efd3e914b75ec45a262647235a586b7b82ec96daf03277f70219c1bca9f50",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAnotherListDerivesNothing: reading the other companion list observe-attachments with a body naming an ATTACHED boot volume; mutant runs the derivation for observe-boot-volume from that list too, so the following boot-volume read completes instead of being denied."
+ },
+ {
+  "id": "4735fbdef2fb569d0aadab70e29981532a203bfbd85a1fc1082cbc68dc2400ff",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"companion other\"): STEP_OPERATION_MISMATCH either way; detail \"the intent names a companion read of another operation than the authorized step\" becomes empty."
+ },
+ {
+  "id": "478ae8adc9ebfa29a3c1306ca960ea1a2cbd0598c2f52b5fefb48475916e429d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FNewEngineRefusesABadConfiguration: NewEngine with Doer nil errors originally; mutant returns an engine."
+ },
+ {
+  "id": "48b27fb319e1d9f04a0a63c487746da9e9c866f4869da2ce6d7b3a63e5a1ac91",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAMarkerThatCannotTakeOrSealStopsTheRead (take case): Marker.Take error -> original REQUEST_INVALID \"...could not be read\" before sending; mutant sends and completes."
+ },
+ {
+  "id": "4dbe34c5ede5fffe0443dd1c1d689acc781b99eab537edab79695342bf9f9bbd",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"override\"): STEP_EFFECT_MISMATCH either way; detail \"header x-http-method-override overrides the method\" becomes empty."
+ },
+ {
+  "id": "51c7616d96cae7a747774e1ff219b43302bde32aea1a80c82113bd3da3cac503",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FABlankIdentifierIsNoIdentifier: policy related_pattern ^.+$ and a list member \"\\u00a0\" (NBSP). TrimSpace makes it blank so the original keeps nothing and denies the read of /bootVolumes/\\u00a0; the mutant ((ok&&unmarshal ok) || ...) keeps it, and the path passes pathRe (Go \\s is ASCII) and relatedID (refuses only \"/?#% \"), so the read completes."
+ },
+ {
+  "id": "56c6ea1dd787c05988698a64a28ccbb85137bc76a9977b530427bd27c54c1ef2",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAnUnknownProfileWithABodyIsUnknownNotTooLarge: unknown signing profile with a 2-byte body: original PROFILE_UNKNOWN; mutant leaves lim zero and denies BODY_TOO_LARGE."
+ },
+ {
+  "id": "57199c18238b7c18dcef43c9cccb649c430848682543788f237f94b9e524c4d4",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueGivesNoValueWithoutAProof (\"a missing member\"): v nil vs json.RawMessage{} on ok=false from exported SelectUnique; callers discard v when !ok (see 2489fcdf1c)."
+ },
+ {
+  "id": "5a0682650c57258a497ed95a7a2c828d799e6d5d590da727573598e213b6704e",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FTrailingDataIsInvalid: a request followed by \" {}\" is REQUEST_INVALID \"bad request JSON: trailing data\" originally; mutant accepts it."
+ },
+ {
+  "id": "5b0ab771a629a268a08bfee2d707c596c6d2b2d9f46016cdf7c2431a9073bce4",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueGivesNoValueWithoutAProof (\"the wrong form\"): v nil vs json.RawMessage{} on ok=false from exported SelectUnique; callers discard v when !ok (see 2489fcdf1c)."
+ },
+ {
+  "id": "6859af85fc87d2d69c97b595c2ee5778f44642a3bf5f251b7a7c55b6b56f9e3f",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FABrokenResponseBodyIsATransportError: a Doer whose body errors after one byte: original failed TRANSPORT_ERROR \"response could not be read\"; mutant completes with the partial body."
+ },
+ {
+  "id": "6aee1e2b5aa4584559468c40c9b05a933aca81c327040a5323128d55008b8a0e",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueGivesNoValueWithoutAProof (\"two matches\"): v nil vs json.RawMessage{} on ok=false from exported SelectUnique; callers discard v when !ok (see 2489fcdf1c)."
+ },
+ {
+  "id": "6cc9cf75bd64bf48685cf99c9d52d4520108bd1411112fdea2e4fe9bc1404ca0",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"local step\"): STEP_EFFECT_MISMATCH either way; detail \"the step's effect allows no external request\" becomes empty."
+ },
+ {
+  "id": "737515d53642f83851c7d941a76efd9af72b73262a566508b680a304f602b073",
+  "verdict": "equivalent-verified",
+  "evidence": "headers.go:50 json.Marshal(doc): doc is map[string]any of string, nil, map[string]any{\"state\": string, \"values\": []any of string} (headers.go:31-48). encoding/json cannot fail on these (strings with invalid UTF-8 are coerced, no NaN/channels/funcs/cycles). On success the mutant returns the same b. Full package passes with the mutant (+ _ = err)."
+ },
+ {
+  "id": "76618cbfd22af3a16dadf3f20a41aee7855de6342d370a1db459995f8e801a2d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAFailureWithAStatusRecordsIt: a 2000-byte response -> failed RESPONSE_TOO_LARGE; the original record carries status 200, the mutant leaves Status nil (record digest changes)."
+ },
+ {
+  "id": "7d4e5aee0e42f061af58b79b1ee19989bea9ab767edd00e53cf04949f72b79c1",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FARecordThatCannotBeWrittenIsInvalid: a Profile whose Digest() holds a newline makes RecordBytes fail (asciiLine); original returns REQUEST_INVALID \"interaction could not be recorded\", mutant returns a normal response with empty interaction id/digest. Profile is a public interface given in Config.Profiles; NewEngine does not check Digest()."
+ },
+ {
+  "id": "8893876796edf822f5ceae9862ff59dfb8c8a47f681452b146496e276f517bc7",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FUniqueKeysRefusesATruncatedDocument: UniqueKeys(`{\"a\":1,\"a\"`) original false (repeat); mutant returns true at the repeat and the top-level Token hits io.EOF -> true. Only via exported UniqueKeys (json.Unmarshal rejects it in the engine)."
+ },
+ {
+  "id": "93df381bac0cfbb53d8db1971d2feaed5c2be34bcf01a32b652135af441258d1",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"other operation\"): STEP_OPERATION_MISMATCH either way; detail \"the intent names another operation than the authorized step\" becomes empty."
+ },
+ {
+  "id": "9b3ca483729acce669c8787c2216c4cbdb2bc2f9e63dbad59ef49dcdca18484b",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAnUnobservedResponseHasNoBodyDigest: exported ResponseHeadersDocument(names, nil, false, &d) has response_body_sha256 null originally, d under the mutant. The engine calls only (nil,false,nil) and (h,true,&rd) (engine.go:373,549), where both agree; o1verify/headers.go:43 also passes nil."
+ },
+ {
+  "id": "9d151495bcf0fe91b0b85153e3a0523d53a7e7915db2419c67c41ac8d890d09d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAListThatIsNotAllObjectsDerivesNothing: body [attachment,5] at 200: json.Unmarshal returns a type error but fills list=[{...},nil]; original derives nothing (denied), mutant \"(...) || list != nil\" derives bvA and the read completes."
+ },
+ {
+  "id": "9fddd1545655993ec5a9e44e064ca52ac0d1215b4ad4ff28b5222ef5ef013894",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FNewEngineRefusesABadConfiguration: NewEngine with Policy{} errors originally; mutant returns an engine."
+ },
+ {
+  "id": "a69ed4e4f51f09ab8c0c3aa749f11af8f8f653afafc6e821e607aa5aa5d4192c",
+  "verdict": "equivalent-verified",
+  "evidence": "record.go:254-257: with base == 0 the mutant assigns base = 0, the value it already had; for base<0 and base>0 both behave alike."
+ },
+ {
+  "id": "b3c4c643e46cb6556cb11f9b509f41076fcaa0fa4e22ae4dc87a64f40d3d384d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FNewEngineRefusesABadConfiguration: ProfileDigest \"nope\" errors originally; mutant returns an engine."
+ },
+ {
+  "id": "b67e217998d2aee161ae85bf5ae7339e46ca655b972630e02148ac4fc08fe47c",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FUniqueKeysRefusesATruncatedDocument: UniqueKeys(`[{`) original false; mutant returns true from the array and the top-level Token returns io.EOF -> true. Only via exported UniqueKeys."
+ },
+ {
+  "id": "cadd1f4789698b5aa3b1c65e37826d77f9a35cc388e0f6fd791deaab3213153b",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"read step put\"): STEP_EFFECT_MISMATCH either way; detail \"an external-read step sends only GET or HEAD without a body\" becomes empty."
+ },
+ {
+  "id": "d13268da3b5e8b04e11cb3a5aa662aeebdeea833ad5b896253501e31f40265a5",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSameJSONNeedsTwoDocuments: SameJSON(`null`,`x`) is false originally; mutant (ok1||ok2)&&DeepEqual(nil,nil) is true (checked both as the AST form with parentheses and as the textual form)."
+ },
+ {
+  "id": "d643e710f99f470242173554a539343cee45fb4ed5972bfbe2445db32c1af8f3",
+  "verdict": "equivalent-verified",
+  "evidence": "Mutant is (err != nil && !isStr) || seen[key] at select.go:93. In key state Token returns (string,nil) or (nil,err) only (Go stream.go:372-374, 436-447, 451-453, tokenError :466), so err != nil <=> !isStr and A&&B == A||B. Full package passes with the mutant."
+ },
+ {
+  "id": "d8ccbefd20443c9a7a26b4803f0fafd67dce587c6f2cef11db71a1762e5de678",
+  "verdict": "equivalent-verified",
+  "evidence": "engine.go:496 is unreachable as true: ValidateTargetIn (called at engine.go:439 with the same uppercased method) returns CODE_POLICY_METHOD when p.ObservationOnly && method not GET/HEAD (policy.go:408-409), and withHeld (policy.go:515-530) copies ObservationOnly unchanged. httpReq.Method == method (engine.go:492). Full package passes."
+ },
+ {
+  "id": "deb456982a0bc2b613ba18e6f1744a6ca96c0d17021f24bd4619925759278672",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FAProfileWhoseLimitsTurnTooWideIsASignerError: a Profile whose Limits() is within the cap at NewEngine (engine.go:143) and too wide at the call: original failed SIGNER_ERROR before sending; mutant proceeds with zero limits, sends, and fails RESPONSE_TOO_LARGE. Needs a stateful Profile (public interface) because NewEngine checks the limits once."
+ },
+ {
+  "id": "df847d434d96ef721e35c61905f33c8502b926bafd473828efdb9bdb4ac96b43",
+  "verdict": "equivalent-verified",
+  "evidence": "select.go:52: with hit == nil the mutant continues: for a non-empty require, hit[k] on a nil map is !ok -> return nil,false (:55-58); otherwise hit[pick] is !ok -> return nil,false (:60-62). Same result as :53. Full package passes."
+ },
+ {
+  "id": "e273d67536d1cdaca0cdcff54ce704dd99d77abd0b518157dc29784fb4f7cbcf",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FSelectUniqueGivesNoValueWithoutAProof (\"a failed requirement\"): v nil vs json.RawMessage{} on ok=false from exported SelectUnique; callers discard v when !ok (see 2489fcdf1c)."
+ },
+ {
+  "id": "e31392aa727ab3643e5b28a694b62c9a77f91e0dabb33d024aa30ffa868c606a",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FTheResponseBodyIsClosed: a Doer body that records Close; original closes it, mutant never does."
+ },
+ {
+  "id": "e6e313564d2c59134f26ab1cd2d4c130f418aa3f1194004b84527f4cd977023a",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FTwoRelatedReadsOfOneListKeepTheirOwnIdentifiers: with relatedKey always \"\" both related reads share one slot, so one of the two derived identifiers is lost and its read is denied."
+ },
+ {
+  "id": "eb66f5ab12b9d42bf064ba314375c4ba30a1506f266a5778116b1e1a3e217aa5",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FA299ListIsASuccess: a list answer with status 299 derives the identifier originally (read completes); mutant (<299) derives nothing (denied)."
+ },
+ {
+  "id": "f5ba381cce42aac1a0c2e676b9f3ae051de82d2cf6b130a58cd842c8d7ea4a8b",
+  "verdict": "killed",
+  "evidence": "TestEqrev2FADeclaredLengthOverTheLimitFailsBeforeReading: a Doer declaring ContentLength 5000 with a 12-byte body: original failed RESPONSE_TOO_LARGE; mutant reads the short body and completes."
+ },
+ {
+  "id": "fedeca21b6a4628e4a1bfeb0837fe551277281eb711e08a3e56d54117d7a8857",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2FStepDenialDetailsReachTheGuest (\"no authority\"): STEP_NOT_AUTHORIZED either way; detail \"no authorized step of the sign+send boundary\" becomes empty."
+ }
+]

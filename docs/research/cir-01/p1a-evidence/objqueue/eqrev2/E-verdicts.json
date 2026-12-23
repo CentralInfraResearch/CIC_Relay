@@ -1,0 +1,277 @@
+[
+ {
+  "id": "00009f7d790b8c7d37636367f462da8bcdbc2813e1a1b0c751f9cee5eb499396",
+  "verdict": "killed",
+  "evidence": "TestEqE_BytesOfNoOperationsIsAnEmptyObject: Policy{}.Bytes() has \"operations\":null instead of {} (digest changes); also Bytes would write sorted ops back into the caller map"
+ },
+ {
+  "id": "077e22c54bc7285df55143dba9544090f68b025a62aa0994a8d367d6b0862156",
+  "verdict": "equivalent-verified",
+  "evidence": "policy.go:521 len-1 is only a make() capacity hint; runtime/map.go:63 clamps hint<0 to 0, so no panic (checked: TestEqE_HeldBindingWithNoExactBindings with empty Bindings passes on the mutant); map contents identical"
+ },
+ {
+  "id": "0eb1137dae542e676508b8be403f7d951e7b95b7059621c0b014c123463f9aec",
+  "verdict": "killed",
+  "evidence": "TestEqE_ExpectedQueryNilness: exported ExpectedQuery returns non-nil empty map with ok=false (nil-vs-empty only; ExpectedQueryDigest policy.go:507 ignores q when !ok, so no caller observes it)"
+ },
+ {
+  "id": "13323a977924f815e88e916300e6d5e4927f9f8c00776cc24fd94e5455218641",
+  "verdict": "equivalent-verified",
+  "evidence": "tools/cidag/main.go:142-143: with ext==\"\" the body is id=id[:len(id)-0], a no-op"
+ },
+ {
+  "id": "17947ee94611642a69c93aeeeaec40007128fe39910e5424c4a64555fff95846",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"related template without leading slash\": x/{related_id} -> original error, mutant (!HasPrefix && ContainsAny) Validate nil"
+ },
+ {
+  "id": "1b090b6fd125591669693d8aea69cf7c1d431003913c68dfab80022439a499b8",
+  "verdict": "killed",
+  "evidence": "TestEqE_HeldBindingsWithoutHeld: HeldBindings set, Config.Held nil -> mutant calls nil held() and panics in Engine.Handle; original denies POLICY_TARGET"
+ },
+ {
+  "id": "1b196e0bd321e46690c642e047096f036b6f9b02e89f711d429717827d063a96",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"companion with GET and HEAD\" (and \"a POST companion\"): original refuses, mutant Validate nil"
+ },
+ {
+  "id": "1c0a63fae37e80a8300328bd1d47450761909f14c9838f73071afe080079cb6f",
+  "verdict": "killed-detail-only",
+  "evidence": "Validate still errors: if RelatedFrom==name and op.Collection the op fails at policy.go:540 (\"a related read is a GET...\" instead of \"related_from names...\"); if src is a non-collection companion, src itself fails at :247 / its own :540. Only the message/op named differs (map-order dependent)"
+ },
+ {
+  "id": "259f1304586e9d2bc99a307642403010a2678b39c3659acab7bc1a83ee769583",
+  "verdict": "killed",
+  "evidence": "TestEqE_ExpectedQueryNilness: OperationPolicy{}.ExpectedQuery returns nil instead of map{} with ok=true (nil-vs-empty only; CanonicalQuery(nil)==CanonicalQuery({}) types.go:111, so ExpectedQueryDigest is unchanged)"
+ },
+ {
+  "id": "282fab708d0d5fd47d5a1ac328cbfb163b7a1d6987bd046e9f7e789197ac998a",
+  "verdict": "killed",
+  "evidence": "TestEqE_BuildInputShape: {\"template\":null,\"evidence\":{}} -> original REFUSED BUNDLE_SHAPE, mutant REFUSED TEMPLATE_SHAPE (exit status 1 in both; refusal class differs)"
+ },
+ {
+  "id": "2909d5475231ac2c9461bde1f5e82fef3994915f7450f7b054b034e25c78ed9c",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"related_require on a plain op\": original refuses, mutant nil"
+ },
+ {
+  "id": "2e1f49abdc2d8ebe88dee8c053bf0034da7e542fb371f045a18200312dc2a265",
+  "verdict": "equivalent-verified",
+  "evidence": "principal.go:37 strings.Cut with no \":\" returns (s,\"\",false); rest==\"\" so LastIndex at :41 is -1 and :43 returns false, same as :39"
+ },
+ {
+  "id": "2e60edf5ba538cadf50efc72bb0e43d40e89a754f204cd4a1c92b1f812368c3e",
+  "verdict": "killed",
+  "evidence": "TestEqE_ExpectedQueryNilness \"not a collection\": non-nil empty map with ok=false (nil-vs-empty only, unobserved by ExpectedQueryDigest)"
+ },
+ {
+  "id": "3523010422f169548de4a4c141285510b558b29f8d3964a77d9199bcf122f708",
+  "verdict": "killed",
+  "evidence": "TestEqE_PresenceRuleOnlyForCollections: plain op with QueryBind (a policy Validate rejects at :260) -> ValidateTarget original \"\", mutant POLICY_PATH. Unreachable with a validated policy (engine validates in NewEngine); exported ValidateTarget accepts it"
+ },
+ {
+  "id": "378b32b11e736201e44a7d4cdae78dd4c18db3d9eb88e7b4413d78d6d955aecc",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a dot-dot resource id\": Bindings[\"..\"] -> original refuses, mutant nil"
+ },
+ {
+  "id": "38beec7fb0b473e57b91ced2d65989856d43d759eb5bf7432f0fb6ea1add0bd5",
+  "verdict": "killed-detail-only",
+  "evidence": "Differs only when RelatedFrom==name (src=op): op.Collection true -> fails at policy.go:540 with another message; !ok&&!self still hits !src.Collection on zero src. Validate never returns nil"
+ },
+ {
+  "id": "3db9f0a209aa7ea3873188021609bee5c42b51c47969754e7e707bc9668cc970",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"no hosts\": original \"no hosts\", mutant nil"
+ },
+ {
+  "id": "41bac2538d7d1d7d6f22c619e15c9e9be98d9f3d42eff0f638630b2d7d5488bc",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a related policy with a bad binding\": relatedPolicy + Bindings[\"a b\"] -> mutant returns nil at the related op, deterministically. FLAKY cause: only existing killer is TestARelatedReadIsDeclared... case \"the members of a related read belong to a related read\" (RelatedPick on observe-boot-attachments); it kills only when map iteration visits observe-boot-attachments before observe-boot-volume (6/40 runs)"
+ },
+ {
+  "id": "460214b741e3a61c7226f26eb75f27fbc80848d2c6b9aa98b9f363b8b86b3dfc",
+  "verdict": "killed",
+  "evidence": "TestEqE_DigestIgnoresListOrder \"hosts\": digest depends on host order"
+ },
+ {
+  "id": "4c132972d177ecd7a8c7111fd63869ee25d24bf6698d892f3aa6b9dc25847561",
+  "verdict": "killed",
+  "evidence": "TestEqE_DigestIgnoresListOrder: all four list orders change the digest (needs _ = sort.Strings to compile)"
+ },
+ {
+  "id": "4d866ef101d5bcacc7e0f888f6ba829ddcad40250edd0f9d10c1e4a3316405c4",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"paging header not among recorded headers under v3\": RecordResponseHeaders={etag} -> mutant nil"
+ },
+ {
+  "id": "6595f539c8db16eafc754d87afbe9a5d7b81440a95985af5688e37446c0adda4",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"unknown method\": FOO -> mutant nil"
+ },
+ {
+  "id": "6d7b50b07945d4fbf12fe7af59372094320c9215cbc9def1968fb91612723481",
+  "verdict": "killed",
+  "evidence": "TestEqE_ExpectedQueryOfAPlainOpWithAPin: non-collection op with a single QueryPin (Validate rejects at :260) -> mutant ok=true. o1verify parsePolicy (origin.go:208) does not Validate the retained policy, so RecordQueryReason can see it. With a validated policy equivalent (no bind/pin -> :498 false)"
+ },
+ {
+  "id": "6dcd8fcb710a22ff85e946f22874f2f4881da668a42e1c119b376845cfc2f515",
+  "verdict": "killed",
+  "evidence": "TestEqE_UndeterminedQueryHasNoDigest: free query key -> ExpectedQueryDigest ok=true in mutant (used by o1verify RecordQueryReason origin.go:346)"
+ },
+ {
+  "id": "7716a910226d1d3bd1dc9e68f6fe4d592434a40d6fa04898b07f8ccfb88797c9",
+  "verdict": "killed",
+  "evidence": "TestEqE_TemplateFor: exported TemplateFor (used by o1verify origin.go:286) returns ok=true for a kind no template is for"
+ },
+ {
+  "id": "776e0048972d06139d048657e74525a9100cdfa7a2f52d90dea99382d5b89213",
+  "verdict": "killed",
+  "evidence": "TestEqE_DigestIgnoresListOrder \"query keys\""
+ },
+ {
+  "id": "79bb73c07f1db8d8083109d17b8aee3cfa34bae1efe54dcc2c1ed41da3a4325d",
+  "verdict": "killed",
+  "evidence": "TestEqE_TooManyArguments: cidag build - - -> original exit 2 \"too many arguments\", mutant builds (exit 0)"
+ },
+ {
+  "id": "79c2fee1592fa03e56f42ea0798b662382c89bd6ce871267b0bb9f21e1e76155",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"collection template without leading slash\": 20160918/vcns -> mutant nil"
+ },
+ {
+  "id": "7b1a56bffaf4c3f68997d64f128d98bff2fa53f77a032f1841a6a513ce8fbbf4",
+  "verdict": "killed-detail-only",
+  "evidence": "Differs when src is a non-collection companion (src fails itself at :247 or :540) or a collection with ReadsFor==\"\" and PagingHeader!=\"\" (src fails at :254); Validate always errors, only which op/message is reported changes (map-order dependent)"
+ },
+ {
+  "id": "8071b00b8ab7f1481ce795bd80b08615029880aef727344535f6f022915aaf80",
+  "verdict": "killed",
+  "evidence": "TestEqE_DigestIgnoresListOrder \"methods\""
+ },
+ {
+  "id": "82f9a9cf239c957c86236decb5399c88d217c6181be3a77035786ea0fe4907ae",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"related_where on a plain op\": mutant nil"
+ },
+ {
+  "id": "877009f5c6410b605195658f65e9c577f670eda9dee1fde617ef8a18de524437",
+  "verdict": "killed",
+  "evidence": "TestEqE_UndeterminedQueryHasNoDigest: mutant returns sha(\"\"),true (needs _ = ok to compile)"
+ },
+ {
+  "id": "894acf8cf884890cc2f9ae91cbf29a32af7fb1cc7c549912a95d04ce91e6cfce",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"an upper-case host\": mutant nil"
+ },
+ {
+  "id": "8c14b5482cb84e1fe402e590d90154104728a65bf1c16683820686ac735758e1",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"an id prefix that is no identifier prefix\": IDPrefix vcn. -> mutant nil"
+ },
+ {
+  "id": "8c8a920a13529755844c0756d71ac47bf20bdb7cbfa01b0dd800923c69454195",
+  "verdict": "killed-detail-only",
+  "evidence": "IDPrefix \"\" stays a key of prefixes (:296) and every also_path prefix is non-empty (else :298), so the :306-311 loop refuses with \"the id_prefix \\\"\\\" is a prefix of ...\" instead of \"id_prefix is required\""
+ },
+ {
+  "id": "92d202fd515ca3f9f31d9e7efcc9feda1d1cca36d0b49c5edcf9174112711f99",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a binding digest that is not sha256\": mutant nil (needs _ = d to compile)"
+ },
+ {
+  "id": "a00fb5f314f5a83fd1e7a99c67e0784408eee41c435ef1452bd5ee07165674bc",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"an upper-case allowed response header\": mutant nil"
+ },
+ {
+  "id": "ad02e8b3de58b0ce7a66c3ddf2271b056a4a64e39314c9315b8a15f8d83f54d7",
+  "verdict": "killed",
+  "evidence": "TestEqE_RelatedIDWithSuffix: template /a/{related_id}/b, RelatedPathID(\"/a/x/b\") -> mutant panics slice out of range"
+ },
+ {
+  "id": "ade7e5a4525948d8469f1b7183b9b6279351c52f9140ea54017c870b59d69217",
+  "verdict": "equivalent-verified",
+  "evidence": "At :250 every RecordResponseHeaders entry already matched ^[a-z][a-z0-9-]{0,63}$ (:207-210 run before the ops loop), so contains(rec,PH) (:251) implies PH!=\"\" and PH lowercase; the dropped disjuncts are implied by the remaining ones"
+ },
+ {
+  "id": "b0289b5fe148489ad0dde9d1929592b8e749425c58d32da5a36cddbc52d8bff5",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a companion that is not a collection\": single-GET plain op with ReadsFor+PagingHeader -> mutant nil"
+ },
+ {
+  "id": "b58c802002e299120dc93c0da2763ce0e9789ebe26566e30cffb3df4d9c7f94c",
+  "verdict": "killed",
+  "evidence": "TestEqE_PlainQueryKeyIsFree: validated plain op with QueryKeys [limit], query limit=5 -> original \"\", mutant POLICY_PATH"
+ },
+ {
+  "id": "b7f931ce1d61c9f02fec4afc400da503f8c96e76c4f716b6512ae18eb865d39a",
+  "verdict": "killed",
+  "evidence": "TestEqE_RelatedIDWithSuffix: RelatedPathID(\"/a//b\") -> original false, mutant (\"\",true)"
+ },
+ {
+  "id": "bb68dd3b23fe290cb3dda3e58f9b337536bd774bbf8e7cb5ddcff308004e804e",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"an operation without methods\"/\"without a name\": mutant nil"
+ },
+ {
+  "id": "c0382b0f43b51c87792d9086b596a00f2517fc0069af8c45a336f896d8477dae",
+  "verdict": "killed",
+  "evidence": "TestEqE_DigestIgnoresListOrder \"allowlist\""
+ },
+ {
+  "id": "c2c7148e90889da3e2574624f3a7b01f0e87406a004c89d63ed56d8101d49e79",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses tail: IDPrefix ocid1.vcn. without also_paths is valid; mutant refuses"
+ },
+ {
+  "id": "c9d25a0ade38394faa01077c1a32587958ca2bf09a6416177e8dba88daab242c",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a POST companion\": create with ReadsFor+PagingHeader -> mutant nil"
+ },
+ {
+  "id": "cc1ae837f4fe2128c69da4bdb5ee0e3664dca2b105fb475ae1baf6dccebe14f3",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a plain template without leading slash\": mutant nil"
+ },
+ {
+  "id": "ce6c55a5e0dc64677601970fffe6433316d452021ab6a8d42bb0c18b9966a2e2",
+  "verdict": "killed",
+  "evidence": "TestEqE_TemplateFor: unknown kind -> mutant ok=true; instance id -> mutant gives the first also_path template"
+ },
+ {
+  "id": "d07b8eac58a3d97cda772808269b65c4727aa0ef4590f0bafc6099f251397b6c",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"a related pattern anchored only at the start\": mutant nil"
+ },
+ {
+  "id": "d33fa69c9b6d6df83c4d910b2f96ca82e84583828fb2cab4e3ebe6ca06165c59",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"two further paths of the same kind\": mutant nil"
+ },
+ {
+  "id": "dbee4a71752bef4a50f5a9ed616a4598787ee439c9ee435ae930afbf4721549a",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"an operation without a name\"/\"without methods\": mutant nil"
+ },
+ {
+  "id": "e1dee1da457fe1de1db591267d1ec06c5f67448e04d35d4a5b589b621341c3dd",
+  "verdict": "killed",
+  "evidence": "TestEqE_ExpectedQueryNilness \"two pinned values\": non-nil empty map with ok=false (nil-vs-empty only)"
+ },
+ {
+  "id": "ea378fcbaf348ec3e83f2ad38a3feb9699d734cbef378f337bbf1bde197c2691",
+  "verdict": "killed",
+  "evidence": "TestEqE_TemplateFor: IDPrefix without also_paths, subnet id -> mutant ok=false (o1verify origin.go:286 / host path check)"
+ },
+ {
+  "id": "f4b7d22e0ea4a932f2fd77dfc5cba7d1dc1774e1a77dbb3690c66376bc8efb91",
+  "verdict": "killed",
+  "evidence": "TestEqE_ValidateRefuses \"no operations\": mutant nil"
+ },
+ {
+  "id": "f4d0127cda62b085f6f76a8b09da638acc0a4ac7d028772eca6e374dd426f778",
+  "verdict": "killed",
+  "evidence": "TestEqE_AssembledEscapeIsRefused: validated template /20160918/a%2{resource_id} + bound id eabc -> path has %2e; original POLICY_PATH, mutant \"\""
+ }
+]

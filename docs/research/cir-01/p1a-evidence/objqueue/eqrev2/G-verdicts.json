@@ -1,0 +1,262 @@
+[
+ {
+  "id": "03290b3789fd40838e7f8f28e7df8a35ef7decab56a4f04d038da598243b0bfe",
+  "verdict": "killed-collision-only",
+  "evidence": "TestEqG_OriginalDecisionDigestFails: canonicaljson.SetToJSONMock makes CreateDecision.Canonical fail; orig DECISION_MALFORMED, mutant CHAIN_GAP (dd=\"\"). Parse never yields a Decision whose Canonical fails without the hook."
+ },
+ {
+  "id": "041ee9a962fcc787396f20c61f9454f900366dc90095582c7eb703ed7084ea1c",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalOther: second Approval (other nonce) of same original Decision; orig CHAIN_GAP \"the original Approval is\", mutant ACCEPTED"
+ },
+ {
+  "id": "04f296b0dfde83e56ff9b305068c30cacb473c02e85eb51c3a8f9bab709c0a03",
+  "verdict": "killed",
+  "evidence": "TestEqG_ReadAuthzNumber: read_authz.json {\"ModuleID\":1.5}; orig NUMBER_NOT_SUPPORTED, mutant EVIDENCE_MALFORMED \"not a module grant\""
+ },
+ {
+  "id": "06fbdfcf56c7ac3fff586d586b46fbddce1b6ede236b9cf396b3ac6d247b53e4",
+  "verdict": "killed",
+  "evidence": "TestEqG_AuthorizedAtNoTime: attempt authorized_at \"not a time\" (resealed); orig EVIDENCE_MALFORMED, mutant APPROVAL_NOT_YET_VALID (zero time)"
+ },
+ {
+  "id": "100e44ca81fcfe966f27cc8ff5dde482f916de88aa09365fca2f544e19c3e29e",
+  "verdict": "killed",
+  "evidence": "TestEqG_BindingsAdoptedReleased: LedgerBindings of adopt+delete+RELEASED ledger: orig State ended, mutant held"
+ },
+ {
+  "id": "1029f2c1c800a9297c3aafa28a86404ea8e65d38cfc51c7f4887b79675705b68",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalExpired: authorized_at after window; orig APPROVAL_EXPIRED, mutant EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "1178423cb8f551b89896c74784dcfacc8de27bf2e322a0cdf684babea3e409c8",
+  "verdict": "killed",
+  "evidence": "TestEqG_AttemptNumber: attempt.json reason 1.5; orig NUMBER_NOT_SUPPORTED, mutant passes the step and fails at proof CHAIN_GAP"
+ },
+ {
+  "id": "11e1b524b6054b9222bfe401d5b2a1586de7934848ad4702f73e72a7b5c5785f",
+  "verdict": "equivalent-verified",
+  "evidence": "canonicalBytes=json.Marshal (jsonx.go:174) of decodeStrict output (nil,bool,string,json.Number,[]any,map[string]any; jsonx.go:99-157): no cycles, string keys, Numbers passed intTokenRE so valid, invalid UTF-8 refused at jsonx.go:80; Marshal cannot fail"
+ },
+ {
+  "id": "1d493d85c022fe3a571c74c771bbfadb660ac1a28f13998e58a2948e93999637",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalExpired: orig APPROVAL_EXPIRED, mutant CHAIN_GAP (zero ref)"
+ },
+ {
+  "id": "1f2b8645633c6b4fb53d7bd584a37fa65e1a663a16e80be65096eeea80f9b2d1",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalOther: same input; only ApprovalDigest differs so && lets it through: mutant ACCEPTED vs CHAIN_GAP"
+ },
+ {
+  "id": "2107aae1cd4adc82caac899b8e8422ed67d10fbf6ba485ca3f31042f8c34007d",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestInvalidUTF8: manifest references key \\xff; orig EVIDENCE_MALFORMED \"not valid UTF-8\", mutant ACCEPTED (decoder coerces to U+FFFD)"
+ },
+ {
+  "id": "24e94ca0b64b10352ed68f9028db97a85137edbcf8a00c4095d1736adf682c9b",
+  "verdict": "killed",
+  "evidence": "TestEqG_RecordV0WithV1Member: format 0 record with attempt_digest (reproved); orig EVIDENCE_MALFORMED unknown member, mutant ACCEPTED"
+ },
+ {
+  "id": "25ea1a9c87186be7050b7556e2b725ec5b36acebc580abc67d66ae086eef2ecd",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSTruncated: v1 scs.json \"[[1\"; orig EVIDENCE_MALFORMED \"scs.json: EOF\", mutant digests null -> SCS_DIGEST_MISMATCH"
+ },
+ {
+  "id": "28007b003b3da1809cbbc0d0d24db66f46ef354341d5314d11d69995c43a1cf0",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestEscapedQuote: manifest key \"a\\\"1.5\": orig ACCEPTED, mutant NUMBER_NOT_SUPPORTED (escape not skipped)"
+ },
+ {
+  "id": "34b8aaddda7915143612b1f6ca1b1e8767bfe68e23998c48d6a2a5a2db965d21",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSTruncated: scs.json \"[1\"; orig EVIDENCE_MALFORMED, mutant decodes [1] -> SCS_DIGEST_MISMATCH"
+ },
+ {
+  "id": "3704a1edbbcd4e3251e6136c26ad9cb99308ea3017889e73bba60b989d53ca6d",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestDeepObjects: 40 nested objects in manifest references: orig EVIDENCE_MALFORMED nested too deeply, mutant ACCEPTED"
+ },
+ {
+  "id": "3866beff3dae63080340637b827c1d006d29c50798db6f9796716daa13440a19",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqG_SCSTruncated/{\"a\":1,: both EVIDENCE_MALFORMED; detail \"scs.json: EOF\" vs \"scs.json: object key is not a string\" (nil kt is never accepted)"
+ },
+ {
+  "id": "3a71f2a46e231ea11b8f9615418be4374356161107f513fed0fdebf632fb85de",
+  "verdict": "killed",
+  "evidence": "TestEqG_RecordV1UnknownMember: v1 record with \"surprise\" (reproved): orig EVIDENCE_MALFORMED, mutant ACCEPTED"
+ },
+ {
+  "id": "3c9f0af6a8427fe372657be21d6efa5844c6bff1fbbfc1fdbc077a4a37a882b3",
+  "verdict": "killed",
+  "evidence": "TestEqG_AttemptNumber: orig NUMBER_NOT_SUPPORTED, mutant EVIDENCE_MALFORMED \"must be a CICM5AttemptV1\""
+ },
+ {
+  "id": "3cf31098e182a3ab2fa7a0a8f181b0413c6ecdfbfb4f696d87d2a1baa18a9f9d",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSTruncated: scs.json \"{\\\"a\\\":1,\"; orig EVIDENCE_MALFORMED, mutant null -> SCS_DIGEST_MISMATCH"
+ },
+ {
+  "id": "433a1d6eaae43410a45333712bb1808f05aa9bebbe84dd2ef2609005eeaa6549",
+  "verdict": "killed",
+  "evidence": "TestEqG_LogsSubdirectory: logs/sub/x.log in MapFS: orig ACCEPTED, mutant EVIDENCE_NOT_RETAINED \"logs/sub cannot be read\""
+ },
+ {
+  "id": "4f2749a3ecf40ff78f280c3a833d35e818fc4217c00108d5a3ec2b75bb926642",
+  "verdict": "killed",
+  "evidence": "TestEqG_ResolutionTargetOther: signed resolution at create-synthetic|create@scope-a/other-name: orig TARGET_MISMATCH (ReasonResolutionTargetMismatch), mutant reaches ledger CHAIN_GAP"
+ },
+ {
+  "id": "602fe83c4a548a587876692afcbc5c314369eb4fc2036c4033a7c8dc7f1a92d9",
+  "verdict": "killed",
+  "evidence": "TestEqG_ModuleNotAGrant: attempt module \"not a grant\": orig EVIDENCE_MALFORMED, mutant TARGET_MISMATCH"
+ },
+ {
+  "id": "6397c11f9394e22fd7198bd55acc5d55e598c7de57b5ae5536528900d0acf471",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSSetsTheMarker: forged create whose SCS sets opts.marker: orig EVIDENCE_MALFORMED \"derivation: ... correlation marker\", mutant panics (nil SCS into DeriveCreate)"
+ },
+ {
+  "id": "6ca70651a5d155a97d8c1dab89afee0e078cb91efd390be3bd3f8deadc974893",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSTruncated: scs.json \"{\\\"a\\\":1,\\\"a\\\"\"; orig EVIDENCE_MALFORMED duplicate key, mutant null then EOF -> SCS_DIGEST_MISMATCH"
+ },
+ {
+  "id": "6ecfa40250c83ab7eaa22a674dd518c073b9216819d1bb357c82645f495db852",
+  "verdict": "killed",
+  "evidence": "TestEqG_RecordV1UnknownMember: orig EVIDENCE_MALFORMED, mutant ACCEPTED (needs _ = x)"
+ },
+ {
+  "id": "7160fbc85305d09049792af6fec8f1891548a6e2eb0e8a76aed653ce77d0ce1c",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestEscapedQuote: same input: orig ACCEPTED, mutant NUMBER_NOT_SUPPORTED"
+ },
+ {
+  "id": "7cfc5f4c99014c06042771f9abe1bb805120771cdb3fbda95c42400eefbed0d8",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSTruncated: scs.json \"{\\\"a\\\":1\"; orig EVIDENCE_MALFORMED, mutant null -> SCS_DIGEST_MISMATCH"
+ },
+ {
+  "id": "8929a568431e73195dc2552d8979cfd65cb6cd6f2e8f2ce4da96a8d677bf707e",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalExpired: orig APPROVAL_EXPIRED, mutant EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "8a1e11e3053effad6b07c8732389567e684b2acbaf5621f839055cb7ad6033da",
+  "verdict": "killed",
+  "evidence": "TestEqG_BindingsReleaseOfUnboundCreator: LedgerBindings of create+delete+RELEASED ledger with no BOUND entry: orig empty, mutant index-out-of-range panic (out[0])"
+ },
+ {
+  "id": "96f8ee4a88fab5fea0469eaa59079460682a03eb7ff45afed228eeb7882cb3a2",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestDeepMemberValue: object at depth 32 with a scalar member (depth 33): orig nested too deeply, mutant ACCEPTED (decoder resyncs)"
+ },
+ {
+  "id": "996563add3a138008d26067e587450229cc5a09b7b47cbd3e6440f6e32e6f477",
+  "verdict": "equivalent-verified",
+  "evidence": "checkGrant (resolution_v1.go:72) returns the map only with rf; all 6 callers (resolution_v1.go:168,198; write_resolution_verify.go:329,508; delete_verify.go:608; binding_verify.go:164; adoption_verify.go:203) return rf when non-nil and never read g"
+ },
+ {
+  "id": "99c924f1e483b99938f5ffa3f9c1a4a040a87fe196e0444ef8ad67b410a3e514",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqG_NumberErrorText: manifest 1.5 is NUMBER_NOT_SUPPORTED in both; detail \"manifest.json: number \\\"1.5\\\" is not a plain decimal integer\" vs \"manifest.json: \""
+ },
+ {
+  "id": "9d47f0600ba724080bfe4493455b55960d3c12464dccde60a49731569dc906d4",
+  "verdict": "killed",
+  "evidence": "TestEqG_EvidenceNoRead: signed resolution on evidence that is no CICResolutionReadV1 (record/proof rebuilt): orig RESOLUTION_EVIDENCE_REJECTED, mutant RESOLUTION_EVIDENCE_MISMATCH"
+ },
+ {
+  "id": "aa7341e126ed603a6884910a2125fbaf50571bbee1584759c7f685a8c77f77b3",
+  "verdict": "equivalent-verified",
+  "evidence": "same as 996563: map returned alongside non-nil refusal is discarded by every caller"
+ },
+ {
+  "id": "b0d91d504727f65d54a3a1ba433d8a32cf9b1c16835c304b6b062ec38674c7f3",
+  "verdict": "killed",
+  "evidence": "TestEqG_LogsListingFails: custom fs.FS whose ReadDir(\"logs\") returns the entries plus an error, a.log has a private key: orig ACCEPTED (not scanned), mutant SECRET_IN_EVIDENCE. Needs an FS that returns partial entries with an error (allowed by ReadDirFS)"
+ },
+ {
+  "id": "b3d19d19be85ec48c4229846f7b92a82afdecc9845a50f8142443b7b213f4ee4",
+  "verdict": "killed",
+  "evidence": "TestEqG_LogsOrder: custom ReadDirFS listing logs in reverse order (violates the sorted contract; MapFS and os.DirFS sort), a.log unreadable, b.log secret: orig EVIDENCE_NOT_RETAINED for a.log, mutant SECRET_IN_EVIDENCE for b.log. Equivalent for any FS that keeps the contract"
+ },
+ {
+  "id": "b86148f49424b78d392c96f3c0048b517680080143d3bffd10366b769a14d1c7",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestSecondNumber: references {\"x\":1,\"x\":1.5}: orig NUMBER_NOT_SUPPORTED, mutant stops at the first number -> EVIDENCE_MALFORMED duplicate key"
+ },
+ {
+  "id": "b95ae1187a90022b6273f7d088efbf06031eceb45f3ca1d580b8cda44e43644a",
+  "verdict": "killed",
+  "evidence": "TestEqG_ManifestDepthEdge: array value nested to depth exactly 32: orig ACCEPTED, mutant nested too deeply"
+ },
+ {
+  "id": "bbd5b5faba8815fb90e704e44a1f6df1640cd18042088971ff651ea9ba594ec9",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalDecisionOther: original Decision with another not_after, original Approval kept: orig CHAIN_GAP \"the original Decision is\", mutant DECISION_MISMATCH from VerifyCreate"
+ },
+ {
+  "id": "c0e841854ed837d51ee534156b3792c91bcb6361f2b84e8e056b68d56c0f9730",
+  "verdict": "killed",
+  "evidence": "TestEqG_RecordV1UnknownMember: orig EVIDENCE_MALFORMED, mutant ACCEPTED"
+ },
+ {
+  "id": "c27aef253bf971eb464db6b59441aa11cc2a9d3bbf3af9d20ad2561bf6df8ad9",
+  "verdict": "killed",
+  "evidence": "TestEqG_BindingsReleaseOfUnboundCreator: same: mutant panics (needs _ = ok)"
+ },
+ {
+  "id": "c7062d1309b5a3271a30c115328735c1c2ab1cf9e93fd719972e546bd6a38b49",
+  "verdict": "equivalent-verified",
+  "evidence": "code==\"\" never true: every VerifyCreate error is a coded *approval.Error: verifyKind approval/verify.go:136-233 returns only fail/malformed/decisionMalformed or ParseApproval/ParseCreateDecision errors, which are malformed/decisionMalformed incl. parseTime (objects.go:89-117,247-284; create.go:90-125); fail (verify.go:31) sets a non-empty approvalid code"
+ },
+ {
+  "id": "ca79d71bfd1e1204aee1ba2872cbc8c740a04e9a790448cc8400c314565ca482",
+  "verdict": "killed",
+  "evidence": "TestEqG_SCSNotDerived: forged create whose SCS changes bogus.member: orig PRR_DERIVATION_MISMATCH, mutant nil-deref panic on exp.CanonicalBytes"
+ },
+ {
+  "id": "d9fa6f38cae2b8474f095ecc8de7467f2dbacc28e69cdc5d379e358af96e8ead",
+  "verdict": "equivalent-verified",
+  "evidence": "jsonx.go:33 intTokenRE leaves only range errors for ParseInt(tok,10,64) (jsonx.go:39); on ErrRange strconv returns +-max int64 (documented), which fails n > maxSafeInt / n < -maxSafeInt at :40, so the same numberError"
+ },
+ {
+  "id": "e03167d773e1c281bb80463daa0f65b0dd88d75d6ba53fdf18256c7c206b3159",
+  "verdict": "killed",
+  "evidence": "TestEqG_LogUnreadable: dangling symlink logs/a.log via VerifyResolutionDir: orig EVIDENCE_NOT_RETAINED, mutant ACCEPTED"
+ },
+ {
+  "id": "e2b5cf51349c8a2d9230ec222223a9eab4ad759ba6c6c21142a56e9981a3849f",
+  "verdict": "killed",
+  "evidence": "TestEqG_AttemptMemberSwapped: attempt with reason removed and surprise added (resealed): orig EVIDENCE_MALFORMED unknown member, mutant ACCEPTED (len check equal)"
+ },
+ {
+  "id": "e58ca091b9b9d18024576389a9405244ed4f91bf839df304bd3159c7c22911e7",
+  "verdict": "killed",
+  "evidence": "TestEqG_ModuleEmptyMember: grant with ProfileID \"\": orig EVIDENCE_MALFORMED missing or empty, mutant (nil,nil) -> TARGET_MISMATCH"
+ },
+ {
+  "id": "e85d670b2dd1d05528ef91908fc38185f438b42358df8d36c7ed044def6e4174",
+  "verdict": "killed",
+  "evidence": "TestEqG_OriginalApprovalExpired: orig APPROVAL_EXPIRED, mutant EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "ed562c370e7f6ac70d6d02bcdcf3b37fc507a9dfce38d25578e716fbdb2c9aa2",
+  "verdict": "equivalent-verified",
+  "evidence": "json.Decoder.Token in key position (tokenObjectStart/tokenObjectKey) returns a string or an error: [ { and scalars need tokenValueAllowed (GOROOT/src/encoding/json/stream.go:377,396,451; tokenValueAllowed :335 excludes key states); kt is read only in key position (jsonx.go:112-113)"
+ },
+ {
+  "id": "f329569b02ec99a08c78a593b6eff835b373ec2504afdba015df2d56cdba81e6",
+  "verdict": "equivalent-verified",
+  "evidence": "scanRawNumbers (jsonx.go:48-74) runs on the whole text before decoding (:83) with the same checkNumberToken; with string spans tracked incl. escapes, each decoder json.Number literal starts at a scanned token start and equals the raw token (valid JSON ends a number at whitespace , ] } EOF, the scan delimiters); if the raw token differs it fails the regex first, so jsonx.go:150 never sees a bad number"
+ },
+ {
+  "id": "f76bd0d3f175009f4e5ae2c7b5cafd157792b5bf41b45a04aba2bdbc81f9de2b",
+  "verdict": "killed",
+  "evidence": "TestEqG_ReadAuthzEmptyMember: read grant ModuleID \"\": orig EVIDENCE_MALFORMED, mutant TARGET_MISMATCH"
+ }
+]

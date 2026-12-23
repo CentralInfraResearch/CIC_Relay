@@ -1,0 +1,40 @@
+#!/bin/bash
+# go-mutants check of the review: the killing tests of every batch added to cafc931, the listed mutants measured.
+set -u; set -f
+S=/tmp/claude-1000/s/640956621512/scratchpad; R=/home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay; E=$S/eqrev2
+. $S/cmp3/env.sh
+W=$E/wt-verify; rm -rf $W; git -C $R worktree add -q --detach $W cafc931
+(cd /home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay/tools/objmutexec && go build -o $E/objmutexec .) || exit 1
+set +f
+for f in $E/*-kills*_test.go; do
+  b=$(basename $f .go); pkg=$(sed -n 's/^package //p' $f | head -1)
+  dir=$(python3 -c "import json,sys;print(sys.argv[1])" $(python3 - "$f" <<'PY'
+import sys,re,json,os
+f=sys.argv[1]; b=os.path.basename(f)[0]
+src=open(f).read()
+pk=re.search(r"^package (\w+)",src,re.M).group(1).removesuffix("_test")
+if pk=="main": print("tools/cidag")
+else: print({"hostsign":"pkg/hostsign","m5evidence":"pkg/m5evidence","principal":"pkg/principal"}[pk])
+PY
+))
+  cp $f $W/$dir/zz_$b.go
+done
+n=$(ls $W/pkg/*/zz_*-kills*_test.go $W/tools/*/zz_*-kills*_test.go 2>/dev/null | wc -l); echo "kill files copied: $n"; [ "$n" = 8 ] || exit 4
+set -f
+(cd $W && go vet ./pkg/m5evidence ./pkg/hostsign ./pkg/principal ./tools/cidag) || exit 2
+(cd $W && go test -count=1 ./pkg/m5evidence ./pkg/hostsign ./pkg/principal ./tools/cidag) || exit 3
+inc=$(python3 -c "
+import json,glob
+import os
+p=sorted({os.path.dirname(m['path'])+'/*.go' for g in glob.glob('$E/[D-H].json') for m in json.load(open(g))})
+print(' '.join('--include '+x for x in p))")
+python3 - > $E/requests.jsonl <<PY
+import json,glob
+ids=[m['id'] for g in sorted(glob.glob('$E/[D-H].json')) for m in json.load(open(g))]
+print(json.dumps({"compute":True}))
+print(json.dumps({"task":"all","mutants":ids}))
+PY
+t0=$(date +%s)
+$E/objmutexec serve --root $W --jobs 8 $inc < $E/requests.jsonl > $E/verify.out 2> $E/verify.err
+echo "exit $? $(( $(date +%s)-t0 ))s"
+git -C $R worktree remove --force $W
