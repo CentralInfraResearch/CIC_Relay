@@ -14,9 +14,6 @@ import (
 	"centralrelay/pkg/cidag"
 )
 
-// TestMain runs the package's tests (CIR-01 corpus C08).
-func TestMain(m *testing.M) { os.Exit(m.Run()) }
-
 func run(t *testing.T, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
