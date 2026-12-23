@@ -2,7 +2,7 @@
  {
   "id": "dd0e312d61a4db96a527310f72246028829478c987f849545c71ac8760956214",
   "verdict": "equivalent-verified",
-  "evidence": "pinnedRequest is called only from stepWriteRequest (write_resolution_verify.go:321) and requestJudge (write_resolution_verify.go:379, used at write_resolution_verify.go:432), both after the write-gates step; for a create that step is stepCreateGates (create_verify.go:240-243), which refuses unless pins.complete(), and complete() requires c != nil (create_verify.go:157-158). No other caller (grep). So c != nil always holds there."
+  "evidence": "pinnedRequest is called only from stepWriteRequest (write_resolution_verify.go:321) and requestJudge (write_resolution_verify.go:379, used at write_resolution_verify.go:432), both after the write-gates step; for a create that step is stepCreateGates (create_verify.go:240-243), which refuses unless pins.complete(), and complete() requires c != nil (create_verify.go:157-158). No other caller (grep). So c != nil always holds there (CIR-01 corpus C20)."
  },
  {
   "id": "9ee91bcc06f8d6d9e1edef26b43d3f19bf6e4bfa5ddc454e1f73ba1b5c851784",
