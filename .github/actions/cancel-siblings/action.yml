@@ -27,6 +27,17 @@ runs:
         SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       run: |
         set -uo pipefail
+        # a run that was cancelled (its concurrency group, a newer push) fails jobs whose inputs are then missing, and
+        # `!cancelled()` is not always true for them: on PR #3 mutation-pr's completeness, of a run its own group had
+        # cancelled, stopped every check of the newer run of the same commit. A job of this run that was cancelled
+        # means this failure is not a gate's verdict. (A real failure acts first: the failing job runs this step before
+        # it ends, so before fail-fast cancels its matrix siblings; only the later aggregate jobs stand down.)
+        stopped=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+          --jq '[.jobs[] | select(.conclusion == "cancelled")] | length')
+        if [ "$stopped" != 0 ]; then
+          echo "this run has $stopped cancelled job(s): its failure follows a cancellation, nothing is cancelled"
+          exit 0
+        fi
         gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&per_page=100" \
           --jq ".workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID)
                 | select(.name | test(\"^cir01-|^object-evidence$\") | not) | \"\(.id) \(.name)\"" \
