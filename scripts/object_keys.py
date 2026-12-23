@@ -330,6 +330,14 @@ def test_closures(
     return out
 
 
+def module_of(rel: str, closures: dict) -> str | None:
+    """The import path in closures whose directory is rel (pkg/hostsign -> centralrelay/pkg/hostsign)."""
+    for p in closures:
+        if p.split("/", 1)[-1] == rel:
+            return p
+    return None
+
+
 def build(
     root: Path,
     graph: dict,
@@ -339,8 +347,11 @@ def build(
     corr: dict,
     env: dict,
     provenance: dict,
+    typed: dict | None = None,
 ) -> dict:
-    """The object-keys/1 document."""
+    """The object-keys/1 document. `typed`: an EXPERIMENTAL go-list-output/1 document (D18b, report only); its package
+    gets an extra `experimental_typed` entry beside, never instead of, the primary file-level keys.
+    """
     module_pkgs = {p: rt for p, rt in runtime_doc.get("packages", {}).items()}
     runtime: dict[str, Any] = {}
     for p in closures:
@@ -389,6 +400,37 @@ def build(
             "runtime": (runtime[p] or {}).get("digest"),
             "runtime_status": (runtime[p] or {}).get("status", "MISSING"),
         }
+    if typed is not None:
+        tp = module_of(typed.get("package", ""), closures)
+        tr = typed.get("typed_runtime") or {}
+        ok = (
+            typed.get("status") == "OBSERVED"
+            and tr.get("status") == "OBSERVED"
+            and tp in packages
+        )
+        alt = dict(runtime)
+        if tp:
+            alt[tp] = (
+                {"status": "OBSERVED", "digest": tr.get("digest")}
+                if ok
+                else {"status": "UNVERIFIABLE"}
+            )
+        aug2, _ = augment(graph, root, closures, alt)
+        keys2, _ = merkle.keys(aug2)
+        bad2 = unverifiable(aug2)
+        if tp is not None and tp in packages:
+            packages[tp]["experimental_typed"] = {
+                "note": "D18b, experimental, report only: the go list children as typed state; the primary key above is "
+                "the file-level trace, which stays the audit evidence",
+                "context": typed.get("context"),
+                "status": (
+                    "COMPLETE" if ok and not bad2.get(tp + "#tests") else "UNVERIFIABLE"
+                ),
+                "reasons": (typed.get("reasons") or []) + (tr.get("reasons") or []),
+                "test_set": keys2[tp + "#tests"] if ok else None,
+                "runtime": tr.get("digest") if ok else None,
+                "states": len(typed.get("states") or []),
+            }
     return {
         "schema": SCHEMA,
         "provenance": provenance,
@@ -437,6 +479,10 @@ def main(argv: list[str] | None = None) -> int:
         help="object-correspondence/1 of the same tree",
     )
     p.add_argument("--runtime", required=True, help="runtime-inputs/1 of the same tree")
+    p.add_argument(
+        "--typed",
+        help="EXPERIMENTAL (D18b): go-list-output/1 of the same tree, reported beside the keys",
+    )
     p.add_argument("--identity", required=True, help="cir01-extractor-identity/1")
     p.add_argument("--forms", required=True)
     p.add_argument("--env", required=True, help="the measurement environment file")
@@ -487,6 +533,7 @@ def main(argv: list[str] | None = None) -> int:
                 else "companions generated after the tree (K2): the declared side is RECONSTRUCTED"
             ),
         },
+        json.loads(Path(a.typed).read_text()) if a.typed else None,
     )
     Path(a.out).write_text(
         json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8"

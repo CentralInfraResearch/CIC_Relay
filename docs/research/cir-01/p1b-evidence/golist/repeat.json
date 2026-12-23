@@ -1,0 +1,89 @@
+{
+ "diagnosis_of_a_separate_fresh_worktree": "run 1 of that tree: the second trace stat-ed core/nexus/sync/syncer.yaml and syncer_test.yaml, the first did not (go list children); runs 2-3 OBSERVED",
+ "finding": "the file-level audit trace is nondeterministic on the first observation of a freshly checked-out tree (the go list children's stat set); the fail-safe (two runs must agree) catches it: UNVERIFIABLE, never a wrong key. Root cause not determined. The typed go list state was identical in all 8.",
+ "runs": [
+  {
+   "audit_digest": null,
+   "audit_reasons": [
+    "the 2 runs observed different inputs"
+   ],
+   "audit_status": "UNVERIFIABLE",
+   "run": 1,
+   "typed_runtime_digest": null,
+   "typed_runtime_status": "UNVERIFIABLE",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 2,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 3,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 4,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 5,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 6,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 7,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  },
+  {
+   "audit_digest": "185ee1dfb03d77a2581b07e165a72362351f79e7e02b69cb94906c3847631ceb",
+   "audit_reasons": [],
+   "audit_status": "OBSERVED",
+   "run": 8,
+   "typed_runtime_digest": "22134b7d8cd73a371081959600f2d6bd6a77b0afd97327520717bf3615e5af3d",
+   "typed_runtime_status": "OBSERVED",
+   "typed_state_digest": "99377f6e115fb1520d6455b0c2fb2e63875c1048bde315256ee32a8dbd067da2",
+   "typed_state_status": "OBSERVED"
+  }
+ ],
+ "what": "8 repeated observations of pkg/hostsign on one fresh worktree of the same commit, run 1 first after checkout"
+}

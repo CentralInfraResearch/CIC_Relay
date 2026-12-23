@@ -65,6 +65,27 @@
 - **P1B.4 (mutáns-lokátor): GO.** A D18-tól független feladatok folytathatók.
 - HOLD: D17, D10, upstream integráció, production kapuváltás, claim státuszemelés.
 
+### 0.3 Negyedik döntéskör (2026-12-23, a P1B.4 és a D18b vizsgálat után)
+
+- **D18b GO, kísérleti, riportáló mechanizmusként**, a vizsgálat öt feltételével és a következő pontosításokkal:
+  - csak az azonosított hostsign tesztek konkrét `go list` parancsaira vonatkozik (`arch_test.go`, `depsOf`), nem általános parancskategóriára;
+  - a tipizált állapotobjektum tartalma: a parancs identitása, a pontos paraméterek, a munkakönyvtár, a környezeti kulcs, a kilépési állapot és a teszt számára ténylegesen megfigyelhető kimenet;
+  - a `CombinedOutput` szemantikája megőrzendő: a stdout és a stderr utólagos összefűzése nem feltétlenül ekvivalens;
+  - külön vizsgálandó a go-mutants instrumentált környezetében létrejövő `gomutants_rt` package hatása;
+  - a teljes fájlszintű trace audit-evidenciaként megmarad;
+  - ismeretlen paraméter, környezeti eltérés, nem determinisztikus kimenet vagy nem ellenőrzött mellékhatás esetén az eredmény UNVERIFIABLE;
+  - az eredeti K-INV6 és G-POS2 sikertelen kontrollok evidenciája változatlan; az új mechanizmus eredménye külön kontrollként jelenik meg.
+- **P1B.5 GO:** `mutation-expect/2`, szelektív kiértékelés és auditált carry mechanizmus.
+- Továbbra sincs tényleges méréskihagyás vagy automatikus evidencia-újrafelhasználás.
+- HOLD: D17, D10, upstream integráció, production kapuváltás, claim státuszemelés.
+
+**A D18b megvalósítása** (`scripts/golist_state.py`, `go-list-output/1`; evidencia: `p1b-evidence/golist/`, a README D18b-szakasza):
+
+- Az elsődleges kulcs változatlan, továbbra is a fájlszintű trace adja. A tipizált változat az `object_keys --typed` kimenetében külön, `experimental_typed` bejegyzésként jelenik meg, mellette és nem helyette.
+- A kimenetet a trace-ből vesszük: azokat a bájtokat, amelyeket a gyerek folyamatfája a közös stdout/stderr pipe-ra írt, a kernel sorrendjében. Ha a fa két különböző leíróra ír, UNVERIFIABLE. Az újrajátszás egyetlen leíróra köti a stdoutot és a stderrt, ahogy a `CombinedOutput` teszi. Két újrajátszásnak bájtra egyeznie kell egymással és a megfigyelt kimenettel.
+- **A `gomutants_rt`:** a go-mutants instrumentált snapshotjában (egy valós `go-mutants run --keep-temp` futásból) mind a négy kimenet pontosan egy `centralrelay/gomutants_rt` sorral bővül, és megjelenik egy ötödik parancs is (`./gomutants_rt`, `isMutationRuntime`). Az állapot ezért kontextusfüggő (CLEAN vagy INSTRUMENTED), és a két kontextus nem helyettesítheti egymást. **A tiszta fán mért tipizált állapot nem írja le a mutáns-futás környezetét.** Ezt a P1B.5-nek riportálnia kell, nem átfednie.
+- **Új megfigyelés (`golist/repeat.json`):** friss munkafán az *elsődleges* fájlszintű trace az első megfigyeléskor nemdeterminisztikus. A `go list` gyerekek két futásban eltérő YAML-készletet stat-olnak. A fail-safe (a két futásnak egyeznie kell) ezt megfogja, és UNVERIFIABLE lesz belőle, hibás kulcs nem. A tipizált állapot 8/8 futásban azonos volt. Az okot nem tártam fel.
+
 **A tulajdonos kötelező architekturális elvei**, és hogy a terv hol teljesíti őket:
 
 | # | Elv | Hol |
@@ -518,7 +539,7 @@ Mindkettő `AMBIGUOUS` vagy `DECLARED_NOT_OBSERVED` lesz a riportban; a generát
 | **D16** (új, a P1B.3a után) | A tesztek futásidejű fájl- és parancsbemeneteinek forrása (R4) | **b)**: a Forms `trace.py` pinelt átvétele, a strace verziója az `env`-ben rögzítve. Ez új eszközfüggés (strace 6.19 a gépen; a GitHub runneren telepítendő), ezért külön döntés. Az **a)** új adatfolyam-elemző komponenst igényelne. |
 | **D17** (új, a P1B.3a után) | Az R3 finomítása íráselemzéssel | Most nem. Az R3 konzervatív és helyes; a finomításról a mért szelektivitás alapján döntsünk. |
 | **D18** (új, a P1B.3 után) | A csak stat-olt (meg nem nyitott) útvonal kulcsa a megfigyelőben: a tartalma (most), vagy a típusa és a létezése | A K-INV6 mutatta meg: a hostsign `go list`-je 434 YAML-t stat-ol, így egy leírás változása érvényteleníti a hostsign besorolásait. A javaslat: a típus és a létezés, egy KT-kontrollal, amely a stat eredményén ágazó tesztet UNVERIFIABLE-ként vagy mozdulóként mutatja. Új bizalmi feltételezés, ezért külön döntés. A mostani változat konzervatív. |
-| **D18b** (a 0.2 kérésére, a vizsgálat után) | A `go list` gyerekfolyamat tipizált, megfigyelt állapotobjektumként (`go-list-output/1`) a fájlszintű trace helyett | A vizsgálat (`p1b-evidence/golist/`) 5 kontrollból 4-et teljesített; a G-POS2 hibás előfeltétel miatt bukott el, ez dokumentálva van. A szabály öt feltétele a `p1b-evidence/README.md`-ben. Bevezetése új bizalmi feltételezés (a teszt csak a kimenetet olvassa), ezért külön döntés. |
+| **D18b** (a 0.2 kérésére, a vizsgálat után) | A `go list` gyerekfolyamat tipizált, megfigyelt állapotobjektumként (`go-list-output/1`) a fájlszintű trace helyett | A vizsgálat (`p1b-evidence/golist/`) 5 kontrollból 4-et teljesített; a G-POS2 hibás előfeltétel miatt bukott el, ez dokumentálva van. A szabály öt feltétele a `p1b-evidence/README.md`-ben. Bevezetése új bizalmi feltételezés (a teszt csak a kimenetet olvassa), ezért külön döntés. **0.3: GO kísérleti, riportáló mechanizmusként**; az elsődleges kulcs nem változik. |
 | D10 (HOLD) | Mérés kihagyása egy CARRIED besorolás vagy egy kiválasztatlan teszt miatt | HOLD marad. A P1B ehhez csak az evidenciát adja. |
 
 ## 15. Bizonyítási határok

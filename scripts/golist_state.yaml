@@ -1,0 +1,196 @@
+---
+module: golist_state
+description: 'CIR-01 D18b (research fork, EXPERIMENTAL, report only): the go list children
+  of the hostsign tests as typed observed state objects, go-list-output/1.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: PACKAGE
+  kind: const
+  description: ''
+  references: []
+- name: SOURCE
+  kind: const
+  description: ''
+  references: []
+- name: _BASE
+  kind: const
+  description: ''
+  references: []
+- name: IDENTIFIED
+  kind: const
+  description: ''
+  references: []
+- name: CALLS
+  kind: const
+  description: ''
+  references: []
+- name: EXECVE
+  kind: const
+  description: ''
+  references: []
+- name: STRS
+  kind: const
+  description: ''
+  references: []
+- name: WRITE
+  kind: const
+  description: ''
+  references: []
+- name: joined
+  kind: function
+  decorators: []
+  description: The trace with every call split by strace -f (<unfinished ...> / <... resumed>)
+    joined into one line.
+  references: []
+  calls:
+  - rt.LINE.match
+  - body.endswith
+  - rt.RESUMED.match
+  - out.append
+  - m.group
+  - pending.pop
+  - r.group
+- name: _bytes
+  kind: function
+  decorators: []
+  description: An strace string (C escapes, -x hex) as bytes.
+  references: []
+  calls:
+  - s.encode
+- name: _str
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: identify
+  kind: function
+  decorators: []
+  description: The id of an identified command with exactly these parameters and directory,
+    else None.
+  references: []
+  calls:
+  - IDENTIFIED.items
+- name: RUN_ONLY
+  kind: const
+  description: ''
+  references: []
+- name: env_key
+  kind: function
+  decorators: []
+  description: sha256 of an environment, sorted, the run-only directories set by the observer
+    left out.
+  references: []
+  calls:
+  - hashlib.sha256
+  - env.items
+- name: children
+  kind: function
+  decorators: []
+  description: 'The go children of a trace: pid, argv, env, cwd, their whole process tree
+    and the bytes it wrote to the pipe on its stdout; and the set of pids in any go child''s
+    tree.'
+  references: []
+  calls:
+  - rt.parents_of
+  - parents.items
+  - rt.Walk
+  - walk2.feed
+  - EXECVE.match
+  - m.group
+  - os.path.basename
+  - walk2.cwd_of
+  - found.append
+  - trace.read_text
+  - st.pop
+  - WRITE.match
+  - kids.setdefault
+  - tree.add
+  - st.extend
+  - STRS.findall
+  - w.group
+  - kids.get
+  - os.path.relpath
+- name: replay
+  kind: function
+  decorators: []
+  description: 'Run the command as CombinedOutput does: stdout and stderr on one descriptor.'
+  references: []
+  calls:
+  - subprocess.run
+- name: observe
+  kind: function
+  decorators: []
+  description: The typed states of the hostsign go children in the tree at root, or UNVERIFIABLE
+    with the reasons.
+  references: []
+  calls:
+  - rt.load_trace
+  - rt.measurement_env
+  - states.sort
+  - tempfile.mkdtemp
+  - subprocess.run
+  - shutil.rmtree
+  - reasons.append
+  - root.resolve
+  - f.get
+  - sub.write_text
+  - rt.observe
+  - st.update
+  - states.append
+  - hashlib.sha256
+  - os.environ.get
+  - os.path.normpath
+  - r.startswith
+  - json.dumps
+  - e.get
+  - tr.read_text
+  - x.split
+- name: typed_runtime
+  kind: function
+  decorators: []
+  description: 'The experimental runtime digest of the package: the observed inputs of every
+    process OUTSIDE the go children''s trees (from a fresh full trace), and the state objects.
+    UNVERIFIABLE when either part is.'
+  references: []
+  calls:
+  - rt.load_trace
+  - rt.measurement_env
+  - golist.get
+  - audit.get
+  - tempfile.mkdtemp
+  - subprocess.run
+  - parent.write_text
+  - rt.observe
+  - rt.runtime_digest
+  - shutil.rmtree
+  - root.resolve
+  - hashlib.sha256
+  - os.environ.get
+  - tr.read_text
+  - x.split
+- name: main
+  kind: function
+  decorators: []
+  description: Observe the typed go list states of the hostsign tests in --root; with --audit
+    also the typed runtime digest.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - forms_tools.verify
+  - rt.go_env
+  - json.dumps
+  - __doc__.splitlines
+  - json.loads
+  - doc.get

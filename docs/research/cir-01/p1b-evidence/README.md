@@ -281,3 +281,58 @@ A tulajdonos kérésére külön vizsgálat, általános stat-kivétel nélkül.
 5. **Bizonyítási határ:** a szabály azon a strukturális feltételen áll, hogy a teszt a gyerekből csak a kimenetet és a kilépési kódot olvassa. Ezt a megfigyelés támasztja alá: a gyerek nem ír semmit, amit a szülő olvas. Bizonyítani nem bizonyítja.
 
 **A várható hatás:** a hostsign runtime-kulcsa a gyerek 1301 útvonala helyett 4 állapotobjektumból és a szülő saját olvasásaiból állna. Ezt a szelektivitás P1B.7-es mérése számszerűsítené.
+
+## D18b kísérleti mechanizmus — `go-list-output/1` (0.3, csak riport)
+
+**Szkript:** `scripts/golist_state.py`. Az `object_keys --typed` a hostsign package-hez `experimental_typed` bejegyzést ad, az elsődleges kulcs **mellett**. **Az elsődleges kulcs, a K-INV6 és a G-POS2 evidenciája nem változott.**
+
+**A hatókör:** pontosan az `arch_test.go` `depsOf` parancsai (`IDENTIFIED`, öt argv). Ezek a `cmd/relay`, a `core/...`, a `pkg/hostsign` és a `pkg/hostsign/ociprofile` mintára futnak, az instrumentált környezetben pedig a `./gomutants_rt`-re is, a cwd mindegyiknél `.`. Ehhez képest minden eltérő argv vagy cwd ismeretlen, és UNVERIFIABLE. A vizsgálatbeli 1. feltétel (engedett flagek egy listája) ezzel szűkebb lett: csak pontos egyezés számít.
+
+**Az állapotobjektum mezői:**
+- `id`;
+- `program` és `program_sha256`;
+- `argv`, `cwd`;
+- `env_key`: a gyerek teljes execve-környezetének hashe; a futásonkénti `TMPDIR`/`GOTMPDIR` és a `PWD` kimarad, a `PWD`-t külön a cwd-hez vetjük;
+- `exit`;
+- `output_sha256` és `output_bytes`: a gyerek folyamatfájának írásai az 1/2-es leíróra, ugyanarra a pipe-ra, a kernel sorrendjében; ez a `CombinedOutput` által látott bájtfolyam.
+
+**Mikor UNVERIFIABLE az eredmény:**
+- két különböző leíró;
+- a gyerek környezete eltér a tesztfolyamatétól;
+- a gyerek fájának bármely mellékhatása (repóba írás, toolchainen kívüli program, nem loopback hálózat, a `runtime_trace` saját ellenőrzései szerint);
+- két újrajátszás eltér (nem determinisztikus);
+- az újrajátszás nem a megfigyelt kimenet;
+- elbukó teszt;
+- az audit trace nem OBSERVED.
+
+Az újrajátszás egyetlen leírót ad a stdoutnak és a stderrnek (`stderr=STDOUT`), utólagos összefűzés nincs. Egy teszt (`test_replay_is_combined_output_not_concatenation`) mutatja, hogy a sorrend megmarad.
+
+**A tipizált runtime-digest:** a gyerekek fáin *kívüli* folyamatok fájlszintű bemenetei (a hostsignnál 2 repón belüli és 5 külső), a `runtime_trace.runtime_digest` szerint, plusz az állapotobjektumok digestje. Az audit trace 1301 repón belüli bemenetet lát; az audit evidenciája megmarad.
+
+**A `gomutants_rt`:** forrása egy valós, egymutánsos futás, `go-mutants run --mutant 603b1f5a --keep-temp` (`golist-state.instrumented.json`).
+- Az instrumentált snapshot `go list` kimenetei egyenként pontosan 26 bájttal hosszabbak, ez a `centralrelay/gomutants_rt\n` sor.
+- Az ötödik parancs (`./gomutants_rt`) csak itt fut.
+- A program és a környezeti kulcs ugyanaz, mint a tiszta fán.
+- **Következmény:** a tiszta fán mért tipizált állapot a mutáns-futás környezetét nem írja le. A kontextus (CLEAN vagy INSTRUMENTED) az objektum része, és a kettő nem helyettesítheti egymást.
+- Megjegyzés: a snapshotban a `go vet` elbukik a mutált kódon, ezért a teszt-bináris mindkét kontextusban `-vet=off`-fal készül. A tiszta fán ez nem változtat a kimeneten.
+
+**A kontrollok** (`golist/typed-controls.py.txt`; a várt eredmények a futás előtt rögzítve). Két futás történt, **mindkettő megőrizve, egyiket sem futtattam újra „zöldre”:**
+
+| # | Beavatkozás | Várt | 1. futás | 2. futás |
+|---|---|---|---|---|
+| T-KINV6 | egy companion YAML leírása (ugyanaz, mint a K-INV6) | a tipizált kulcs nem mozdul; az elsődleges mozdul | átment | **ELBUKOTT** |
+| T-KINV4 | komment a `ledger.go`-ban | a tipizált kulcs nem mozdul | átment | **ELBUKOTT** |
+| T-POS | a `pkg/hostsign` egy modulon belüli package-et importál (`pkg/strictjson`) | a tipizált kulcs mozdul | **ELBUKOTT** | **ELBUKOTT** |
+| T-POS2 | (az 1. futás után felvéve) a `pkg/hostsign` egy, még egyetlen lezárásban sem szereplő stdlib package-et importál (`container/ring`) | a tipizált kulcs mozdul | — | átment |
+| T-UNK | az arch teszt `go list`-je egy paraméterrel többet kap (`-e`) | UNVERIFIABLE, ismeretlen paraméter | átment | átment |
+| T-ENV | az arch teszt `go list`-je eggyel több környezeti változót kap | UNVERIFIABLE, környezeti eltérés | átment | átment |
+| T-INSTR | egy valós go-mutants futás instrumentált snapshotja | INSTRUMENTED kontextus, plusz `./gomutants_rt` parancs, minden állapot eltér a CLEAN-től | átment | átment |
+
+- **T-POS (mindkét futásban elbukott, és így marad):** a kontroll előfeltétele hamis volt. Az arch teszt allowlistje (`TestAC_SS07_ProviderProfileDoesNotImportCore`) a `pkg/hostsign` minden új, modulon belüli importját elutasítja, ezért a tesztek elbuknak, és az állapot helyesen UNVERIFIABLE. A T-POS2 helyes előfeltétellel ismétli meg a kérdést, és átmegy.
+- **T-KINV6 és T-KINV4 a 2. futásban (elbukott, és így marad):** a friss munkafán az *elsődleges*, fájlszintű audit trace két futása eltérő YAML-stat-készletet látott (`the 2 runs observed different inputs`). A tipizált digest előfeltétele az OBSERVED audit, így mindkét kulcs helyesen UNVERIFIABLE lett. Ez konzervatív irány, hibás kulcs nem keletkezett.
+- **`golist/repeat.json` (8 ismételt megfigyelés egy friss munkafán):**
+  - az audit trace az 1. megfigyeléskor UNVERIFIABLE volt, a 2–8. megfigyelésben OBSERVED és azonos;
+  - a tipizált állapot digestje 8/8 azonos;
+  - egy másik friss munkafán ugyanez: a második trace két `core/nexus/sync/*.yaml` fájllal többet stat-olt.
+  - **Ez az elsődleges mechanizmusról szóló új megfigyelés.** Az okot nem tártam fel. A korábbi 16/16 byte-azonos eredmény (`keys-controls`) nem friss fán született.
+- **Nyitott, döntést igényel:** a mérési eljárás bővítése egy bemelegítő megfigyeléssel, vagy az ok feltárása. Ez a mérési eljárás módosítása, ezért nem vezettem be.
