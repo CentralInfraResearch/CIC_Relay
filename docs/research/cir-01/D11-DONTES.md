@@ -39,9 +39,10 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - A névalapú egyezés túlbecsül. Pontosabb csak típusinformációval lenne.
 - **Kihagyott tesztek:** egy önmagát kihagyó teszt (például `CIC_ORACLE_MODULE` nélkül) a mérésben láthatatlan, mindkét eszköznél. A diff-mód kiírja az ilyet; a mérési környezetnek kell eldöntenie, futnak-e ezek a tesztek.
 - **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
-- **Ekvivalensek:** a `parseLedger` 117 túlélőjéből 111 igazoltan ekvivalens (`p1a-evidence/objqueue/equivalents-parseLedger.md`), 6 az ágens indoklásán áll.
-  - A többi package túlélőit még tételesen át kell nézni.
-  - Ebből lesz a `[[mutation.expect]]` lista.
+- **Ekvivalensek:** az `m5evidence` 213 túlélőjét átnéztük (`p1a-evidence/objqueue/eqrev/README.md`). 201 igazoltan ekvivalens, igazolatlan nem maradt, 12-t pedig egy teszt megölt.
+  - A 12-ből 3 valódi teszthiány: egy create kettős kötése, egy pánik a csak RESERVED ledgeren, és a törlés kötés-ellenőrzése.
+  - Döntés kell a 3+2 gyilkos teszt felvételéről (kódváltozás) és a 7 ütközéses vagy belső mutáns kezeléséről.
+  - Az ekvivalensekből lesz a `[[mutation.expect]]` lista.
 - **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.

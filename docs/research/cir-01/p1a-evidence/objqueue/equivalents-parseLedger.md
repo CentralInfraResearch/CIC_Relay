@@ -23,3 +23,5 @@ A forrás a ledger-ágens package-szintű futása, az ágens ekvivalens-indoklá
 **Következtetés:**
 - **111 túlélő igazoltan ekvivalens**, felvehető a `[[mutation.expect]]` listára.
 - **A maradék 6** egy-egy célzott teszttel dönthető el: ha a teszt megöli, nem volt ekvivalens; ha a feltétel elérhetetlen, a teszt ezt dokumentálja.
+
+**Utólag (`eqrev/README.md`):** a 6 maradékot egy független ágens is átnézte. A 158-as és a 242-es második mutánst egy teszt megölte, a többi 4 igazoltan ekvivalens. A `parseLedger` 117 túlélőjéből így 115 ekvivalens és 2 nem az.

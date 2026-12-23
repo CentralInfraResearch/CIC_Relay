@@ -1,0 +1,24 @@
+package m5evidence_test
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"centralrelay/pkg/m5evidence"
+)
+
+// With two parents neither held by the parent's kind, the refusal names the parent of the first member in sorted order, every time.
+func TestEqrevAAdoptionUnheldParentReportedInMemberOrder(t *testing.T) {
+	d := newDeleteWorld(t)
+	good := d.adoptionFiles(parentItem, nil)
+	two := parentsPolicy(d, map[string]string{"a": "create-subnet", "b": "create-subnet"}, map[string]string{"a": "otherId", "b": "subnetId"})
+	before := append(adoptedParent("parent-1", "create-subnet", "create-other"), adoptedParent("parent-2", "create-subnet", "create-other")...)
+	files := withParents(t, good, before, "obj|parent-1 obj|parent-2")
+	for i := 0; i < 64; i++ {
+		r := m5evidence.VerifyAdoption(mapFS(files), two)
+		require.Equal(t, m5evidence.ReasonReferenceUnbound, r.Code, r.Detail)
+		require.True(t, strings.Contains(r.Detail, "obj|parent-2 "), "run %d: %s", i, r.Detail)
+	}
+}
