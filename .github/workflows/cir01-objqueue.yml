@@ -116,6 +116,15 @@ jobs:
             --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
             --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json" "${sel[@]}"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
+          python3 - "$T/taskset.json" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          ts = json.load(open(sys.argv[1]))
+          sel = ts.get("selection")
+          print(f"planned: {len(ts.get('selected_ids', ts['catalogue_ids']))} of {len(ts['catalogue_ids'])} mutants "
+                f"of the prepared packages, {len(ts['tasks'])} tasks")
+          for t in (sel or {}).get("tests_covering_nothing", []):
+              print(f"NOT MEASURABLE HERE: changed test {t} covers no mutant of its package in this environment (skipped?)")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: objqueue-plan

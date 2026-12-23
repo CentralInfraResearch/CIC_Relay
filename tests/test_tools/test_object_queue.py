@@ -603,6 +603,10 @@ def test_diff_mode_measures_the_selected_objects_and_what_changed_tests_cover(
         "go:mod/p.C",
     ]
     assert ts["selection"]["include"] == ["p/*.go"]
+    assert ts["selection"]["tests_covering_nothing"] == []
+    silent = dict(sel, tests={"p": ["TestB", "TestSkipped"]})
+    skipped = oq.make_tasks(*args, selection=silent, covering=covering)
+    assert skipped["selection"]["tests_covering_nothing"] == ["p.TestSkipped"]
     # a whole package: every mutant of it, the unattributed one too
     whole = dict(sel, objects={}, tests={}, packages={"p": "a test changed"})
     assert oq.make_tasks(*args, selection=whole)["selected_ids"] == ts["catalogue_ids"]

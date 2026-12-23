@@ -323,7 +323,12 @@ def make_tasks(
         ts_body["selected_ids"] = sorted(m["id"] for m in muts)
         ts_body["selection"] = {
             k: selection[k] for k in ("base", "head", "full", "include")
-        } | {"digest": om.digest(selection)}
+        } | {
+            "digest": om.digest(selection),
+            "tests_covering_nothing": tests_covering_nothing(
+                all_muts, selection, covering, module
+            ),
+        }
     return {**ts_body, "plan_digest": mp.digest(ts_body)}
 
 
@@ -372,6 +377,33 @@ def selected_mutants(
         for m in muts
         if os.path.dirname(m["path"]) in whole or (owner[m["id"]] in objs)
     ]
+
+
+def tests_covering_nothing(
+    muts: list[dict], selection: dict, covering: dict | None, module: str
+) -> list[str]:
+    """The changed test functions that cover no mutant of their package in this session: said, not swallowed.
+
+    Such a test is skipped here (e.g. an e2e test that needs CIC_ORACLE_MODULE: upstream e99eb60) or covers nothing
+    of the package; neither diff mode nor mutation-pr's package mode can measure what it changes in this environment.
+    """
+    if not covering:
+        return []
+    names = [tuple(t) for t in covering["tests"]]
+    hit: set[int] = set()
+    for m in muts:
+        hit.update(covering["covering"].get(m["id"], []))
+    out = []
+    for d, tests in sorted(selection.get("tests", {}).items()):
+        for name in tests:
+            idx = {
+                i
+                for i, (pkg, n) in enumerate(names)
+                if n == name and pkg in (f"{module}/{d}", f"{module}/{d}_test")
+            }
+            if not idx & hit:
+                out.append(f"{d}.{name}")
+    return out
 
 
 def check_taskset(ts: dict) -> None:

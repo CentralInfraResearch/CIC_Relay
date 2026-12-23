@@ -131,6 +131,16 @@ objects:
   - tests.items
   - os.path.dirname
   - objs.add
+- name: tests_covering_nothing
+  kind: function
+  decorators: []
+  description: 'The changed test functions that cover no mutant of their package in this session:
+    said, not swallowed.'
+  references: []
+  calls:
+  - hit.update
+  - selection.get
+  - out.append
 - name: check_taskset
   kind: function
   decorators: []
