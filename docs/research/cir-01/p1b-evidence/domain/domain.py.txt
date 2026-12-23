@@ -1,0 +1,106 @@
+"""CIR-01 P1B.6 study (report only): the proof domain of the raw measurement and of the semantic claim, for each of
+the 337 classifications, by category and by the kind of argument its reason makes.
+
+    python3 -I domain.py.txt <relay checkout> <work dir ddcd0a4> <select-change.json> <select-identity.json> \
+        <FULL final.json ddcd0a4> <FULL final.json c34274e> <out.json>
+
+Two statements stand behind an entry:
+  RAW    "mutant m had status S in the full run of tree X with tools Y": its domain is everything that run depends on
+         (env, tools incl. the executor, object, closure, the test sets of every test binary that links pkg(o), runtime)
+         = the conditions in force (9.3 + A1-A4)
+  CLAIM  "m is equivalent / equivalent under a contract / an accepted difference / a hang": a statement about the
+         program, not about the tests; tests can only falsify it. Its domain: the platform and toolchain, the mutant's
+         identity (go-mutants pin and rules, the locator), the object (own), its closure (in), the callers (A3) when
+         the argument rests on them, the cited objects and typed conditions (A4)
+Kinds of argument (from the reason and the per-mutant record of the evidence file): CALLERS, CITED (another object),
+CRYPTO (sha256 collision resistance), PLATFORM (int width), TEST_SEAM (only an internal call or a mock can kill it),
+MAP_ORDER, HANG, OWNER (an owner decision), LOCAL (none of these).
+
+The alternative model S carries an entry when no CLAIM-domain condition is violated (A4 kept in full); RAW-domain
+violations (TEST_SET_*, RUNTIME_INPUT_CHANGED, TOOL_CHANGED of the executor files) do not block it. S is compared,
+not adopted: the selection of the 337 stays A1-A4, and a CLAIM carried by S says nothing about the raw status, which
+is measured again in full. Falsifier: an S-carried entry whose mutant is KILLED in the FULL run of the new tree.
+"""
+import collections, json, re, sys
+from pathlib import Path
+
+REPO, WK, SCH, SID, F7, F8, OUT = (Path(a).resolve() for a in sys.argv[1:8])
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+doc = json.loads((REPO / ".mutation-expect.json").read_text())
+graph = json.loads((WK / "graph.json").read_text())
+full7 = {m["id"]: m["status"] for m in json.loads(F7.read_text())["mutants"]}
+full8 = {m["id"]: m["status"] for m in json.loads(F8.read_text())["mutants"]}
+by = {n["id"]: n for n in graph["nodes"]}
+KINDS = [("CALLERS", r"caller|called only|only from|is called|no other call|\(grep\)|both call|every call|only call|calls it"),
+         ("CRYPTO", r"sha256|collision|collide"), ("PLATFORM", r"64-bit|32-bit|int platform"),
+         ("TEST_SEAM", r"mock seam|test hook|internal call|simulated|public API"), ("MAP_ORDER", r"map.order"),
+         ("HANG", r"never reaches|does not end|not progress|\bhangs?\b|TIMED OUT"), ("OWNER", r"owner decision")]
+RAW_CODES = {"TEST_SET_CHANGED", "TEST_SET_UNKEYED", "RUNTIME_INPUT_CHANGED"}
+records = {}
+for path in {ev["path"] for e in doc["entries"] for ev in e["evidence"]}:
+    d = json.loads((REPO / path).read_text())
+    for r in (d["mutants"] if isinstance(d, dict) else d):
+        records[(path, r["id"])] = r
+
+
+def kinds(e):
+    rec = records.get((e["evidence"][0]["path"], e["mutant_id"]), {})
+    text = " ".join([e["reason"], str(rec.get("evidence", "")), str(rec.get("reason", "")), str(rec.get("verdict", "")),
+                     " ".join((e.get("validity") or {}).get("conditions", []))])
+    out = [k for k, rx in KINDS if re.search(rx, text, re.I)]
+    obj = by.get(e["object_id"][3:])
+    if obj:
+        cited, bad = me._citations(e, graph, str(Path(obj["file"]).parent))
+        if set(cited) - {obj["id"]} or bad:
+            out.append("CITED")
+    return out or ["LOCAL"], rec.get("verdict", "")
+
+
+def s_model(sel):
+    rows = {r["mutant_id"]: r for r in sel["rows"]}
+    out = {}
+    for e in doc["entries"]:
+        r = rows[e["mutant_id"]]
+        claim = [v for v in r["violations"] if v["code"] not in RAW_CODES
+                 and not (v["code"] == "TOOL_CHANGED" and v["detail"] == "moved: files")]
+        out[e["mutant_id"]] = {"a1": r["verdict"], "s": "CARRIED" if not claim and r.get("new_mutant_id") else
+                               (claim[0]["code"] if claim else "MUTANT_UNLOCATED"), "new": r.get("new_mutant_id"),
+                               "raw_only": sorted({v["code"] for v in r["violations"]} - {v["code"] for v in claim})}
+    return out
+
+
+expected = {"EQUIVALENT": {"LIVED", "NOT COVERED"}, "CONTRACT_EQUIVALENT": {"LIVED", "NOT COVERED"},
+            "ACCEPTED_DIFFERENCE": {"LIVED", "NOT COVERED"}, "NON_TERMINATING": {"TIMED OUT"}}
+rows, table = [], collections.Counter()
+s_change, s_id = s_model(json.loads(SCH.read_text())), s_model(json.loads(SID.read_text()))
+for e in doc["entries"]:
+    ks, verdict = kinds(e)
+    m = e["mutant_id"]
+    c, i = s_change[m], s_id[m]
+    st8 = full8.get(c["new"]) if c["new"] else None
+    rows.append({"mutant_id": m, "object_id": e["object_id"], "category": e["category"], "kinds": ks,
+                 "evidence_verdict": verdict, "raw_r7": full7.get(m), "raw_r8": st8,
+                 "change": {"A1": c["a1"], "S": c["s"], "raw_only": c["raw_only"]}, "identity": {"A1": i["a1"], "S": i["s"]},
+                 "false_carry_S": c["s"] == "CARRIED" and st8 not in expected[e["category"]]})
+    for k in ks:
+        table[(e["category"], k)] += 1
+summary = {}
+for view in ("change", "identity"):
+    summary[view] = {"A1_carried": sum(r[view]["A1"] == "CARRIED" for r in rows),
+                     "S_carried": sum(r[view]["S"] == "CARRIED" for r in rows),
+                     "S_first_claim_code": dict(collections.Counter(r[view]["S"] for r in rows if r[view]["S"] != "CARRIED")),
+                     "S_carried_by_category": dict(collections.Counter(r["category"] for r in rows if r[view]["S"] == "CARRIED"))}
+summary["change"]["S_false_carry"] = [r["mutant_id"] for r in rows if r["false_carry_S"]]
+summary["change"]["S_carried_raw_r8"] = dict(collections.Counter(r["raw_r8"] for r in rows if r["change"]["S"] == "CARRIED"))
+res = {"by_category_kind": {f"{a} / {b}": n for (a, b), n in sorted(table.items())},
+       "by_category": dict(collections.Counter(r["category"] for r in rows)),
+       "kinds_per_entry": dict(collections.Counter(len(r["kinds"]) for r in rows)),
+       "raw_r7": dict(collections.Counter((r["category"], r["raw_r7"]) for r in rows).most_common()),
+       "raw_r7_r8": dict(collections.Counter(f'{r["raw_r7"]} -> {r["raw_r8"]}' for r in rows)),
+       "evidence_verdicts": dict(collections.Counter(r["evidence_verdict"].split(":")[0] for r in rows)),
+       "summary": summary, "rows": rows}
+res["raw_r7"] = {f"{a} / {b}": n for (a, b), n in res["raw_r7"].items()}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps({k: res[k] for k in ("by_category_kind", "raw_r7", "raw_r7_r8", "evidence_verdicts", "summary")}, indent=1))

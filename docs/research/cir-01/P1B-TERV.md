@@ -448,6 +448,19 @@ A mérés szerint **változás nélkül is csak 1/337 vihető át**. Ennek oka n
 
 A 60 objektumon a szelektivitás a lezárások méretén múlik. **A tényleges arányt a kontrollkorpusz méri (12. pont), nem ez a becslés.** Egy nagy SCC vagy egy széles tesztsegéd az arányt rontja, a helyességet nem.
 
+### 9.5 A P1B.6 vizsgálatai (csak riport)
+
+Az 1/337 szelektivitás és a P1B.5 sikertelen kontrolljai változatlanul megmaradnak. Az alternatív modellek külön kísérletben futottak; az A1–A4 nem lazult.
+
+| Modell | Átvihető (a 337-ből, változás nélkül) | Falszifikátor |
+|---|---|---|
+| A1–A4 (érvényben) | 1 | — |
+| A1 + R (szűkített reflection) + E2 (go:embed tartalom szerint) | 1 | — |
+| T (tesztenkénti statikus függés) + R + E2 | 13 | tesztenkénti lefedettség: 0 lefedett pár a statikus lezáráson kívül |
+| S (csak a szemantikai állítás tartománya, A4 teljesen) | 243 | FULL `c34274e`: 0 KILLED az átvittek között |
+
+A FULL–DELTA a 6 valós páron: FALSE_SKIP 0, FALSE_CARRY 0. A részletek a `p1b-evidence/README.md` P1B.6 szakaszában vannak.
+
 ## 10. A YAML-hiány kezelése
 
 **A 337 bejegyzésből 313 egy companion nélküli package-ben van** (`pkg/m5evidence`). A 60 objektumból csak 4 deklarált.

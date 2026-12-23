@@ -1,0 +1,87 @@
+"""CIR-01 P1B.6 study (report only): the alternative test-set model T against A1, on the classification tree.
+
+    python3 -I t_model.py.txt <relay checkout> <work dir of the tree> <reflection.json> <pertest-rt.json> <out.json>
+
+  A1 (in force)  R(o) = every test of every package whose test binary links pkg(o); each such package COMPLETE
+  T  (compared)  R(o) = the tests whose typed closure contains o (STATIC of part 1); each such test: no opaque node in
+                 its closure, and its own runtime observation free of reasons (per-test observation for cmd/relay and
+                 core/nexus/iac, the package's for the other packages)
+  Graph variants: base, R (scoped reflection), R+E2 (and go:embed by content). T is evaluated, never applied: the
+  selection of the 337 stays the one of A1. A test T leaves out that covers o would falsify T (part 1: 0 such pairs).
+"""
+import collections, json, sys
+from pathlib import Path
+
+REPO, WK, REFL, PTRT, OUT = (Path(a).resolve() for a in sys.argv[1:6])
+M = "centralrelay/"
+graph = json.loads((WK / "graph.json").read_text())
+keys = json.loads((WK / "keys.json").read_text())
+rt = json.loads((WK / "rt.json").read_text())
+refl = json.loads(REFL.read_text())
+ptrt = json.loads(PTRT.read_text())
+doc = json.loads((REPO / ".mutation-expect.json").read_text())
+SCOPED = {r["node"] for r in refl["part2"]["inventory"] if r["class"] in ("TYPE_INSPECTION", "IDENTITY", "VALUE_CALL")}
+assert not refl["part2"]["by_name_anywhere"]
+by = {n["id"]: n for n in graph["nodes"]}
+
+
+def pkg_of(nid):
+    head, _, tail = nid[len(M):].rpartition("/")
+    return (head + "/" if head else "") + tail.split(".")[0].removesuffix("_test")
+
+
+keyed = {p[len(M):] for p in keys["packages"]}
+tests = [n["id"] for n in graph["nodes"] if n["test"] and n["kind"] == "func" and n["id"].rsplit(".", 1)[1].startswith(("Test", "Example", "Fuzz"))
+         and pkg_of(n["id"]) in keyed]
+
+
+def opaque_set(variant):
+    out = set()
+    for n in graph["nodes"]:
+        op = [o for o in n.get("opaque", []) if not ("R" in variant and n["id"] in SCOPED and o.startswith("uses reflect."))
+              and not ("E2" in variant and o == "go:embed in the file")]
+        if op:
+            out.add(n["id"])
+    return out
+
+
+def runtime_ok(t):
+    p = pkg_of(t)
+    if p in ptrt:
+        return t.rsplit(".", 1)[1] not in ptrt[p]["unverifiable_tests"]
+    return (rt["packages"].get(p) or {}).get("status") == "OBSERVED"
+
+
+closures = {}
+for t in tests:
+    seen, st = {t}, [t]
+    while st:
+        for d in by.get(st.pop(), {}).get("deps", []):
+            if d not in seen:
+                seen.add(d)
+                st.append(d)
+    closures[t] = seen
+res = {"tests": len(tests), "variants": {}}
+objs = collections.Counter(e["object_id"][3:] for e in doc["entries"])
+for variant in ("base", "R", "R+E2"):
+    opq = opaque_set(variant)
+    ok_t = {t: runtime_ok(t) and not (closures[t] & opq) for t in tests}
+    per_obj, blockers = {}, collections.Counter()
+    for o in objs:
+        rs = [t for t in tests if o in closures[t]]
+        bad = [t for t in rs if not ok_t[t]]
+        per_obj[o] = {"tests": len(rs), "blocked_by": len(bad)}
+        for t in bad:
+            blockers[(pkg_of(t), "runtime" if not runtime_ok(t) else "opaque closure")] += objs[o]
+    a1 = sum(n for o, n in objs.items() if all((keys["packages"].get(p) or {}).get("status") == "COMPLETE"
+                                               for p, c in keys["test_binaries"].items() if M + pkg_of(o) in c))
+    res["variants"][variant] = {
+        "entries_T_keyable": sum(n for o, n in objs.items() if per_obj[o]["blocked_by"] == 0 and per_obj[o]["tests"] > 0),
+        "entries_T_no_test": sum(n for o, n in objs.items() if per_obj[o]["tests"] == 0),
+        "entries_A1_keyable_base_keys": a1,
+        "tests_ok": sum(ok_t.values()),
+        "blocking_entry_weight": {f"{a} ({b})": n for (a, b), n in blockers.most_common(12)},
+        "mean_tests_per_object_T": round(sum(v["tests"] for v in per_obj.values()) / len(per_obj), 1),
+    }
+    print(variant, json.dumps(res["variants"][variant]), flush=True)
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")

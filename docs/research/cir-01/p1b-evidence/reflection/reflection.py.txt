@@ -1,0 +1,199 @@
+"""CIR-01 P1B.6 study (report only; A1-A4 and object_keys.py unchanged): the four reflection-affected test sets
+(cmd/o1verify, cmd/relay, core/cabinet, pkg/o1verify) on the classification tree ddcd0a4.
+
+    python3 -I reflection.py.txt <relay checkout> <tree dir> <work dir of the tree> <per-test coverage dir> <out dir>
+
+Part 1, three relations between a test t of the four packages and a classified object o (the 60 objects of the 337):
+  INCLUDED  pkg(o) is linked into t's test binary (A1, object-keys/1 test_binaries)
+  STATIC    o is in the typed closure of t (typeddeps edges, interface edges included, opacity ignored)
+  COVERED   a coverage block of o ran while t ran alone (-coverpkg over the objects' packages, one profile per test)
+  Expected for a sound static model: COVERED => STATIC for every pair. A pair COVERED and not STATIC falsifies it.
+  Observed coverage is never a reason to leave a test out; here it only falsifies.
+
+Part 2, every reflect use of the graph: the node, its reflect operations, a class and the input domain:
+  TYPE_INSPECTION  reads the structure of a type (NumField, Field, Tag, Elem, Kind, NumIn, In, Out, ...): runs no code
+                   of the module; its result depends on the argument's type, which a caller must reference
+  IDENTITY         compares reflect.Value.Pointer of values: runs no code
+  VALUE_CALL       reflect.Value.Call on a function value read from data: it runs a function value that some node
+                   created by a reference (a typed edge), unless the program also creates functions or methods by
+                   name (Method, MethodByName, MakeFunc), which this rule then refuses
+  BY_NAME          Method, MethodByName, MakeFunc, New, ...: stays opaque
+  The domain of each VALUE_CALL is listed: the nodes that write function values into the map it reads.
+
+Part 3, the alternative model R (scoped reflection, a controlled counterfactual): the reflect opacity of a node is
+dropped when its class is TYPE_INSPECTION, IDENTITY, or VALUE_CALL with no BY_NAME anywhere in the graph. Keyed by
+the unchanged object_keys.py, alone and with the earlier E2 (go:embed content) and X (typed git state) variants,
+then the 337 evaluated against the same tree. The model is compared, not adopted.
+"""
+import collections, copy, json, re, subprocess, sys
+from pathlib import Path
+
+REPO, TREE, WK, PT, OUT = (Path(a).resolve() for a in sys.argv[1:6])
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+PY = str(WORK / "venv/bin/python")
+M = "centralrelay/"
+P4 = ["cmd/o1verify", "cmd/relay", "core/cabinet", "pkg/o1verify"]
+OUT.mkdir(parents=True, exist_ok=True)
+graph = json.loads((WK / "graph.json").read_text())
+keys = json.loads((WK / "keys.json").read_text())
+meta = json.loads((WK / "meta.json").read_text())
+by = {n["id"]: n for n in graph["nodes"]}
+doc = me.load(REPO / ".mutation-expect.json", REPO)
+OBJS = sorted({e["object_id"][3:] for e in doc["entries"]})
+
+
+def pkg_of(nid):
+    head, _, tail = nid[len(M):].rpartition("/")
+    return M + (head + "/" if head else "") + tail.split(".")[0].removesuffix("_test")
+
+
+def closure(starts):
+    seen, st = set(starts), list(starts)
+    while st:
+        for d in by.get(st.pop(), {}).get("deps", []):
+            if d not in seen:
+                seen.add(d)
+                st.append(d)
+    return seen
+
+
+# ---- part 1
+spans = collections.defaultdict(list)  # file -> [(line, end, object)]
+for o in OBJS:
+    n = by[o]
+    spans[n["file"]].append((n["line"], n["end_line"], o))
+BLOCK = re.compile(r"^(\S+?\.go):(\d+)\.\d+,(\d+)\.\d+ \d+ (\d+)$")
+
+
+def covered(profile):
+    out = set()
+    for line in profile.read_text().splitlines()[1:]:
+        m = BLOCK.match(line)
+        if not m or m.group(4) == "0":
+            continue
+        f, a, b = m.group(1)[len(M):], int(m.group(2)), int(m.group(3))
+        for lo, hi, o in spans.get(f, []):
+            if a <= hi and b >= lo:
+                out.add(o)
+    return out
+
+
+part1 = {}
+for P in P4:
+    n = P.replace("/", "_")
+    tests = (PT / f"{n}.tests").read_text().split()
+    inc = {o for o in OBJS if pkg_of(o) in keys["test_binaries"].get(M + P, [])}
+    rows, pairs = [], collections.Counter()
+    falsified = []
+    for t in tests:
+        node = next((x for x in (f"{M}{P}.{t}", f"{M}{P}_test.{t}") if x in by), None)
+        st = (closure([node]) & set(OBJS)) if node else None
+        cv = covered(PT / n / f"{t}.cov")
+        pairs["included"] += len(inc)
+        pairs["static"] += len(st or ())
+        pairs["covered"] += len(cv)
+        if st is None:
+            pairs["tests_without_a_graph_node"] += 1
+        else:
+            bad = sorted(cv - st)
+            pairs["covered_not_static"] += len(bad)
+            falsified += [(t, o) for o in bad]
+        rows.append({"test": t, "node": node, "static": len(st or ()), "covered": sorted(cv)})
+    part1[P] = {"tests": len(tests), "objects_included": len(inc), "pairs": dict(pairs),
+                "tests_static_reaching_any": sum(r["static"] > 0 for r in rows),
+                "tests_covering_any": sum(bool(r["covered"]) for r in rows),
+                "objects_covered_by_any_test": sorted({o for r in rows for o in r["covered"]}),
+                "falsified_pairs": falsified[:50], "falsified": len(falsified), "rows": rows}
+
+# ---- part 2
+OPS = re.compile(r"uses reflect\.(\w+)")
+INSPECT = {"TypeOf", "Type", "Elem", "Field", "NumField", "Tag", "Get", "Kind", "Name", "NumIn", "NumOut", "In", "Out",
+           "IsNil", "Interface", "ValueOf", "Len", "Index", "String", "Int", "Bool", "Uint", "Float", "Value"}
+BY_NAME = {"Method", "MethodByName", "MakeFunc", "New", "NewAt", "FuncOf", "StructOf", "MapOf", "SliceOf", "NumMethod"}
+inv = []
+for n in graph["nodes"]:
+    ops = sorted({m.group(1) for o in n.get("opaque", []) for m in OPS.finditer(o)})
+    if not ops:
+        continue
+    s = set(ops)
+    cls = ("BY_NAME" if s & BY_NAME else "VALUE_CALL" if "Call" in s or "CallSlice" in s
+           else "IDENTITY" if "Pointer" in s and s <= {"Pointer", "ValueOf"} else "TYPE_INSPECTION" if s <= INSPECT | {"Pointer"}
+           else "UNCLASSIFIED")
+    inv.append({"node": n["id"], "file": n["file"], "lines": [n["line"], n["end_line"]], "test": n["test"], "ops": ops,
+                "class": cls, "package": pkg_of(n["id"])[len(M):]})
+any_by_name = any(r["class"] in ("BY_NAME", "UNCLASSIFIED") for r in inv)
+# the VALUE_CALL domain: nodes whose source writes into a cabinet.NativeFunctions map, and what they reference
+writers = []
+for n in graph["nodes"]:
+    src = (TREE / n["file"]).read_text().splitlines()[n["line"] - 1:n["end_line"]]
+    if any(re.search(r"NativeImpl\s*=[^=]|NativeFunctions\{|NativeImpl\[[^\]]+\]\s*=[^=]", x) for x in src):
+        writers.append({"node": n["id"], "test": n["test"], "package": pkg_of(n["id"])[len(M):]})
+callers_of_decode = [n["id"] for n in graph["nodes"] if "centralrelay/cmd/relay.decodeClientBody" in n["deps"]]
+part2 = {"inventory": inv, "classes": dict(collections.Counter(r["class"] for r in inv)),
+         "by_name_anywhere": any_by_name,
+         "value_call_domain": {"writers": len(writers), "writers_production": sorted(w["node"] for w in writers if not w["test"]),
+                               "writers_test": sum(w["test"] for w in writers),
+                               "writers_by_package": dict(collections.Counter(w["package"] for w in writers))},
+         "type_inspection_callers": {"cmd/relay.decodeClientBody": {"callers": len(callers_of_decode),
+                                                                   "production": sum(not by[c]["test"] for c in callers_of_decode)}}}
+
+# ---- part 3
+
+SCOPED = {r["node"] for r in inv if r["class"] in ("TYPE_INSPECTION", "IDENTITY") or (r["class"] == "VALUE_CALL" and not any_by_name)}
+rt = json.loads((WK / "rt.json").read_text())
+
+
+def keyed(name, scoped, embed, ext):
+    g = copy.deepcopy(graph)
+    for n in g["nodes"]:
+        op = n.get("opaque")
+        if not op:
+            continue
+        keep = [o for o in op if not (scoped and n["id"] in SCOPED and o.startswith("uses reflect."))
+                and not (embed and o == "go:embed in the file")]
+        if keep:
+            n["opaque"] = keep
+        else:
+            n.pop("opaque")
+    r = copy.deepcopy(rt)
+    if ext:
+        for p, v in r["packages"].items():
+            rs = v.get("reasons") or []
+            if v.get("status") != "OBSERVED" and rs and all("outside the toolchain" in x for x in rs):
+                v.update(status="OBSERVED", reasons=[])
+    d = OUT / name
+    d.mkdir(exist_ok=True)
+    (d / "graph.json").write_text(json.dumps(g))
+    (d / "rt.json").write_text(json.dumps(r))
+    k = subprocess.run([PY, str(REPO / "scripts/object_keys.py"), "--root", str(TREE), "--graph", str(d / "graph.json"),
+                        "--correspondence", str(WK / "corr.json"), "--runtime", str(d / "rt.json"), "--identity",
+                        str(REPO / "docs/research/cir-01/p1b-evidence/extractor-identity.json"), "--forms", str(WORK / "forms"),
+                        "--env", str(WORK / "menv.sh"), "--module", M[:-1], "--tree", meta["tree"], "--mode", meta["mode"],
+                        "--out", str(d / "keys.json"), *meta["keyed"]], cwd=REPO, capture_output=True, text=True)
+    if k.returncode:
+        return {"variant": name, "error": k.stderr[-600:]}
+    kk = json.loads((d / "keys.json").read_text())
+    table = json.loads((WK / "table.json").read_text())
+    bound = {"inputs": {e["mutant_id"]: me.bind(e, kk, g, table) for e in doc["entries"]}}
+    sel = me.select(doc, bound, kk, g, table, REPO, meta["tree"])
+    (d / "graph.json").unlink()
+    return {"variant": name, "objects_complete": sum(o["status"] == "COMPLETE" for o in kk["objects"].values()),
+            "test_sets_complete": sorted(p[len(M):] for p, v in kk["packages"].items() if v["status"] == "COMPLETE"),
+            "p4_status": {p: kk["packages"].get(M + p, {}).get("status") for p in P4},
+            "carried": sel["carried"], "first_code": sel["first_code"], "any_code": sel["any_code"]}
+
+
+part3 = [keyed(*v) for v in (("base", False, False, False), ("R", True, False, False), ("R+E2", True, True, False),
+                             ("R+E2+X", True, True, True))]
+for v in part3:
+    print(json.dumps({k: v.get(k) for k in ("variant", "objects_complete", "carried", "first_code", "p4_status", "error")}), flush=True)
+res = {"part1": part1, "part2": part2, "part3": part3}
+(OUT / "reflection.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+for P, v in part1.items():
+    print(P, {k: v[k] for k in ("tests", "objects_included", "pairs", "tests_static_reaching_any", "tests_covering_any", "falsified")},
+          "objects covered:", len(v["objects_covered_by_any_test"]))
+print(json.dumps({k: part2[k] for k in ("classes", "by_name_anywhere", "value_call_domain", "type_inspection_callers")}, indent=1))

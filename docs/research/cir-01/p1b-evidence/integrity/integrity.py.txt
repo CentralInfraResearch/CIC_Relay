@@ -1,0 +1,124 @@
+"""CIR-01 P1B.6 study (report only, no gate changes): do the typeddeps graph, the object-keys/1 document and the
+go-mutants catalogue (with its mutant-locator/1 table) belong to one and the same source tree? Checked by CONTENT
+against the tree, not by the labels the documents carry about themselves.
+
+    python3 -I integrity.py.txt <relay checkout> <out.json> <case>=<tree dir>,<work dir with graph/keys/table/cat>[,<tree id>] ...
+
+  TREE  the directory is the named git tree: tracked files unchanged against the tree id (a RECONSTRUCTED tree may
+        add companions only), via git (no own hashing)
+  G1    every graph node: its src_sha256 is the sha256 of its lines in the tree, or (types, vars, consts: typeddeps
+        hashes the exact byte span, the graph keeps lines only) of a span starting on its first line and ending on its
+        last. Run 1 compared whole lines only and failed on 2668 declarations: a defect of the check, kept as run 1
+  K1    keys provenance.tree == the tree id; every keyed object's node is a graph node of the same file
+  K2    the keys' own/in of every object agree with the graph: the node exists with the src_sha256 the locator names
+  C1    every catalogue mutant: the tree's bytes [start_byte, end_byte) of its path == its original text
+  T1    every locator: object_src_sha256 == the graph node's src_sha256; sha256(original) == locator.original
+  T2    the table's ids == the catalogue's ids (bijection, both ways)
+What a document cannot show: keys name no graph digest, the table names no catalogue digest and no tree, the
+catalogue names only go-mutants' own workspace_digest. So the bond is G1/C1 (content) plus one label (K1).
+"""
+import hashlib, json, subprocess, sys
+from pathlib import Path
+
+REPO, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
+M = "centralrelay"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def tree_check(tree, tid):
+    if not tid:
+        return {"status": "NO_TREE_ID"}
+    r = subprocess.run(["git", "-C", str(REPO), "ls-tree", "-r", tid], capture_output=True, text=True)
+    if r.returncode:
+        return {"status": "UNKNOWN_TREE", "detail": r.stderr[-200:]}
+    blobs = {}
+    for line in r.stdout.splitlines():
+        meta, path = line.split("\t", 1)
+        if meta.split()[1] == "blob" and path.endswith(".go"):
+            blobs[path] = meta.split()[2]
+    paths = sorted(blobs)
+    hs = subprocess.run(["git", "hash-object", "--stdin-paths", "--no-filters"], input="\n".join(str(tree / p) for p in paths),
+                        capture_output=True, text=True).stdout.split()
+    bad = [p for p, h in zip(paths, hs) if h != blobs[p]]
+    extra = [str(p.relative_to(tree)) for p in tree.rglob("*.go") if str(p.relative_to(tree)) not in blobs and ".git" not in p.parts]
+    return {"status": "OK" if not bad and not extra else "MISMATCH", "go_files": len(paths), "changed": bad[:10], "n_changed": len(bad),
+            "extra_go_files": extra[:10], "n_extra": len(extra)}
+
+
+def check(tree, wk, tid):
+    g = json.loads((wk / "graph.json").read_text())
+    k = json.loads((wk / "keys.json").read_text())
+    t = json.loads((wk / "table.json").read_text())["mutants"]
+    c = json.loads((wk / "cat.json").read_text())["mutants"]
+    by = {n["id"]: n for n in g["nodes"]}
+    lines = {}
+
+    def span(f, a, b):
+        if f not in lines:
+            p = tree / f
+            lines[f] = p.read_bytes().split(b"\n") if p.is_file() else None
+        L = lines[f]
+        return None if L is None else b"\n".join(L[a - 1:b])
+
+    def g1_ok(n):
+        s = span(n["file"], n["line"], n["end_line"])
+        if s is None:
+            return False
+        if sha(s) == n["src_sha256"]:
+            return True
+        if n["end_line"] > len(lines[n["file"]]):
+            return False
+        # typeddeps hashes the declaration's exact byte span (the spec of a type, var or const); the graph keeps
+        # lines only, so look for that span: it starts on the first line and ends on the last
+        first = len(lines[n["file"]][n["line"] - 1])
+        last_start = len(s) - len(lines[n["file"]][n["end_line"] - 1])
+        for a in range(0, first + 1):
+            for b in range(max(a, last_start), len(s) + 1):
+                if sha(s[a:b]) == n["src_sha256"]:
+                    return True
+        return False
+
+    g1 = [n["id"] for n in g["nodes"] if not g1_ok(n)]
+    k1_tree = k["provenance"]["tree"] == tid if tid else None
+    k1_nodes = [o for o, v in k["objects"].items() if v["node"] not in by or by[v["node"]]["file"] != v["file"]]
+    blobs = {}
+    c1 = []
+    for m in c:
+        if m["path"] not in blobs:
+            p = tree / m["path"]
+            blobs[m["path"]] = p.read_bytes() if p.is_file() else None
+        b = blobs[m["path"]]
+        if b is None or b[m["start_byte"]:m["end_byte"]].decode(errors="replace") != m["original"]:
+            c1.append(m["id"])
+    t1 = []
+    cat = {m["id"]: m for m in c}
+    for mid, r in t.items():
+        loc = r.get("locator") or {}
+        node = by.get(loc.get("object_id", "")[3:])
+        if node is None or node["src_sha256"] != loc.get("object_src_sha256") or (mid in cat and sha(cat[mid]["original"].encode()) != loc.get("original")):
+            t1.append(mid)
+    t2 = {"table_only": len(set(t) - set(cat)), "catalogue_only": len(set(cat) - set(t))}
+    k2 = [o for o, v in k["objects"].items() if v["node"] in by and any(
+        r.get("locator", {}).get("object_id") == o and r["locator"]["object_src_sha256"] != by[v["node"]]["src_sha256"] for r in t.values())]
+    res = {"TREE": tree_check(tree, tid), "G1": {"bad": len(g1), "of": len(g["nodes"]), "sample": g1[:5]},
+           "K1": {"provenance_tree_matches": k1_tree, "bad_nodes": len(k1_nodes)}, "K2": {"bad": len(k2)},
+           "C1": {"bad": len(c1), "of": len(c)}, "T1": {"bad": len(t1), "of": len(t)}, "T2": t2}
+    res["verdict"] = "SAME_TREE" if (res["TREE"]["status"] == "OK" and not g1 and k1_tree and not k1_nodes and not k2 and not c1 and not t1
+                                     and not any(t2.values())) else "NOT_SAME_TREE"
+    return res
+
+
+out = {}
+for arg in sys.argv[3:]:
+    name, rest = arg.split("=", 1)
+    parts = rest.split(",")
+    tree, wk = Path(parts[0]).resolve(), Path(parts[1]).resolve()
+    tid = parts[2] if len(parts) > 2 else None
+    out[name] = check(tree, wk, tid)
+    r = out[name]
+    print(name, r["verdict"], {k: (v.get("bad") if isinstance(v, dict) and "bad" in v else v.get("status") if isinstance(v, dict) and "status" in v else v)
+                               for k, v in r.items() if k != "verdict"}, flush=True)
+OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")

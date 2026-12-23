@@ -1,0 +1,170 @@
+"""CIR-01 P1B.6, FULL-DELTA on the six real commit pairs of P1A (P1B-TERV 12). Expected outcomes: expected.json,
+fixed before the run. Report only: the DELTA selects, nothing is skipped (D10 HOLD).
+
+    python3 -I fulldelta.py.txt <relay checkout> <work root> <out dir> <c1> <c2> ... (round commits in order)
+
+Per round commit c: <work root>/sel/c (keys, graph, table, meta of the keyed tree) and <work root>/full/c (the CI
+objqueue-final final.json, the local tests.json of go test -count=1 -json ./...).
+
+Tests (per pair a -> b, every top-level test of the FULL run of b):
+  DELTA SKIP  the env key is equal and the test's package is COMPLETE on both sides and the test's key is equal
+  DELTA RUN   otherwise (also a test of a package that is not keyed)
+  FALSE_SKIP       SKIP and the FULL result of b differs from a's (or the test is new)
+  UNNECESSARY_RUN  RUN, the test's key equal on both sides and the FULL result equal
+Mutants (every attributed mutant of a's catalogue, as a synthetic entry bound on a, selected against b; 9.3 + A1-A4):
+  FALSE_CARRY               CARRIED and the FULL status on b (the located mutant) differs from a's
+  UNNECESSARY_INVALIDATION  not CARRIED, located, and the FULL status equal (an upper bound: equal status does not
+                            show that every condition held)
+  KEYS_EQUAL (comparison)   own, in, every reaching test set's key and the env key (the executor files left out)
+                            equal, WHATEVER the statuses: a status change under KEYS_EQUAL is a dependency the keys miss,
+                            or an unstable measurement
+"""
+import collections, hashlib, json, sys, tempfile, time
+from pathlib import Path
+
+REPO, ROOT, OUT = (Path(a).resolve() for a in sys.argv[1:4])
+COMMITS = sys.argv[4:]
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+M = "centralrelay/"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def load(c):
+    s = ROOT / "sel" / c
+    d = {k: json.loads((s / f"{k}.json").read_text()) for k in ("keys", "graph", "table", "meta")}
+    d["final"] = {m["id"]: m["status"] for m in json.loads((ROOT / "full" / c / "final.json").read_text())["mutants"]}
+    res = {}
+    for line in (ROOT / "full" / c / "tests.json").read_text().splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        t = e.get("Test")
+        if t and "/" not in t and e.get("Action") in ("pass", "fail", "skip"):
+            res[(e["Package"], t)] = e["Action"]
+        elif not t and e.get("Action") == "fail" and e.get("Package"):
+            res.setdefault((e["Package"], "<package>"), "fail")
+    d["tests"] = res
+    return d
+
+
+def test_key(keys, pkg, t):
+    p = keys["packages"].get(pkg)
+    if not p:
+        return None, None
+    tk = p["tests"].get(f"{pkg}.{t}") or p["tests"].get(f"{pkg}_test.{t}")
+    return tk, p["status"]
+
+
+def env_wo_executor(keys):
+    comp = dict(keys["env"]["components"])
+    comp.pop("files", None)
+    return hashlib.sha256(json.dumps(comp, sort_keys=True).encode()).hexdigest()
+
+
+ev_root = Path(tempfile.mkdtemp(prefix="cir01-fd-"))
+(ev_root / "ev.txt").write_text("FULL-DELTA synthetic entry\n")
+EV = {"path": "ev.txt", "sha256": hashlib.sha256(b"FULL-DELTA synthetic entry\n").hexdigest()}
+
+
+def entries_for(d):
+    out = []
+    for mid, r in d["table"]["mutants"].items():
+        if r.get("status") != "ATTRIBUTED":
+            continue
+        out.append({"mutant_id": mid, "object_id": r["locator"]["object_id"], "rule": r["rule"],
+                    "input": {"scope": "run", "input_merkle_hash": "sha256:" + "0" * 64, "tree": d["meta"]["tree"]},
+                    "tool": {"go-mutants": "fulldelta", "objmutexec_go_sum": "0" * 64}, "category": "UNRESOLVED",
+                    "review": "PROPOSED", "reason": "FULL-DELTA synthetic entry", "evidence": [EV]})
+    return out
+
+
+report = {"pairs": {}}
+data = {c: load(c) for c in COMMITS}
+for a, b in zip(COMMITS, COMMITS[1:]):
+    A, B = data[a], data[b]
+    t0 = time.time()
+    # ---- tests
+    env_eq = A["keys"]["env"]["key"] == B["keys"]["env"]["key"]
+    tc = collections.Counter()
+    false_skip, runs = [], 0
+    for (pkg, t), rb in B["tests"].items():
+        if t == "<package>":
+            continue
+        ka, sa = test_key(A["keys"], pkg, t)
+        kb, sb = test_key(B["keys"], pkg, t)
+        skip = env_eq and sa == sb == "COMPLETE" and ka is not None and ka == kb
+        ra = A["tests"].get((pkg, t))
+        tc["tests"] += 1
+        tc["keyed" if kb is not None else "not keyed"] += 1
+        if skip:
+            tc["SKIP"] += 1
+            if ra != rb:
+                false_skip.append([pkg, t, ra, rb])
+        else:
+            runs += 1
+            if ka is not None and ka == kb and ra == rb:
+                tc["UNNECESSARY_RUN"] += 1
+        if ra != rb:
+            tc["FULL result changed"] += 1
+    tc["FALSE_SKIP"] = len(false_skip)
+    tc["RUN"] = runs
+    # ---- mutants
+    doc = {"schema": "mutation-expect/1", "entries": entries_for(A)}
+    bound = {"inputs": {e["mutant_id"]: me.bind(e, A["keys"], A["graph"], A["table"]) for e in doc["entries"]}}
+    sel = me.select(doc, bound, B["keys"], B["graph"], B["table"], ev_root, B["meta"]["tree"])
+    mc = collections.Counter()
+    false_carry, changed_keys_equal, transitions = [], [], collections.Counter()
+    ea, eb = env_wo_executor(A["keys"]), env_wo_executor(B["keys"])
+    for r in sel["rows"]:
+        sa = A["final"].get(r["mutant_id"])
+        nb = r.get("new_mutant_id")
+        sb = B["final"].get(nb) if nb else None
+        mc["mutants"] += 1
+        mc["CARRIED" if r["verdict"] == "CARRIED" else "invalidated"] += 1
+        if nb is None:
+            mc["not located on b"] += 1
+            continue
+        if sa != sb:
+            transitions[f"{sa} -> {sb}"] += 1
+        if r["verdict"] == "CARRIED":
+            if sa != sb:
+                false_carry.append([r["mutant_id"], sa, sb])
+        elif sa == sb:
+            mc["UNNECESSARY_INVALIDATION"] += 1
+        oa = A["keys"]["objects"].get(r["object_id"])
+        ob = B["keys"]["objects"].get(r["object_id"])
+        if oa and ob and oa["own"] == ob["own"] and oa["in"] == ob["in"] and ea == eb:
+            pk = M + str(Path(oa["file"]).parent)
+            reach = sorted(p for p, cl in B["keys"].get("test_binaries", {}).items() if pk in cl)
+            if all((A["keys"]["packages"].get(p) or {}).get("test_set") == (B["keys"]["packages"].get(p) or {}).get("test_set")
+                   and (A["keys"]["packages"].get(p) or {}).get("test_set") is not None for p in reach):
+                mc["KEYS_EQUAL"] += 1
+                if sa != sb:
+                    changed_keys_equal.append([r["mutant_id"], r["object_id"], sa, sb])
+    mc["FALSE_CARRY"] = len(false_carry)
+    report["pairs"][f"{a}->{b}"] = {
+        "env_key_equal": env_eq, "env_equal_without_executor": ea == eb,
+        "tests": dict(tc), "false_skip": false_skip[:50],
+        "mutants": dict(mc), "first_code": sel["first_code"], "false_carry": false_carry[:50],
+        "full_transitions": dict(transitions), "status_changed_with_keys_equal": changed_keys_equal,
+        "seconds_decision": round(time.time() - t0, 1)}
+    print(f"{a}->{b}", json.dumps({"tests": dict(tc), "mutants": dict(mc), "transitions": dict(transitions),
+                                   "changed_keys_equal": len(changed_keys_equal)}), flush=True)
+tot = collections.Counter()
+for v in report["pairs"].values():
+    tot["FALSE_SKIP"] += v["tests"]["FALSE_SKIP"]
+    tot["FALSE_CARRY"] += v["mutants"]["FALSE_CARRY"]
+    tot["tests"] += v["tests"]["tests"]
+    tot["SKIP"] += v["tests"].get("SKIP", 0)
+    tot["mutants"] += v["mutants"]["mutants"]
+    tot["CARRIED"] += v["mutants"].get("CARRIED", 0)
+    tot["KEYS_EQUAL"] += v["mutants"].get("KEYS_EQUAL", 0)
+    tot["status_changed_with_keys_equal"] += len(v["status_changed_with_keys_equal"])
+report["totals"] = dict(tot)
+report["ratios"] = {"selection (tests run / tests)": round(1 - tot["SKIP"] / tot["tests"], 4) if tot["tests"] else None,
+                    "carried (mutants carried / mutants)": round(tot["CARRIED"] / tot["mutants"], 4) if tot["mutants"] else None}
+(OUT / "fulldelta.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+print(json.dumps({"totals": report["totals"], "ratios": report["ratios"]}, indent=1))

@@ -458,3 +458,194 @@ Mind a 337 bejegyzés a `ddcd0a4` kulcsaihoz van kötve (`bound.json.gz`). 9 bej
 - Az X változat szerint a külső parancs tipizálása egyedül csak a `core/nexus/recorder` runtime-ját emelné OBSERVED-re. A `cmd/relay` futásidejű bemenete hálózati is (nscd, systemd-resolved AF_UNIX), a `core/nexus/iac`-é kilőtt folyamat is (a git-upload-pack lezárása); ezek külön okok.
 
 **A fő maradék korlát (nem kért, de mért).** Az E2+I+X változatban 336 bejegyzésből 313-at a `cmd/o1verify`, a `cmd/relay`, a `core/cabinet` és a `pkg/o1verify` test_set-je tart vissza, 23-at ezek és a `core/nexus/iac`. Ezek teszt-binárisa (A1) szinte minden package-et linkel, és **reflect-opaque** csomópontokat tartalmaz (`reflect.NumField` ×21, `reflect.Call`/`ValueOf` stb., a `core/cabinet`-ben 20 csomópont). **A szelektivitás ma a reflect-opacity és az A1 együttesén múlik**, nem a go:embed, az interfészélek vagy a git modellezésén. Ennek vizsgálata külön döntés.
+
+## P1B.6 — a reflection-érintett package-ek feltárása, bizonyítási tartomány, hivatkozások, integritás, FULL–DELTA (csak vizsgálat)
+
+**Csak riport.**
+- Az A1–A4 nem lazult.
+- Az `object_keys.py` és a kiválasztás változatlan.
+- Az alternatív modelleket külön, ellenőrzött kísérlet hasonlítja össze; egyiket sem vezettük be.
+- A megfigyelt lefedettség csak falszifikátor, **tesztkihagyást nem alapoz meg**.
+- Az 1/337 szelektivitás és a P1B.5 sikertelen kontrolljai (CARRY) változatlanul megmaradnak.
+- A D17, a D10, az upstream, a production kapu és a claim HOLD.
+
+A vizsgálat a besorolás fáján (`ddcd0a4`) futott, az újraépített környezetben.
+
+### 1. Tesztbinárisba kerülés, lefedettség és szemantikai függés (`reflection/`)
+
+Három relációt vetettem össze a négy package tesztjei (t) és a 337 bejegyzés 60 objektuma (o) között:
+- **INCLUDED:** a pkg(o) belekerül t teszt-binárisába (A1);
+- **STATIC:** az o benne van t tipizált lezárásában;
+- **COVERED:** az o egy blokkja lefutott, amikor t egyedül futott. Tesztenkénti lefedettség (`-coverpkg`), 1111 teszt, mind 0-s kilépéssel.
+
+| Package | Teszt | (t, o) pár: INCLUDED | STATIC | COVERED | COVERED, de nem STATIC | Lefedett objektum |
+|---|---|---|---|---|---|---|
+| `cmd/o1verify` | 22 | 1298 | 1045 | 16 | 0 | 5 |
+| `cmd/relay` | 715 | 42185 | 15182 | 2714 | 0 | 55 |
+| `core/cabinet` | 254 | 14986 | 417 | **0** | 0 | **0** |
+| `pkg/o1verify` | 120 | 7080 | 2692 | 168 | 0 | 49 |
+
+- **A falszifikátor nem talált sértést.** Egyetlen lefedett pár sincs a statikus lezáráson kívül, vagyis a tesztenkénti statikus modell a megfigyeléssel összefér.
+- **A bekerülés messze túlbecsli a függést.** A `core/cabinet` 254 tesztje mind az 59 objektum package-ét linkeli, de egyet sem futtat. A `cmd/relay`-ben a linkelt párok 6,4%-a fut le, a statikusan elért párok 18%-a.
+- **A statikus elérés is túlbecsül, és ez néha kulcsfontosságú.** A `TestGitHostModule_EndToEnd` közvetlenül hivatkozik a `hostsign.Engine.handle`-re, mégsem futtatja. Ugyanez a teszt a futásidejű megfigyelés szerint git-et indít.
+
+### 2. A reflectionhasználat objektumai, céljai és bemeneti tartománya
+
+A gráfban 23 reflect-opaque csomópont van, mind a négy package lezárásában.
+
+| Osztály | Csomópont | Cél | Bemeneti tartomány |
+|---|---|---|---|
+| TYPE_INSPECTION | 20 shape-teszt (`core/cabinet`, `TestX_Shape`, `TestX_API_Shape`) | egy rögzített struktúra mezőszámát ellenőrzi (`reflect.TypeOf(T{}).NumField()`) | egyetlen, a tesztben megnevezett típus, ez a lezárás része |
+| TYPE_INSPECTION | `cmd/relay.decodeClientBody` | a kliens JSON-jában a csak kis- és nagybetűben eltérő tagnevek elutasítása (`Field(i).Tag.Get("json")`) | a hívók által átadott struktúratípusok: 22 hívó, ebből 21 éles kódban; mindegyik típust a hívó hivatkozza |
+| IDENTITY | `pkg/o1verify.relatedChainValue` | rekordazonosság `reflect.ValueOf(r).Pointer()` alapján | kódot nem futtat, és nem függ típusstruktúrától |
+| VALUE_CALL | `core/cabinet.cabinetService.setxRun` | natív modulfüggvény hívása `reflect.Value.Call`-lal, aláírás-ellenőrzés után | a `cabinet.NativeFunctions` térképbe írt függvényértékek. Ezeket 23 csomópont írja, 2 éles kódban (`registerNativeComponents`, `registerHTTPCapability`), 21 tesztben |
+| BY_NAME (`Method`, `MethodByName`, `MakeFunc`, …) | **nincs** a gráfban | — | — |
+
+- **Egyik reflect-használat sem futtat névvel kiválasztott kódot.** A gráf a függvényérték-hivatkozásokat élként rögzíti (például `registerNativeComponents` → `schemacompile.BuildSchema`), ezért a `reflect.Call` csak olyan függvényt hívhat, amelyre a lezárásban már van él.
+- **Szűkebb tartomány tehát meghatározható.** Ha a gráfban sehol nincs név szerinti reflect, a TYPE_INSPECTION, az IDENTITY és a VALUE_CALL nem szükségképpen opaque. Ez a feltételezés ma csak a modulkódra igaz. A stdlib reflectionje (`encoding/json` → `MarshalJSON`/`UnmarshalJSON`) modulmetódusokat hív; ezeket a typeddeps részben élként felveszi (`hostsign.Item.MarshalJSON`: 37 bejövő él), a tesztenkénti lefedettség pedig ezen a fán nem mutatott hiányt.
+- **Ez riport, nem szabály.** Az opacity szűkítése új bizalmi feltételezés, ezért külön döntés kell hozzá.
+
+**Az alternatív modellek külön kísérletben** (változatlan `object_keys.py`; a 337 bejegyzés önmagával összevetve; `reflection.json`, `t_model.json`):
+
+| Modell | A négy package teszthalmaza | COMPLETE objektum | Átvihető bejegyzés |
+|---|---|---|---|
+| A1, alap (érvényben) | mind UNVERIFIABLE | 474/798 | 1 |
+| A1 + R (szűkített reflection) | mind UNVERIFIABLE (a go:embed marad) | 474 | 1 |
+| A1 + R + E2 (go:embed tartalom szerint) | 3 COMPLETE, a `cmd/relay` UNVERIFIABLE (runtime) | 798 | 1 |
+| A1 + R + E2 + X (tipizált git) | ugyanaz | 798 | 1 |
+| T (tesztenkénti statikus függés) + R + E2 | tesztenként: 1717 ép teszt | — | **13** |
+
+- **A T modellben** R(o) azon tesztek halmaza, amelyek tipizált lezárásában o szerepel. Ezeknek a teszteknek nem lehet opaque csomópont a lezárásukban, és a saját, tesztenkénti futásidejű megfigyelésüknek tisztának kell lennie.
+- **A tesztenkénti futásidejű megfigyelés** (`pertest_runtime.py.txt`, ugyanazzal az `observe()`-val): a `cmd/relay` 715 tesztjéből 8, a `core/nexus/iac` 101 tesztjéből 4 UNVERIFIABLE. Az okok: git indítása, névfeloldás (nscd, resolved), kilőtt folyamat. A package-szintű megfigyelés miatt ezek az egész package-et UNVERIFIABLE-lé teszik.
+- **A T + R + E2 mellett már csak ez a 4 `cmd/relay` git-teszt tart vissza**, mert statikusan elérik az objektumokat (14, illetve 53 objektumot). A tesztenkénti lefedettség szerint **egyiket sem futtatják**, de ez a szabály szerint nem ok a kihagyásra.
+
+### 3. A nyers mérés és a szemantikai állítás bizonyítási tartománya (`domain/`)
+
+Egy bejegyzés mögött két állítás áll:
+- **RAW:** „m státusza S volt a fa és az eszközök teljes futásában”. Ez minden olyan dologtól függ, amitől a futás függ; ezt őrzi a 9.3 és az A1–A4.
+- **CLAIM:** „m ekvivalens / szerződés szerint ekvivalens / elfogadott eltérés / végtelen ciklus”. Ez a programról szól, nem a tesztekről; egy teszt csak cáfolhatja. Tartománya: platform és toolchain, a mutáns azonossága (go-mutants pin, lokátor), own, in, a hívók (A3), ha az érv rájuk épül, és a hivatkozott objektumok, illetve a tipizált feltételek (A4).
+
+**Az érvek fajtái kategóriánként** (bejegyzésszám; egy bejegyzés több fajtába is eshet; az osztályozás az indoklás és az evidenciarekord szövegén alapuló heurisztika):
+
+| Kategória | LOCAL | CALLERS | CITED | CRYPTO | PLATFORM | TEST_SEAM | MAP_ORDER | HANG | OWNER |
+|---|---|---|---|---|---|---|---|---|---|
+| EQUIVALENT (314) | 67 | 174 | 131 | 7 | 3 | 0 | 0 | 1 | 0 |
+| CONTRACT_EQUIVALENT (12) | 0 | 5 | 6 | 12 | 0 | 12 | 0 | 0 | 7 |
+| ACCEPTED_DIFFERENCE (4) | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| NON_TERMINATING (7) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+
+Mit jelent ez a tartományra nézve:
+- **LOCAL** (67 + 2): own és in elég.
+- **CALLERS** (179): az A3 hívóállapota kell.
+- **CITED** (137): az A4 citációi.
+- **CRYPTO, PLATFORM:** állandó feltevés, illetve az env.
+- **TEST_SEAM:** a nyilvános API felülete (a hívók).
+- **MAP_ORDER:** a futásidő nemdeterminizmusa; az állítás ettől független.
+- **HANG:** own és in. A nyers TIMED OUT ezen felül az időkorláttól is függ.
+- **OWNER:** tulajdonosi döntés; a kulcs nem változtat rajta.
+- **A tesztkészlet egyik fajta állításának sem része a tartományában.**
+
+**A nyers státusz a besorolás fáján (7. kör):** az EQUIVALENT bejegyzések közül 269 LIVED és 45 NOT COVERED; a CONTRACT_EQUIVALENT-ek közül 7 LIVED és 5 NOT COVERED; a 4 ACCEPTED_DIFFERENCE LIVED; a 7 NON_TERMINATING TIMED OUT. A 8. körben 2 NOT COVERED → LIVED átmenet volt, az új belső teszt miatt.
+
+**Az S modell** (csak a CLAIM-tartomány sértése akadályoz; az A4 teljes egészében marad; a TEST_SET_*, a RUNTIME_INPUT és a végrehajtó fájljainak TOOL_CHANGED-je nem akadályoz):
+
+| Összevetés | A1–A4 (érvényben) | S |
+|---|---|---|
+| `ddcd0a4` → `c34274e` | 0 | **243** (EQUIVALENT 232, ACCEPTED_DIFFERENCE 4, NON_TERMINATING 7) |
+| `ddcd0a4` önmagával | 1 | 243 |
+
+- **Mi tartja vissza a maradékot S alatt:** `CONDITION_UNTYPED` 55, `CITATION_UNRESOLVED` 19, `CITATION_UNVERIFIABLE` 11, `UNVERIFIABLE_OBJECT` 9. Mind az A4-ből vagy a kulcsolhatóságból jön.
+- **A falszifikátor** az S által átvitt 243 bejegyzés mutánsának státusza a FULL `c34274e` futásban: 236 LIVED és 7 TIMED OUT. **Egy sem KILLED, hamis átvitel nincs.**
+- **Az S csak az állítás érvényességi tartományát méri.** A nyers státuszt nem viszi át, az újramérés változatlanul kell.
+- **Eltérés a bejegyzés és az evidenciarekord között:** 3 EQUIVALENT bejegyzés evidenciarekordjának verdiktje `unverified` (az elérhetetlenség nem igazolt), miközben a bejegyzés más érvvel ekvivalenciát állít. 7 CONTRACT_EQUIVALENT bejegyzés rekordja `killed`, mert egy mockolt teszt megöli. A fájl- és sha-kötés egyiket sem látja.
+
+### 4. Az evidenciahivatkozások tipizálása object-id/1 alapon (`refs/`)
+
+A 337 bejegyzés szövegéből (indoklás, evidenciarekord, `validity`) 1842 hivatkozást nyertem ki, és ezeket a besorolás fáján oldottam fel. A függvények spanjait az objinventory adta, az azonosítókat az `object_model.go_object_id`.
+
+| Fajta | Darab | Feloldás |
+|---|---|---|
+| `fájl.go:N[-M]` | 1203 | 1000 egy objektumra; **154 kétértelmű fájlnév** (`verify.go`, `delete.go`, `create.go`, `update_close.go`: több package-ben is van); 33 deklaráción belül; 16 nincs a fában (például stdlib `runtime/map.go`) |
+| `:N` folytatás | 154 | 142 egy objektumra, 12 függvényen kívül |
+| `line N` (a saját fájl) | 271 | 271 egy objektumra |
+| `TestX` | 22 | **mind a 22 hiányzik a fából** (a javasolt, be nem olvasztott tesztek az evidencia `.txt` fájljaiban vannak) |
+| mutáns-azonosító előtag | 56 | 56 lokátorra (object-id + szabály + ordinal) |
+| általános állítás („no other caller”, „(grep)”) | 136 | csak a hívóállapot (A3) tipizálhatja |
+
+- **Teljesen tipizálható 285 bejegyzés**, 15-ben nincs hivatkozás. A hivatkozások 133 különböző objektumot neveznek meg.
+- **Ellenőrzött kísérlet a sorszám-kötésre:**
+  - **valós váltások** (`12aaa60` → `ddcd0a4` → `c34274e`): a hivatkozott forráskód nem változott, mind az 1413 sorhivatkozás ugyanarra a szövegre mutat;
+  - **szintetikus egysoros beszúrás** a hivatkozott package-ek fájljainak elején: **1411/1413 sorhivatkozás más szövegre mutat**, 213 egy másik függvényre is, miközben az object-id/1 változatlan.
+- **Az evidenciafájl kötése durva.** A bejegyzés a teljes fájl sha-jához kötődik (például az `eqrev2/E-verdicts.json` 55 rekordjából 8 bejegyzéshez), így bármely másik rekord módosítása is elmozdítja.
+- **Javasolt típus (csak vizsgálat):** `evidence-ref/1`.
+  - `{"object": <object-id/1>, "src_sha256": <az objektum kulcsa>, "at": [a függvény elejéhez viszonyított sorok]}`;
+  - `{"mutant": <lokátor>}`;
+  - `{"test": <object-id/1>}`;
+  - `{"callers_of": <object-id/1>}` (A3);
+  - `{"record": {"path", "sha256", "mutant_id", "verdict_kind"}}`, ahol a `verdict_kind`-nak illenie kell a kategóriához.
+  
+  A sorszám és a fájlnév csak megjelenítés, nem kötés.
+
+### 5. A gráf, a kulcsdokumentum és a katalógus azonos forrásfája (`integrity/`)
+
+Tartalmi ellenőrzés a fa ellen, a dokumentumok saját címkéitől függetlenül:
+- **TREE:** a könyvtár .go fájljai egyeznek a git-fával.
+- **G1:** a gráfcsomópontok `src_sha256`-ja egyezik a fa tartalmával.
+- **K1:** a kulcsdokumentum `provenance.tree`-je megfelel, és a csomópontjai léteznek.
+- **K2:** a kulcsok egyeznek a gráffal.
+- **C1:** minden katalógusmutáns eredeti szövege megvan a fa megadott bájtjain.
+- **T1:** a lokátor `object_src_sha256`-ja és `original`-ja egyezik.
+- **T2:** a tábla és a katalógus között bijekció van.
+
+A várt eredmények a futás előtt rögzítve: `expected.json`.
+
+- **1. futás (`integrity.run1.json`): mind a 3 pozitív kontroll elbukott**, G1: 2668 csomópont. Ok: az ellenőrzés a teljes sorokat hash-elte, a typeddeps viszont a típusoknál, változóknál és konstansoknál a spec pontos bájttartományát. **Az ellenőrzés hibája volt; az 1. futás elbukott futásként megmarad.**
+- **2. futás (`integrity.run2.json`):** a G1 ezt a bájttartományt keresi a sortartományon belül.
+
+| Eset | Elvárt | Eredmény |
+|---|---|---|
+| P: `ddcd0a4`, `c34274e`, `head` | SAME_TREE | SAME_TREE ×3 |
+| N1: `c34274e` gráf a `ddcd0a4` fával | NOT_SAME_TREE (G1) | NOT_SAME_TREE, G1 47 |
+| N2: `ddcd0a4` dokumentumok egysoros beszúrással módosított fán | NOT_SAME_TREE (TREE, G1, C1) | NOT_SAME_TREE: TREE, G1 870, C1 5983 |
+| N3: `c34274e` kulcsok a `ddcd0a4` gráffal | NOT_SAME_TREE (K1) | NOT_SAME_TREE: K1 |
+| N4: `c34274e` katalógus és tábla a `ddcd0a4` gráffal | NOT_SAME_TREE, ha a katalógus nem bájtazonos | **SAME_TREE: eltér az elvárttól** |
+
+- **N4:** a két katalógus mind a 6101 mutánsrekordja azonos, csak a go-mutants saját `workspace_digest`-je más, mert az a teljes modulra számolódik, a tesztekkel együtt. A tartalmi ellenőrzés helyesen talál azonosságot; az előre rögzített elvárás a bájtazonosságot vette kritériumnak. **Az eltérés megmarad.**
+- **Rés:** a `workspace_digest` címkét senki nem ellenőrzi. A kulcsdokumentum nem nevezi meg a gráf digestjét, a tábla nem nevezi meg a katalógus digestjét és a fát. A kötés ma a tartalom (G1, C1) és egyetlen címke (K1).
+- **Javaslat (vizsgálat):** a kulcsdokumentum rögzítse a gráf és a katalógus sha256-ját, a tábla a katalógusét és a fát.
+
+### 6. FULL–DELTA a P1A 6 valós commitpárján (`fulldelta/`, 12. pont)
+
+**A várt eredmények a futás előtt rögzítve** (`expected.json`).
+- **FULL:** a körök CI-s `objqueue-final` eredménye. Ez mind a 6101 mutáns, 16 workerrel mérve; az artefaktumok digestje az `artifacts.txt`-ben, a `final.json` fájlok tömörítve a `full/` alatt. A 8. kör sha256-ja egyezik a research-baseline-ban rögzítettel. Mellé fánként egy helyi `go test -count=1 -json ./...` futás.
+- **DELTA:** az érvényben lévő szabály (9.3 + A1–A4). A tesztszintű kiválasztás akkor hagy ki egy tesztet, ha az env kulcs egyezik, a teszt package-e mindkét oldalon COMPLETE, és a teszt kulcsa egyezik. Mutánsszinten minden attribuált mutáns szintetikus bejegyzésként kötődik a régi oldalhoz, és az új oldal ellen értékelődik ki.
+- **Semmit nem hagytunk ki;** ez csak kiválasztás és riport.
+
+| Pár | Teszt | Kihagyható | FALSE_SKIP | UNNECESSARY_RUN | FULL eredményváltás (teszt) | Mutáns átvitt | FALSE_CARRY | UNNECESSARY_INVALIDATION (felső korlát) | FULL státuszváltás (mutáns) |
+|---|---|---|---|---|---|---|---|---|---|
+| 12aaa60 → e4125af | 2441 | 40 | 0 | 1600 | 0 | 118 | 0 | 5982 | 1 |
+| e4125af → e972017 | 2441 | 0 (az env változott) | 0 | 1640 | 0 | 0 | 0 | 6100 | 1 |
+| e972017 → 69e1bfc | 2441 | 40 | 0 | 1600 | 0 | 118 | 0 | 5980 | 3 |
+| 69e1bfc → f83c8f4 | 2446 | 40 | 0 | 1600 | 5 (új) | 118 | 0 | 5974 | 9 |
+| f83c8f4 → ddcd0a4 | 2556 | 0 (env) | 0 | 1142 | 110 (új) | 0 | 0 | 5854 | 247 |
+| ddcd0a4 → c34274e | 2561 | 0 (env) | 0 | 1754 | 5 (új) | 0 | 0 | 6093 | 8 |
+| **Összesen** | 14886 | 120 | **0** | | | 354 / 36606 | **0** | | |
+
+- **Az elfogadási kritérium ezen a korpuszon teljesül:** FALSE_SKIP = 0 és FALSE_CARRY = 0.
+- **A szelektivitás:**
+  - tesztek: 99,19% fut, a kihagyható 120 teszt mind a `tools/cidag` és a `pkg/principal` package-é;
+  - mutánsok: 0,97% vihető át, ez a két COMPLETE package 118 mutánsa a három pár mindegyikén.
+- **Az env kulcs három párban mozdult:** a végrehajtó forrása változott (A2). A végrehajtó nélküli env mind a hat párban azonos.
+- **Egyetlen teszt eredménye sem változott:** a FULL-ban csak új tesztek jelentek meg (5, 110, 5), elveszett teszt nincs.
+- **A döntés költsége:** fánként kb. 110 s kulcsolás (gráf 11 s, futásidejű megfigyelés kb. 92 s, kulcsok 8 s), páronként kb. 270 s a 6101 bejegyzés kiértékelése (riportkód, nem optimalizált).
+- **Összehasonlító modell, KEYS_EQUAL** (own, in, minden elérő teszthalmaz kulcsa és a végrehajtó nélküli env egyezik, a státuszoktól függetlenül): 18 589 mutáns-párból 5 státusza mégis változott:
+  - 4 LIVED ↔ TIMED OUT (`hostsign.Engine.handle` oda-vissza, `m5evidence.recordTime`, `m5evidence.stringList`): időzítés a rögzített időkorlát határán;
+  - a már ismert instabil `41bac253` (`hostsign/policy.go:237`, LIVED → KILLED változatlan kód mellett).
+  
+  **Mind az 5 a mérés instabilitása, nem a kulcs hiányossága.** Az érvényben lévő szabály egyiket sem vitte át. Egy olyan modell viszont, amely a kulcsoknak UNVERIFIABLE állapot mellett is hinne, mind az 5-öt hamisan vinné át. A nyers státusz átviteléhez tehát a kulcsokon felül az instabilitás kezelése is kell; ez D10-kérdés.
+
+**A 13. pont nyitott sorai:**
+- a legalább 20 esetes, beültetett változtatásokat tartalmazó kontrollkorpusz, saját FULL-lal: a 11.1 és 11.2 esetei közül a P1B.5 kontrolljai fedik a K-INV1, KP1, KP4, KP6, KP9 és KP10 esetet, de ezekhez nem készült teljes mutációs FULL;
+- a 8 hash-seed determinizmus sora.
+
+A beültetett esetek FULL-ja egy helyi, teljes mutációs mérés (eddig git-alapú sorral, esetenként kb. 23 perc 4 workerrel), vagy egy CI-futás a fork egy ágán. **Mindkettő költséggel jár, ezért a végrehajtás módja külön döntés.**

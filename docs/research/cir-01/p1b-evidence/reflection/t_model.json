@@ -1,0 +1,55 @@
+{
+ "tests": 1757,
+ "variants": {
+  "R": {
+   "blocking_entry_weight": {
+    "cmd/m5verify (opaque closure)": 1575,
+    "cmd/o1verify (opaque closure)": 6194,
+    "cmd/relay (opaque closure)": 93651,
+    "cmd/relay (runtime)": 774,
+    "core/cabinet (opaque closure)": 2561,
+    "pkg/controlledwrite/hostsender (opaque closure)": 252,
+    "pkg/hostsign (opaque closure)": 1324,
+    "pkg/hostsign/ociprofile (opaque closure)": 21,
+    "pkg/m5evidence (opaque closure)": 39497,
+    "pkg/m5evidence/pkgwriter (opaque closure)": 9056,
+    "pkg/o1verify (opaque closure)": 16516
+   },
+   "entries_A1_keyable_base_keys": 1,
+   "entries_T_keyable": 1,
+   "entries_T_no_test": 0,
+   "mean_tests_per_object_T": 447.7,
+   "tests_ok": 617
+  },
+  "R+E2": {
+   "blocking_entry_weight": {
+    "cmd/relay (runtime)": 774
+   },
+   "entries_A1_keyable_base_keys": 1,
+   "entries_T_keyable": 13,
+   "entries_T_no_test": 0,
+   "mean_tests_per_object_T": 447.7,
+   "tests_ok": 1717
+  },
+  "base": {
+   "blocking_entry_weight": {
+    "cmd/m5verify (opaque closure)": 1575,
+    "cmd/o1verify (opaque closure)": 6194,
+    "cmd/relay (opaque closure)": 93651,
+    "cmd/relay (runtime)": 774,
+    "core/cabinet (opaque closure)": 2561,
+    "pkg/controlledwrite/hostsender (opaque closure)": 252,
+    "pkg/hostsign (opaque closure)": 1324,
+    "pkg/hostsign/ociprofile (opaque closure)": 21,
+    "pkg/m5evidence (opaque closure)": 39497,
+    "pkg/m5evidence/pkgwriter (opaque closure)": 9056,
+    "pkg/o1verify (opaque closure)": 16516
+   },
+   "entries_A1_keyable_base_keys": 1,
+   "entries_T_keyable": 1,
+   "entries_T_no_test": 0,
+   "mean_tests_per_object_T": 447.7,
+   "tests_ok": 596
+  }
+ }
+}

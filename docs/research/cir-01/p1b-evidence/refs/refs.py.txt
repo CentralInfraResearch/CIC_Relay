@@ -1,0 +1,188 @@
+"""CIR-01 P1B.6 study (report only): typing the evidence references of the 337 classifications on object-id/1.
+
+    python3 -I refs.py.txt <relay checkout> <old tree dir> <new tree dir> <catalogue table.json of old> <out.json>
+
+Today an entry binds (1) an evidence file by path and sha256 and (2) free text with running line numbers
+(`ledger.go:161`, `:368`, `line 71`), test names and go-mutants id prefixes. Neither the line number nor the bare
+file name identifies an object: a file name can exist in several packages, and a line number moves with any edit
+above it. This study extracts every reference, resolves it on the old tree to an object-id/1 (objinventory spans
+for functions and methods, object_model.go_object_id), and measures, as a controlled experiment on the real change
+old -> new, how many line references point to other code on the new tree while the object-id/1 stays put.
+
+Reference kinds: FILE_LINE (path.go:N[-M]), CONT (a :N continuing the last file), LINE (line N, the object's own
+file), TEST (TestX), MUTANT (an 8+ hex prefix of a catalogue id), UNIVERSAL (a "no other caller"/"(grep)" claim:
+a statement about all callers, which only the caller state of A3 can type). Resolution of a line reference:
+OBJECT (exactly one function contains it), AMBIGUOUS_FILE (the name exists in several directories and the object's
+own package does not decide), OUTSIDE_FUNCTION (a declaration, not a function: types, vars, consts), NO_FILE.
+"""
+import collections, json, re, subprocess, sys
+from pathlib import Path
+
+REPO, OLD, NEW, TABLE, OUT = (Path(a).resolve() for a in sys.argv[1:6])
+sys.path.insert(0, str(REPO / "scripts"))
+import object_model as om  # noqa: E402
+
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+MOD = "centralrelay"
+doc = json.loads((REPO / ".mutation-expect.json").read_text())
+table = json.loads(TABLE.read_text())["mutants"]
+
+
+def inventory(tree):
+    files = subprocess.run(["git", "ls-files", "*.go"], cwd=tree, capture_output=True, text=True).stdout.split()
+    if not files:  # a reconstructed tree is a plain directory
+        files = [str(p.relative_to(tree)) for p in tree.rglob("*.go") if "/vendor/" not in str(p) and "p_venv" not in str(p)]
+    files = [f for f in files if not f.startswith(("tools/", "p_venv/")) or f.startswith(("tools/cidag/",))]
+    out = subprocess.run([str(WORK / "bin/objinventory"), *files], cwd=tree, capture_output=True, text=True)
+    inv = json.loads(out.stdout)
+    idx = {}
+    for f in inv["files"]:
+        build = ""
+        for line in (tree / f["file"]).read_text().splitlines()[:5]:
+            if line.startswith("//go:build "):
+                build = line[len("//go:build "):].strip()
+        inits = 0
+        spans = []
+        for fn in f["funcs"]:
+            d = {"name": fn["name"], "kind": fn["kind"], "recv": fn.get("recv", "")}
+            if fn["kind"] == "init":
+                inits += 1
+                d["ord"] = inits
+            oid = om.go_object_id(MOD, f["file"], d, build)
+            spans.append((fn["start"]["line"], fn["end"]["line"], oid))
+        idx[f["file"]] = spans
+    return idx
+
+
+old, new = inventory(OLD), inventory(NEW)
+by_name = collections.defaultdict(list)
+for f in old:
+    by_name[f.rsplit("/", 1)[-1]].append(f)
+FL = re.compile(r"((?:[\w.-]+/)*[\w.-]+\.go):(\d+)(?:-(\d+))?")
+CONT = re.compile(r"(?<![\w./])[:](\d+)(?:-(\d+))?")
+LINE = re.compile(r"\blines? (\d+)(?:-(\d+))?")
+TEST = re.compile(r"\b((?:Test|Example|Fuzz)\w+)")
+HEX = re.compile(r"\b([0-9a-f]{8,64})\b")
+UNIV = re.compile(r"no other call|\(grep\)|only call|every caller|all \d+ callers|called only|only from", re.I)
+prefixes = collections.defaultdict(list)
+for mid in table:
+    prefixes[mid[:8]].append(mid)
+test_ids = {}
+for f, spans in old.items():
+    for lo, hi, oid in spans:
+        test_ids.setdefault(oid.rsplit(".", 1)[-1], []).append(oid)
+
+
+def files_for(path, own_dir):
+    if (OLD / path).is_file():
+        return [path]
+    cand = [f for f in by_name.get(path.rsplit("/", 1)[-1], []) if f == path or f.endswith("/" + path)]
+    if len(cand) > 1:
+        same = [f for f in cand if f.rsplit("/", 1)[0] == own_dir]
+        if len(same) == 1:
+            return same + ["<package decided>"]
+    return cand
+
+
+def text_at(tree, f, n):
+    try:
+        lines = (tree / f).read_text().splitlines()
+    except OSError:
+        return None
+    return lines[n - 1].strip() if 0 < n <= len(lines) else None
+
+
+def drift(f, n, oid):
+    """the cited line on the new tree: other text, or the same text; and whether it is still inside the same object"""
+    return {"text": "SAME" if text_at(OLD, f, n) == text_at(NEW, f, n) else "OTHER",
+            "object": "SAME" if at(new, f, n) == oid else "OTHER"}
+
+
+def at(idx, f, n):
+    hits = [oid for lo, hi, oid in idx.get(f, []) if lo <= n <= hi]
+    return hits[0] if len(hits) == 1 else None
+
+
+def refs_of(e):
+    obj_file = (table.get(e["mutant_id"]) or {}).get("path", "")
+    own_dir = obj_file.rsplit("/", 1)[0]
+    rec = {}
+    d = json.loads((REPO / e["evidence"][0]["path"]).read_text())
+    for r in (d["mutants"] if isinstance(d, dict) else d):
+        if r["id"] == e["mutant_id"]:
+            rec = r
+    text = " ".join([e["reason"], str(rec.get("evidence", "")), str(rec.get("reason", "")),
+                     " ".join((e.get("validity") or {}).get("conditions", []))])
+    out, last = [], obj_file
+    pos = 0
+    for m in re.finditer(r"%s|%s" % (FL.pattern, CONT.pattern), text):
+        if m.group(1):
+            fs = files_for(m.group(1), own_dir)
+            decided = "<package decided>" in fs
+            fs = [x for x in fs if not x.startswith("<")]
+            kind, n = "FILE_LINE", int(m.group(2))
+            if len(fs) == 1:
+                last = fs[0]
+            target = fs
+        else:
+            kind, n, target, decided = "CONT", int(m.group(4)), [last] if last else [], False
+        if not target:
+            res, oid = "NO_FILE", None
+        elif len(target) > 1:
+            res, oid = "AMBIGUOUS_FILE", None
+        else:
+            oid = at(old, target[0], n)
+            res = "OBJECT" if oid else "OUTSIDE_FUNCTION"
+        moved = drift(target[0], n, oid) if oid else None
+        out.append({"kind": kind, "text": m.group(0), "resolution": res, "package_decided": decided, "object": oid,
+                    "line_points_elsewhere_on_new": moved})
+    for m in LINE.finditer(text):
+        oid = at(old, obj_file, int(m.group(1)))
+        out.append({"kind": "LINE", "text": m.group(0), "resolution": "OBJECT" if oid else "OUTSIDE_FUNCTION", "object": oid,
+                    "line_points_elsewhere_on_new": drift(obj_file, int(m.group(1)), oid) if oid else None})
+    for m in TEST.finditer(text):
+        ids = test_ids.get(m.group(1), [])
+        out.append({"kind": "TEST", "text": m.group(1), "resolution": "OBJECT" if len(ids) == 1 else "NOT_IN_TREE" if not ids else "AMBIGUOUS",
+                    "object": ids[0] if len(ids) == 1 else None})
+    for m in HEX.finditer(text):
+        ids = [x for x in prefixes.get(m.group(1)[:8], []) if x.startswith(m.group(1))]
+        if ids:
+            loc = table[ids[0]]["locator"]
+            out.append({"kind": "MUTANT", "text": m.group(1), "resolution": "OBJECT" if len(ids) == 1 else "AMBIGUOUS",
+                        "object": loc["object_id"], "locator": {k: loc[k] for k in ("object_id", "rule", "ordinal", "original")}})
+    if UNIV.search(text):
+        out.append({"kind": "UNIVERSAL", "text": UNIV.search(text).group(0), "resolution": "CALLER_STATE (A3)", "object": None})
+    return out, rec
+
+
+rows, counts, res_counts = [], collections.Counter(), collections.Counter()
+drifts = collections.Counter()
+files = collections.Counter(e["evidence"][0]["path"] for e in doc["entries"])
+for e in doc["entries"]:
+    rs, rec = refs_of(e)
+    for r in rs:
+        counts[r["kind"]] += 1
+        res_counts[(r["kind"], r["resolution"])] += 1
+        d = r.get("line_points_elsewhere_on_new")
+        if d is not None:
+            drifts["text " + d["text"] + ", object " + d["object"]] += 1
+    rows.append({"mutant_id": e["mutant_id"], "category": e["category"], "record_verdict": rec.get("verdict", "<none>"),
+                 "evidence_file_records": None, "refs": rs})
+recs_per_file = {}
+for p in files:
+    d = json.loads((REPO / p).read_text())
+    recs_per_file[p] = len(d["mutants"] if isinstance(d, dict) else d)
+# typed objects a binding would name: the distinct object-id/1 of resolved references
+typed = {r["object"] for row in rows for r in row["refs"] if r.get("object")}
+entries_fully_typable = sum(all(r["resolution"] in ("OBJECT", "CALLER_STATE (A3)") for r in row["refs"]) for row in rows)
+res = {"reference_kinds": dict(counts), "resolution": {f"{a} / {b}": n for (a, b), n in sorted(res_counts.items())},
+       "line_refs_on_new_tree": dict(drifts), "distinct_objects_named": len(typed),
+       "entries_fully_typable": entries_fully_typable, "entries": len(rows),
+       "entries_without_any_reference": sum(not row["refs"] for row in rows),
+       "evidence_files": {p: {"entries_bound": n, "records_in_file": recs_per_file[p]} for p, n in files.items()},
+       "category_vs_record_verdict": {f"{a} / {b}": n for (a, b), n in sorted(collections.Counter(
+           (row["category"], row["record_verdict"].split(":")[0]) for row in rows).items())},
+       "rows": rows}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps({k: v for k, v in res.items() if k != "rows"}, indent=1))

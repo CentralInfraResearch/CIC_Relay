@@ -1,0 +1,9 @@
+{
+ "comment": "FULL-DELTA, the six real commit pairs of P1A (rounds 2-8). Expected outcomes fixed before the run (K5). The DELTA is the rule in force (9.3 + A1-A4) and only selects and reports; nothing is skipped. FULL: the CI objqueue-final of each round (all 6101 mutants of the four packages, 16 workers) and a local go test -count=1 -json ./... of each round tree.",
+ "pairs": ["12aaa60->e4125af", "e4125af->e972017", "e972017->69e1bfc", "69e1bfc->f83c8f4", "f83c8f4->ddcd0a4", "ddcd0a4->c34274e"],
+ "FALSE_SKIP (tests)": 0,
+ "FALSE_CARRY (mutants, raw status, A1-A4)": 0,
+ "selection ratio, carried ratio, UNNECESSARY_RUN, UNNECESSARY_INVALIDATION": "measured and reported, no threshold (13)",
+ "a FULL-to-FULL status change of a mutant whose object, closure, test sets and env are all unchanged": "reported separately as instability of the measurement (e.g. 41bac253, hostsign/policy.go:237), not as a DELTA error, and never carried",
+ "criterion 13 rows not reached by this run": "the >= 20 case corpus (11.1/11.2 planted changes with their own FULL), the 8 hash-seed determinism row: reported as open"
+}
