@@ -227,14 +227,21 @@ def make_tasks(
     jobs: int,
     min_task_seconds: float,
     max_task_seconds: float = float("inf"),
+    selection: dict | None = None,
+    covering: dict | None = None,
 ) -> dict:
     """Whole objects as tasks, the dearest first; the small objects of a file bundled up to min_task_seconds.
 
     An object dearer than max_task_seconds is cut into parts (its mutants in source order); the parts are tasks of
     their own, the result stays the object's (finalize and the report attribute by the catalogue, not by the task).
     """
-    muts = om.catalogue_mutants(catalogue)
-    owner = om.attribute(muts, inventory, module, root)
+    all_muts = om.catalogue_mutants(catalogue)
+    owner = om.attribute(all_muts, inventory, module, root)
+    muts = (
+        selected_mutants(all_muts, owner, selection, covering, module)
+        if selection
+        else all_muts
+    )
     groups: dict[tuple[str, str], list[dict]] = {}
     for m in muts:
         # a mutant in no single object is a group of its file's own: measured, never attributed
@@ -308,10 +315,63 @@ def make_tasks(
         "tree": tree,
         "tools": tools,
         "catalogue_digest": om.digest(catalogue["mutants"]),
-        "catalogue_ids": sorted(m["id"] for m in muts),
+        "catalogue_ids": sorted(m["id"] for m in all_muts),
         "tasks": tasks,
     }
+    if selection:
+        # diff mode: the tasks hold the selected mutants only; the session still prepares the whole catalogue
+        ts_body["selected_ids"] = sorted(m["id"] for m in muts)
+        ts_body["selection"] = {
+            k: selection[k] for k in ("base", "head", "full", "include")
+        } | {"digest": om.digest(selection)}
     return {**ts_body, "plan_digest": mp.digest(ts_body)}
+
+
+def planned_ids(ts: dict) -> list[str]:
+    """The mutants the task set measures: its selection in diff mode, else its whole catalogue."""
+    ids: list[str] = ts.get("selected_ids", ts["catalogue_ids"])
+    return ids
+
+
+def selected_mutants(
+    muts: list[dict],
+    owner: dict[str, str | None],
+    selection: dict,
+    covering: dict | None,
+    module: str,
+) -> list[dict]:
+    """The mutants an object-diff-selection/1 reaches (scripts/object_diff.py).
+
+    Whole packages: every mutant of the package. Objects: the mutants attributed to them. Changed test functions: the
+    objects of their own package (mutation_plan selects that package for a test change) whose mutants they cover in
+    the covering map of the prepared session; so a test change reaches what it tests, not its whole package.
+    """
+    if selection.get("schema") != "object-diff-selection/1":
+        raise mp.PoolError("SELECTION", "not an object-diff-selection/1")
+    whole = set(selection["packages"])
+    objs = set(selection["objects"])
+    tests = selection.get("tests", {})
+    if tests:
+        if not covering:
+            raise mp.PoolError(
+                "SELECTION", "changed tests need the covering map of the session"
+            )
+        names = [tuple(t) for t in covering["tests"]]
+        wanted = {
+            i
+            for i, (pkg, name) in enumerate(names)
+            for d, ts_ in tests.items()
+            if pkg in (f"{module}/{d}", f"{module}/{d}_test") and name in ts_
+        }
+        for m in muts:
+            if owner[m["id"]] and wanted & set(covering["covering"].get(m["id"], [])):
+                if os.path.dirname(m["path"]) in tests:
+                    objs.add(owner[m["id"]])  # type: ignore[arg-type]
+    return [
+        m
+        for m in muts
+        if os.path.dirname(m["path"]) in whole or (owner[m["id"]] in objs)
+    ]
 
 
 def check_taskset(ts: dict) -> None:
@@ -320,8 +380,10 @@ def check_taskset(ts: dict) -> None:
     if ts.get("schema") != TASKSET_SCHEMA or ts.get("plan_digest") != mp.digest(body):
         raise mp.PoolError("TASKSET", "not an intact object-queue-task-set/1")
     held = [i for t in ts["tasks"] for i in t["expected"]]
-    if sorted(held) != ts["catalogue_ids"] or len(held) != len(set(held)):
-        raise mp.PoolError("TASKSET", "the tasks do not partition the catalogue")
+    if sorted(held) != planned_ids(ts) or len(held) != len(set(held)):
+        raise mp.PoolError("TASKSET", "the tasks do not partition the planned mutants")
+    if not set(planned_ids(ts)) <= set(ts["catalogue_ids"]):
+        raise mp.PoolError("TASKSET", "a selected mutant is not in the catalogue")
 
 
 # --------------------------------------------------------------------------- the worker
@@ -635,10 +697,10 @@ def finalize(log: GitRefLog, ts: dict, policy: dict, catalogue: dict) -> dict:
                 "duration_ms": v.get("duration_ms", 0),
                 "worker": st["result"]["worker"],
             }
-    if sorted(seen) != ts["catalogue_ids"]:
+    if sorted(seen) != planned_ids(ts):
         raise mp.PoolError(
             "MUTANT_MISSING",
-            f"{len(ts['catalogue_ids']) - len(seen)} mutants without a result",
+            f"{len(planned_ids(ts)) - len(seen)} mutants without a result",
         )
     workers = log.records("workers")
     return {
@@ -677,6 +739,27 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--min-task-seconds", type=float, default=30.0)
     p.add_argument("--max-task-seconds", type=float, default=float("inf"))
+    p.add_argument("--selection", help="diff mode: an object-diff-selection/1")
+    p.add_argument(
+        "--covering", help="the covering map of the session (`covering --out`)"
+    )
+    p.add_argument(
+        "--worker-seconds",
+        type=float,
+        default=0.0,
+        help="with --github-output: one worker per this many seconds of tasks (1..--max-workers)",
+    )
+    p.add_argument("--max-workers", type=int, default=16)
+    p.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
+    c = sub.add_parser(
+        "covering",
+        help="prepare a session, compute its covering map, share it (the workers take it) and write it",
+    )
+    c.add_argument("--repo", default=".")
+    c.add_argument("--remote", default="origin")
+    c.add_argument("--namespace", required=True)
+    c.add_argument("--out", required=True)
+    c.add_argument("--executor", nargs=argparse.REMAINDER, required=True)
     for name in ("worker", "wanted", "finalize", "publish", "cleanup"):
         q = sub.add_parser(name)
         q.add_argument("--repo", default=".")
@@ -715,13 +798,36 @@ def main(argv: list[str] | None = None) -> int:
                 a.jobs,
                 a.min_task_seconds,
                 a.max_task_seconds,
+                om.read(a.selection, "selection") if a.selection else None,
+                om.read(a.covering, "covering map") if a.covering else None,
             )
             om.write(a.out, ts)
+            if a.github_output:
+                total = sum(t["cost"] for t in ts["tasks"])
+                n = (
+                    min(a.max_workers, max(1, math.ceil(total / a.worker_seconds)))
+                    if a.worker_seconds > 0
+                    else a.max_workers
+                )
+                with open(a.github_output, "a", encoding="utf-8") as fh:
+                    fh.write(f"measure={'true' if ts['tasks'] else 'false'}\n")
+                    fh.write(f"workers={json.dumps(list(range(1, n + 1)))}\n")
             print(
                 f"{len(ts['tasks'])} tasks, {len(ts['catalogue_ids'])} mutants, plan {ts['plan_digest']}"
             )
             return 0
         log = GitRefLog(a.repo, a.remote, a.namespace)
+        if a.cmd == "covering":
+            ex = Executor(a.executor)
+            shared_log = GitRefLog(
+                a.repo, a.remote, a.namespace.rstrip("/") + "-shared"
+            )
+            taken = shared_setup(shared_log, ex, "plan", 600.0)
+            if not ex.ready:
+                ex.setup(taken)
+            om.write(a.out, taken or ex.ready["shared"])
+            ex.close()
+            return 0
         if a.cmd == "publish":
             ts = om.read(a.taskset, "task set")
             check_taskset(ts)

@@ -245,3 +245,17 @@ objects:
   - oq.main
   - out.read_text
   - capsys.readouterr
+- name: test_diff_mode_measures_the_selected_objects_and_what_changed_tests_cover
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.make_tasks
+  - oq.check_taskset
+  - oq.GitRefLog
+  - log.write_once
+  - oq.worker
+  - oq.finalize
+  - oq.tree_of
+  - pytest.raises

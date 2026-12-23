@@ -559,3 +559,67 @@ def test_a_late_worker_is_not_wanted_once_every_task_is_claimed_and_every_slot_t
     never = ["--name", "w9", "--executor", "/nonexistent/objmutexec", "serve"]
     assert oq.main(["worker", *common, *never]) == 0  # never started: it would fail
     assert "leaving before preparing" in capsys.readouterr().out
+
+
+def test_diff_mode_measures_the_selected_objects_and_what_changed_tests_cover(
+    remote,
+):
+    sel = {
+        "schema": "object-diff-selection/1",
+        "base": "b",
+        "head": "h",
+        "full": False,
+        "include": ["p/*.go"],
+        "packages": {},
+        "objects": {"go:mod/p.C": "p/f.go: a changed line"},
+        "tests": {"p": ["TestB"]},
+    }
+    # TestB covers z := 3 (in B); TestA, not changed, covers x := 1 (in A); a test of another package is not ours
+    covering = {
+        "tests": [["mod/p", "TestA"], ["mod/p", "TestB"], ["mod/q", "TestB"]],
+        "covering": {mid(1): [0, 2], mid(3): [1]},
+    }
+    cost = {"files": {}, "default_seconds_per_mutant": 1.0}
+    args = (
+        CATALOGUE,
+        INV,
+        "mod",
+        str(remote),
+        cost,
+        oq.tree_of(str(remote)),
+        {"t": 1},
+        1,
+        0.0,
+    )
+    ts = oq.make_tasks(*args, selection=sel, covering=covering)
+    oq.check_taskset(ts)
+    assert ts["selected_ids"] == [
+        mid(3),
+        mid(4),
+    ]  # B through TestB, C changed; not A, not the cut mutant 5
+    assert ts["catalogue_ids"] == sorted(m["id"] for m in CATALOGUE["mutants"])
+    assert sorted(o for t in ts["tasks"] for o in t["objects"]) == [
+        "go:mod/p.B",
+        "go:mod/p.C",
+    ]
+    assert ts["selection"]["include"] == ["p/*.go"]
+    # a whole package: every mutant of it, the unattributed one too
+    whole = dict(sel, objects={}, tests={}, packages={"p": "a test changed"})
+    assert oq.make_tasks(*args, selection=whole)["selected_ids"] == ts["catalogue_ids"]
+    with pytest.raises(mp.PoolError, match="covering map"):
+        oq.make_tasks(*args, selection=sel)
+    # the workers measure only the selection, and finalize accepts exactly it
+    log = oq.GitRefLog(remote, "origin", "objq/run14")
+    log.write_once("taskset.json", {"kind": "taskset", "taskset": ts})
+    acct = oq.worker(
+        log,
+        ts,
+        POLICY,
+        "w1",
+        FakeExecutor(ts["catalogue_ids"]),
+        poll=0,
+        out=lambda *_: None,
+    )
+    assert acct["tasks"] == len(ts["tasks"])
+    final = oq.finalize(log, ts, POLICY, CATALOGUE)
+    assert [m["id"] for m in final["mutants"]] == [mid(3), mid(4)]

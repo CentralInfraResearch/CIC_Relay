@@ -4,12 +4,16 @@
 // called and how coverage blocks are attributed, this tool only reports what the
 // syntax tree says.
 //
-// Usage: objinventory [-regions] <file.go> [<file.go> ...]
+// Usage: objinventory [-regions] [-decls] <file.go> [<file.go> ...]
 //
 // -regions adds, per function, the regions INSIDE it, for a report finer than the object (the object stays the unit
 // of identity): every case clause (switch, type switch, select), and every statement directly in the function body or
 // in the body of a loop. A region is a span and a short label; regions nest, and a position belongs to the smallest
 // region containing it. Without -regions the output is unchanged.
+//
+// -decls adds, per file, the spans of its top-level declarations that are not functions (import, const, var, type):
+// the diff mode of the object queue tells by them whether a change outside every function reaches the whole
+// package (a const, a var, a type) or nothing measurable (an import). Without -decls the output is unchanged.
 //
 // Only the standard library is used and nothing is type checked. A function literal
 // is not an object of its own: it belongs to the top-level declaration whose span
@@ -62,7 +66,16 @@ type File struct {
 	// Build is the //go:build constraint of the file, "" if it has none.
 	Build string `json:"build,omitempty"`
 	Funcs []Func `json:"funcs"`
+	// Decls are the top-level declarations that are not functions (with -decls only).
+	Decls []Decl `json:"decls,omitempty"`
 	Error string `json:"error,omitempty"`
+}
+
+// Decl is a top-level import, const, var or type declaration and its span (the parenthesised group as one).
+type Decl struct {
+	Kind  string `json:"kind"`
+	Start Pos    `json:"start"`
+	End   Pos    `json:"end"`
 }
 
 // Dump is the whole output.
@@ -105,7 +118,7 @@ func buildConstraint(f *ast.File) string {
 
 // dumpFile parses one Go file and lists its function and method declarations with their spans; init functions
 // are numbered in source order. A file that does not parse is reported with its error and no functions.
-func dumpFile(path string, regions bool) File {
+func dumpFile(path string, regions, decls bool) File {
 	fset := token.NewFileSet()
 	f, err := parser.ParseFile(fset, path, nil, parser.ParseComments)
 	if err != nil {
@@ -116,6 +129,10 @@ func dumpFile(path string, regions bool) File {
 	for _, d := range f.Decls {
 		fd, ok := d.(*ast.FuncDecl)
 		if !ok {
+			if gd, isGen := d.(*ast.GenDecl); isGen && decls {
+				s, e := fset.Position(gd.Pos()), fset.Position(gd.End())
+				out.Decls = append(out.Decls, Decl{Kind: gd.Tok.String(), Start: Pos{s.Line, s.Column}, End: Pos{e.Line, e.Column}})
+			}
 			continue
 		}
 		s, e := fset.Position(fd.Pos()), fset.Position(fd.End())
@@ -241,18 +258,20 @@ func sortRegions(rs []Region) {
 
 // run is main without the process: it returns the exit status.
 func run(args []string, stdout, stderr io.Writer) int {
-	regions := len(args) > 0 && args[0] == "-regions"
-	if regions {
+	regions, decls := false, false
+	for len(args) > 0 && (args[0] == "-regions" || args[0] == "-decls") {
+		regions = regions || args[0] == "-regions"
+		decls = decls || args[0] == "-decls"
 		args = args[1:]
 	}
 	if len(args) < 1 {
-		fmt.Fprintln(stderr, "usage: objinventory [-regions] <file.go> [<file.go> ...]")
+		fmt.Fprintln(stderr, "usage: objinventory [-regions] [-decls] <file.go> [<file.go> ...]")
 		return 2
 	}
 	d := Dump{Schema: "objinventory/1", Files: []File{}}
 	failed := false
 	for _, p := range args {
-		f := dumpFile(p, regions)
+		f := dumpFile(p, regions, decls)
 		failed = failed || f.Error != ""
 		d.Files = append(d.Files, f)
 	}

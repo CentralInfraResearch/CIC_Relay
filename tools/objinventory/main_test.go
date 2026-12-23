@@ -42,7 +42,7 @@ func write(t *testing.T, name, src string) string {
 }
 
 func TestDumpFile(t *testing.T) {
-	f := dumpFile(write(t, "a.go", sample), false)
+	f := dumpFile(write(t, "a.go", sample), false, false)
 	if f.Error != "" || f.Package != "demo" || f.Build != "linux && !nocgo" {
 		t.Fatalf("file header wrong: %+v", f)
 	}
@@ -70,7 +70,7 @@ func TestDumpFile(t *testing.T) {
 }
 
 func TestSpansAreExact(t *testing.T) {
-	f := dumpFile(write(t, "a.go", sample), false)
+	f := dumpFile(write(t, "a.go", sample), false, false)
 	top := f.Funcs[0]
 	// `func Top` is on line 10 of the sample and closes on line 13
 	if top.Start != (Pos{10, 1}) || top.End != (Pos{13, 2}) {
@@ -79,27 +79,27 @@ func TestSpansAreExact(t *testing.T) {
 }
 
 func TestNoBuildConstraint(t *testing.T) {
-	f := dumpFile(write(t, "b.go", "package b\n\nfunc F() {}\n"), false)
+	f := dumpFile(write(t, "b.go", "package b\n\nfunc F() {}\n"), false, false)
 	if f.Build != "" || len(f.Funcs) != 1 {
 		t.Errorf("unexpected: %+v", f)
 	}
 }
 
 func TestParseErrorIsReported(t *testing.T) {
-	f := dumpFile(write(t, "c.go", "package c\n\nfunc (\n"), false)
+	f := dumpFile(write(t, "c.go", "package c\n\nfunc (\n"), false, false)
 	if f.Error == "" || f.Funcs == nil || len(f.Funcs) != 0 {
 		t.Errorf("a parse error must be reported with an empty (non-nil) list: %+v", f)
 	}
 }
 
 func TestMissingFileIsReported(t *testing.T) {
-	if f := dumpFile(filepath.Join(t.TempDir(), "none.go"), false); f.Error == "" {
+	if f := dumpFile(filepath.Join(t.TempDir(), "none.go"), false, false); f.Error == "" {
 		t.Error("a missing file must be an error")
 	}
 }
 
 func TestRecvName(t *testing.T) {
-	f := dumpFile(write(t, "d.go", "package d\n\ntype T[K any] struct{}\n\nfunc (t *T[K]) A() {}\nfunc (T[K]) B() {}\n"), false)
+	f := dumpFile(write(t, "d.go", "package d\n\ntype T[K any] struct{}\n\nfunc (t *T[K]) A() {}\nfunc (T[K]) B() {}\n"), false, false)
 	for _, fn := range f.Funcs {
 		if fn.Recv != "T" {
 			t.Errorf("%s: recv = %q, want T", fn.Name, fn.Recv)
@@ -137,7 +137,7 @@ func TestRunExitStatusAndOutput(t *testing.T) {
 
 func TestRegionsAreCaseClausesAndTheStatementsOfBodiesAndLoops(t *testing.T) {
 	src := "package r\n\nfunc F(xs []int) int {\n\tn := 0\n\tfor _, x := range xs {\n\t\tif x < 0 {\n\t\t\treturn -1\n\t\t}\n\t\tswitch x {\n\t\tcase 1, 2:\n\t\t\tn++\n\t\tdefault:\n\t\t\tn--\n\t\t}\n\t}\n\treturn n\n}\n"
-	f := dumpFile(write(t, "r.go", src), true)
+	f := dumpFile(write(t, "r.go", src), true, false)
 	if f.Error != "" || len(f.Funcs) != 1 {
 		t.Fatalf("%+v", f)
 	}
@@ -157,7 +157,7 @@ func TestRegionsAreCaseClausesAndTheStatementsOfBodiesAndLoops(t *testing.T) {
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Fatalf("regions\n got %v\nwant %v", got, want)
 	}
-	if plain := dumpFile(write(t, "r2.go", src), false); plain.Funcs[0].Regions != nil {
+	if plain := dumpFile(write(t, "r2.go", src), false, false); plain.Funcs[0].Regions != nil {
 		t.Fatal("regions without -regions")
 	}
 }
@@ -171,5 +171,33 @@ func TestRunTakesTheRegionsFlag(t *testing.T) {
 	out.Reset()
 	if rc := run([]string{p}, &out, &errb); rc != 0 || strings.Contains(out.String(), `"regions"`) {
 		t.Fatalf("rc %d out %s", rc, out.String())
+	}
+}
+
+func TestDeclsAreTheTopLevelDeclarationsThatAreNotFunctions(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, "d.go")
+	src := "package d\n\nimport (\n\t\"fmt\"\n)\n\nconst A = 1\n\nvar b = fmt.Sprint(A)\n\ntype T struct {\n\tX int\n}\n\nfunc F() string { return b }\n"
+	if err := os.WriteFile(p, []byte(src), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	f := dumpFile(p, false, true)
+	got := []string{}
+	for _, d := range f.Decls {
+		got = append(got, fmt.Sprintf("%s %d-%d", d.Kind, d.Start.Line, d.End.Line))
+	}
+	want := []string{"import 3-5", "const 7-7", "var 9-9", "type 11-13"}
+	if fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Fatalf("decls %v, want %v", got, want)
+	}
+	if len(f.Funcs) != 1 || f.Funcs[0].Name != "F" {
+		t.Fatalf("funcs %+v", f.Funcs)
+	}
+	if len(dumpFile(p, false, false).Decls) != 0 {
+		t.Fatal("without -decls there are none")
+	}
+	var out, errb bytes.Buffer
+	if code := run([]string{"-decls", "-regions", p}, &out, &errb); code != 0 || !strings.Contains(out.String(), `"decls"`) {
+		t.Fatalf("run: %d %s %s", code, out.String(), errb.String())
 	}
 }

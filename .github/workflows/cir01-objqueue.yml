@@ -1,7 +1,11 @@
 # CIR-01 research (fork only, D4 + D5): go-mutants per object, a dynamic queue shared by GitHub runners.
 #
-# It measures; it gates nothing in the Relay's own pipeline. It runs only on a push to a research/cir-01-objqueue*
-# branch: no schedule, no pull request trigger.
+# It measures; it gates nothing in the Relay's own pipeline. Two modes:
+#   full  a push to a research/cir-01-objqueue* branch: the fixed research scope (four packages, every mutant)
+#   diff  a pull request into a research/cir-01-diffdemo-base* branch (the diff-mode prototype, compared with the
+#         Relay's mutation-pr on the same pull request): scripts/object_diff.py narrows mutation_plan's packages to
+#         the objects the diff reaches; a changed test function reaches the objects it covers (the covering map of
+#         the session, computed once by the plan and taken by the workers). The workers are as many as the tasks need.
 #
 #   plan      the catalogue (go-mutants list), the objects (tools/objinventory, object-id/1) and the task set
 #             (scripts/object_queue.py tasks: whole objects, the dearest first), published as one write-once ref
@@ -21,6 +25,8 @@ name: cir01-objqueue
 on:
   push:
     branches: ["research/cir-01-objqueue*"]
+  pull_request:
+    branches: ["research/cir-01-diffdemo-base*"]
 
 permissions:
   contents: read
@@ -36,42 +42,79 @@ env:
   PYTHONDONTWRITEBYTECODE: "1"
   # an object dearer than this (predicted seconds of one worker) is cut into parts; the result stays the object's
   MAX_TASK_SECONDS: "60"
+  # the full mode's fixed research scope
+  FULL_SCOPE: "pkg/m5evidence/*.go pkg/hostsign/*.go tools/cidag/*.go pkg/principal/*.go"
+  # diff mode: one worker per this many predicted seconds of tasks (at most 16)
+  WORKER_SECONDS: "240"
 
 jobs:
   plan:
     name: objqueue (plan)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
-      contents: write  # the task set is published as a ref of the queue
+      contents: write  # the task set (and in diff mode the covering map) are published as refs of the queue
+    outputs:
+      include: ${{ steps.plan.outputs.include }}
+      measure: ${{ steps.plan.outputs.measure }}
+      workers: ${{ steps.plan.outputs.workers }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}  # diff mode: the merge base
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
         with:
           go-version: "1.26.12"
-      - name: Tools, go-mutants (pinned) and objinventory
+      - name: Tools, go-mutants (pinned), objinventory and objmutexec
+        env:
+          GOFLAGS: "-mod=readonly"
         run: |
           go install "$GO_MUTANTS"
           (cd tools/objinventory && go build -o "$RUNNER_TEMP/objinventory" .)
-      - name: Catalogue, objects and the task set
+          (cd tools/objmutexec && go build -o "$RUNNER_TEMP/objmutexec" .)
+          go mod download
+      - name: Scope, catalogue, objects and the task set
+        id: plan
         env:
           GOFLAGS: "-mod=readonly"
           T: ${{ runner.temp }}/plan
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          set -f  # the include patterns are globs for go-mutants, not for the shell
           mkdir -p "$T"
-          go mod download
-          go-mutants list --json --profile all \
-            --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
-            > "$T/catalogue.json"
-          git ls-files 'pkg/m5evidence/*.go' 'pkg/hostsign/*.go' 'tools/cidag/*.go' 'pkg/principal/*.go' \
-            | python3 -c 'import re,sys; [print(l.strip()) for l in sys.stdin if re.fullmatch(r"(pkg/m5evidence|pkg/hostsign|tools/cidag|pkg/principal)/[^/]+\.go", l.strip()) and not l.strip().endswith("_test.go")]' \
-            > "$T/files.txt"
+          sel=()
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python3 scripts/object_diff.py --base "$BASE_SHA" --head "$HEAD_SHA" --module centralrelay \
+              --objinventory "$RUNNER_TEMP/objinventory" --out "$T/selection.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            include=$(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["include"]))' "$T/selection.json")
+            sel=(--selection "$T/selection.json" --worker-seconds "$WORKER_SECONDS")
+          else
+            include="$FULL_SCOPE"
+          fi
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+          if [ -z "$include" ]; then
+            echo "nothing to measure: the diff reaches no Go object" | tee -a "$GITHUB_STEP_SUMMARY"
+            printf 'measure=false\nworkers=[]\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          inc=(); for i in $include; do inc+=(--include "$i"); done
+          go-mutants list --json --profile all "${inc[@]}" > "$T/catalogue.json"
+          set +f
+          for i in $include; do ls $i; done | command grep -v '_test\.go$' | sort > "$T/files.txt"
+          set -f
           "$RUNNER_TEMP/objinventory" $(cat "$T/files.txt") > "$T/inventory.json"
           printf '{"go-mutants": "%s", "objmutexec_go_sum": "%s"}\n' "$GO_MUTANTS" "$(sha256sum tools/objmutexec/go.sum | cut -d' ' -f1)" > "$T/tools.json"
+          if [ -f "$T/selection.json" ] && python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["tests"] else 1)' "$T/selection.json"; then
+            # changed test functions: the covering map tells which objects they reach; the workers take this map
+            python3 scripts/object_queue.py covering --namespace "$NAMESPACE" --out "$T/covering.json" \
+              --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" "${inc[@]}"
+            sel+=(--covering "$T/covering.json")
+          fi
           python3 scripts/object_queue.py tasks --catalogue "$T/catalogue.json" --inventory "$T/inventory.json" \
             --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
-            --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json"
+            --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json" "${sel[@]}"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
@@ -87,12 +130,14 @@ jobs:
     # unless every task is DONE and every mutant has exactly one result. So a worker that dies (round 3: w2, a failed
     # instrumented verification) does not turn the run red; finalize does, and it names the workers that did not join.
     continue-on-error: true
+    needs: plan
+    if: ${{ needs.plan.outputs.measure == 'true' }}
     permissions:
       contents: write  # claims and results are refs of the queue
     strategy:
       fail-fast: false
       matrix:
-        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        worker: ${{ fromJSON(needs.plan.outputs.workers) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       # a worker that got its runner after every task was claimed and every standby slot taken would only build, prepare
@@ -115,17 +160,19 @@ jobs:
         if: ${{ steps.wanted.outputs.wanted == 'true' }}
         env:
           GOFLAGS: "-mod=readonly"
+          INCLUDE: ${{ needs.plan.outputs.include }}
         run: |
           set -o pipefail
+          set -f  # the include patterns are globs for go-mutants, not for the shell
+          inc=(); for i in $INCLUDE; do inc+=(--include "$i"); done
           python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
             --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
-            --include 'pkg/m5evidence/*.go' --include 'pkg/hostsign/*.go' --include 'tools/cidag/*.go' --include 'pkg/principal/*.go' \
-            | tee "$RUNNER_TEMP/worker.log"
+            "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
 
   finalize:
     name: objqueue (finalize)
     needs: [plan, worker]
-    if: ${{ always() && needs.plan.result == 'success' }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.measure == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -140,6 +187,7 @@ jobs:
         env:
           T: ${{ runner.temp }}/plan
           F: ${{ runner.temp }}/final
+          WORKERS: ${{ needs.plan.outputs.workers }}
         run: |
           set -euo pipefail
           mkdir -p "$F"
@@ -170,7 +218,8 @@ jobs:
               print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r.get('covering_ms', 0)/1000:.0f} | {r.get('control_ms', 0)/1000:.0f} "
                     f"| {r['timeout_ms']/1000:.0f} | {src} |")
           tasks = Counter(m["worker"] for m in doc["mutants"])
-          absent = sorted({f"w{i}" for i in range(1, 17)} - set(doc["workers"]), key=lambda w: int(w[1:]))
+          planned = json.loads(os.environ["WORKERS"])
+          absent = sorted({f"w{i}" for i in planned} - set(doc["workers"]), key=lambda w: int(w[1:]))
           idle = sorted(set(doc["workers"]) - set(tasks), key=lambda w: int(w[1:]))
           print()
           print("workers that never joined (failed before ready, see the job log):", ", ".join(absent) or "none")

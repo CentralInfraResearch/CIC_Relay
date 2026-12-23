@@ -58,6 +58,11 @@ objects:
   description: ''
   references: []
   calls: []
+- name: TestDeclsAreTheTopLevelDeclarationsThatAreNotFunctions
+  kind: func
+  description: ''
+  references: []
+  calls: []
 - name: sample
   kind: const
   description: ''

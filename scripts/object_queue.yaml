@@ -112,6 +112,25 @@ objects:
   - math.ceil
   - units.remove
   - groups.setdefault
+- name: planned_ids
+  kind: function
+  decorators: []
+  description: 'The mutants the task set measures: its selection in diff mode, else its whole
+    catalogue.'
+  references: []
+  calls:
+  - ts.get
+- name: selected_mutants
+  kind: function
+  decorators: []
+  description: The mutants an object-diff-selection/1 reaches (scripts/object_diff.py).
+  references: []
+  calls:
+  - selection.get
+  - mp.PoolError
+  - tests.items
+  - os.path.dirname
+  - objs.add
 - name: check_taskset
   kind: function
   decorators: []
@@ -257,6 +276,7 @@ objects:
   - ap.add_subparsers
   - sub.add_parser
   - p.add_argument
+  - c.add_argument
   - w.add_argument
   - wq.add_argument
   - f.add_argument
@@ -267,13 +287,15 @@ objects:
   - log.one
   - om.write
   - os.environ.get
-  - om.read
   - ex.close
+  - om.read
   - mp.PoolError
+  - ex.setup
   - log.write_once
   - a.namespace.rstrip
   - json.dumps
   - fh.write
   - log.delete_all
   - shared.delete_all
+  - math.ceil
   - ex.prepared.items
