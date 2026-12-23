@@ -17,7 +17,8 @@ import (
 func run(t *testing.T, stdin string, args ...string) (int, string, string) {
 	t.Helper()
 	var out, errb bytes.Buffer
-	code := Run(args, strings.NewReader(stdin), &out, &errb)
+	in := strings.NewReader(stdin)
+	code := Run(args, in, &out, &errb)
 	return code, out.String(), errb.String()
 }
 
