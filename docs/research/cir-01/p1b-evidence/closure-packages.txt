@@ -9,6 +9,7 @@ centralrelay/pkg/controlledwrite/synthetic
 centralrelay/pkg/hostsign
 centralrelay/pkg/ledgerpos
 centralrelay/pkg/m5evidence
+centralrelay/pkg/m5evidence/pkgwriter
 centralrelay/pkg/principal
 centralrelay/pkg/realizationrel
 centralrelay/pkg/releaseadmission

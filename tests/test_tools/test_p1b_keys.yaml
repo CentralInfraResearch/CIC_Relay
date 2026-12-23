@@ -1,0 +1,132 @@
+---
+module: test_tools.test_p1b_keys
+description: 'CIR-01 P1B.3: the runtime observer''s strace reading and the object key rules.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: SCRIPTS
+  kind: const
+  description: ''
+  references: []
+- name: _load
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - spec.loader.exec_module
+- name: FakeTrace
+  kind: class
+  decorators: []
+  description: 'trace.parse stand-in: the first quoted path of a call, relative ones against
+    the first directory (as trace.py).'
+  references: []
+  calls:
+  - re.search
+  - os.path.normpath
+  - full.startswith
+  - os.path.join
+  - m.group
+  methods:
+  - name: parse
+    description: ''
+- name: _observe
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - f.write_text
+  - rt.observe
+- name: START
+  kind: const
+  description: ''
+  references: []
+- name: test_a_child_that_changed_directory_has_its_relative_paths_resolved_there
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_a_shared_working_directory_follows_clone_fs
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_unknown_directory_kill_unfinished_external_program_network_and_writes_are_reasons
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_no_execve_means_the_trace_does_not_show_the_test
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_outside_paths_are_classified_and_the_others_kept_for_their_state
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_states_pin_content_listing_absence_links_and_refuse_what_cannot_be_pinned
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - outside.write_text
+  - rt.runtime_digest
+- name: _graph
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_r1_directives_build_constraints_and_groups_extend_the_own_hash
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ok.augment
+- name: test_r2_r3_r4_synthetic_nodes
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ok.augment
+  - ok.unverifiable
+- name: test_opaque_and_incomplete_propagate_to_every_node_reaching_them
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ok.unverifiable
+- name: test_kn8_a_document_for_another_tree_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ok.for_tree
+  - pytest.raises
+- name: test_kn6_a_missing_environment_component_makes_the_env_unverifiable
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - env.write_text
+  - ok.env_key

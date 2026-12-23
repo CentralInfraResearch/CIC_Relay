@@ -3962,7 +3962,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.deleteWorld.adoptionFiles",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 22,
+   "observed_edge_not_declared": 18,
    "object_id": "go:centralrelay/pkg/m5evidence.deleteWorld.adoptionFiles"
   },
   {
@@ -5464,7 +5464,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestTheResolutionRecordOfFormatOneNamesItsDigests",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 34,
+   "observed_edge_not_declared": 20,
    "object_id": "go:centralrelay/pkg/m5evidence.TestTheResolutionRecordOfFormatOneNamesItsDigests"
   },
   {
@@ -5670,7 +5670,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestARealDeleteIsVerifiedOffline",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 17,
+   "observed_edge_not_declared": 16,
    "object_id": "go:centralrelay/pkg/m5evidence.TestARealDeleteIsVerifiedOffline"
   },
   {
@@ -5700,7 +5700,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestAResolvedDeleteWithoutClosingOrResolutionIsNoPackage",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 14,
+   "observed_edge_not_declared": 13,
    "object_id": "go:centralrelay/pkg/m5evidence.TestAResolvedDeleteWithoutClosingOrResolutionIsNoPackage"
   },
   {
@@ -6020,7 +6020,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.deleteWorld.resolve",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 11,
+   "observed_edge_not_declared": 7,
    "object_id": "go:centralrelay/pkg/m5evidence.deleteWorld.resolve"
   },
   {
@@ -6030,7 +6030,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.deleteWorld.run",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 28,
+   "observed_edge_not_declared": 21,
    "object_id": "go:centralrelay/pkg/m5evidence.deleteWorld.run"
   },
   {
@@ -8073,7 +8073,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.deleteWorld.adoptionWithRawDecision",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 24,
+   "observed_edge_not_declared": 20,
    "object_id": "go:centralrelay/pkg/m5evidence.deleteWorld.adoptionWithRawDecision"
   },
   {
@@ -8655,7 +8655,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestAFailedPackageNeverRepeatsTheWrite",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 18,
+   "observed_edge_not_declared": 16,
    "object_id": "go:centralrelay/pkg/m5evidence.TestAFailedPackageNeverRepeatsTheWrite"
   },
   {
@@ -8675,7 +8675,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestARuntimeResolutionPackageVerifies",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 13,
+   "observed_edge_not_declared": 12,
    "object_id": "go:centralrelay/pkg/m5evidence.TestARuntimeResolutionPackageVerifies"
   },
   {
@@ -8685,7 +8685,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestARuntimeUpdatePackageVerifiesAndNamesTheInteraction",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 21,
+   "observed_edge_not_declared": 14,
    "object_id": "go:centralrelay/pkg/m5evidence.TestARuntimeUpdatePackageVerifiesAndNamesTheInteraction"
   },
   {
@@ -8724,7 +8724,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.world.createMaterial",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 6,
+   "observed_edge_not_declared": 1,
    "object_id": "go:centralrelay/pkg/m5evidence.world.createMaterial"
   },
   {
@@ -8744,7 +8744,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.world.material",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 10,
+   "observed_edge_not_declared": 1,
    "object_id": "go:centralrelay/pkg/m5evidence.world.material"
   },
   {
@@ -9612,7 +9612,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestModuleEmptyMember",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 10,
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/m5evidence.TestModuleEmptyMember"
   },
   {
@@ -9622,7 +9622,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestModuleNotAGrant",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 9,
+   "observed_edge_not_declared": 8,
    "object_id": "go:centralrelay/pkg/m5evidence.TestModuleNotAGrant"
   },
   {
@@ -9652,7 +9652,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestOriginalApprovalOther",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 10,
+   "observed_edge_not_declared": 8,
    "object_id": "go:centralrelay/pkg/m5evidence.TestOriginalApprovalOther"
   },
   {
@@ -9672,7 +9672,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestOriginalDecisionOther",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 10,
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/m5evidence.TestOriginalDecisionOther"
   },
   {
@@ -9682,7 +9682,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestReadAuthzEmptyMember",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 10,
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/m5evidence.TestReadAuthzEmptyMember"
   },
   {
@@ -9692,7 +9692,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestReadAuthzNumber",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 8,
+   "observed_edge_not_declared": 7,
    "object_id": "go:centralrelay/pkg/m5evidence.TestReadAuthzNumber"
   },
   {
@@ -9732,7 +9732,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestSCSNotDerived",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 12,
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/m5evidence.TestSCSNotDerived"
   },
   {
@@ -9742,7 +9742,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestSCSSetsTheMarker",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 12,
+   "observed_edge_not_declared": 9,
    "object_id": "go:centralrelay/pkg/m5evidence.TestSCSSetsTheMarker"
   },
   {
@@ -9752,7 +9752,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestSCSTruncated",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 9,
+   "observed_edge_not_declared": 8,
    "object_id": "go:centralrelay/pkg/m5evidence.TestSCSTruncated"
   },
   {
@@ -9828,7 +9828,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.eqG.attempt",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 16,
+   "observed_edge_not_declared": 4,
    "object_id": "go:centralrelay/pkg/m5evidence.eqG.attempt"
   },
   {
@@ -9838,7 +9838,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.eqG.files",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 6,
+   "observed_edge_not_declared": 4,
    "object_id": "go:centralrelay/pkg/m5evidence.eqG.files"
   },
   {
@@ -10052,7 +10052,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.TestAResolutionOfFormatOneVerifiesAndNoSingleChangeToItDoes",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 34,
+   "observed_edge_not_declared": 20,
    "object_id": "go:centralrelay/pkg/m5evidence.TestAResolutionOfFormatOneVerifiesAndNoSingleChangeToItDoes"
   },
   {
@@ -10607,7 +10607,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.newWrCreateRecord",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 88,
+   "observed_edge_not_declared": 68,
    "object_id": "go:centralrelay/pkg/m5evidence.newWrCreateRecord"
   },
   {
@@ -10745,7 +10745,7 @@
    "node_id": "centralrelay/pkg/m5evidence_test.newWrCreate",
    "status": "MATCH",
    "declared_edge_not_observed": [],
-   "observed_edge_not_declared": 88,
+   "observed_edge_not_declared": 68,
    "object_id": "go:centralrelay/pkg/m5evidence.newWrCreate"
   },
   {
@@ -11355,6 +11355,6 @@
  },
  "relations": {
   "declared_edge_not_observed": 7,
-  "observed_edge_not_declared": 6796
+  "observed_edge_not_declared": 6655
  }
 }
