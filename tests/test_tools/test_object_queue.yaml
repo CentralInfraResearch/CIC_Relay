@@ -259,3 +259,23 @@ objects:
   - oq.finalize
   - oq.tree_of
   - pytest.raises
+- name: FAKE_OBJMUTEXEC
+  kind: const
+  description: ''
+  references: []
+- name: test_the_plan_measures_in_its_own_session_when_one_worker_is_enough
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - fake.write_text
+  - oq.GitRefLog
+  - log.write_once
+  - decision.write_text
+  - json.loads
+  - oq.finalize
+  - json.dumps
+  - oq.main
+  - capsys.readouterr
+  - cov.read_text

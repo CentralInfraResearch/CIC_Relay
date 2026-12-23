@@ -57,6 +57,7 @@ jobs:
     outputs:
       include: ${{ steps.plan.outputs.include }}
       measure: ${{ steps.plan.outputs.measure }}
+      solo: ${{ steps.plan.outputs.solo }}
       workers: ${{ steps.plan.outputs.workers }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
@@ -106,16 +107,31 @@ jobs:
           set -f
           "$RUNNER_TEMP/objinventory" $(cat "$T/files.txt") > "$T/inventory.json"
           printf '{"go-mutants": "%s", "objmutexec_go_sum": "%s"}\n' "$GO_MUTANTS" "$(sha256sum tools/objmutexec/go.sum | cut -d' ' -f1)" > "$T/tools.json"
-          if [ -f "$T/selection.json" ] && python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["tests"] else 1)' "$T/selection.json"; then
-            # changed test functions: the covering map tells which objects they reach; the workers take this map
+          solo=""
+          if [ -f "$T/selection.json" ]; then
+            # diff mode: the plan prepares the session itself. Its covering map resolves the changed test functions and
+            # is shared (the workers take it); and when one worker is enough, the plan measures the queue in this very
+            # session, so no worker runner starts and nothing is prepared twice.
             python3 scripts/object_queue.py covering --namespace "$NAMESPACE" --out "$T/covering.json" \
-              --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" "${inc[@]}"
-            sel+=(--covering "$T/covering.json")
+              --decision "$T/decision" --policy scripts/objqueue_policy.json \
+              --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" "${inc[@]}" > "$T/plan-worker.log" 2>&1 &
+            solo=$!
+            until [ -s "$T/covering.json" ]; do
+              kill -0 "$solo" 2>/dev/null || { cat "$T/plan-worker.log"; exit 1; }
+              sleep 2
+            done
+            sel+=(--covering "$T/covering.json" --decision "$T/decision")
           fi
           python3 scripts/object_queue.py tasks --catalogue "$T/catalogue.json" --inventory "$T/inventory.json" \
             --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
             --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json" "${sel[@]}"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
+          if [ -n "$solo" ]; then
+            [ -f "$T/decision" ] || echo leave > "$T/decision"  # nothing to measure: tasks wrote no decision
+            wait "$solo" || { cat "$T/plan-worker.log"; exit 1; }
+            echo "plan worker: $(cat "$T/decision")" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$T/plan-worker.log"
+          fi
           python3 - "$T/taskset.json" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, sys
           ts = json.load(open(sys.argv[1]))
@@ -140,7 +156,7 @@ jobs:
     # instrumented verification) does not turn the run red; finalize does, and it names the workers that did not join.
     continue-on-error: true
     needs: plan
-    if: ${{ needs.plan.outputs.measure == 'true' }}
+    if: ${{ needs.plan.outputs.measure == 'true' && needs.plan.outputs.workers != '[]' }}
     permissions:
       contents: write  # claims and results are refs of the queue
     strategy:

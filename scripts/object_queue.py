@@ -529,6 +529,16 @@ def work_for(log: GitRefLog, ts: dict, policy: dict) -> str | None:
     return None
 
 
+def wait_file(path: str, seconds: float) -> str | None:
+    """The stripped content of path once it exists, None after `seconds`."""
+    deadline = time.time() + seconds
+    while time.time() < deadline:
+        if os.path.exists(path):
+            return Path(path).read_text().strip()
+        time.sleep(1)
+    return None
+
+
 def wait_taskset(log: GitRefLog, seconds: float) -> dict:
     """The published task set, waited for up to `seconds` (the plan job publishes it while workers start)."""
     deadline = time.time() + seconds
@@ -782,6 +792,11 @@ def main(argv: list[str] | None = None) -> int:
         help="with --github-output: one worker per this many seconds of tasks (1..--max-workers)",
     )
     p.add_argument("--max-workers", type=int, default=16)
+    p.add_argument(
+        "--decision",
+        help="the plan measures too (`covering --decision`): write `work` here when one worker is enough, so no "
+        "worker job starts (workers=[]); else `leave`",
+    )
     p.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
     c = sub.add_parser(
         "covering",
@@ -791,6 +806,13 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--remote", default="origin")
     c.add_argument("--namespace", required=True)
     c.add_argument("--out", required=True)
+    c.add_argument(
+        "--decision",
+        help="after the map: wait for this file; `work` measures the queue in this session (as worker `plan`), "
+        "anything else leaves",
+    )
+    c.add_argument("--policy", help="with --decision: the queue policy")
+    c.add_argument("--wait-decision", type=float, default=900.0)
     c.add_argument("--executor", nargs=argparse.REMAINDER, required=True)
     for name in ("worker", "wanted", "finalize", "publish", "cleanup"):
         q = sub.add_parser(name)
@@ -841,9 +863,14 @@ def main(argv: list[str] | None = None) -> int:
                     if a.worker_seconds > 0
                     else a.max_workers
                 )
+                solo = bool(a.decision) and n == 1 and bool(ts["tasks"])
+                if a.decision:
+                    Path(a.decision).write_text("work\n" if solo else "leave\n")
                 with open(a.github_output, "a", encoding="utf-8") as fh:
                     fh.write(f"measure={'true' if ts['tasks'] else 'false'}\n")
-                    fh.write(f"workers={json.dumps(list(range(1, n + 1)))}\n")
+                    fh.write(f"solo={'true' if solo else 'false'}\n")
+                    workers = [] if solo else list(range(1, n + 1))
+                    fh.write(f"workers={json.dumps(workers)}\n")
             print(
                 f"{len(ts['tasks'])} tasks, {len(ts['catalogue_ids'])} mutants, plan {ts['plan_digest']}"
             )
@@ -858,6 +885,19 @@ def main(argv: list[str] | None = None) -> int:
             if not ex.ready:
                 ex.setup(taken)
             om.write(a.out, taken or ex.ready["shared"])
+            if a.decision:
+                # the plan already holds a prepared session: when one worker is enough it measures here, and the
+                # worker job does not start at all (no second runner, no second preparation)
+                said = wait_file(a.decision, a.wait_decision)
+                if said == "work":
+                    policy = json.loads(Path(a.policy).read_text())
+                    ts = wait_taskset(log, a.wait_decision)
+                    acct = worker(log, ts, policy, "plan", ex, shared=shared_log)
+                    print(json.dumps(acct))
+                else:
+                    print(
+                        f"plan: leaving the queue to the workers ({said or 'no decision'})"
+                    )
             ex.close()
             return 0
         if a.cmd == "publish":

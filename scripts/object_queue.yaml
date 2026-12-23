@@ -206,6 +206,15 @@ objects:
   - policy.get
   - log.records
   - states.values
+- name: wait_file
+  kind: function
+  decorators: []
+  description: The stripped content of path once it exists, None after `seconds`.
+  references: []
+  calls:
+  - time.time
+  - os.path.exists
+  - time.sleep
 - name: wait_taskset
   kind: function
   decorators: []

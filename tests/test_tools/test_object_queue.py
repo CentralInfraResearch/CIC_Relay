@@ -627,3 +627,45 @@ def test_diff_mode_measures_the_selected_objects_and_what_changed_tests_cover(
     assert acct["tasks"] == len(ts["tasks"])
     final = oq.finalize(log, ts, POLICY, CATALOGUE)
     assert [m["id"] for m in final["mutants"]] == [mid(3), mid(4)]
+
+
+FAKE_OBJMUTEXEC = r"""
+import json, sys
+ids = json.loads(sys.argv[1])
+out = lambda d: (sys.stdout.write(json.dumps(d) + "\n"), sys.stdout.flush())
+out({"schema": "objmutexec-prepared/1", "prepared_digest": "P9", "mutants": [{"id": i} for i in ids]})
+setup = json.loads(sys.stdin.readline())
+out({"schema": "objmutexec-ready/2", "prepare_ms": 1, "shared_from_another_session": "shared" in setup,
+     "shared": {"prepared_digest": "P9", "tests": [], "covering": {}, "timeout_ms": 1}})
+for line in sys.stdin:
+    req = json.loads(line)
+    out({"task": req["task"], "mutants": [{"id": i, "status": "KILLED", "duration_ms": 1} for i in req["mutants"]]})
+"""
+
+
+def test_the_plan_measures_in_its_own_session_when_one_worker_is_enough(
+    remote, tmp_path, capsys
+):
+    ts = taskset(remote)
+    fake = tmp_path / "objmutexec.py"
+    fake.write_text(FAKE_OBJMUTEXEC)
+    (tmp_path / "policy.json").write_text(json.dumps(POLICY))
+    log = oq.GitRefLog(remote, "origin", "objq/run15")
+    log.write_once("taskset.json", {"kind": "taskset", "taskset": ts})
+    common = ["--repo", str(remote), "--namespace", "objq/run15"]
+    exe = ["--executor", sys.executable, str(fake), json.dumps(ts["catalogue_ids"])]
+    decision = tmp_path / "decision"
+    decision.write_text("work\n")
+    cov = tmp_path / "cov.json"
+    args = ["covering", *common, "--out", str(cov), "--decision", str(decision)]
+    assert oq.main([*args, "--policy", str(tmp_path / "policy.json"), *exe]) == 0
+    assert json.loads(cov.read_text())["prepared_digest"] == "P9"
+    acct = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert acct["worker"] == "plan" and acct["tasks"] == len(ts["tasks"])
+    final = oq.finalize(log, ts, POLICY, CATALOGUE)
+    assert final["epochs"] == {"1": len(ts["tasks"])} and "plan" in final["workers"]
+    # `leave`: the map only, the queue is the workers'
+    decision.write_text("leave\n")
+    args = ["covering", *common[:2], "--namespace", "objq/run16", "--out", str(cov)]
+    assert oq.main([*args, "--decision", str(decision), *exe]) == 0
+    assert "leaving the queue to the workers (leave)" in capsys.readouterr().out
