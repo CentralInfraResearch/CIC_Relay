@@ -56,7 +56,8 @@ func readInput(args []string, stdin io.Reader) ([]byte, error) {
 	if len(args) > 1 {
 		return nil, errors.New("too many arguments")
 	}
-	if len(args) == 0 || args[0] == "-" {
+	fromStdin := len(args) == 0 || args[0] == "-"
+	if fromStdin {
 		return io.ReadAll(stdin)
 	}
 	return os.ReadFile(args[0])
