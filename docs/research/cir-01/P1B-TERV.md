@@ -4,6 +4,22 @@
 
 **HOLD:** D10 (evidencia-újrafelhasználás), upstream integráció, production kapuváltás, kutatási claim státuszemelése.
 
+## 0. Döntések (2026-12-23)
+
+**A tulajdonos elfogadta a tervet.** D12, D13 (a változat), D14 és D15: GO. A P1B.0 és a 16. pont sorrendje indulhat. HOLD továbbra is: D10, upstream integráció, production kapuváltás, claim státuszemelés.
+
+**Kiegészítő követelmények** és hogy mit változtatnak a terven:
+
+| # | Követelmény | A terv változása |
+|---|---|---|
+| K1 | A companion YAML hosszú távon a **deklarált szemantikai kapcsolatok** elsődleges forrása is legyen. A typeddeps a megfigyelt kapcsolatok forrása és ellenőrzője. A mostani typeddeps-alapú gráf átmeneti prototípusként elfogadható. | Az N7 a kapcsolatokat is összeveti, a deklaráltat a megfigyelttel (`DECLARED_EDGE_NOT_OBSERVED`, `OBSERVED_EDGE_NOT_DECLARED`), riportként. A kulcsképzés a prototípusban a megfigyelt élekre épül; ezt a riport és az `P1B-EREDMENY` „átmeneti” jelöléssel közli. A YAML-séma bővítése a deklarált élekhez a P1B után, külön döntés. |
+| K2 | A generált companionok nem tekinthetők visszamenőleg az eredeti mérési fa részének; a rekonstruált régi gráf provenienciáját külön kell dokumentálni. | `p1b-evidence/companion-provenance.json`: generátor-hashek, a generálás commitja, fájlonként a forrás és a YAML sha256-ja. Egy régi fára (pl. `ddcd0a4`) épített gráf rekordja `provenance: RECONSTRUCTED`, és megnevezi, hogy a deklarált oldal mely commitból jön. Az átvitel ok-kódja mellett a riport jelzi, ha a régi oldal rekonstruált. |
+| K3 | A forrásszakasz hashénél vizsgálni kell a szemantikailag releváns kommenteket, a fordítói direktívákat, a package-inicializációt és a tranzitív globális állapotot. | Új lépés: **P1B.3a**. A typeddeps `src_sha256`-ja a doc-kommentet kihagyja, így a deklaráció fölötti `//go:noinline`, `//go:linkname`, `//go:nosplit`, `//go:embed` is kimarad, és a `func init()`-re senki nem mutat éllel. A vizsgálat eredménye határozza meg a kiegészítést (lásd 4.3). A `merkle.py`-t nem módosítjuk; a kiegészítés a gráf bemenetén történik, dokumentáltan. |
+| K4 | Az extractor és a mérési toolchain maradjon elkülönítve; ellenőrizni kell, hogy a ténylegesen kiválasztott forrásfájlok, build-paraméterek és csomagok egyeznek. | Új ellenőrzés: **P1B.2a**. `go list -json -deps -test` a mért package-ekre mindkét toolchainnel (`go1.26.12` és Go 1.27.2), ugyanazzal a környezettel. Összevetve: a package-halmaz, a `GoFiles`, `CgoFiles`, `TestGoFiles`, `XTestGoFiles`, `EmbedFiles`, `IgnoredGoFiles`, az importok és a build-kontextus. **Bármely eltérés: az extractor kimenete UNVERIFIABLE, és FULL.** |
+| K5 | A FULL–DELTA kontrollkorpusz független, előre meghatározott hatású változtatásokat is tartalmazzon; ne legyen önmagát igazoló oracle. | A korpusz minden esetéhez a várt hatást (érintett objektumok, tesztek, besorolások) **a futtatás előtt**, kézzel, a forrás alapján írjuk le és commitoljuk, a typeddeps használata nélkül. Az igazság kettős: az előre rögzített elvárás és a FULL-mérés. Eltérés esetén a FULL dönt, és az eltérést riportoljuk. |
+| K6 | A mutáns-lokátor egyértelmű megfeleltetése kötelező az összes attribuálható mutánsra; a nem attribuálható mutánsok külön, hiánytalanul elszámolt UNVERIFIABLE kategóriát kapnak. | A bijekció kritérium: **az összes attribuálható mutánsra 100%**. A nem attribuálható mutánsok `UNVERIFIABLE_UNATTRIBUTED` kategóriát kapnak, okonként (`OUTSIDE_OBJECTS`, `SPAN_CUTS_OBJECT`, `AMBIGUOUS_OBJECT`). Az elszámolás: attribuált + nem attribuált = a teljes katalógus, mutánsonként. |
+| K7 | Az elfogadási kritériumok és a bizonyítási határok változatlanok; a szelektivitást is számszerűen kell mérni. | A 13. és a 15. pont nem változik. A szelektivitás mért és közölt mutató lesz, a 12. pont nevezőivel: a kiválasztott tesztek, az átvitt besorolások és az invalidált objektumok aránya esetenként és összesen. |
+
 **A tulajdonos kötelező architekturális elvei**, és hogy a terv hol teljesíti őket:
 
 | # | Elv | Hol |
@@ -152,6 +168,17 @@ A YAML így a deklarált modell forrása marad, és nem kell span- vagy hashmez�
 - **Az `own` és az `in` csak forrásból képződik.** Az `env` minden olyan tényezőt tartalmaz, ami az egész futásra közös.
 - **Az `ev` soha nem bemenete egy kulcsnak.** A merkle-ci `runtime_evidence` szabályát követjük („must not be supplied to predict”, `mci:tools/runtime_evidence.py:4-5`).
 - **Egy besorolás érvényességéhez mind a három kell:** az objektum `own` és `in` egyezése, az `env` egyezése, és egy hivatkozott `ev`, illetve evidenciafájl.
+
+### 4.3 A saját hash kiegészítése (K3, a P1B.3a eredménye tölti ki)
+
+**Vizsgálandó esetek:**
+- a deklaráció fölötti fordítói direktívák (`//go:noinline`, `//go:nosplit`, `//go:linkname`, `//go:embed`, `//go:generate`);
+- a fájlszintű `//go:build` és a `// +build`;
+- a package-szintű `var` inicializáló kifejezése;
+- a `func init()`, amelyre nem mutat él;
+- a tranzitív globális állapot: egy függvény, amely egy package-változót olvas, és egy másik, amely azt írja.
+
+**Az eredményt ide írjuk**, esetenként egy kontrollal, amely megmutatja, hogy a kulcs mozdul.
 
 ## 5. A függőségi gráf
 
@@ -430,6 +457,8 @@ Mindkettő `AMBIGUOUS` vagy `DECLARED_NOT_OBSERVED` lesz a riportban; a generát
 | P1B.0 | D12: companionok a négy package-re, a generátorral | YAML-ok | — |
 | P1B.1 | N6 YAML-validáció; N7 megfeleltetés-riport | riport | KN3, KN4 |
 | P1B.2 | A Forms-eszközök pinelt beszerzése és reprodukálható építése (D2, D13) | ellenőrzött bináris | sha256, kettős építés |
+| P1B.2a | K4: a kiválasztott fájlok, build-paraméterek és csomagok egyezése a két toolchainnel | egyezési riport | eltérés → FULL |
+| P1B.3a | K3: a direktívák, az init és a globális állapot vizsgálata; a 4.3 kitöltése | vizsgálati riport, kontrollok | KP1–KP3, és a 4.3 saját kontrolljai |
 | P1B.3 | N8 `object-keys/1`: `own`, `in`, `env`, a tesztkulcsok a TestMain-, testdata- és opaque-szabályokkal | dokumentum | KP1–KP12, K-INV1–6, KN1–2, KN6, KN8 |
 | P1B.4 | N9 lokátor és a bijekció-ellenőrzés a teljes katalóguson | riport | K-INV3, KN7 |
 | P1B.5 | N10 szelektív kiértékelés a `mutation_expect.py`-ban (`mutation-expect/2`), csak riport; a `carry` lépés külön | riport | KN5, KN10, KN12 |

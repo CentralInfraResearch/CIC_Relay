@@ -1,0 +1,334 @@
+{
+ "schema": "cir01-companion-provenance/1",
+ "comment": "Companion YAML generated for P1B.0 (decision D12, owner 2026-12-23) with the existing generator, no manual content. They are NOT part of any earlier measured tree: the trees of rounds 1-8 (e.g. ddcd0a4, c34274e) had no companion for these files. A graph reconstructed for an earlier tree with these files is a reconstruction, not the declared model of that tree.",
+ "generated_on_commit": "23751a0a17a3e5eea83a57740305a154766f1fc2",
+ "generator": {
+  "tools/go.meta.gen.py": "4ab385d3916b6372687ebbb79e03415cda903e71e852f0ec6935212f5ce02d86",
+  "tools/goastdump/main.go": "941e74495c8ee5f208d1874fc6a0060bca6bcb257cc480f4c76e54a04531f947",
+  "tools/goastdump/go.mod": "692e1e075c2b5277138b897aa34fa36ca81f1b6e8b4ec5bffdc5b324b3f452c8"
+ },
+ "go": "go version go1.26.12 linux/amd64",
+ "command": "python tools/go.meta.gen.py --dir <pkg> --parser ast (no --overwrite, no --merge: existing companions untouched)",
+ "files": {
+  "pkg/hostsign/also_paths_test.yaml": {
+   "sha256": "bb8dbed3b6833a6a5a8ccc5771801d1e9309a07e65b5ce54a5614cc73a880d43",
+   "source": "pkg/hostsign/also_paths_test.go",
+   "source_sha256": "d1425a9f2d4e19b4109d004bddf652a87f9a5b0662181cd73f49a070bb1b8f6a"
+  },
+  "pkg/hostsign/arch_test.yaml": {
+   "sha256": "080aaff92cf74b12357a4bdc75e61e14a14b1954c8c4c55013481257d67e5f0c",
+   "source": "pkg/hostsign/arch_test.go",
+   "source_sha256": "e11f10a877ba5361bc46976d50436a1ec92f4727e2e9ebc7099294a8117b3cc5"
+  },
+  "pkg/hostsign/collection_test.yaml": {
+   "sha256": "6238fba7dd4a0e8cbc6781b2720baeb0c28c1809cf9300023df6e58d4f1d59e0",
+   "source": "pkg/hostsign/collection_test.go",
+   "source_sha256": "9e2b89672314ac1d10e6cc2f5be327702783b2c9465f3d0261d1b4c7e816847e"
+  },
+  "pkg/hostsign/engine_test.yaml": {
+   "sha256": "0fcdab00d1c2e27ec60ca22a6b9d339b87988b8b90c7f0edd3aba86f22b0159e",
+   "source": "pkg/hostsign/engine_test.go",
+   "source_sha256": "1e4dcc5619d4a9bc5266e505a20a0b5966b061253ef69b4e5eb40d2cbb89ab33"
+  },
+  "pkg/hostsign/headers.yaml": {
+   "sha256": "6e7b340194eb6649712a841426ef0490e4a45896a771938e7106c12e0f802741",
+   "source": "pkg/hostsign/headers.go",
+   "source_sha256": "666013e85a636a8fdcd76285949b46c4d82d30259b1306cabe6081d24c3d5c2a"
+  },
+  "pkg/hostsign/held_bindings_test.yaml": {
+   "sha256": "3d68e87d0a81916991cd2ae47e6291e3b22f322ccf4ab30dea9c0898aae9e867",
+   "source": "pkg/hostsign/held_bindings_test.go",
+   "source_sha256": "a76cae3ba8c3616a1b7c337dc81fc29bdf4e3896259a2556f346dc997558d2b0"
+  },
+  "pkg/hostsign/items_test.yaml": {
+   "sha256": "0384a55a0bd8b72d11aa774ff4110e8b50da207895500ebe82978ccc9942481e",
+   "source": "pkg/hostsign/items_test.go",
+   "source_sha256": "ecd8cecfb6e98908bc806033cf780b42930523cf8d31c2ee23b5ad8259543b70"
+  },
+  "pkg/hostsign/marker_order_test.yaml": {
+   "sha256": "e93db38839e95dabb408133e2b8ac4ab3e635f44011bab3f863d6818f7a2d75a",
+   "source": "pkg/hostsign/marker_order_test.go",
+   "source_sha256": "b261564835ffe8062416e242005423f0e5e75be1a1e3ece95c2763b550b9ef66"
+  },
+  "pkg/hostsign/record_query_test.yaml": {
+   "sha256": "8ce8fcf6e15ce0fb9bb153ae99b324872c88ce36bbd599cf09e1d934e66a82bb",
+   "source": "pkg/hostsign/record_query_test.go",
+   "source_sha256": "963ebe8ea6372e8108dd2680d6b64da90799fd0348b0fd9ed1f605fd42ee5324"
+  },
+  "pkg/hostsign/related.yaml": {
+   "sha256": "2eb1183615f50375c90cea8bfa8f1c2f9370ba893804253e406fb521513837db",
+   "source": "pkg/hostsign/related.go",
+   "source_sha256": "bc4aedd84cee7e08c628749bdfee4641d26988cbdaa98e028f51ef82e716f1d2"
+  },
+  "pkg/hostsign/related_test.yaml": {
+   "sha256": "9df7e9328e96a62be3eaec426fd7cb4b7a1f3c54bb27de940021775da0eb7a0b",
+   "source": "pkg/hostsign/related_test.go",
+   "source_sha256": "4602b025127d5d8562acddfc9337275d6a50374ddc688dbec13c58faa2a2b9ca"
+  },
+  "pkg/hostsign/response_headers_test.yaml": {
+   "sha256": "65c1eb53af56e6ad8ac8973a080ead82d2188b46d5ee720c05a28d58f058a375",
+   "source": "pkg/hostsign/response_headers_test.go",
+   "source_sha256": "6d28069d20cbb30f5985873026b5379e10acb85c2eff93b79b415f6561ec32b9"
+  },
+  "pkg/hostsign/retention_test.yaml": {
+   "sha256": "1c7fe376171fd4f956ac0f88897b8191e986c9f7c815e29cfcafbce1906d3206",
+   "source": "pkg/hostsign/retention_test.go",
+   "source_sha256": "7440c259b5258150969018b794f79c829559cdbc81de2f9476e43d234dd21600"
+  },
+  "pkg/hostsign/select.yaml": {
+   "sha256": "4cf61d14ece06529f4d52087209f85aa6d12527d6c02b8ed03edba1f1ebf0e42",
+   "source": "pkg/hostsign/select.go",
+   "source_sha256": "e0fe395297414275020ec6d5960a7bdbd1ba37f1b5cf10bb743929514d3c62a7"
+  },
+  "pkg/hostsign/select_test.yaml": {
+   "sha256": "9a4d3291c52648eaf1c57dd0e65a9c37bcd2a59e1974e1381d2c97a4a65a9344",
+   "source": "pkg/hostsign/select_test.go",
+   "source_sha256": "861230d3200fb9f74f23899f02ed3eedcef1732c6d52fd5e92f2f7ceaa12685a"
+  },
+  "pkg/hostsign/write_link_test.yaml": {
+   "sha256": "33b8c2cabea8b1d9322b4bdbbc2f50872f1fdebd0cdba6a372e33c1cae6815bb",
+   "source": "pkg/hostsign/write_link_test.go",
+   "source_sha256": "29618a1acfb15f2c7aabb3da4b6c3b0cd0e41e749d49f37b8c16850ea5c3bc13"
+  },
+  "pkg/m5evidence/adoption_e2e_test.yaml": {
+   "sha256": "9e72ab358685cf4dc96b010791242d957348a57f9950f18175debeef4a69a6e1",
+   "source": "pkg/m5evidence/adoption_e2e_test.go",
+   "source_sha256": "0a306f2c29fc044ddf074e3991ed2315c78fa7c0fb34b32033ff8274b22bf1a0"
+  },
+  "pkg/m5evidence/adoption_verify.yaml": {
+   "sha256": "14436e5c1d9d4e69d72f469e58951bb649ed35d14d61df9825168ab229c6d5a2",
+   "source": "pkg/m5evidence/adoption_verify.go",
+   "source_sha256": "f9c90a20e181eec3b94f811a96de934623db03b49c29863031466bd512113902"
+  },
+  "pkg/m5evidence/adoption_verify_mutation_test.yaml": {
+   "sha256": "df542e997df616e44e3431000c063b952d29e42a5c9da15e60b8b9a46dd48f4b",
+   "source": "pkg/m5evidence/adoption_verify_mutation_test.go",
+   "source_sha256": "86bd6035cecb65d269062e630ce9a2b5b3dd8ebdb4c15c5e023860bebe549e1b"
+  },
+  "pkg/m5evidence/binding_verify.yaml": {
+   "sha256": "c1c773f09bfb9e61d199cd3d23afab869d74de78d2a596dd6787fdb96daa3b7b",
+   "source": "pkg/m5evidence/binding_verify.go",
+   "source_sha256": "f23e6d7098b78b16f30efd47278aa56b16f029b11742ad89475a8d5a8d8c9367"
+  },
+  "pkg/m5evidence/binding_verify_mutation_test.yaml": {
+   "sha256": "8766f659c3f865d9a176c4fefb775e56132e8fd75da1a5adf3cd7cb1fba83655",
+   "source": "pkg/m5evidence/binding_verify_mutation_test.go",
+   "source_sha256": "da14cf42e66b444a15c6a412ba4870c28d50ff39eb900f60b6a96fd3da55623b"
+  },
+  "pkg/m5evidence/bindings.yaml": {
+   "sha256": "7df7d5153f3cfb9699dc1086fccdd3d70e487f61b0ce2b8b701e77e4b106ad40",
+   "source": "pkg/m5evidence/bindings.go",
+   "source_sha256": "fdaca77eaa6395f1eb570fd51dc40d5dc063748d6fc32d19d62f30c9136e315a"
+  },
+  "pkg/m5evidence/create_e2e_test.yaml": {
+   "sha256": "903be4536c36b856cdb3f327cef8c3bbec5b641e2119780f2a7133e66b48f29d",
+   "source": "pkg/m5evidence/create_e2e_test.go",
+   "source_sha256": "0f0651dfa971cfedea95c63b9bb6578ab214da137bd9d516aadffc3d70a94679"
+  },
+  "pkg/m5evidence/create_verify.yaml": {
+   "sha256": "7bf55f916eaf6ab149bf7f3dc20949bdd5cb9b4c0abbe607e32627e85d600c89",
+   "source": "pkg/m5evidence/create_verify.go",
+   "source_sha256": "819a19c7d9f8f48b88ba1545182e5401a96cfeeeae6897575a7adbcab49ddd50"
+  },
+  "pkg/m5evidence/create_verify_mutation_test.yaml": {
+   "sha256": "d8f45dc897ca11399073f3f17e270e192c5fa28a11441d5504f463a15f573b7d",
+   "source": "pkg/m5evidence/create_verify_mutation_test.go",
+   "source_sha256": "c0b1b8dde15b163240ec3975bc07de4da6e167e807ecfd88e27302eb8ac9882c"
+  },
+  "pkg/m5evidence/delete_e2e_test.yaml": {
+   "sha256": "af1b7b9ecc0dc6ea447443fb6b030cf3c9730637ec0d56902513c7fd3f82acf2",
+   "source": "pkg/m5evidence/delete_e2e_test.go",
+   "source_sha256": "1955987a8273c70889fcfab7d5c17c2c1563fd4b6ee956706c65a47ffda07f11"
+  },
+  "pkg/m5evidence/delete_verify.yaml": {
+   "sha256": "2702709a28d57dc7c9f88176bb1e70002d9c7be6ae9c144a89c8492e6f340226",
+   "source": "pkg/m5evidence/delete_verify.go",
+   "source_sha256": "d6ea0ca7c59de714353328a8a33a61530ee30df5fb0c76841f1704e4409ac84f"
+  },
+  "pkg/m5evidence/delete_verify_mutation_test.yaml": {
+   "sha256": "46285ee6ac664875f07f87ec370bdd0fec048e662d67338e450a76dcd7657238",
+   "source": "pkg/m5evidence/delete_verify_mutation_test.go",
+   "source_sha256": "e61da4b5f26ca506f89fec727bb460eae8a76fcb5747b3b129f6cc663f75fc07"
+  },
+  "pkg/m5evidence/dir_test.yaml": {
+   "sha256": "5086d1e1866e4481472c3d183bc0683cfa7cbafe16c46202f4e65b6e542c6bad",
+   "source": "pkg/m5evidence/dir_test.go",
+   "source_sha256": "50929962cab4fa04ab7deefe4ed52b435108d4502d1ad83bf5ac357d056b7a38"
+  },
+  "pkg/m5evidence/evidence.yaml": {
+   "sha256": "aa95eff8f8aca4f4050205a99047fd7d9c528a34e423c198339bd22839159b18",
+   "source": "pkg/m5evidence/evidence.go",
+   "source_sha256": "6f3003d1624e91b0a933db44630c288dcd94bc4939fabdc93ec2b70198856f6d"
+  },
+  "pkg/m5evidence/evidence_reachable_internal_test.yaml": {
+   "sha256": "a0cc3324e296fbe87faaafac6a70588115d74b7b0ec6908cd3e5e169ca48b744",
+   "source": "pkg/m5evidence/evidence_reachable_internal_test.go",
+   "source_sha256": "1ed4c9648d2cb4deb964aa870b8749138c43b41a8feb94a581b263281144b28b"
+  },
+  "pkg/m5evidence/facts.yaml": {
+   "sha256": "ead98e6cd08e9feafb9201bb0c1e2ddec4fe999a28c18d0ca88ecbe1ca6fe9ac",
+   "source": "pkg/m5evidence/facts.go",
+   "source_sha256": "af3d06cb0d2388517fc8e60ff713db2741b00c755ab16e350b921554f6385fbd"
+  },
+  "pkg/m5evidence/facts_test.yaml": {
+   "sha256": "a881ad3b392ba077ba2c325900ee514460a8aa12c44df7a5e53f23a60cf651bf",
+   "source": "pkg/m5evidence/facts_test.go",
+   "source_sha256": "2479d193ddd5841aae231bb12859b02a11c0120a21a3df02f470236d80ad8180"
+  },
+  "pkg/m5evidence/fixture_packages_test.yaml": {
+   "sha256": "26f3887bb474ae249d9fad8fda0fd8bf456456df741adaa94ba0c8d8cdc2dc03",
+   "source": "pkg/m5evidence/fixture_packages_test.go",
+   "source_sha256": "a6bb8fc2edd06aa1be99c0f4f34b4e2c35a884f33d9afc6baaa025f078760d1d"
+  },
+  "pkg/m5evidence/fixture_test.yaml": {
+   "sha256": "afe4b26f4eb6ad9940cd19a22252954217e97991fabe29bd76153068b1b2436d",
+   "source": "pkg/m5evidence/fixture_test.go",
+   "source_sha256": "a33fd65ebad860d86a8c2572215988e8a02a6217db2af4dac66685a791d6b91e"
+  },
+  "pkg/m5evidence/flip_test.yaml": {
+   "sha256": "c9e97ba068585e7add05bc81f32786dff0ffd000063919a29178d8b97f3968f6",
+   "source": "pkg/m5evidence/flip_test.go",
+   "source_sha256": "a3c59a07a05ab62389d255c2762545128c3b4f7b1c1c6b3886005737838c5994"
+  },
+  "pkg/m5evidence/jsonx.yaml": {
+   "sha256": "e9984ef6948cb1ac05dc56cc580970099a42650d0697bd0ba070d3056d487c52",
+   "source": "pkg/m5evidence/jsonx.go",
+   "source_sha256": "862a130a4839c8795562bf7b543df1f695646f11e38fde734f0ee50c40bbc383"
+  },
+  "pkg/m5evidence/known_discrepancy_test.yaml": {
+   "sha256": "c4ba672f2799ed0a15632ac079b7665fcd45754b478ddf666da046b414ef0028",
+   "source": "pkg/m5evidence/known_discrepancy_test.go",
+   "source_sha256": "e905d88be4e66f06a12e2a16d6c5591434687b17cb2e4e96edca2c305ef647c4"
+  },
+  "pkg/m5evidence/ledger.yaml": {
+   "sha256": "e164802cc33aedf592f8d62ea2553740d520e62d0a775a3367d6dc23dab8a6a5",
+   "source": "pkg/m5evidence/ledger.go",
+   "source_sha256": "216503f1957020da3415e5bc8dd26fbc9c07dd826e27f45d19381bc44e2f4dda"
+  },
+  "pkg/m5evidence/ledger_bound_test.yaml": {
+   "sha256": "1f7b36c902ac468fb915963a065ab3ee5660f2bcecea08c0193a31e611711ab8",
+   "source": "pkg/m5evidence/ledger_bound_test.go",
+   "source_sha256": "0d83e10be985b69031593d4ca123c887d823891fc16dc66b7d78d373a809de16"
+  },
+  "pkg/m5evidence/ledger_delete_test.yaml": {
+   "sha256": "0a329925eb0857c7ce6a66b72d0473ec9b2233af09dfb76e40c92a514f10fd6d",
+   "source": "pkg/m5evidence/ledger_delete_test.go",
+   "source_sha256": "2d7cd7db6547ad62e7d47a93087e596783785a3871ca58806957e2059758e040"
+  },
+  "pkg/m5evidence/ledger_mutation_ext_test.yaml": {
+   "sha256": "ec532a58f404143d3a189e9e10ebb8804d7599820f31f461be1ddacccb72d1fc",
+   "source": "pkg/m5evidence/ledger_mutation_ext_test.go",
+   "source_sha256": "afdfd364e7b20d051da4cc9922fc6038edf2cc98e406e3ec61b1571f045204e9"
+  },
+  "pkg/m5evidence/ledger_mutation_test.yaml": {
+   "sha256": "4fedb586cdf48b4cee3ed37cde6afe5794ba8e18dd9b431633c318b8a4c0b494",
+   "source": "pkg/m5evidence/ledger_mutation_test.go",
+   "source_sha256": "00a521b36e37c92f25a9643f7b237df50d4b9888cfc26ec32686ae0be7cf60e3"
+  },
+  "pkg/m5evidence/ledger_reachable_test.yaml": {
+   "sha256": "830640f5176ff42f89ced93b14a313846829a15cceaca8860d8030c30e414d25",
+   "source": "pkg/m5evidence/ledger_reachable_test.go",
+   "source_sha256": "1831cd990a632dcca34edf9793d25a02683c6b76d6104833d678477650d94ca3"
+  },
+  "pkg/m5evidence/notcovered_reachable_internal_test.yaml": {
+   "sha256": "92e5f5ee1917b3b694fcacc3bd56fbd5c13d89d75b55f5787a6defb2269e1d65",
+   "source": "pkg/m5evidence/notcovered_reachable_internal_test.go",
+   "source_sha256": "3701837b672bfd890517c6eedde91b33329eb24e5c9239db38335e2b118420f9"
+  },
+  "pkg/m5evidence/notcovered_reachable_test.yaml": {
+   "sha256": "7065b6a65957efb6b526d6eb0ecefabcf9bdeb934b11f8b056b65e9deb0e4e3f",
+   "source": "pkg/m5evidence/notcovered_reachable_test.go",
+   "source_sha256": "fdae3a9aeef0d4dbe31fd81fd9e919df3c1c0ac9875e285e22b9194117c1565a"
+  },
+  "pkg/m5evidence/pkgwriter_test.yaml": {
+   "sha256": "22b19be203fa965c4a5c879fe2dfdaa5c47307bc907d57375ae0550dfbbaf335",
+   "source": "pkg/m5evidence/pkgwriter_test.go",
+   "source_sha256": "d72ce7226ee683279b78de6b0386c968b7061f0d3d2411b806f10290dd269704"
+  },
+  "pkg/m5evidence/policy_parse_test.yaml": {
+   "sha256": "fe0176ee3a2239ebdad544874c8929beea7d2cb9b7b3f796fecaba9efc35b7a9",
+   "source": "pkg/m5evidence/policy_parse_test.go",
+   "source_sha256": "440df3a5bac3ba80271f1165b6f2c72975fa6d7119f7cf74e2d3897c1773c89c"
+  },
+  "pkg/m5evidence/reasons.yaml": {
+   "sha256": "1f7919db756f824808b52561712679c252017fd7a955f619e9996c21e4e621b1",
+   "source": "pkg/m5evidence/reasons.go",
+   "source_sha256": "d90c458eca082b810f42d9ddf2b29ee89bb82ffcd788c2d28e451179d515c073"
+  },
+  "pkg/m5evidence/refusals_test.yaml": {
+   "sha256": "7b3fad1d313c2dbb1443eee330b3da33e595bb159af8c8c4d1515afd79b0f598",
+   "source": "pkg/m5evidence/refusals_test.go",
+   "source_sha256": "9b5f066851ed822996532a30aa6229d04432732ae6c10c47a656fc7567383032"
+  },
+  "pkg/m5evidence/resolution_ledger_test.yaml": {
+   "sha256": "ea1c256a2a2f9e9f0bc82fe233132ef78e4651be981c07483a000e84bc82bd36",
+   "source": "pkg/m5evidence/resolution_ledger_test.go",
+   "source_sha256": "1a0087b83dd7d6c9a00ac871240c5c1dcd6e5ad7d589368c3dafc14dd49b09b3"
+  },
+  "pkg/m5evidence/resolution_reachable_test.yaml": {
+   "sha256": "bacef4fd838344a5279156d3058d30630ca39b5cfa4cb24435320062be1b8b26",
+   "source": "pkg/m5evidence/resolution_reachable_test.go",
+   "source_sha256": "b3d6aa0c29d30ca8c21ec821f527322333914765d29b0ad004143dd8a6116879"
+  },
+  "pkg/m5evidence/resolution_v1.yaml": {
+   "sha256": "24a017a558b24769fc44afea5faf532aeae0dd0ead088bd4e219679571d06097",
+   "source": "pkg/m5evidence/resolution_v1.go",
+   "source_sha256": "ed53c6739f05b546e59ba286c26e7294b19e3c6d964246cdf0525e3898bc74bc"
+  },
+  "pkg/m5evidence/resolution_v1_pkg_test.yaml": {
+   "sha256": "bf04a339edf0f33234ccffb49335dea5bb8cf1f2b075cbd0f5264b33d138a620",
+   "source": "pkg/m5evidence/resolution_v1_pkg_test.go",
+   "source_sha256": "a50a6c98b953fe57a7e2c2fa76b7100db3f6cae55ac9f2c585865d8fcc887a78"
+  },
+  "pkg/m5evidence/secrets.yaml": {
+   "sha256": "dd920176c0379b49682579ae49c00dbddb5388240af98ad743e1ce36071675a2",
+   "source": "pkg/m5evidence/secrets.go",
+   "source_sha256": "3b7a7cc7471c712e01fa605a4733020ee61066784a48cc1ba889bf27d32ff057"
+  },
+  "pkg/m5evidence/set.yaml": {
+   "sha256": "a8514d61b7aa891b15228a635523c33ab53339ac0fda05a7ae3b437eb122980d",
+   "source": "pkg/m5evidence/set.go",
+   "source_sha256": "d2d79cd9b136bfc78d569665c908b990e39b6c021079f41859026e078c3093be"
+  },
+  "pkg/m5evidence/set_ledger_reachable_internal_test.yaml": {
+   "sha256": "bb2b68982f6c0b7031fea5c0297ed0fa0a1b1e23d02d6b181be5b88be14967ae",
+   "source": "pkg/m5evidence/set_ledger_reachable_internal_test.go",
+   "source_sha256": "a9dc86ab54c49cc893d13e78945c1cfa2e8f33905ad4f85c5a78e777ee901eff"
+  },
+  "pkg/m5evidence/vectors_test.yaml": {
+   "sha256": "a4bfc3910ec512437caccd191849d5f4ea7088a5e4c0465ccab46c8e53f78c39",
+   "source": "pkg/m5evidence/vectors_test.go",
+   "source_sha256": "c1d0381cc8b5706334537f16b11e2938215c157aac9eafbce40fa655a321678d"
+  },
+  "pkg/m5evidence/verify_reachable_more_test.yaml": {
+   "sha256": "376a22d6e0ce76c1bf82b200b5e033a356765dd0b7106e2d7143aed0145638d1",
+   "source": "pkg/m5evidence/verify_reachable_more_test.go",
+   "source_sha256": "fdee8baedc5a671d9bdf6f64c0944272b8992aa3a7de32864245522bac78c9aa"
+  },
+  "pkg/m5evidence/verify_reachable_test.yaml": {
+   "sha256": "6ce8280db438b0e46938d703405fbd2da1c274c362e1fe50f5a5fb29f64ac5bb",
+   "source": "pkg/m5evidence/verify_reachable_test.go",
+   "source_sha256": "8b9c8cacb3a36fd330657fd8b3d23e58060e257fb69b6fd79352640ab9abfaf3"
+  },
+  "pkg/m5evidence/write_resolution_mutation_test.yaml": {
+   "sha256": "dbe35491be21fec5c1fb1003eaf75b3bd05baf50593784a90aedb1ec772a162b",
+   "source": "pkg/m5evidence/write_resolution_mutation_test.go",
+   "source_sha256": "324b0eb2e32ea14000dadc54d4621aa0b9c8d9004e8bfa422e3e0d5e43743297"
+  },
+  "pkg/m5evidence/write_resolution_pkg_test.yaml": {
+   "sha256": "31ba717245a978d46d9100b032400a21cf0199da20d21519e5099ad487d39c17",
+   "source": "pkg/m5evidence/write_resolution_pkg_test.go",
+   "source_sha256": "18972ae2e08f8ef4b770f444e4731284fd7f0c5146a5e66eda4cfcf57fdcba9c"
+  },
+  "pkg/m5evidence/write_resolution_verify.yaml": {
+   "sha256": "f3289641662e7919fb5d06b656bbb5468996472dceb191d064bf6c973f786d60",
+   "source": "pkg/m5evidence/write_resolution_verify.go",
+   "source_sha256": "4a7b72afbd0cf548f395e1201dea28ee44f1fdcf4ba84c07f53f107df61d85b4"
+  },
+  "pkg/m5evidence/yaml_test.yaml": {
+   "sha256": "33487649fc0b767b36142fc6fb9330cf9689663a0730441c62095d17e62361ea",
+   "source": "pkg/m5evidence/yaml_test.go",
+   "source_sha256": "0e82821ffb27ab137630765f39528ff2be7d493bcc7ce2c6ca6dbcda131f2bfd"
+  }
+ }
+}
