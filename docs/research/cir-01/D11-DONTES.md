@@ -38,7 +38,9 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
   - Továbbra is a teljes package számít, ha egy package-szintű deklaráció hivatkozik a segédre, vagy ha a `TestMain` vagy egy `init` változik, illetve eléri a segédet.
   - A névalapú egyezés túlbecsül. Pontosabb csak típusinformációval lenne.
 - **Kihagyott tesztek:** egy önmagát kihagyó teszt (például `CIC_ORACLE_MODULE` nélkül) a mérésben láthatatlan, mindkét eszköznél. A diff-mód kiírja az ilyet; a mérési környezetnek kell eldöntenie, futnak-e ezek a tesztek.
-- **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
+- **Diagnosztika és instabil tesztek:** az előkészítés a modul összes tesztjét futtatja, így egy mért package-en kívüli instabil teszt is kiejthet egy workert. Ez a 6. kör w8-ja: `core/nexus/operator` `TestPollingWatcher_StateDiff_Create`.
+  - Az `objmutexec` kiírja a bukott tesztet, és egyszer újra előkészít (`7c8d8e0`).
+  - A watcher teszt javítása upstream javaslat, HOLD.
 - **Ekvivalensek:** az `m5evidence` 213 túlélőjét átnéztük (`p1a-evidence/objqueue/eqrev/README.md`). 201 igazoltan ekvivalens, igazolatlan nem maradt, 12-t pedig egy teszt megölt.
   - A 12-ből 3 valódi teszthiány: egy create kettős kötése, egy pánik a csak RESERVED ledgeren, és a törlés kötés-ellenőrzése.
   - Döntve (2026-12-23): az 5 elérhető viselkedés tesztje bekerült a package-be. A 7 ütközéses és belső mutáns ekvivalens, így a jelölt 208.
