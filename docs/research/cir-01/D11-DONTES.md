@@ -1,0 +1,42 @@
+# CIR-01 D11: mérőeszköz és bevezetés
+
+**Döntés (2026-12-23):** a Go mutációs mérés eszköze a **go-mutants** (a gremlins helyett).
+
+**Ami ettől még HOLD:**
+- az upstreambe vitel;
+- a production-integráció;
+- a Relay mai kapuinak (`mutation-pr`, `mutation`, `nightly`) lecserélése.
+
+Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
+
+## 1. Mire épül a döntés (mérve, a kutatási forkban)
+
+| Kérdés | Eredmény | Hol |
+|---|---|---|
+| Pontosabban mér-e? | Igen. Ugyanazon a 4 package-en: `m5evidence` gremlins 92,18% vs go-mutants 80,72%, `hostsign` 97,61% vs 93,27%. A go-mutants 602 túlélő sorából 279-et a gremlins nem is mutál. | P1A 8.2 |
+| Fut-e a Relay-ben? | Igen, két tesztillesztéssel: `573c7ac` (hostsign arch-teszt) és `d7534ce` (realizationrel `TestMain`). | P1A 8.1 |
+| Lefuttatható-e a teljes kör ésszerű idő alatt? | 6102 mutáns, 150 feladat, 16 GitHub-runner: **10,5 perc**. A CLI 8 fix shardja 36 perc. | P1A 9.2a |
+| Megismételhető-e? | Két kör mutánsonként azonos; egy harmadik 1 mutánsban tér el (timeout terhelés alatt). | P1A 9.2a |
+| PR-kapuként olcsóbb-e? | A diff-mód egy valódi upstream változáson 222 mutánst mér a package 3256-jából: 5,0 perc, kb. 4,6 runner-perc. A `mutation-pr` ugyanerre 10,7 perc, kb. 9,2 runner-perc. | P1A 9.4 |
+| Biztonságos-e a szűkítés? | A `mutation_plan.py` szabályait változatlanul használja, csak szűkít. Bizonytalan esetben (tesztsegéd, package-szintű sor, törlés) a teljes package-et méri. | P1A 9.4 |
+
+## 2. Bevezetési sorrend (javaslat a gazdának; mind HOLD)
+
+1. **A két tesztillesztés upstreambe** (`573c7ac`, `d7534ce`). Ez önmagában semmit nem változtat a mai kapukon, de nélküle a go-mutants nem fut.
+2. **`cancel-siblings` a kapukban:** egy bukó kapu leállítja a commit többi ellenőrzését (79 helyett 4,3 runner-perc), a leállításra pedig nem reagál. Független a D11-től, külön is bevezethető.
+3. **A teljes mérés:** a `mutation` / `nightly` gremlins-shardjai helyett az objektumverem.
+   - Egy ideig mindkettő fusson párhuzamosan, csak riportként.
+   - A váltás feltétele, hogy két egymást követő kör egyezzen.
+4. **A PR-kapu:** a `mutation-pr` helyett a diff-mód.
+   - Előbb riportként, a `mutation-pr` mellett, néhány valódi PR-on.
+   - Kapuvá csak az alábbi 3. pont nyitott kérdéseinek lezárása után váljon.
+5. **Küszöbök:** a gremlins-ratchet számai nem vihetők át. A go-mutants efficacy-je más mutánshalmazon számol, ezért új baseline kell, és egy ekvivalens-lista (`[[mutation.expect]]`).
+
+## 3. Nyitott, a kapuvá tétel előtt
+
+- **Tesztsegéd-változás:** ma a teljes package-et méreti. A finomítás az lenne, hogy a segédet hívó tesztek számítsanak (hívási gráf). Az utolsó 7 upstream Go-commitból 1-ben fordult elő.
+- **Kihagyott tesztek:** egy önmagát kihagyó teszt (például `CIC_ORACLE_MODULE` nélkül) a mérésben láthatatlan, mindkét eszköznél. A diff-mód kiírja az ilyet; a mérési környezetnek kell eldöntenie, futnak-e ezek a tesztek.
+- **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
+- **Ekvivalensek:** a `parseLedger` 117 és a többi package túlélőinek egyenkénti átnézése. Ebből lesz a `[[mutation.expect]]` lista.
+- **Időmérés:** egy teljes kör nyugodt runner-helyzetben, PR-forgalom nélkül. Az eddigi körök a PR-ellenőrzésekkel osztoztak a runnereken.
+- **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.
