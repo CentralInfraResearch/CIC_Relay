@@ -670,6 +670,7 @@ def worker(
                         "status": v["status"],
                         "duration_ms": v.get("duration_ms", 0),
                         **({"retimed": True} if v.get("retimed") else {}),
+                        **({"attempts": v["attempts"]} if v.get("attempts") else {}),
                     }
                     for v in resp["mutants"]
                 ],
@@ -739,6 +740,8 @@ def finalize(log: GitRefLog, ts: dict, policy: dict, catalogue: dict) -> dict:
                 "uncovered": v["status"] == "NOT COVERED",
                 "duration_ms": v.get("duration_ms", 0),
                 "retimed": bool(v.get("retimed")),
+                # the raw runs of a retimed execution (objmutexec Attempt), the timed-out one first
+                **({"attempts": v["attempts"]} if v.get("attempts") else {}),
                 "worker": st["result"]["worker"],
             }
     if sorted(seen) != planned_ids(ts):

@@ -253,7 +253,27 @@ class FakeExecutor:
                     "status": "LIVED" if i == mid(3) else "KILLED",
                     "duration_ms": 5,
                     # mid(3) timed out once and lived on the longer second run (objmutexec exec)
-                    **({"retimed": True} if i == mid(3) else {}),
+                    **(
+                        {
+                            "retimed": True,
+                            "attempts": [
+                                {
+                                    "package": "m/p",
+                                    "timeout_ms": 10,
+                                    "outcome": "timed_out",
+                                    "duration_ms": 10,
+                                },
+                                {
+                                    "package": "m/p",
+                                    "timeout_ms": 20,
+                                    "outcome": "survived",
+                                    "duration_ms": 12,
+                                },
+                            ],
+                        }
+                        if i == mid(3)
+                        else {}
+                    ),
                 }
                 for i in ids
             ],
@@ -293,6 +313,8 @@ def test_two_workers_measure_every_task_once_and_finalize_accepts(remote):
     assert by[mid(3)]["outcome"] == "survived" and by[mid(1)]["outcome"] == "killed"
     assert by[mid(3)]["retimed"] and not by[mid(1)]["retimed"]
     assert final["retimed"] == {"LIVED": 1}
+    assert [a["outcome"] for a in by[mid(3)]["attempts"]] == ["timed_out", "survived"]
+    assert "attempts" not in by[mid(1)]
 
 
 def test_a_worker_refuses_a_session_of_another_catalogue(remote):

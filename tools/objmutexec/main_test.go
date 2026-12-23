@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -302,6 +303,10 @@ func TestATimedOutExecutionIsRunOnceMoreWithALongerTimeout(t *testing.T) {
 	s = &timeoutSession{slow: time.Hour, outcome: gomutants.OutcomeKilled}
 	if v, _ = newE(s, 2).measure(context.Background(), "a"); v.Status != "TIMED OUT" || !v.Retimed || len(s.calls) != 2 {
 		t.Fatalf("a hang: %+v %v", v, s.calls)
+	}
+	want := []Attempt{{"m/p", 10000, string(gomutants.OutcomeTimedOut), 10000}, {"m/p", 20000, string(gomutants.OutcomeTimedOut), 20000}}
+	if !reflect.DeepEqual(v.Attempts, want) {
+		t.Fatalf("both raw attempts are kept: %+v", v.Attempts)
 	}
 	// retime below 2: nothing is run again
 	s = &timeoutSession{slow: time.Hour, outcome: gomutants.OutcomeKilled}

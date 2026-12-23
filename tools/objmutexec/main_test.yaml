@@ -119,4 +119,5 @@ objects:
   - gomutants.TestRef
   - gomutants.OutcomeKilled
   - gomutants.OutcomeSurvived
+  - gomutants.OutcomeTimedOut
   calls: []

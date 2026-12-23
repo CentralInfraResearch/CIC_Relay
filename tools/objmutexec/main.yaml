@@ -66,6 +66,12 @@ objects:
   description: Verdict is the measured state of one mutant.
   implements: []
   references: []
+- name: Attempt
+  kind: struct
+  description: 'Attempt is one run of a retimed execution: the package, its timeout,
+    go-mutants'' outcome and the time it took.'
+  implements: []
+  references: []
 - name: Response
   kind: struct
   description: Response answers one request.

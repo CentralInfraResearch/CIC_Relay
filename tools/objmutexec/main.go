@@ -115,6 +115,16 @@ type Verdict struct {
 	// Retimed: an execution timed out and was run once more with retime x the timeout; Status is the second run's.
 	Retimed    bool  `json:"retimed,omitempty"`
 	DurationMS int64 `json:"duration_ms"`
+	// Attempts are the raw runs of a retimed execution, the timed-out one first.
+	Attempts []Attempt `json:"attempts,omitempty"`
+}
+
+// Attempt is one run of a retimed execution: the package, its timeout, go-mutants' outcome and the time it took.
+type Attempt struct {
+	Package    string `json:"package"`
+	TimeoutMS  int64  `json:"timeout_ms"`
+	Outcome    string `json:"outcome"`
+	DurationMS int64  `json:"duration_ms"`
 }
 
 // Response answers one request.
@@ -152,10 +162,14 @@ func (e *executor) exec(ctx context.Context, req gomutants.ExecRequest, v *Verdi
 	if err != nil || res.Outcome != gomutants.OutcomeTimedOut || e.retime < 2 {
 		return res, err
 	}
+	v.Attempts = append(v.Attempts, Attempt{req.Package, req.Timeout.Milliseconds(), string(res.Outcome), res.Duration.Milliseconds()})
 	req.Timeout *= time.Duration(e.retime)
 	v.Retimed = true
 	res, err = e.session.Exec(ctx, req)
 	v.DurationMS += res.Duration.Milliseconds()
+	if err == nil {
+		v.Attempts = append(v.Attempts, Attempt{req.Package, req.Timeout.Milliseconds(), string(res.Outcome), res.Duration.Milliseconds()})
+	}
 	return res, err
 }
 
