@@ -16,12 +16,6 @@ const (
 	TypeSharedBearer = "shared-bearer-token"
 )
 
-// refusal is an error that names a recorded principal string which names nobody (CIR-01 corpus C04).
-type refusal string
-
-// Error returns the refused string.
-func (r refusal) Error() string { return "principal: names nobody: " + string(r) }
-
 // ValidType reports whether t is one of the known principal types.
 func ValidType(t string) bool {
 	switch t {
