@@ -55,3 +55,17 @@ Az `m5evidence`-ben:
 **Exportált API-n mérhető, hívóoldalról ekvivalens mutánsok:** ezek ugyanabba a kategóriába esnek, mint az előző körben az ütközéses és a belső mutánsok.
 - F ágens: 5 `SelectUnique` nil vagy üres szelet, és 7 csak közvetlen exportált hívással elérhető mutáns.
 - E ágens: 4 `ExpectedQuery` nil vagy üres map.
+
+## Döntés (a tulajdonos, 2026-12-23)
+
+**A gyilkos tesztek bekerültek a package-ekbe.** A nevükből az `Eq…` előtag lekerült.
+
+| Package | Fájl |
+|---|---|
+| `pkg/m5evidence` | `evidence_reachable_internal_test.go`, `resolution_reachable_test.go`, `set_ledger_reachable_internal_test.go`, `verify_reachable_more_test.go` |
+| `pkg/hostsign` | `policy_reachable_test.go`, `engine_reachable_test.go` |
+| `tools/cidag` | `main_reachable_test.go` |
+
+**A 3 ellenőrző-oldali eltérés reprodukáló tesztet kapott:** `pkg/m5evidence/known_discrepancy_test.go`, `TestKnownDiscrepancy…`.
+- A tesztek a **jelenlegi** viselkedést rögzítik, hogy egy változása látszódjon.
+- Hogy a viselkedés helyes-e, az a tulajdonos döntése (D11, HOLD), nem a teszteké.
