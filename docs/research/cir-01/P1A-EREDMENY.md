@@ -316,9 +316,15 @@ Evidencia: `p1a-evidence/objqueue/`.
 | 2. (51195607989) | `12aaa60` | 16 | 7 | 8,2 perc | 11 perc | elfogadva, mind epoch 1 |
 | 3. (51198024393) | `e4125af` | 14 | 1 | 9,4 perc | 12 perc | elfogadva, mind epoch 1 |
 | 4. (51200959221) | `e972017` | 16 | 1 | 7,3 perc | 10,5 perc | elfogadva, mind epoch 1 |
+| 5. (51331443312, PR-forgalom nélkül) | `69e1bfc` | 16 | 1 | 8,5 perc | 12,5 perc | elfogadva, mind epoch 1 |
 
 - **Egyezés a CLI-vel a teljes katalóguson:** a változatlan package-ek (`hostsign`, `principal`, `cidag`) számai pontosan egyeznek a CLI 8 shardos GitHub-futásáéval. Az `m5evidence` 80,72%-ról 91,31%-ra nőtt (nyers, ekvivalens-kizárás nélkül), az ágensek tesztjeiből.
-- **Megismételhetőség:** a 2. és a 4. kör mutánsonként azonos; a 3. egyetlen mutánsban tér el (TIMED OUT a LIVED helyett, terhelt runner, időkorlát).
+- **Megismételhetőség:** a 2. és a 4. kör mutánsonként azonos. A 3. egy mutánsban tér el, az 5. háromban:
+  - **két TIMED OUT a LIVED helyett** (`evidence.go:167`, `:455`). Mindkettő ugyanazon a lassú runneren (w1) futott, és a mérési idejük a korlát közelében van: 30–49 s helyett 57 s.
+  - **`hostsign/policy.go:237` (`41bac253`) egyszer KILLED, máskor LIVED.** Ugyanez a mutáns a helyi CLI-összevetésben is így viselkedett (9.1): egy teszt csak időnként öli meg. Ez instabil teszt, nem mérési hiba; a kapuban ekvivalens-listára vagy célzott tesztre van szükség.
+- **Az 5. kör nem lett gyorsabb a PR-forgalom nélkül sem:**
+  - a runnerek sebessége körönként szór (a mérés 7,3–9,4 perc);
+  - a workerek a diff-mód óta a plan után indulnak, ez kb. 35 s.
 - **7 digest a 2. körben:** a checkoutban keletkező `__pycache__` miatt a futások fája eltért; a térképet a verem helyesen nem vette át más digest alól. Javítás: `PYTHONDONTWRITEBYTECODE`; azóta 1 digest, egy worker számol, a többi átveszi.
 - **3. kör, w2:** az instrumentált ellenőrzés elbukott az előkészítésnél (feladatot nem vitt el). A go-mutants hibaüzenete csak a kimenet első sorát tartja meg, ezért az ok nem azonosítható; az `objmutexec` azóta kiírja a bukott tesztek sorait. A worker kiesése azóta nem színezi pirosra a futást: a döntés a lezárásé.
 - **Későn induló workerek:** a fiók egyidejű job-kerete osztozik a PR-ellenőrzésekkel. Azóta a worker előkészítés előtt kilép, ha nincs claimelhető feladat és szabad tartalékhely.

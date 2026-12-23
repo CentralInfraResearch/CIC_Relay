@@ -16,7 +16,7 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 | Pontosabban mér-e? | Igen. Ugyanazon a 4 package-en: `m5evidence` gremlins 92,18% vs go-mutants 80,72%, `hostsign` 97,61% vs 93,27%. A go-mutants 602 túlélő sorából 279-et a gremlins nem is mutál. | P1A 8.2 |
 | Fut-e a Relay-ben? | Igen, két tesztillesztéssel: `573c7ac` (hostsign arch-teszt) és `d7534ce` (realizationrel `TestMain`). | P1A 8.1 |
 | Lefuttatható-e a teljes kör ésszerű idő alatt? | 6102 mutáns, 150 feladat, 16 GitHub-runner: **10,5 perc**. A CLI 8 fix shardja 36 perc. | P1A 9.2a |
-| Megismételhető-e? | Két kör mutánsonként azonos; egy harmadik 1 mutánsban tér el (timeout terhelés alatt). | P1A 9.2a |
+| Megismételhető-e? | 6102 mutánsból körönként 0–3 eltérés: időkorlát egy lassú runneren, és egy instabil teszt (`hostsign/policy.go:237`, KILLED és LIVED között vált). | P1A 9.2a |
 | PR-kapuként olcsóbb-e? | A diff-mód egy valódi upstream változáson 222 mutánst mér a package 3256-jából: 5,0 perc, kb. 4,6 runner-perc. A `mutation-pr` ugyanerre 10,7 perc, kb. 9,2 runner-perc. | P1A 9.4 |
 | Biztonságos-e a szűkítés? | A `mutation_plan.py` szabályait változatlanul használja, csak szűkít. Bizonytalan esetben (tesztsegéd, package-szintű sor, törlés) a teljes package-et méri. | P1A 9.4 |
 
@@ -42,5 +42,6 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 - **Ekvivalensek:** a `parseLedger` 117 túlélőjéből 111 igazoltan ekvivalens (`p1a-evidence/objqueue/equivalents-parseLedger.md`), 6 az ágens indoklásán áll.
   - A többi package túlélőit még tételesen át kell nézni.
   - Ebből lesz a `[[mutation.expect]]` lista.
-- **Időmérés:** egy teljes kör nyugodt runner-helyzetben, PR-forgalom nélkül. Az eddigi körök a PR-ellenőrzésekkel osztoztak a runnereken.
+- **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
+- **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.
 - **Bizalom:** a verem a fork git refjein fut (D4), `contents: write` joggal. Upstreamben ez a fő repo refjeit jelentené, ami külön döntés.
