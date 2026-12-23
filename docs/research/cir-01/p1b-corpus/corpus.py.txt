@@ -34,7 +34,10 @@ CASES = {
         ("tools/cidag/main_test.go", "\tcode := Run(args, strings.NewReader(stdin), &out, &errb)\n",
          "\tin := strings.NewReader(stdin)\n\tcode := Run(args, in, &out, &errb)\n")]),
     "C07": ("a test removed (KP6)", [
-        ("tools/cidag/main_test.go", "DELETE_FUNC:TestWriterFailure", None)]),
+        ("tools/cidag/main_test.go", "DELETE_FUNC:TestWriterFailure", None),
+        # pre-validation (go vet): both imports were used only by the removed test
+        ("tools/cidag/main_test.go", "\t\"errors\"\n", ""),
+        ("tools/cidag/main_test.go", "\t\"centralrelay/pkg/canonicaljson\"\n", "")]),
     "C08": ("a TestMain added (KP7)", [
         ("tools/cidag/main_test.go", "func run(t *testing.T, stdin string, args ...string) (int, string, string) {\n",
          "// TestMain runs the package's tests (CIR-01 corpus C08).\nfunc TestMain(m *testing.M) { os.Exit(m.Run()) }\n\n"
