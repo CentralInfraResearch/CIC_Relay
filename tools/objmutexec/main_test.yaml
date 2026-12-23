@@ -80,3 +80,10 @@ objects:
   - gomutants.VerificationError
   calls:
   - Error
+- name: TestAFlakyVerificationIsPreparedOnceMore
+  kind: func
+  description: ''
+  references:
+  - gomutants.VerificationError
+  calls:
+  - Error

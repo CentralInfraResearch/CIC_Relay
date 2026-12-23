@@ -196,3 +196,36 @@ func TestAFailedVerificationSaysWhichTestFailed(t *testing.T) {
 		t.Fatal("other errors pass through")
 	}
 }
+
+func TestAFlakyVerificationIsPreparedOnceMore(t *testing.T) {
+	flaky := &gomutants.VerificationError{ExitCode: 1, Output: []byte("--- FAIL: TestFlaky (0.34s)\n    w_test.go:9: \n        \tError:      \tshould have 1 item(s), but has 0\nFAIL\n")}
+	var log strings.Builder
+	calls := 0
+	s, retried, err := prepareRetrying(func() (int, error) {
+		calls++
+		if calls == 1 {
+			return 0, fmt.Errorf("wrap: %w", flaky)
+		}
+		return 7, nil
+	}, &log)
+	if err != nil || s != 7 || !retried || calls != 2 {
+		t.Fatalf("got %v %v %v after %d calls", s, retried, err, calls)
+	}
+	if !strings.Contains(log.String(), "TestFlaky") || !strings.Contains(log.String(), "but has 0") {
+		t.Fatalf("the first failure is logged with its message: %q", log.String())
+	}
+
+	calls = 0
+	_, retried, err = prepareRetrying(func() (int, error) { calls++; return 0, fmt.Errorf("wrap: %w", flaky) }, &log)
+	if err == nil || retried || calls != 2 || !strings.Contains(err.Error(), "TestFlaky") {
+		t.Fatalf("a test failing twice refuses: %v %v after %d calls", err, retried, calls)
+	}
+
+	for _, e := range []error{errors.New("not a verification"), &gomutants.VerificationError{TimedOut: true}} {
+		calls = 0
+		_, _, err = prepareRetrying(func() (int, error) { calls++; return 0, e }, &log)
+		if err == nil || calls != 1 {
+			t.Fatalf("%v is not retried (%d calls)", e, calls)
+		}
+	}
+}

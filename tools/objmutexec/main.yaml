@@ -185,6 +185,18 @@ objects:
   - gomutants.VerificationError
   calls:
   - FindAllString
+- name: prepareRetrying
+  kind: func
+  description: 'prepareRetrying runs prepare, and once more when its instrumented
+    verification failed without timing out: the verification runs every test of the
+    module, not only those of the measured packages, so one flaky test anywhere (round
+    6, w8: core/nexus/operator TestPollingWatcher_StateDiff_Create, a 200 ms deadline
+    on a loaded runner) would end a worker that measures none of it. A test that fails
+    twice still refuses the session; what failed the first time is written to log
+    either way. retried says whether the second attempt was the one that prepared.'
+  references:
+  - gomutants.VerificationError
+  calls: []
 - name: serve
   kind: func
   description: serve prepares one go-mutants session for root, writes the prepared
@@ -192,6 +204,7 @@ objects:
     line, then answers one request per input line until the input ends.
   references:
   - gomutants.Open
+  - gomutants.Session
   - gomutants.PrepareOptions
   calls:
   - Buffer

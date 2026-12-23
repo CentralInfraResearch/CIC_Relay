@@ -95,6 +95,8 @@ type Ready struct {
 	Mutants         []CatalogueEntry `json:"mutants,omitempty"`
 	Shared          *Shared          `json:"shared,omitempty"`
 	SharedFrom      bool             `json:"shared_from_another_session,omitempty"`
+	// PrepareRetried: the first instrumented verification failed and the second passed (prepareRetrying).
+	PrepareRetried bool `json:"prepare_retried,omitempty"`
 }
 
 // Request is one task to measure.
@@ -356,7 +358,7 @@ func coveringPackages(covering map[string][]gomutants.TestRef) []string {
 }
 
 // failingLines keeps the lines of a go test output that say what failed: FAIL, panic, and the test's own messages.
-var failingLines = regexp.MustCompile(`(?m)^(?:FAIL|--- FAIL|panic:|\s+\S+_test\.go:\d+:).*$`)
+var failingLines = regexp.MustCompile(`(?m)^(?:FAIL|--- FAIL|panic:|\s+\S+_test\.go:\d+:|\s+Error:).*$`)
 
 // withVerificationOutput adds to a failed instrumented verification what failed. go-mutants' message keeps only the
 // first output line, often an `ok` of a package that passed, which does not say which test failed (round 3, w2).
@@ -372,6 +374,22 @@ func withVerificationOutput(err error) error {
 	return fmt.Errorf("%w\n%s", err, strings.Join(lines, "\n"))
 }
 
+// prepareRetrying runs prepare, and once more when its instrumented verification failed without timing out: the
+// verification runs every test of the module, not only those of the measured packages, so one flaky test anywhere
+// (round 6, w8: core/nexus/operator TestPollingWatcher_StateDiff_Create, a 200 ms deadline on a loaded runner) would
+// end a worker that measures none of it. A test that fails twice still refuses the session; what failed the first
+// time is written to log either way. retried says whether the second attempt was the one that prepared.
+func prepareRetrying[T any](prepare func() (T, error), log io.Writer) (s T, retried bool, err error) {
+	s, err = prepare()
+	var v *gomutants.VerificationError
+	if err == nil || !errors.As(err, &v) || v.TimedOut {
+		return s, false, withVerificationOutput(err)
+	}
+	fmt.Fprintf(log, "objmutexec: the instrumented verification failed; preparing once more\n%v\n", withVerificationOutput(err))
+	s, err = prepare()
+	return s, err == nil, withVerificationOutput(err)
+}
+
 // serve prepares one go-mutants session for root, writes the prepared line, takes the setup line (a shared covering
 // map or compute), writes the ready line, then answers one request per input line until the input ends.
 func serve(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out io.Writer) error {
@@ -381,15 +399,18 @@ func serve(ctx context.Context, root string, include []string, profile string, j
 	}
 	defer ws.Close()
 	t0 := time.Now()
-	s, err := ws.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
+	s, retried, err := prepareRetrying(func() (*gomutants.Session, error) {
+		return ws.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
+	}, os.Stderr)
 	if err != nil {
-		return withVerificationOutput(err)
+		return err
 	}
 	cat := s.Catalog()
 	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs}
 	ready := Ready{
 		Schema: "objmutexec-ready/2", CatalogDigest: cat.Digest, WorkspaceDigest: cat.WorkspaceDigest,
 		PreparedDigest: cat.PreparedDigest, Toolchain: cat.Toolchain, PrepareMS: time.Since(t0).Milliseconds(),
+		PrepareRetried: retried,
 	}
 	for _, m := range cat.Mutants {
 		e.accepted[m.ID] = m.Accepted
