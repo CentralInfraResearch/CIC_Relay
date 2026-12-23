@@ -41,7 +41,7 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 - **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
 - **Ekvivalensek:** az `m5evidence` 213 túlélőjét átnéztük (`p1a-evidence/objqueue/eqrev/README.md`). 201 igazoltan ekvivalens, igazolatlan nem maradt, 12-t pedig egy teszt megölt.
   - A 12-ből 3 valódi teszthiány: egy create kettős kötése, egy pánik a csak RESERVED ledgeren, és a törlés kötés-ellenőrzése.
-  - Döntés kell a 3+2 gyilkos teszt felvételéről (kódváltozás) és a 7 ütközéses vagy belső mutáns kezeléséről.
+  - Döntve (2026-12-23): az 5 elérhető viselkedés tesztje bekerült a package-be. A 7 ütközéses és belső mutáns ekvivalens, így a jelölt 208.
   - Az ekvivalensekből lesz a `[[mutation.expect]]` lista.
 - **Időmérés:** PR-forgalom nélkül is 12,5 perc (5. kör); a runnerek sebessége szór, a mérés 7,3–9,4 perc között mozog.
 - **Időkorlát lassú runneren:** a túlélő határán a TIMED OUT nem stabil ítélet. A kapunak a TIMED OUT-ot újra kell mérnie, vagy külön kell kezelnie.

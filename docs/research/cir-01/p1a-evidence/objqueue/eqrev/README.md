@@ -38,13 +38,10 @@
 | 6 mutáns (`751a14a7`, `f0e9e31e`, `d2370b79`, `cbc5898f`, `54fed4d8`, `59ca4413`) | `delete_verify.go:509, 563, 566` | Csak sha256-ütközéssel érhető el; a teszt a `canonicaljson.SetToJSONMock` hookkal szimulálja. | a hash-feltevés alatt ekvivalens |
 | `6aee1e9f` | `delete_verify.go:159` (`intList`) | Csak közvetlen belső hívással érhető el; a `ParsePolicy` ilyen bemenetet nem enged át. | belső |
 
-**Mi következik ebből:**
-- **Az első három valódi, elérhető viselkedés, amelyre nincs teszt.** A kód helyesen viselkedik, de egy regressziót egyik teszt sem fogna meg. A gyilkos tesztek (`*-kills_test.go.txt`) felvehetők a package tesztjei közé. Ez kódváltozás, és döntést igényel.
-- **A „csak a részletszöveg” és a determinizmus mutánsát a kapu ölésnek számolja.** A tesztet ezek is megérdemlik.
-- **A 6 ütközéses és az 1 belső mutáns kétféleképpen kezelhető:**
-  - ekvivalensként, a hash-feltevésre, illetve a belső elérhetetlenségre hivatkozva;
-  - vagy a meglévő tesztek közé vett mock-tesztekkel.
+**Döntés (a tulajdonos, 2026-12-23):**
+- **Az 5 elérhető viselkedés tesztje bekerült a package-be:** a 3 valódi teszthiány, a determinizmus és a részletszöveg. Helyük:
+  - `pkg/m5evidence/ledger_reachable_test.go`: kettős kötés, a misplaced refs, a csak RESERVED ledger;
+  - `pkg/m5evidence/verify_reachable_test.go`: rendezett tag-sorrend, a creator más objektumhoz kötése.
+- **A 6 ütközéses és az 1 belső mutáns ekvivalens:** a sha256 ütközésmentességére, illetve arra hivatkozva, hogy a `ParsePolicy` ilyen bemenetet nem enged át.
 
-  Ez is döntés.
-
-**A `[[mutation.expect]]` jelöltjei:** a 201 ekvivalens, plusz a választás szerint a 7 ütközéses vagy belső mutáns.
+**A `[[mutation.expect]]` jelöltjei: 208 mutáns** (201 + 7). A gyilkos tesztek eredetijei bizonyítékként maradnak (`*-kills_test.go.txt`).
