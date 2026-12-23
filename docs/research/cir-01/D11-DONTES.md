@@ -34,7 +34,9 @@ Ezek a gazda külön döntései. Lent bevezetési sorrendként szerepelnek.
 
 ## 3. Nyitott, a kapuvá tétel előtt
 
-- **Tesztsegéd-változás:** ma a teljes package-et méreti. A finomítás az lenne, hogy a segédet hívó tesztek számítsanak (hívási gráf). Az utolsó 7 upstream Go-commitból 1-ben fordult elő.
+- **Tesztsegéd-változás:** `0a252a9` óta a segédre név szerint, tranzitívan hivatkozó tesztek számítanak, nem a teljes package. A 6428db5-ön ez 7521 helyett 3761 mutáns.
+  - Továbbra is a teljes package számít, ha egy package-szintű deklaráció hivatkozik a segédre, vagy ha a `TestMain` vagy egy `init` változik, illetve eléri a segédet.
+  - A névalapú egyezés túlbecsül. Pontosabb csak típusinformációval lenne.
 - **Kihagyott tesztek:** egy önmagát kihagyó teszt (például `CIC_ORACLE_MODULE` nélkül) a mérésben láthatatlan, mindkét eszköznél. A diff-mód kiírja az ilyet; a mérési környezetnek kell eldöntenie, futnak-e ezek a tesztek.
 - **Diagnosztika:** a go-mutants az előkészítés hibaüzenetébe csak a kimenet első sorát teszi. Az `objmutexec` már kiírja a bukott teszteket, de a 3. kör w2-jének oka ismeretlen maradt.
 - **Ekvivalensek:** a `parseLedger` 117 és a többi package túlélőinek egyenkénti átnézése. Ebből lesz a `[[mutation.expect]]` lista.

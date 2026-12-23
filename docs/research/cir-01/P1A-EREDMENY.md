@@ -369,7 +369,10 @@ Evidencia: `p1a-evidence/objqueue/`.
 | 6168dbd | `pkg/approvalledger` | 1589 | 1290 (35 objektum) | 81% |
 | 1ff1155 | `pkg/o1verify` | 3256 | 222 (6 objektum) | 7% |
 | e99eb60 | `cmd/relay` | 7521 | 1 | ~0% |
+| 6428db5 | `cmd/relay` | 7521 | 3761 (130 objektum) | 50% |
 | 2494a2d | 3 package | – | – | a commit saját tesztjei pirosak, egyik mód sem mér |
+
+- **6428db5:** egy tesztsegéd változott (`0a252a9` óta a segédre név szerint, tranzitívan hivatkozó 166 tesztfüggvényt jelenti, nem a teljes package-et). Előtte ez 7521 mutáns lett volna.
 
 - **Az utolsó 7 upstream Go-commit mindegyike tesztet is változtatott.** A „tesztváltozás esetén a teljes package” szabály ezért semmit nem nyerne; a nyereség a tesztfüggvény-szintű vetítésből jön.
 - **`e99eb60`:** a változott e2e teszt `CIC_ORACLE_MODULE` nélkül kihagyja magát, így a mérési környezetben semmit nem fed le, a `mutation-pr` package-módjában sem. A diff-mód ezt kiírja (`tests_covering_nothing`, „NOT MEASURABLE HERE”), nem nyeli el.
