@@ -649,3 +649,98 @@ A várt eredmények a futás előtt rögzítve: `expected.json`.
 - a 8 hash-seed determinizmus sora.
 
 A beültetett esetek FULL-ja egy helyi, teljes mutációs mérés (eddig git-alapú sorral, esetenként kb. 23 perc 4 workerrel), vagy egy CI-futás a fork egy ágán. **Mindkettő költséggel jár, ezért a végrehajtás módja külön döntés.**
+
+**A tulajdonos döntése (P1B.7):** a 8 hash-seed determinizmus helyben, a kontrollkorpusz FULL-ja CI-ben a fork külön ágán, a három modell (A1–A4, T, S) összevetése riportként. Lásd lent.
+
+## P1B.7 — determinizmus és a 20 esetes kontrollkorpusz (FULL CI-ben; A1–A4, T, S riportként)
+
+**Változatlan:** az A1–A4, a kiválasztás, az 1/337 szelektivitás, a P1B.5 elbukott kontrolljai (K-INV6, G-POS2), minden gate. Nincs méréskihagyás, nincs evidencia-újrafelhasználás. A T és az S csak riport.
+
+### 1. 8 hash-seed determinizmus (`determinism/`, helyben)
+
+Az elvárások a futás előtt rögzítve (`expected.json`, commit `5823ffa`).
+
+| Kontroll | Eredmény |
+|---|---|
+| D1: `object_keys.py` azonos bemeneten, `PYTHONHASHSEED` 0, 1, 2, 3, 42, 1000, 123456, 4294967295 | 8 bájtra azonos dokumentum (`6d5ec5e2…`) — **AS_EXPECTED** |
+| D2: két független teljes futás (`tree.py`, két friss worktree, seed 7 és 11) | kulcs, gráf, tábla, katalógus bájtra azonos — **AS_EXPECTED** |
+| D3: D2 a D1-gyel szemben | azonos — **AS_EXPECTED** |
+
+Az `rt.json` a két futásban csak a fán kívüli hozzáférések számlálóiban tér el (például `cmd/relay` RUN 86198 vs. 86203). Ezek nem részei a kulcsnak; a kulcsolt runtime digestek azonosak.
+
+**A 13. pont „Determinizmus” sora teljesül.**
+
+### 2. A korpusz (`../p1b-corpus/`)
+
+- **Felépítés:** 20 beültetett változás 6 csoportban (`corpus.py.txt`). Mindegyik eset fája = az alap (`98d3824`, Go-fája azonos a `c34274e`-ével) + csak az az egy eset; a fák nem halmozódnak.
+- **Ág:** `research/cir-01-objqueue-p1b-corpus` (az alap és 20 commit, `commits.txt`). A név a javasolt `research/cir-01-p1b-corpus` helyett azért ez, mert a `cir01-objqueue` FULL módja csak `research/cir-01-objqueue*` ágra indul; a workflow-hoz nem nyúltam, a mérőeszköz változatlan.
+- **Elvárások:** esetenként a FULL, az A1–A4, a T és az S várt eredménye, rögzítve minden alkalmazás, kulcsolás és mérés előtt (`expected.json`, commit `5823ffa`).
+- **Előzetes validáció (helyben):** minden eset alkalmazható, a `go vet` és a négy package tesztjei zöldek. A C07 applierét a `go vet` miatt javítani kellett (két import csak a törölt teszté volt), az eset és az elvárás nem változott (`98d3824`).
+- **FULL:** 21 `cir01-objqueue` futás sorosan, változatlan mérőeszközzel (`runs.txt`, `full/*.final.json.gz`). Minden futás sikeres.
+- **Tesztek:** a teljes `go test -count=1 -json ./...` helyben, mind a 21 fán 0 bukott teszttel (`tests/`).
+- **Kulcsok:** `tree.py.txt` MEASURED módban (`keys/`). A RECONSTRUCTED mód a companion YAML-t felülírná, és ezzel eltüntetné a C17-et.
+
+| Csoport | Esetek |
+|---|---|
+| Objektum és függőség | C01 objektumtörzs, C02 hívott függvény, C03 konstans, C04 új `error`-implementáció (KP12) |
+| Teszt és tesztsegéd | C05 új belső teszt (megöli a `6aee1e9f` CONTRACT_EQUIVALENT mutánst), C06 segédfüggvény, C07 teszttörlés, C08 TestMain |
+| Reflection, dinamikus hívás | C09 csak `reflect.Call`-lal elért függvény, C10 `MethodByName` tesztsegédben, C11 a `decodeClientBody` által vizsgált struct mezője |
+| Futásidejű és környezeti bemenet | C12 egy másik package testdata-ja, C13 külső program indítása tesztből, C14 go:embed fájl |
+| Szemantikailag irreleváns | C15 csak dokumentáció, C16 sorbeszúrás minden objektum fölé, C17 companion YAML leírása |
+| Sérült evidencia, gráfintegritás | C18 a hivatkozott sorszám elcsúsztatva, C19 egy tesztfájl pozíciói, C20 egy kötött evidenciafájl rekordja |
+
+### 3. Eredmény
+
+Az alap FULL-ja mind a 6101 mutánsra egyezik a `c34274e` CI-mérésével (AS_EXPECTED).
+
+| | A1–A4 (érvényben) | T (riport) | S (riport, a 337-en) |
+|---|---|---|---|
+| Kihagyható teszt (51 221-ből, 20 eset) | 793 (1,5%) | 30 907 (60,3%) | — |
+| **FALSE_SKIP** | **0** | **0** | — |
+| Átvitt mutáns (122 020-ből) | 1416 (1,16%) | 8574 (7,03%) | — |
+| **FALSE_CARRY** | **0** | **0** | — |
+| Instabil státuszú átvitt mutáns | 0 | 0 | — |
+| Átvitt bejegyzés a 337-ből (esetenként átlag) | 0,6 | — | 241,6 |
+| Átvitt, de nyers státusza változott | — | — | **0** |
+
+- **A FULL a 20 esetből 3-ban változott:**
+  - **C05:** `6aee1e9f` LIVED → KILLED (elvárt), és a `b0cc6e13` NOT COVERED → KILLED (nem elvárt; az új teszt egy addig el nem ért mutánst is lefed).
+  - **C07:** a csak a törölt teszt által ölt 4 mutáns: 1 LIVED-re, 3 NOT COVERED-re vált.
+  - **Instabilitás:** egyetlen LIVED ↔ TIMED OUT váltás sem jelent meg a korpuszon.
+- **Egyik modell sem vitt át változott mutánst, és egyik sem hagyott ki változott tesztet.**
+- **Integritás (`integrity.json`):** mind a 21 fa a saját dokumentumaival SAME_TREE; a C19 fa a B0 dokumentumaival NOT_SAME_TREE (G1: 8 elcsúszott teszt) — AS_EXPECTED.
+- **CI-költség (`ci-cost.json`):** futásonként 18 job, átlagosan 11,4 perc falióra (10,9–12,8), összesen 3137 runner-perc (futásonként kb. 150).
+
+### 4. Eltérések az előre rögzített elvárásoktól (`result.json`: 82 ítélet, 69 AS_EXPECTED, 13 NOT_AS_EXPECTED)
+
+Az elvárások nem módosultak; minden eltérés itt és a `result.json`-ban áll.
+
+1. **A1–A4, 9 eset (C09, C11, C14–C20): „minden átvitt” helyett 118.** Az elvárás nem számolt azzal, hogy az alapon csak a `tools/cidag` 118 mutánsa vihető át:
+   - az m5evidence és a hostsign UNVERIFIABLE a bindmodule go:embed opacitása miatt;
+   - a principal mutánsait UNVERIFIABLE tesztbinárisok (cmd/relay stb.) is elérik.
+   
+   A 118 tehát a lehetséges maximum. Az eltérés az elvárás hibája, és konzervatív irányú.
+2. **C05 FULL:** a `b0cc6e13` NOT COVERED → KILLED. Az elvárás csak a `6aee1e9f`-et nevezte meg. Egyik modell sem vitte át (m5evidence).
+3. **C08 T:** a T 118 cidag-mutánst átvitt a TestMain hozzáadása után. A TestMain nincs benne egyetlen teszt típusos lezárásában sem, így a T nem látja; az A1–A4 (R3) látja. A FULL nem változott, ezért ez nem hamis átvitel, de **a T-ből hiányzik egy függés, amit az A1–A4 kezel**. Egy T-alapú szabályhoz a TestMain-t és a teszt-init-eket minden teszthez hozzá kellene adni.
+4. **C10 T:** a T egy cidag-mutánst átvitt; azt csak olyan tesztek érik el, amelyek a `MethodByName`-et tartalmazó segédet nem hívják. Ez a T definíciójából következik; a FULL nem változott.
+5. **C17:** egyik teszthalmaz sem mozdult. A `tools/cidag/main.yaml`-t egyetlen megfigyelt futás sem stat-olja: a cidag runtime-jában nincs YAML-bemenet, és a hostsign 434 stat-olt YAML-je között ez nincs. A K-INV6 eltérés (P1B.3) valós, és változatlanul megmarad, de ez az eset nem éri el. A FULL nem változott.
+6. **C18 S: a sorszám-elcsúsztatást semmi nem látja.** Ez a korpusz legfontosabb új eredménye. A `ledger.go:161` → `:162` átírás után a hivatkozás a feltételsorról egy `refuse(...)` sorra mutat, mindkettő a `parseLedger`-ben (`aux.json`). Nem látják:
+   - a kulcsok (E8);
+   - az evidencia fájl+sha kötése;
+   - **a P1B.6-ban javasolt object-id/1 szintű `evidence-ref/1`**.
+   
+   Egy objektumon belüli állításhoz a hivatkozott szövegtartomány digestje kell (például a sor vagy span sha256-ja az object-id mellett), nem elég a sorszám, és az objektum sem.
+
+**Megerősített várakozások, a teljesség kedvéért:**
+- **C04:** a KP12 327 objektumot mozdított, mind a B0-n is UNVERIFIABLE; a 337 objektumai közül egyiket sem érinti.
+- **C12, C13:** a runtime miatt a cidag mozdul.
+- **C16:** K-INV4: minden kulcs azonos.
+- **C20:** az S 27 bejegyzést utasít el EVIDENCE kóddal.
+
+### 5. Mire nem bizonyíték
+
+- **A korpusz beültetett, egyfájlos változásokból áll.** A FALSE_CARRY 0 ezen a 20 esetes korpuszon igaz, nem általánosan.
+- **A T és az S összevetésnek, nem javaslatnak készült.** A T két esetben (C08, C10) kevesebb függést lát, mint az A1–A4; a hamis átvitel itt csak azért 0, mert a FULL nem változott.
+- **Az S a 337 közül esetenként kb. 242-t vinne át.** Hogy a nyers státusz mindig változatlan maradt, az az állítás és a mérés egybeesése ezen a korpuszon, nem az S helyességének bizonyítéka (P1B.6, 3. pont).
+- **D17, D10, upstream integráció, production kapuváltás, claim státuszemelés: HOLD.**
+

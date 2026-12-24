@@ -1,0 +1,111 @@
+{
+ "per_run": {
+  "B0": {
+   "jobs": 18,
+   "runner_minutes": 150.6,
+   "wall_minutes": 12.4
+  },
+  "C01": {
+   "jobs": 18,
+   "runner_minutes": 125.5,
+   "wall_minutes": 12.8
+  },
+  "C02": {
+   "jobs": 18,
+   "runner_minutes": 148.6,
+   "wall_minutes": 11.3
+  },
+  "C03": {
+   "jobs": 18,
+   "runner_minutes": 153.4,
+   "wall_minutes": 11.5
+  },
+  "C04": {
+   "jobs": 18,
+   "runner_minutes": 150.8,
+   "wall_minutes": 11.7
+  },
+  "C05": {
+   "jobs": 18,
+   "runner_minutes": 147.1,
+   "wall_minutes": 10.9
+  },
+  "C06": {
+   "jobs": 18,
+   "runner_minutes": 151.5,
+   "wall_minutes": 11.7
+  },
+  "C07": {
+   "jobs": 18,
+   "runner_minutes": 155.0,
+   "wall_minutes": 11.8
+  },
+  "C08": {
+   "jobs": 18,
+   "runner_minutes": 150.3,
+   "wall_minutes": 11.4
+  },
+  "C09": {
+   "jobs": 18,
+   "runner_minutes": 147.2,
+   "wall_minutes": 11.2
+  },
+  "C10": {
+   "jobs": 18,
+   "runner_minutes": 148.1,
+   "wall_minutes": 10.9
+  },
+  "C11": {
+   "jobs": 18,
+   "runner_minutes": 149.2,
+   "wall_minutes": 11.2
+  },
+  "C12": {
+   "jobs": 18,
+   "runner_minutes": 146.3,
+   "wall_minutes": 11.0
+  },
+  "C13": {
+   "jobs": 18,
+   "runner_minutes": 152.5,
+   "wall_minutes": 11.4
+  },
+  "C14": {
+   "jobs": 18,
+   "runner_minutes": 149.3,
+   "wall_minutes": 11.2
+  },
+  "C15": {
+   "jobs": 18,
+   "runner_minutes": 145.8,
+   "wall_minutes": 11.0
+  },
+  "C16": {
+   "jobs": 18,
+   "runner_minutes": 145.7,
+   "wall_minutes": 11.0
+  },
+  "C17": {
+   "jobs": 18,
+   "runner_minutes": 155.1,
+   "wall_minutes": 11.5
+  },
+  "C18": {
+   "jobs": 18,
+   "runner_minutes": 158.5,
+   "wall_minutes": 11.9
+  },
+  "C19": {
+   "jobs": 18,
+   "runner_minutes": 152.7,
+   "wall_minutes": 11.1
+  },
+  "C20": {
+   "jobs": 18,
+   "runner_minutes": 153.7,
+   "wall_minutes": 11.4
+  }
+ },
+ "runner_minutes_total": 3137.0,
+ "wall_minutes_mean": 11.4
+}

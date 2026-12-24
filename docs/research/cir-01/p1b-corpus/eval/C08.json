@@ -1,0 +1,96 @@
+{
+ "base": {
+  "mutants": 6101,
+  "statuses": {
+   "KILLED": 5764,
+   "LIVED": 282,
+   "NOT COVERED": 48,
+   "TIMED OUT": 7
+  },
+  "tree": "b827a3323c4de5dda56a68c239785fb7b8ba56d3"
+ },
+ "cases": {
+  "C08": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_CHANGED": 118,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "49c5e964b2dac4d15c21b2a285283ae84e36623a",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  }
+ },
+ "totals": {
+  "337 A1-A4 CARRIED": 0,
+  "337 S CARRIED": 243,
+  "337 S carried with raw change": 0,
+  "A1-A4 FALSE_CARRY": 0,
+  "A1-A4 SKIP": 42,
+  "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+  "A1-A4 UNSTABLE carried": 0,
+  "T CARRIED": 555,
+  "T FALSE_CARRY": 0,
+  "T SKIP": 1720,
+  "T UNNECESSARY_INVALIDATION": 5546,
+  "T UNSTABLE carried": 0,
+  "mutants": 6101,
+  "tests": 2561,
+  "tests removed": 0
+ }
+}

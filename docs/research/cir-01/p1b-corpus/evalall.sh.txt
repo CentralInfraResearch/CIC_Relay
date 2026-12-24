@@ -1,0 +1,9 @@
+#!/bin/bash
+# evaluate each case as soon as its FULL and its local tests exist; at most 3 at once
+for c in $(seq -f "C%02g" 1 20); do
+  until [ -s /home/sinkog/cic-research/cir-01/corpus/$c/final/final.json ] && [ -s /home/sinkog/cic-research/cir-01/corpus/$c/tests.json ]; do sleep 60; done
+  while [ $(pgrep -fc "corpus_eval.py.txt") -ge 3 ]; do sleep 20; done
+  ( /home/sinkog/cic-research/cir-01/venv/bin/python -I /home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay/docs/research/cir-01/p1b-corpus/corpus_eval.py.txt /home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay /home/sinkog/cic-research/cir-01/corpus /home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay/docs/research/cir-01/p1b-evidence/reflection/reflection.json /home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay/docs/research/cir-01/p1b-evidence/reflection/pertest-rt.json /home/sinkog/cic-research/cir-01/corpus/eval/$c.json $c > /home/sinkog/cic-research/cir-01/corpus/eval/$c.log 2>&1; echo "$c eval rc=$?" ) &
+done
+wait
+echo EVALUATED

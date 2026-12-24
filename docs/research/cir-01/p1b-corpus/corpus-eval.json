@@ -1,0 +1,1339 @@
+{
+ "base": {
+  "mutants": 6101,
+  "statuses": {
+   "KILLED": 5764,
+   "LIVED": 282,
+   "NOT COVERED": 48,
+   "TIMED OUT": 7
+  },
+  "tree": "b827a3323c4de5dda56a68c239785fb7b8ba56d3"
+ },
+ "cases": {
+  "C01": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 242,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "DEPENDENCY_CHANGED": 1,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_CHANGED": 1,
+     "CONDITION_UNTYPED": 57,
+     "DEPENDENCY_CHANGED": 1,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "CODE_CHANGED": 2,
+    "DEPENDENCY_CHANGED": 23,
+    "TEST_SET_UNKEYED": 5502,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 122,
+    "OBJECT_CHANGED": 25,
+    "RUNTIME_CHANGED": 13,
+    "RUNTIME_UNVERIFIABLE": 2353,
+    "TEST_KEY_CHANGED": 3588
+   },
+   "changed_packages": [
+    "pkg/principal"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5981,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 122,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5977,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101,
+    "not located on case": 2
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 40,
+    "T SKIP": 1085,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "4bc09204e2632ed597f7fb6d59e34e2391e132b3",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C02": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "CODE_CHANGED": 11,
+    "DEPENDENCY_CHANGED": 64,
+    "TEST_SET_CHANGED": 43,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 437,
+    "OBJECT_CHANGED": 75,
+    "RUNTIME_UNVERIFIABLE": 5534,
+    "TEST_KEY_CHANGED": 55
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6090,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 437,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5653,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101,
+    "not located on case": 11
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 33,
+    "T SKIP": 1711,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "c1d27162b1211f31ec7c9a734fc5446cabd235ba",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C03": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 242,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "DEPENDENCY_CHANGED": 1,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_CHANGED": 1,
+     "CONDITION_UNTYPED": 57,
+     "DEPENDENCY_CHANGED": 1,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "DEPENDENCY_CHANGED": 48,
+    "TEST_SET_CHANGED": 70,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 437,
+    "OBJECT_CHANGED": 48,
+    "RUNTIME_UNVERIFIABLE": 5546,
+    "TEST_KEY_CHANGED": 70
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 437,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5664,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 33,
+    "T SKIP": 1711,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "4cdb02a4187f594efa601f8cd5a662045c5b651a",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C04": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CONDITION_CHANGED": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CONDITION_CHANGED": 34,
+     "CONDITION_UNTYPED": 57,
+     "DEPENDENCY_CHANGED": 9,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 118,
+    "OBJECT_CHANGED": 456,
+    "TEST_KEY_CHANGED": 5527
+   },
+   "changed_packages": [
+    "pkg/principal"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 118,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5983,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 203,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "69fe3e39f397527599bfd25ec3e78875eb87ad75",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C05": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 517,
+    "RUNTIME_CHANGED": 1481,
+    "RUNTIME_UNVERIFIABLE": 4085,
+    "TEST_SET_DIFFERS": 18
+   },
+   "changed_packages": [
+    "pkg/m5evidence"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {
+    "LIVED -> KILLED": 1,
+    "NOT COVERED -> KILLED": 1
+   },
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5981,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 517,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5582,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "FULL result changed (incl. new/removed)": 2,
+    "T SKIP": 1602,
+    "tests": 2563,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "b972ddee94fd437ab1a85c1b17beb4c8e91ea1c9",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C06": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_CHANGED": 118,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 438,
+    "RUNTIME_UNVERIFIABLE": 5546,
+    "TEST_KEY_CHANGED": 117
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 438,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5663,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 34,
+    "T SKIP": 1712,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "78d09a1bb6e591c8e99f8988a9d256cb90bf1bc9",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C07": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_CHANGED": 118,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 438,
+    "RUNTIME_UNVERIFIABLE": 5534,
+    "TEST_KEY_CHANGED": 12,
+    "TEST_SET_DIFFERS": 117
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {
+    "KILLED -> LIVED": 1,
+    "KILLED -> NOT COVERED": 3
+   },
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6097,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 438,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5659,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 41,
+    "T SKIP": 1719,
+    "tests": 2560,
+    "tests removed": 1
+   },
+   "tests_removed": [
+    [
+     "centralrelay/tools/cidag",
+     "TestWriterFailure"
+    ]
+   ],
+   "tree": "2193de5e6e60ad989571376d1fb202fc26a2dd6b",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C08": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_CHANGED": 118,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "49c5e964b2dac4d15c21b2a285283ae84e36623a",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C09": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 213,
+    "RUNTIME_CHANGED": 705,
+    "RUNTIME_UNVERIFIABLE": 4834,
+    "TEST_KEY_CHANGED": 349
+   },
+   "changed_packages": [
+    "core/modules/schemacompile"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 213,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5888,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1590,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "8139d45b61a59858f57d68c890b8fa7298413f20",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C10": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3179,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5645,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 438,
+    "RUNTIME_UNVERIFIABLE": 5546,
+    "TEST_KEY_CHANGED": 117
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 438,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5663,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 33,
+    "T SKIP": 1712,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "e0a6e7ea8f98132b8d1657f24dc1d982e8f06805",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C11": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 122,
+    "RUNTIME_CHANGED": 13,
+    "RUNTIME_UNVERIFIABLE": 13,
+    "TEST_KEY_CHANGED": 5953
+   },
+   "changed_packages": [
+    "cmd/relay"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 122,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5979,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": false,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 798,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "c9fb5539868e2c175ac67ae65fa82aa22b046fc4",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C12": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "RUNTIME_INPUT_CHANGED": 1,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "RUNTIME_INPUT_CHANGED": 118,
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 437,
+    "RUNTIME_CHANGED": 118,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 437,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5664,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1711,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "8a4350962ce7d70d01c15242b7a0a015799fca99",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C13": {
+   "337": {
+    "A1-A4 CARRIED": 0,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3179,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5645,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 437,
+    "RUNTIME_CHANGED": 118,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [
+    "tools/cidag"
+   ],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 6101,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 437,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5664,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 33,
+    "T SKIP": 1711,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "a87a8c786ab089a0a4dc36488e785485853c3514",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C14": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5546
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "682ed9caab89ba6d5a31adcb9a8903a4fc1a8ed8",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C15": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "9fddd5331a5956d79381ec5e1a74b05bafd517c9",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C16": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5546
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "21f86c3575256ebd048860079a86caa4e13df101",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C17": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5534,
+    "TEST_KEY_CHANGED": 12
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "efb4e40c16d3823d7569f82d7bb5df2fd0dbd303",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C18": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5546
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "b55f2b185bd97dd19d0ed13ca24ede5544a60d8b",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C19": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 243,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 535,
+    "RUNTIME_CHANGED": 1484,
+    "RUNTIME_UNVERIFIABLE": 4082
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 535,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5566,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1602,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "632362672a5dc7eba1fa314bb7dd5cf57a636480",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  },
+  "C20": {
+   "337": {
+    "A1-A4 CARRIED": 1,
+    "S CARRIED": 216,
+    "S carried with raw change": [],
+    "S first claim codes": {
+     "CITATION_UNRESOLVED": 19,
+     "CITATION_UNVERIFIABLE": 11,
+     "CONDITION_UNTYPED": 55,
+     "EVIDENCE": 27,
+     "UNVERIFIABLE_OBJECT": 9
+    },
+    "select any_code": {
+     "CITATION_UNRESOLVED": 101,
+     "CITATION_UNVERIFIABLE": 34,
+     "CONDITION_UNTYPED": 57,
+     "EVIDENCE": 32,
+     "TEST_SET_UNKEYED": 3178,
+     "UNVERIFIABLE_CLOSURE": 9,
+     "UNVERIFIABLE_OBJECT": 9
+    }
+   },
+   "A1-A4 first codes": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "T reasons": {
+    "CARRIED": 555,
+    "RUNTIME_UNVERIFIABLE": 5533,
+    "TEST_KEY_CHANGED": 13
+   },
+   "changed_packages": [],
+   "env_key_equal": true,
+   "false_carry": {
+    "A1-A4": [],
+    "T": []
+   },
+   "false_skip": [],
+   "full_transitions": {},
+   "mutants": {
+    "A1-A4 CARRIED": 118,
+    "A1-A4 FALSE_CARRY": 0,
+    "A1-A4 UNNECESSARY_INVALIDATION": 5983,
+    "A1-A4 UNSTABLE carried": 0,
+    "T CARRIED": 555,
+    "T FALSE_CARRY": 0,
+    "T UNNECESSARY_INVALIDATION": 5546,
+    "T UNSTABLE carried": 0,
+    "mutants": 6101
+   },
+   "per_test_runtime_used": true,
+   "tests": {
+    "A1-A4 SKIP": 42,
+    "T SKIP": 1720,
+    "tests": 2561,
+    "tests removed": 0
+   },
+   "tests_removed": [],
+   "tree": "b972608409f22afd226971087cf3dfb04f1bcd35",
+   "unstable_carried": {
+    "A1-A4": [],
+    "T": []
+   }
+  }
+ },
+ "cases_evaluated": 20,
+ "totals": {
+  "337 A1-A4 CARRIED": 12,
+  "337 S CARRIED": 4831,
+  "337 S carried with raw change": 0,
+  "A1-A4 CARRIED": 1416,
+  "A1-A4 FALSE_CARRY": 0,
+  "A1-A4 SKIP": 793,
+  "A1-A4 UNNECESSARY_INVALIDATION": 120585,
+  "A1-A4 UNSTABLE carried": 0,
+  "FULL result changed (incl. new/removed)": 2,
+  "T CARRIED": 8574,
+  "T FALSE_CARRY": 0,
+  "T SKIP": 30907,
+  "T UNNECESSARY_INVALIDATION": 113427,
+  "T UNSTABLE carried": 0,
+  "mutants": 122020,
+  "not located on case": 13,
+  "tests": 51221,
+  "tests removed": 1
+ }
+}

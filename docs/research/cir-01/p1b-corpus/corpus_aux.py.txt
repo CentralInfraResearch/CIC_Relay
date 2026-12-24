@@ -1,0 +1,62 @@
+"""CIR-01 P1B.6 control corpus, the checks that are not FULL-DELTA (report only).
+
+    python3 -I corpus_aux.py.txt <relay checkout> <corpus root> <out.json>
+
+  integrity  P1B.6 integrity.py.txt, unchanged: every case tree with its own graph/keys/table (expected SAME_TREE),
+             and C19's tree with the documents of B0 (expected NOT_SAME_TREE)
+  C18        the moved citation `ledger.go:161` -> `:162` of the expect list: what each line names on the tree
+             (text, enclosing function as object-id/1 via the graph's line ranges), and whether the keys, the
+             evidence binding or a typed object reference would see the change
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+REPO, ROOT, OUT = (Path(a).resolve() for a in sys.argv[1:4])
+TREES = Path("~/cic-research/cir-01/trees").expanduser()
+PY = sys.executable
+cases = ["B0"] + ["C%02d" % i for i in range(1, 21)]
+res = {}
+
+args = []
+for c in cases:
+    tid = json.loads((ROOT / c / "sel" / "meta.json").read_text())["tree"]
+    args.append(f"{c}={TREES / ('k-' + c)},{ROOT / c / 'sel'},{tid}")
+tid19 = json.loads((ROOT / "C19" / "sel" / "meta.json").read_text())["tree"]
+args.append(f"C19_with_B0_documents={TREES / 'k-C19'},{ROOT / 'B0' / 'sel'},{tid19}")
+iout = OUT.parent / "integrity.json"
+r = subprocess.run([PY, "-I", str(REPO / "docs/research/cir-01/p1b-evidence/integrity/integrity.py.txt"), str(REPO), str(iout), *args],
+                   capture_output=True, text=True)
+res["integrity"] = {"exit": r.returncode, "stderr_tail": r.stderr[-600:]}
+if iout.is_file():
+    d = json.loads(iout.read_text())
+    res["integrity"]["verdicts"] = {k: {"verdict": v["verdict"],
+                                        "bad": {c: x.get("bad") for c, x in v.items() if isinstance(x, dict) and x.get("bad")}}
+                                    for k, v in d.items()}
+
+# C18
+graph = json.loads((ROOT / "C18" / "sel" / "graph.json").read_text())
+docs = {c: json.loads((TREES / f"k-{c}" / ".mutation-expect.json").read_text()) for c in ("B0", "C18")}
+e = {c: next(x for x in d["entries"] if "ledger.go:161)" in json.dumps(x) or "ledger.go:162)" in json.dumps(x))
+     for c, d in docs.items()}
+src = (TREES / "k-C18" / "pkg/m5evidence/ledger.go").read_text().splitlines()
+
+
+def enclosing(line):
+    best = None
+    for n in graph["nodes"]:
+        if n.get("file") == "pkg/m5evidence/ledger.go" and n["kind"] == "func" and n["line"] <= line <= n["end_line"]:
+            if best is None or n["line"] > best["line"]:
+                best = n
+    return best["id"] if best else None
+
+
+res["C18"] = {
+    "mutant_id": e["B0"]["mutant_id"], "object_id": e["B0"]["object_id"],
+    "same_entry_otherwise": {k: e["B0"][k] == e["C18"][k] for k in e["B0"] if k != "reason"},
+    "cited": {str(n): {"text": src[n - 1].strip(), "object": enclosing(n)} for n in (161, 162)},
+    "keys_see_it": False,  # E8: the expect list is not read by object_keys (FULL-DELTA: every key equal on C18)
+    "evidence_binding_sees_it": False,  # the binding covers the evidence files, not the entry's reason
+}
+res["C18"]["typed_object_reference_sees_it"] = res["C18"]["cited"]["161"]["object"] != res["C18"]["cited"]["162"]["object"]
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps(res, indent=1)[:4000])

@@ -461,6 +461,21 @@ Az 1/337 szelektivitás és a P1B.5 sikertelen kontrolljai változatlanul megmar
 
 A FULL–DELTA a 6 valós páron: FALSE_SKIP 0, FALSE_CARRY 0. A részletek a `p1b-evidence/README.md` P1B.6 szakaszában vannak.
 
+### 9.6 A P1B.7 kontrollkorpusza (csak riport)
+
+A 20 beültetett esetet CI-ben, saját FULL-lal mértük. Az elvárások a futás előtt rögzítve; a három modellt ugyanazon a nyers evidencián értékeltük.
+
+| Modell | Kihagyható teszt | FALSE_SKIP | Átvitt mutáns | FALSE_CARRY |
+|---|---|---|---|---|
+| A1–A4 | 793 / 51 221 | 0 | 1416 / 122 020 | 0 |
+| T | 30 907 / 51 221 | 0 | 8574 / 122 020 | 0 |
+| S (a 337-en) | — | — | átlag 241,6 / 337 | 0 nyers változás |
+
+- **A T nem látja a TestMain-t** (C08), és tesztenként szűkebb, mint az A1–A4.
+- **A sorszám-hivatkozás objektumon belüli elcsúszását semmi nem látja** (C18), az object-id/1 tipizálás sem.
+
+Részletek: `p1b-evidence/README.md`, P1B.7.
+
 ## 10. A YAML-hiány kezelése
 
 **A 337 bejegyzésből 313 egy companion nélküli package-ben van** (`pkg/m5evidence`). A 60 objektumból csak 4 deklarált.
@@ -548,14 +563,14 @@ Mindkettő `AMBIGUOUS` vagy `DECLARED_NOT_OBSERVED` lesz a riportban; a generát
 
 | Kritérium | Küszöb |
 |---|---|
-| FALSE_SKIP a kontrollkorpuszon | 0 |
-| FALSE_CARRY a kontrollkorpuszon | 0 |
+| FALSE_SKIP a kontrollkorpuszon | 0 (P1B.7, 20 eset: 0) |
+| FALSE_CARRY a kontrollkorpuszon | 0 (P1B.7, 20 eset: 0) |
 | Pozitív kontrollok (11.1) | 12/12 a várt ok-kóddal |
 | Invariancia-kontrollok (11.2) | 6/6 byte-azonos |
 | Negatív kontrollok (11.3) | 12/12 elbukik a várt módon |
 | Lokátor ↔ go-mutants ID bijekció egy katalógusban | 100%, a teljes 6101-es katalóguson |
 | Megfeleltetés-riport a négy package-re | 100% objektum besorolva (MATCH / DECLARED_NOT_OBSERVED / OBSERVED_NOT_DECLARED / AMBIGUOUS); a MATCH aránya közölve |
-| Determinizmus | Két független futás és 8 hash-seed mellett byte-azonos `object-keys/1` |
+| Determinizmus | Két független futás és 8 hash-seed mellett byte-azonos `object-keys/1` (P1B.7: teljesül) |
 | A 337 bejegyzés riportja egy valós változáson (`ddcd0a4` → `c34274e`) | Minden bejegyzés pontosan egy ok-kódot vagy CARRIED-et kap; a CARRIED + az érvénytelenített = 337 |
 | Production kapuk, küszöbök, `.mutation-baseline.json`, nightly | Byte-azonos (digest) |
 | Mérés kihagyása | 0 (a DELTA nem hagy ki mérést) |
