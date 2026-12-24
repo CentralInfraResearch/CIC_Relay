@@ -1,0 +1,1296 @@
+{
+ "counts": {
+  "shards-1": 8655,
+  "pool-1": 8573,
+  "shards-2": 8655,
+  "pool-2": 8573,
+  "shards-3": 8655,
+  "pool-3": 8573
+ },
+ "pairs": {
+  "pool-1 vs pool-2": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8573,
+   "same": 8544,
+   "killed_timed_out_split": 13,
+   "status_other": 0,
+   "conflicts": 16,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:35",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|582:10",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-1 vs pool-3": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8573,
+   "same": 8520,
+   "killed_timed_out_split": 28,
+   "status_other": 0,
+   "conflicts": 25,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:35",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:24",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|84:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|90:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|101:11",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|90:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:59",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|95:9",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|ARITHMETIC_BASE|226:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|216:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-1 vs shards-1": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8545,
+   "killed_timed_out_split": 13,
+   "status_other": 0,
+   "conflicts": 15,
+   "conflict_ids": [
+    [
+     "./core/nexus/iac|acl.go|CONDITIONALS_NEGATION|92:13",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:35",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|221:9",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "LIVED",
+     "TIMED OUT"
+    ]
+   ]
+  },
+  "pool-1 vs shards-2": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8558,
+   "killed_timed_out_split": 9,
+   "status_other": 0,
+   "conflicts": 6,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:35",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-1 vs shards-3": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8561,
+   "killed_timed_out_split": 6,
+   "status_other": 0,
+   "conflicts": 6,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:35",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-2 vs pool-3": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8573,
+   "same": 8515,
+   "killed_timed_out_split": 37,
+   "status_other": 0,
+   "conflicts": 21,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:24",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|582:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|84:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|90:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|101:11",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|90:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:59",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|95:9",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|ARITHMETIC_BASE|226:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|216:29",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-2 vs shards-1": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8542,
+   "killed_timed_out_split": 16,
+   "status_other": 0,
+   "conflicts": 15,
+   "conflict_ids": [
+    [
+     "./core/nexus/iac|acl.go|CONDITIONALS_NEGATION|92:13",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|582:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|221:9",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "LIVED",
+     "TIMED OUT"
+    ]
+   ]
+  },
+  "pool-2 vs shards-2": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8551,
+   "killed_timed_out_split": 12,
+   "status_other": 0,
+   "conflicts": 10,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|582:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-2 vs shards-3": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8552,
+   "killed_timed_out_split": 11,
+   "status_other": 0,
+   "conflicts": 10,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|582:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-3 vs shards-1": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8518,
+   "killed_timed_out_split": 31,
+   "status_other": 0,
+   "conflicts": 24,
+   "conflict_ids": [
+    [
+     "./core/nexus/iac|acl.go|CONDITIONALS_NEGATION|92:13",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:24",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|101:11",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:59",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|95:9",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|ARITHMETIC_BASE|226:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|216:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|221:9",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "LIVED",
+     "TIMED OUT"
+    ]
+   ]
+  },
+  "pool-3 vs shards-2": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8513,
+   "killed_timed_out_split": 33,
+   "status_other": 0,
+   "conflicts": 27,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:24",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|101:11",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:59",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|95:9",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|ARITHMETIC_BASE|226:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|216:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "pool-3 vs shards-3": {
+   "a_only": 0,
+   "b_only": 82,
+   "common": 8573,
+   "same": 8512,
+   "killed_timed_out_split": 34,
+   "status_other": 0,
+   "conflicts": 27,
+   "conflict_ids": [
+    [
+     "./pkg/o1verify|effective.go|ARITHMETIC_BASE|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|CONDITIONALS_BOUNDARY|423:54",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|effective.go|INVERT_NEGATIVES|416:12",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_BOUNDARY|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:10",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|576:24",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|o1verify.go|CONDITIONALS_NEGATION|731:70",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_BOUNDARY|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|101:11",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|123:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|84:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|90:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|92:59",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|95:9",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|ARITHMETIC_BASE|226:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|216:29",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|writechain.go|CONDITIONALS_BOUNDARY|92:67",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "shards-1 vs shards-2": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8655,
+   "same": 8634,
+   "killed_timed_out_split": 10,
+   "status_other": 0,
+   "conflicts": 11,
+   "conflict_ids": [
+    [
+     "./core/nexus/iac|acl.go|CONDITIONALS_NEGATION|92:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|221:9",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "shards-1 vs shards-3": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8655,
+   "same": 8633,
+   "killed_timed_out_split": 11,
+   "status_other": 0,
+   "conflicts": 11,
+   "conflict_ids": [
+    [
+     "./core/nexus/iac|acl.go|CONDITIONALS_NEGATION|92:13",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|ARITHMETIC_BASE|101:33",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|reference_resolution.go|CONDITIONALS_NEGATION|86:93",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_BOUNDARY|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|210:28",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|212:42",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|218:26",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|221:9",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/o1verify|relations.go|CONDITIONALS_NEGATION|226:20",
+     "TIMED OUT",
+     "LIVED"
+    ],
+    [
+     "./pkg/realizationrel|values.go|CONDITIONALS_BOUNDARY|71:10",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ]
+  },
+  "shards-2 vs shards-3": {
+   "a_only": 0,
+   "b_only": 0,
+   "common": 8655,
+   "same": 8652,
+   "killed_timed_out_split": 3,
+   "status_other": 0,
+   "conflicts": 0,
+   "conflict_ids": []
+  }
+ }
+}
