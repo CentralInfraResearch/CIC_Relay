@@ -1,0 +1,293 @@
+{
+ "repo": "CentralInfraCore/CIC_Relay",
+ "sha": "887e5ab7627dd1d019cbd11cc8fab53a5c663c8b",
+ "event": "pull_request",
+ "runs": {
+  "manifest-check": {
+   "id": 51121576203,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.18,
+   "runner_min": 0.1,
+   "max_queue_s": 6,
+   "longest_job": "manifest",
+   "job_detail": [
+    {
+     "name": "manifest",
+     "conclusion": "success",
+     "run_min": 0.08,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:21:09Z"
+    }
+   ]
+  },
+  "mutation-pr": {
+   "id": 51121576192,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 10,
+   "wall_min": 20.35,
+   "runner_min": 70.9,
+   "max_queue_s": 19,
+   "longest_job": "go (shard 0/6)",
+   "job_detail": [
+    {
+     "name": "baseline-guard",
+     "conclusion": "success",
+     "run_min": 0.07,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:05Z",
+     "end": "2026-12-22T17:21:09Z"
+    },
+    {
+     "name": "plan",
+     "conclusion": "success",
+     "run_min": 1.62,
+     "queue_s": 7,
+     "start": "2026-12-22T17:21:06Z",
+     "end": "2026-12-22T17:22:43Z"
+    },
+    {
+     "name": "go (shard 1/6)",
+     "conclusion": "success",
+     "run_min": 9.43,
+     "queue_s": 6,
+     "start": "2026-12-22T17:22:49Z",
+     "end": "2026-12-22T17:32:15Z"
+    },
+    {
+     "name": "go (shard 0/6)",
+     "conclusion": "success",
+     "run_min": 17.8,
+     "queue_s": 7,
+     "start": "2026-12-22T17:22:50Z",
+     "end": "2026-12-22T17:40:38Z"
+    },
+    {
+     "name": "go (shard 4/6)",
+     "conclusion": "success",
+     "run_min": 8.47,
+     "queue_s": 6,
+     "start": "2026-12-22T17:22:49Z",
+     "end": "2026-12-22T17:31:17Z"
+    },
+    {
+     "name": "go (shard 2/6)",
+     "conclusion": "success",
+     "run_min": 11.97,
+     "queue_s": 8,
+     "start": "2026-12-22T17:22:51Z",
+     "end": "2026-12-22T17:34:49Z"
+    },
+    {
+     "name": "go (shard 3/6)",
+     "conclusion": "success",
+     "run_min": 12.83,
+     "queue_s": 7,
+     "start": "2026-12-22T17:22:50Z",
+     "end": "2026-12-22T17:35:40Z"
+    },
+    {
+     "name": "go (shard 5/6)",
+     "conclusion": "success",
+     "run_min": 8.42,
+     "queue_s": 11,
+     "start": "2026-12-22T17:22:54Z",
+     "end": "2026-12-22T17:31:19Z"
+    },
+    {
+     "name": "completeness",
+     "conclusion": "success",
+     "run_min": 0.18,
+     "queue_s": 19,
+     "start": "2026-12-22T17:40:58Z",
+     "end": "2026-12-22T17:41:09Z"
+    },
+    {
+     "name": "mutation-pr",
+     "conclusion": "success",
+     "run_min": 0.07,
+     "queue_s": 6,
+     "start": "2026-12-22T17:41:15Z",
+     "end": "2026-12-22T17:41:19Z"
+    }
+   ]
+  },
+  "docgate": {
+   "id": 51121576321,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.0,
+   "runner_min": 0.9,
+   "max_queue_s": 7,
+   "longest_job": "docgate",
+   "job_detail": [
+    {
+     "name": "docgate",
+     "conclusion": "success",
+     "run_min": 0.88,
+     "queue_s": 7,
+     "start": "2026-12-22T17:21:05Z",
+     "end": "2026-12-22T17:21:58Z"
+    }
+   ]
+  },
+  "o1-cross-repo": {
+   "id": 51121576267,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.85,
+   "runner_min": 1.8,
+   "max_queue_s": 6,
+   "longest_job": "producer-to-admission",
+   "job_detail": [
+    {
+     "name": "producer-to-admission",
+     "conclusion": "success",
+     "run_min": 1.75,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:22:49Z"
+    }
+   ]
+  },
+  "wp4-acceptance": {
+   "id": 51121576228,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 3.32,
+   "runner_min": 3.2,
+   "max_queue_s": 7,
+   "longest_job": "wp4-acceptance",
+   "job_detail": [
+    {
+     "name": "wp4-acceptance",
+     "conclusion": "success",
+     "run_min": 3.2,
+     "queue_s": 7,
+     "start": "2026-12-22T17:21:05Z",
+     "end": "2026-12-22T17:24:17Z"
+    }
+   ]
+  },
+  "verify": {
+   "id": 51121576260,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 5,
+   "wall_min": 5.83,
+   "runner_min": 13.7,
+   "max_queue_s": 8,
+   "longest_job": "coverage",
+   "job_detail": [
+    {
+     "name": "verify",
+     "conclusion": "success",
+     "run_min": 1.52,
+     "queue_s": 8,
+     "start": "2026-12-22T17:21:06Z",
+     "end": "2026-12-22T17:22:37Z"
+    },
+    {
+     "name": "python",
+     "conclusion": "success",
+     "run_min": 1.37,
+     "queue_s": 8,
+     "start": "2026-12-22T17:21:06Z",
+     "end": "2026-12-22T17:22:28Z"
+    },
+    {
+     "name": "coverage",
+     "conclusion": "success",
+     "run_min": 5.72,
+     "queue_s": 7,
+     "start": "2026-12-22T17:21:05Z",
+     "end": "2026-12-22T17:26:48Z"
+    },
+    {
+     "name": "ffi",
+     "conclusion": "success",
+     "run_min": 0.83,
+     "queue_s": 7,
+     "start": "2026-12-22T17:21:05Z",
+     "end": "2026-12-22T17:21:55Z"
+    },
+    {
+     "name": "rust",
+     "conclusion": "success",
+     "run_min": 4.27,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:25:20Z"
+    }
+   ]
+  },
+  "object-evidence": {
+   "id": 51121576176,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 2.3,
+   "runner_min": 2.2,
+   "max_queue_s": 6,
+   "longest_job": "object-evidence",
+   "job_detail": [
+    {
+     "name": "object-evidence",
+     "conclusion": "success",
+     "run_min": 2.2,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:23:16Z"
+    }
+   ]
+  },
+  "engine-cross-repo-v2": {
+   "id": 51121576212,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.8,
+   "runner_min": 0.7,
+   "max_queue_s": 6,
+   "longest_job": "evaluator-boundary-v2",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary-v2",
+     "conclusion": "success",
+     "run_min": 0.7,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:21:46Z"
+    }
+   ]
+  },
+  "engine-cross-repo": {
+   "id": 51121576157,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.78,
+   "runner_min": 0.7,
+   "max_queue_s": 6,
+   "longest_job": "evaluator-boundary",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary",
+     "conclusion": "success",
+     "run_min": 0.68,
+     "queue_s": 6,
+     "start": "2026-12-22T17:21:04Z",
+     "end": "2026-12-22T17:21:45Z"
+    }
+   ]
+  }
+ },
+ "total_runner_min": 94.1,
+ "pipeline_wall_min": 20.25
+}
