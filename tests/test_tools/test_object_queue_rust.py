@@ -293,6 +293,9 @@ def test_the_rust_queue_runs_end_to_end_through_object_queue(fake, remote):
     fin = oq.finalize(log, ts, q.POLICY, oqr.catalogue_doc(LISTING))
     # the StructField mutant also ran in the other tasks of pk/src/lib.rs, but is answered once, by its own task
     assert fin["statuses"] == {"KILLED": 2, "LIVED": 1, "TIMED OUT": 1, "NOT VIABLE": 1}
+    # the workflow's worker table reads these from the ready line
+    w1 = fin["workers"]["w1"]
+    assert w1["timeout_ms"] == 26_000 and "prepare_ms" in w1 and "control_ms" in w1
 
 
 def test_a_struct_field_mutant_past_the_name_filter_is_run_but_not_answered(fake):
@@ -317,6 +320,16 @@ def test_an_unrequested_verdict_of_another_genre_is_an_error(fake):
         and "extra" in ans["error"]
         and "Some(String::new())" in ans["error"]
     )
+
+
+def test_the_rust_policy_is_the_go_batch_policy_with_one_job():
+    go = json.loads((ROOT / "scripts" / "objqueue_policy_batch.json").read_text())
+    rust = json.loads(
+        (ROOT / "scripts" / "objqueue_policy_batch_rust.json").read_text()
+    )
+    assert rust.pop("jobs") == 1 and rust.pop("note").startswith(go.pop("note"))
+    go.pop("jobs")
+    assert rust == go
 
 
 @pytest.fixture

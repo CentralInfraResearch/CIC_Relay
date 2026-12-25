@@ -13,6 +13,9 @@
 #             a task runs `cargo mutants --in-place --baseline skip --timeout T -F <its exact mutants>`
 #   finalize  every task DONE, every listed mutant exactly once (else refused); the log saved, the refs deleted
 #
+# Not carried over from the Go arm: the controls split over the workers (-ctl). cargo-mutants' timeout is computed
+# from the whole workspace's baseline test time; splitting it per package would change the timeout semantics (HOLD).
+#
 # (-cache in the branch name: target/ and the cargo registry are carried between runs of the branch, as the Go arm
 # carries GOCACHE: restored by every worker, saved by the worker that computed the baseline)
 name: cir01-rustqueue
@@ -28,7 +31,7 @@ env:
   NAMESPACE: rq/${{ github.run_id }}-${{ github.run_attempt }}
   PYTHONUNBUFFERED: "1"
   WORKERS: "[1, 2, 3, 4]"  # as the production mutation-rust job's 4 shards
-  POLICY: scripts/objqueue_policy_batch.json
+  POLICY: scripts/objqueue_policy_batch_rust.json  # the Go batch policy with jobs 1 (in-place: one mutant at a time)
   COSTS: docs/research/cir-01/p1a-evidence/objqueue/costs-rust.json
   CACHE_ARM: ${{ contains(github.ref_name, '-cache') && 'true' || '' }}
 
@@ -174,6 +177,12 @@ jobs:
               print(f"| {p} | {sum(c.values())} | {c['KILLED']} | {c['TIMED OUT']} | {c['LIVED']} | {c['NOT VIABLE']} |")
           print()
           print("tasks:", doc["tasks"], "epochs:", json.dumps(doc["epochs"]), "statuses:", json.dumps(doc["statuses"]))
+          print()
+          print("| worker | prepare s | baseline s | timeout s | timeout |")
+          print("|---|---|---|---|---|")
+          for w, r in sorted(doc["workers"].items()):
+              src = "shared" if r.get("shared_from_another_session") else "computed"
+              print(f"| {w} | {r['prepare_ms']/1000:.0f} | {r.get('control_ms', 0)/1000:.0f} | {r['timeout_ms']/1000:.0f} | {src} |")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: ${{ always() }}

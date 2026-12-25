@@ -146,6 +146,15 @@ objects:
   references: []
   calls:
   - oqr.catalogue
+- name: test_the_rust_policy_is_the_go_batch_policy_with_one_job
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - json.loads
+  - go.pop
+  - rust.pop
 - name: remote
   kind: function
   decorators:
