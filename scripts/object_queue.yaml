@@ -100,6 +100,20 @@ objects:
   references: []
   calls:
   - subprocess.run
+- name: worker_plan
+  kind: function
+  decorators: []
+  description: 'How many workers a task set gets: one per worker_seconds of predicted
+    task cost, at most max_workers (all of them when worker_seconds is 0). With a decision
+    file, one worker is the plan itself ("work"), else "leave". Writes measure, solo
+    and workers to github_output; returns the workers. Shared by the Go and the Rust
+    task sets.'
+  references: []
+  calls:
+  - math.ceil
+  - Path.write_text
+  - fh.write
+  - json.dumps
 - name: taskset_body
   kind: function
   decorators: []

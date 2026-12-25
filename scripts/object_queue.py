@@ -420,6 +420,34 @@ def taskset_body(
     }
 
 
+def worker_plan(
+    ts: dict,
+    max_workers: int,
+    worker_seconds: float,
+    decision: str | None,
+    github_output: str,
+) -> list[int]:
+    """How many workers a task set gets: one per worker_seconds of predicted task cost, at most max_workers (all of
+    them when worker_seconds is 0). With a decision file, one worker is the plan itself ("work"; the plan's prepared
+    session measures, no worker job starts), else "leave". Writes measure, solo and workers to github_output; returns
+    the workers. Shared by the Go and the Rust task sets."""
+    total = sum(t["cost"] for t in ts["tasks"])
+    n = (
+        min(max_workers, max(1, math.ceil(total / worker_seconds)))
+        if worker_seconds > 0
+        else max_workers
+    )
+    solo = bool(decision) and n == 1 and bool(ts["tasks"])
+    if decision:
+        Path(decision).write_text("work\n" if solo else "leave\n")
+    workers = [] if solo or not ts["tasks"] else list(range(1, n + 1))
+    with open(github_output, "a", encoding="utf-8") as fh:
+        fh.write(f"measure={'true' if ts['tasks'] else 'false'}\n")
+        fh.write(f"solo={'true' if solo else 'false'}\n")
+        fh.write(f"workers={json.dumps(workers)}\n")
+    return workers
+
+
 def planned_ids(ts: dict) -> list[str]:
     """The mutants the task set measures: its selection in diff mode, else its whole catalogue."""
     ids: list[str] = ts.get("selected_ids", ts["catalogue_ids"])
@@ -1691,20 +1719,9 @@ def main(argv: list[str] | None = None) -> int:
             )
             om.write(a.out, ts)
             if a.github_output:
-                total = sum(t["cost"] for t in ts["tasks"])
-                n = (
-                    min(a.max_workers, max(1, math.ceil(total / a.worker_seconds)))
-                    if a.worker_seconds > 0
-                    else a.max_workers
+                worker_plan(
+                    ts, a.max_workers, a.worker_seconds, a.decision, a.github_output
                 )
-                solo = bool(a.decision) and n == 1 and bool(ts["tasks"])
-                if a.decision:
-                    Path(a.decision).write_text("work\n" if solo else "leave\n")
-                with open(a.github_output, "a", encoding="utf-8") as fh:
-                    fh.write(f"measure={'true' if ts['tasks'] else 'false'}\n")
-                    fh.write(f"solo={'true' if solo else 'false'}\n")
-                    workers = [] if solo else list(range(1, n + 1))
-                    fh.write(f"workers={json.dumps(workers)}\n")
             print(
                 f"{len(ts['tasks'])} tasks, {len(ts['catalogue_ids'])} mutants, plan {ts['plan_digest']}"
             )
@@ -1726,7 +1743,12 @@ def main(argv: list[str] | None = None) -> int:
                 if said == "work":
                     policy = json.loads(Path(a.policy).read_text())
                     ts = wait_taskset(log, a.wait_decision)
-                    acct = worker(log, ts, policy, "plan", ex, shared=shared_log)
+                    if "batch_size" in policy:  # as the worker command decides
+                        acct = batch_worker(
+                            log, ts, policy, "plan", ex, None, shared=shared_log
+                        )
+                    else:
+                        acct = worker(log, ts, policy, "plan", ex, shared=shared_log)
                     print(json.dumps(acct))
                 else:
                     print(

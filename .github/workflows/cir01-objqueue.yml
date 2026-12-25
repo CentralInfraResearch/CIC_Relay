@@ -61,14 +61,19 @@ env:
   # over the workers present, object_queue.shared_setup_split)
   # (-batch anywhere in a research/cir-01-objqueue-module* branch: the batch policy; so the full go-mutants mode
   # (research/cir-01-objqueue-module-full-batch...) uses it too, weighted by the task set's predicted cost)
-  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && contains(github.ref_name, '-batch') && (endsWith(github.ref_name, '-ctl') && 'scripts/objqueue_policy_batch_ctl.json' || 'scripts/objqueue_policy_batch.json') || 'scripts/objqueue_policy.json' }}
+  # (diff mode, a pull request: the batch policy too. github.ref_name is then "<n>/merge", so the branch-name arms
+  # above never match a pull request; -ctl is not used there: the plan computes the covering map before any worker
+  # starts, so there is no one to split its control runs with)
+  POLICY: ${{ github.event_name == 'pull_request' && 'scripts/objqueue_policy_batch.json' || startsWith(github.ref_name, 'research/cir-01-objqueue-module') && contains(github.ref_name, '-batch') && (endsWith(github.ref_name, '-ctl') && 'scripts/objqueue_policy_batch_ctl.json' || 'scripts/objqueue_policy_batch.json') || 'scripts/objqueue_policy.json' }}
   MUTANT_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
   STATIC: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-static') && '15' || '' }}
   # (CIR-01 P3: on a branch with -gocache in its name the go build cache is carried between runs: a worker restores
   # the latest saved one, and the worker that computed the covering map (whose cache holds the instrumented build and
   # the coverage binaries) saves its cache at the end. The go command keys its cache by content, and go-mutants only
   # compiles with it (go test -c) and runs the binaries itself, so no test result comes from the cache)
-  GOCACHE_ARM: ${{ contains(github.ref_name, '-gocache') && 'true' || '' }}
+  # (diff mode: always on; the plan, which prepares the session and computes the covering map there, restores and
+  # saves it, and a pull request can also restore the cache of its base branch)
+  GOCACHE_ARM: ${{ (github.event_name == 'pull_request' || contains(github.ref_name, '-gocache')) && 'true' || '' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
 
@@ -99,6 +104,14 @@ jobs:
           (cd tools/objinventory && go build -o "$RUNNER_TEMP/objinventory" .)
           (cd tools/objmutexec && go build -o "$RUNNER_TEMP/objmutexec" .)
           go mod download
+      - name: Go build cache of an earlier run (diff mode)
+        id: plancache
+        if: ${{ github.event_name == 'pull_request' && env.GOCACHE_ARM == 'true' }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/go-build
+          key: cir01-gocache-go1.26.12-${{ github.run_id }}
+          restore-keys: cir01-gocache-go1.26.12-
       - name: Scope, catalogue, objects and the task set
         id: plan
         env:
@@ -170,6 +183,14 @@ jobs:
           for t in (sel or {}).get("tests_covering_nothing", []):
               print(f"NOT MEASURABLE HERE: changed test {t} covers no mutant of its package in this environment (skipped?)")
           PY
+      # diff mode: the plan computed the covering map (and may have measured alone), so its cache is the one to keep;
+      # no worker computes one then, so no worker saves (the same key: one save per run)
+      - name: Save the go build cache (diff mode)
+        if: ${{ github.event_name == 'pull_request' && env.GOCACHE_ARM == 'true' && steps.plan.outputs.measure == 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/go-build
+          key: cir01-gocache-go1.26.12-${{ github.run_id }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: objqueue-plan

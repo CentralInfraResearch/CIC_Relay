@@ -373,3 +373,156 @@ def test_on_real_data_the_task_set_attributes_as_the_evidence_record_does(tmp_pa
         ts["catalogue_ids"]
     )
     assert {o for t in ts["tasks"] for o in t["objects"]} == {o["id"] for o in objs}
+
+
+# --------------------------------------------------------------------------- diff mode (mutation-pr's rule)
+
+COST = {"files": {}, "default_seconds_per_mutant": 2.0}
+
+
+def sel(rust="true", full="false", in_diff=None, reasons=""):
+    plan = {"rust": rust, "rust_full": full, "full_reasons": reasons}
+    return oqr.diff_selection("B", "H", plan, in_diff)
+
+
+def test_a_narrowed_diff_measures_the_in_diff_mutants_of_the_full_catalogue():
+    ts = oqr.make_rust_tasks(
+        LISTING,
+        OBJECTS,
+        COST,
+        "t",
+        {"t": 1},
+        1,
+        0.0,
+        selection=sel(in_diff=[LISTING[0], LISTING[4]]),
+    )
+    oq.check_taskset(ts)
+    assert ts["catalogue_ids"] == sorted(
+        c["id"] for c in oqr.catalogue(LISTING)
+    )  # every session holds them all
+    assert ts["selected_ids"] == sorted(
+        [oqr.mutant_id(LISTING[0]), oqr.mutant_id(LISTING[4])]
+    )
+    assert oq.planned_ids(ts) == ts["selected_ids"]
+    assert ts["selection"]["full"] is False and ts["selection"]["base"] == "B"
+
+
+def test_an_escalated_diff_measures_every_mutant_and_no_rust_change_none():
+    full = oqr.make_rust_tasks(
+        LISTING,
+        OBJECTS,
+        COST,
+        "t",
+        {"t": 1},
+        1,
+        0.0,
+        selection=sel(full="true", reasons="Cargo.lock"),
+    )
+    assert (
+        full["selected_ids"] == full["catalogue_ids"]
+        and full["selection"]["reasons"] == "Cargo.lock"
+    )
+    none = oqr.make_rust_tasks(
+        LISTING, OBJECTS, COST, "t", {"t": 1}, 1, 0.0, selection=sel(rust="false")
+    )
+    oq.check_taskset(none)
+    assert none["tasks"] == [] and none["selected_ids"] == []
+    # a selection that does not measure Rust measures nothing, whatever ids it carries
+    cat = oqr.catalogue(LISTING)
+    assert (
+        oqr.selected(cat, {"rust": False, "full": False, "ids": [cat[0]["id"]]}) == []
+    )
+
+
+def test_a_selection_the_listings_disagree_on_or_without_its_listing_is_refused():
+    stranger = dict(LISTING[0], replacement='Some("x".into())')
+    with pytest.raises(mp.PoolError, match="not in the full listing"):
+        oqr.make_rust_tasks(
+            LISTING,
+            OBJECTS,
+            COST,
+            "t",
+            {"t": 1},
+            1,
+            0.0,
+            selection=sel(in_diff=[stranger]),
+        )
+    with pytest.raises(mp.PoolError, match="needs the --in-diff listing"):
+        sel(in_diff=None)
+    with pytest.raises(mp.PoolError, match="not a mutation_plan output"):
+        sel(rust="")
+
+
+def test_the_cli_reads_mutation_plans_output_and_plans_the_workers(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(oqr, "objects_from_llvm", lambda *a: OBJECTS)
+    monkeypatch.setattr(oq, "tree_of", lambda root: "tree")
+    (tmp_path / "list.json").write_text(json.dumps(LISTING))
+    (tmp_path / "in-diff.json").write_text(json.dumps([LISTING[3]]))
+    (tmp_path / "plan.out").write_text(
+        "go=[]\nrust=true\nrust_full=false\nfull_reasons=\n"
+    )
+    (tmp_path / "llvm.json").write_text("{}")
+    (tmp_path / "costs.json").write_text(json.dumps(COST))
+    (tmp_path / "tools.json").write_text("{}")
+    out, gh, dec = tmp_path / "ts.json", tmp_path / "gh.out", tmp_path / "decision"
+    args = [
+        "tasks",
+        "--rust-list",
+        str(tmp_path / "list.json"),
+        "--llvm-cov",
+        str(tmp_path / "llvm.json"),
+    ]
+    args += [
+        "--costs",
+        str(tmp_path / "costs.json"),
+        "--tools",
+        str(tmp_path / "tools.json"),
+    ]
+    args += [
+        "--out",
+        str(out),
+        "--catalogue-out",
+        str(tmp_path / "cat.json"),
+        "--base",
+        "B",
+        "--head",
+        "H",
+    ]
+    args += [
+        "--plan-output",
+        str(tmp_path / "plan.out"),
+        "--in-diff-list",
+        str(tmp_path / "in-diff.json"),
+    ]
+    args += [
+        "--worker-seconds",
+        "240",
+        "--max-workers",
+        "16",
+        "--decision",
+        str(dec),
+        "--github-output",
+        str(gh),
+    ]
+    assert oqr.main(args) == 0
+    ts = json.loads(out.read_text())
+    assert ts["selected_ids"] == [oqr.mutant_id(LISTING[3])]
+    # 2 s of work: the plan measures it alone
+    assert (
+        dec.read_text() == "work\n"
+        and "solo=true" in gh.read_text()
+        and "workers=[]" in gh.read_text()
+    )
+
+
+def test_an_empty_in_diff_listing_is_no_mutant_and_a_malformed_one_is_refused(tmp_path):
+    # cargo-mutants 27.1.0 prints nothing (exit 0, "No mutants to filter") when the diff reaches no mutant
+    (tmp_path / "empty.json").write_text("")
+    assert oqr.read_in_diff(str(tmp_path / "empty.json")) == []
+    (tmp_path / "one.json").write_text(json.dumps([LISTING[0]]))
+    assert oqr.read_in_diff(str(tmp_path / "one.json")) == [LISTING[0]]
+    (tmp_path / "bad.json").write_text("{}")
+    with pytest.raises(mp.PoolError):
+        oqr.read_in_diff(str(tmp_path / "bad.json"))

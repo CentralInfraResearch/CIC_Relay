@@ -860,6 +860,72 @@ def test_the_plan_measures_in_its_own_session_when_one_worker_is_enough(
     assert "leaving the queue to the workers (leave)" in capsys.readouterr().out
 
 
+def test_the_plan_measures_alone_in_batches_under_a_batch_policy(
+    remote, tmp_path, capsys
+):
+    # diff mode with the batch policy: the plan's own run claims as the workers would (batch_worker)
+    ts = taskset(remote)
+    fake = tmp_path / "objmutexec.py"
+    fake.write_text(FAKE_OBJMUTEXEC)
+    batch = dict(POLICY, batch_size=10, batch_weight_seconds=60.0, jobs=1)
+    (tmp_path / "policy.json").write_text(json.dumps(batch))
+    log = oq.GitRefLog(remote, "origin", "objq/run17")
+    log.write_once("taskset.json", {"kind": "taskset", "taskset": ts})
+    decision = tmp_path / "decision"
+    decision.write_text("work\n")
+    args = [
+        "covering",
+        "--repo",
+        str(remote),
+        "--namespace",
+        "objq/run17",
+        "--out",
+        str(tmp_path / "c.json"),
+    ]
+    args += ["--decision", str(decision), "--policy", str(tmp_path / "policy.json")]
+    assert (
+        oq.main(
+            [
+                *args,
+                "--executor",
+                sys.executable,
+                str(fake),
+                json.dumps(ts["catalogue_ids"]),
+            ]
+        )
+        == 0
+    )
+    acct = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert acct["worker"] == "plan" and "batches" in acct
+    assert oq.finalize(log, ts, batch, CATALOGUE)["epochs"] == {"1": len(ts["tasks"])}
+
+
+def test_worker_plan_gives_one_worker_per_worker_seconds_and_the_plan_measures_one(
+    tmp_path,
+):
+    out, decision = tmp_path / "out", tmp_path / "decision"
+    ts = {"tasks": [{"cost": 100.0}, {"cost": 150.0}]}
+    assert oq.worker_plan(ts, 16, 100.0, None, str(out)) == [1, 2, 3]
+    assert oq.worker_plan(ts, 2, 100.0, None, str(out)) == [1, 2]  # at most max_workers
+    assert oq.worker_plan(ts, 4, 0.0, None, str(out)) == [1, 2, 3, 4]  # 0: every worker
+    assert (
+        oq.worker_plan(ts, 16, 300.0, str(decision), str(out)) == []
+    )  # one: the plan itself
+    assert decision.read_text() == "work\n"
+    assert oq.worker_plan(ts, 16, 100.0, str(decision), str(out)) == [1, 2, 3]
+    assert decision.read_text() == "leave\n"
+    assert oq.worker_plan(ts, 16, 200.0, str(decision), str(out)) == [
+        1,
+        2,
+    ]  # two: the workers, not the plan
+    assert decision.read_text() == "leave\n"
+    assert oq.worker_plan({"tasks": []}, 16, 100.0, str(decision), str(out)) == []
+    assert decision.read_text() == "leave\n"  # nothing to measure: nobody works
+    lines = out.read_text().splitlines()
+    assert lines[-3:] == ["measure=false", "solo=false", "workers=[]"]
+    assert "solo=true" in lines
+
+
 # --------------------------------------------------------------------------- static shares (CIR-01 P3)
 
 

@@ -176,3 +176,66 @@ objects:
   - oqr.make_rust_tasks
   - json.loads
   - owned.values
+- name: COST
+  kind: const
+  description: ''
+  references: []
+- name: sel
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.diff_selection
+- name: test_a_narrowed_diff_measures_the_in_diff_mutants_of_the_full_catalogue
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.make_rust_tasks
+  - oq.check_taskset
+  - oq.planned_ids
+  - oqr.mutant_id
+  - oqr.catalogue
+- name: test_an_escalated_diff_measures_every_mutant_and_no_rust_change_none
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.make_rust_tasks
+  - oq.check_taskset
+  - oqr.catalogue
+  - oqr.selected
+- name: test_a_selection_the_listings_disagree_on_or_without_its_listing_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pytest.raises
+  - oqr.make_rust_tasks
+- name: test_the_cli_reads_mutation_plans_output_and_plans_the_workers
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - monkeypatch.setattr
+  - json.loads
+  - json.dumps
+  - oqr.main
+  - out.read_text
+  - oqr.mutant_id
+  - dec.read_text
+  - gh.read_text
+- name: test_an_empty_in_diff_listing_is_no_mutant_and_a_malformed_one_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.read_in_diff
+  - json.dumps
+  - pytest.raises

@@ -109,6 +109,80 @@ def objects_from_llvm(llvm: dict, root: str, prefix: str) -> list[dict]:
     return objs
 
 
+def read_in_diff(path: str) -> list[dict]:
+    """The `cargo mutants --list --json --in-diff` listing. cargo-mutants 27.1.0 prints nothing at all (exit 0, "No
+    mutants to filter") when the diff reaches no mutant, so an empty file is the empty listing; a failed listing is
+    caught by its exit status in the workflow, never read as empty here."""
+    text = open(path, encoding="utf-8").read()
+    if not text.strip():
+        return []
+    listing = json.loads(text)
+    if not isinstance(listing, list):
+        raise mp.PoolError("SELECTION", "the --in-diff listing is not a list")
+    return listing
+
+
+def read_plan_output(path: str) -> dict[str, str]:
+    """The key=value lines mutation_plan.py writes to GITHUB_OUTPUT (rust, rust_full, full_reasons, ...)."""
+    out: dict[str, str] = {}
+    for line in open(path, encoding="utf-8"):
+        k, sep, v = line.rstrip("\n").partition("=")
+        if sep:
+            out[k] = v
+    return out
+
+
+def diff_selection(
+    base: str, head: str, plan: dict[str, str], in_diff: list[dict] | None
+) -> dict:
+    """rust-diff-selection/1: what mutation-pr measures for this change, unchanged. mutation_plan.py decides whether
+    Rust is measured (rust) and whether it is narrowed (rust_full false: `cargo mutants --in-diff`, the given listing);
+    on its escalations (dependencies, configuration, a changed #[cfg(test)] region) every mutant is selected.
+    """
+    if plan.get("rust") not in ("true", "false") or plan.get("rust_full") not in (
+        "true",
+        "false",
+        "",
+        None,
+    ):
+        raise mp.PoolError("SELECTION", f"not a mutation_plan output: {plan}")
+    rust, full = plan["rust"] == "true", plan.get("rust_full") == "true"
+    if rust and not full and in_diff is None:
+        raise mp.PoolError(
+            "SELECTION", "a narrowed selection needs the --in-diff listing"
+        )
+    return {
+        "schema": "rust-diff-selection/1",
+        "base": base,
+        "head": head,
+        "rust": rust,
+        "full": full,
+        "reasons": plan.get("full_reasons", ""),
+        "ids": (
+            sorted(mutant_id(m) for m in in_diff)
+            if rust and not full and in_diff
+            else []
+        ),
+    }
+
+
+def selected(muts: list[dict], selection: dict | None) -> list[dict]:
+    """The catalogue entries a selection measures: all without one or on escalation, none when Rust is not measured,
+    else the --in-diff mutants (each must be in the full listing: both are listings of the same head).
+    """
+    if selection is None or (selection["rust"] and selection["full"]):
+        return muts
+    if not selection["rust"]:
+        return []
+    ids = set(selection["ids"])
+    missing = ids - {m["id"] for m in muts}
+    if missing:
+        raise mp.PoolError(
+            "SELECTION", f"{len(missing)} --in-diff mutant(s) not in the full listing"
+        )
+    return [m for m in muts if m["id"] in ids]
+
+
 def make_rust_tasks(
     listing: list[dict],
     objects: list[dict],
@@ -118,12 +192,15 @@ def make_rust_tasks(
     jobs: int,
     min_task_seconds: float,
     max_task_seconds: float = float("inf"),
+    selection: dict | None = None,
 ) -> dict:
-    """The task set of a Rust workspace (object_queue's schema: finalize, the worker and the report are the same)."""
+    """The task set of a Rust workspace (object_queue's schema: finalize, the worker and the report are the same).
+    With a selection (diff mode) the tasks hold the selected mutants; the catalogue stays the full listing, which
+    every prepared session holds, as in the Go diff mode."""
     muts = catalogue(listing)
     body = oq.taskset_body(
         muts,
-        muts,
+        selected(muts, selection),
         owners(listing, objects),
         catalogue_digest(listing),
         cost,
@@ -133,6 +210,11 @@ def make_rust_tasks(
         min_task_seconds,
         max_task_seconds,
     )
+    if selection is not None:
+        body["selected_ids"] = sorted(i for t in body["tasks"] for i in t["expected"])
+        body["selection"] = {
+            k: selection[k] for k in ("base", "head", "rust", "full", "reasons")
+        } | {"digest": om.digest(selection)}
     return {**body, "plan_digest": mp.digest(body)}
 
 
@@ -152,11 +234,31 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--max-task-seconds", type=float, default=float("inf"))
     t.add_argument("--out", required=True)
     t.add_argument("--catalogue-out", required=True)
+    # diff mode: mutation_plan.py's output and, when it narrows, the --in-diff listing
+    t.add_argument("--plan-output")
+    t.add_argument("--in-diff-list")
+    t.add_argument("--base", default="")
+    t.add_argument("--head", default="")
+    # how many workers (object_queue.worker_plan): the same rule and outputs as the Go task set
+    t.add_argument("--max-workers", type=int, default=4)
+    t.add_argument("--worker-seconds", type=float, default=0.0)
+    t.add_argument("--decision")
+    t.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
     a = ap.parse_args(argv)
     try:
         listing = json.load(open(a.rust_list))
         objs = objects_from_llvm(json.load(open(a.llvm_cov)), a.root, a.prefix)
         tree = oq.tree_of(a.root)  # what the worker compares with its own checkout
+        sel = (
+            diff_selection(
+                a.base,
+                a.head,
+                read_plan_output(a.plan_output),
+                read_in_diff(a.in_diff_list) if a.in_diff_list else None,
+            )
+            if a.plan_output
+            else None
+        )
         ts = make_rust_tasks(
             listing,
             objs,
@@ -166,13 +268,21 @@ def main(argv: list[str] | None = None) -> int:
             a.jobs,
             a.min_task_seconds,
             a.max_task_seconds,
+            sel,
         )
     except (mp.PoolError, object_model.ModelError) as e:
         print(f"REFUSED {e}", file=sys.stderr)
         return 2
     json.dump(ts, open(a.out, "w"), indent=1, sort_keys=True)
     json.dump(catalogue_doc(listing), open(a.catalogue_out, "w"), sort_keys=True)
+    if a.github_output:
+        oq.worker_plan(ts, a.max_workers, a.worker_seconds, a.decision, a.github_output)
     owned = sum(1 for t_ in ts["tasks"] for o in t_["objects"] if o.startswith("rust:"))
+    if sel is not None:
+        print(
+            f"diff: rust={sel['rust']} full={sel['full']} ({sel['reasons'] or 'narrowed by --in-diff'}),"
+            f" {len(ts['selected_ids'])} of {len(ts['catalogue_ids'])} mutants selected"
+        )
     print(
         f"{len(ts['catalogue_ids'])} mutants, {len(ts['tasks'])} tasks, {owned} objects attributed,"
         f" predicted {sum(t_['cost'] for t_ in ts['tasks']):.0f} s"

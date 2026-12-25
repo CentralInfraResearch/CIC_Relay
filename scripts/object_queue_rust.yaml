@@ -66,15 +66,58 @@ objects:
   calls:
   - object_model.demangle
   - object_model.rust_objects
+- name: read_in_diff
+  kind: function
+  decorators: []
+  description: The `cargo mutants --list --json --in-diff` listing. cargo-mutants 27.1.0 prints
+    nothing at all (exit 0, "No mutants to filter") when the diff reaches no mutant, so an
+    empty file is the empty listing; a failed listing is caught by its exit status in the
+    workflow, never read as empty here.
+  references: []
+  calls:
+  - json.loads
+  - text.strip
+  - mp.PoolError
+- name: read_plan_output
+  kind: function
+  decorators: []
+  description: The key=value lines mutation_plan.py writes to GITHUB_OUTPUT (rust, rust_full,
+    full_reasons, ...).
+  references: []
+  calls:
+  - line.rstrip
+- name: diff_selection
+  kind: function
+  decorators: []
+  description: 'rust-diff-selection/1: what mutation-pr measures for this change, unchanged.
+    mutation_plan.py decides whether Rust is measured (rust) and whether it is narrowed (rust_full
+    false: `cargo mutants --in-diff`, the given listing); on its escalations (dependencies,
+    configuration, a changed #[cfg(test)] region) every mutant is selected.'
+  references: []
+  calls:
+  - mp.PoolError
+  - plan.get
+- name: selected
+  kind: function
+  decorators: []
+  description: 'The catalogue entries a selection measures: all without one or on escalation,
+    none when Rust is not measured, else the --in-diff mutants (each must be in the full listing:
+    both are listings of the same head).'
+  references: []
+  calls:
+  - mp.PoolError
 - name: make_rust_tasks
   kind: function
   decorators: []
   description: 'The task set of a Rust workspace (object_queue''s schema: finalize, the worker
-    and the report are the same).'
+    and the report are the same). With a selection (diff mode) the tasks hold the selected
+    mutants; the catalogue stays the full listing, which every prepared session holds, as
+    in the Go diff mode.'
   references: []
   calls:
   - oq.taskset_body
   - mp.digest
+  - om.digest
 - name: main
   kind: function
   decorators: []
@@ -89,5 +132,7 @@ objects:
   - json.dump
   - json.load
   - oq.tree_of
+  - oq.worker_plan
+  - os.environ.get
   - __doc__.split
   - o.startswith
