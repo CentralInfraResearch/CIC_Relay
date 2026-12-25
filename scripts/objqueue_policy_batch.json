@@ -6,7 +6,7 @@
  "max_attempts": 3,
  "affinity": false,
  "standby_workers": 2,
- "batch_size": 3,
+ "batch_size": 5,
  "batch_weight_seconds": 60.0,
  "jobs": 4
 }
