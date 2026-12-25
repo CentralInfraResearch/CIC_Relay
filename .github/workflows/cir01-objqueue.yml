@@ -59,7 +59,9 @@ env:
   # of the static reference runs; -t900 at the end of the branch: tasks of up to 900 predicted seconds)
   # (-ctl at the end of a -batch branch: scripts/objqueue_policy_batch_ctl.json, the covering map's control runs split
   # over the workers present, object_queue.shared_setup_split)
-  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && (endsWith(github.ref_name, '-ctl') && 'scripts/objqueue_policy_batch_ctl.json' || 'scripts/objqueue_policy_batch.json') || 'scripts/objqueue_policy.json' }}
+  # (-batch anywhere in a research/cir-01-objqueue-module* branch: the batch policy; so the full go-mutants mode
+  # (research/cir-01-objqueue-module-full-batch...) uses it too, weighted by the task set's predicted cost)
+  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && contains(github.ref_name, '-batch') && (endsWith(github.ref_name, '-ctl') && 'scripts/objqueue_policy_batch_ctl.json' || 'scripts/objqueue_policy_batch.json') || 'scripts/objqueue_policy.json' }}
   MUTANT_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
   STATIC: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-static') && '15' || '' }}
   # (CIR-01 P3: on a branch with -gocache in its name the go build cache is carried between runs: a worker restores
