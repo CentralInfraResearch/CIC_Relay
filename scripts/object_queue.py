@@ -25,6 +25,7 @@ Refusals print `REFUSED <CODE>: detail` and exit 2.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -546,6 +547,11 @@ def control_timeout_ms(second_ns: list[int]) -> int:
     return max(10_000_000_000, 5 * max(second_ns, default=0)) // 1_000_000
 
 
+CONTROL_CHUNK = (
+    3  # packages with tests per claimed chunk of control runs (shared_setup_split)
+)
+
+
 def test_packages(root: str = ".") -> list[str]:
     """The packages of the module with tests (go list), sorted: every package a covering test can come from."""
     r = subprocess.run(
@@ -576,11 +582,12 @@ def shared_setup_split(
     """shared_setup with the control runs split over the workers, run WHILE the covering map is computed (CIR-01 P3):
     the shared map, or None after a fallback to computing everything here.
 
-    Every worker announces itself (<key>/present/<worker>). The first to create <key>/claim.json deals the packages
-    with tests (packages(); every covering package is one of them) round robin over the OTHER workers present
+    Every worker announces itself (<key>/present/<worker>). The first to create <key>/claim.json publishes the packages
+    with tests (packages(); every covering package is one of them) in chunks of CONTROL_CHUNK
     (<key>/control-deal.json), then computes the covering map alone and publishes it (<key>/covering-map.json). The
-    dealt workers run their packages' controls meanwhile and publish the second run's duration, or that a package
-    does not pass (<key>/control/<worker>.json). The timeout rule (control_timeout_ms, objmutexec's) is applied to the
+    others claim free chunks meanwhile, one at a time (create-only <key>/control-claim/<i>.json; who is free takes the
+    next, so nobody has to know in advance which workers come), and publish each package's second run's duration, or
+    that it does not pass (<key>/control/<i>.json); the claiming worker joins after its map. The timeout rule (control_timeout_ms, objmutexec's) is applied to the
     covering packages only, so a package that covers nothing changes nothing, as before; a covering package that does
     not pass unmutated is refused (CONTROL), as objmutexec refuses it. Every worker applies it to the same records;
     the first publishes <key>/covering.json, which a later worker takes as it is. Controls a dealt worker does not
@@ -596,15 +603,13 @@ def shared_setup_split(
         f"{key}/claim.json", {"kind": "covering-claim", "worker": name}
     ):
         pkgs = packages()
-        shared.refresh()
-        others = sorted(
-            {r["worker"] for r in shared.records(f"{key}/present").values()} - {name}
-        ) or [name]
         deal = {
             "kind": "control-deal",
             "worker": name,
             "packages": pkgs,
-            "deal": {w: pkgs[i :: len(others)] for i, w in enumerate(others)},
+            "chunks": [
+                pkgs[i : i + CONTROL_CHUNK] for i in range(0, len(pkgs), CONTROL_CHUNK)
+            ],
         }
         shared.write_once(f"{key}/control-deal.json", deal)
         cov = executor.covering_only()
@@ -619,7 +624,8 @@ def shared_setup_split(
         cmap: dict | None = cmap_new
         out(
             f"{name}: computed and shared the covering map of {key[:16]} (covering {cov.get('covering_ms', 0)} ms;"
-            f" the controls of {len(pkgs)} packages with tests dealt over {len(others)} workers meanwhile)"
+            f" the controls of {len(pkgs)} packages with tests in {len(deal['chunks'])} chunks claimed by the others"
+            " meanwhile)"
         )
     else:
         deadline = time.time() + wait
@@ -653,12 +659,30 @@ def shared_setup_split(
             }
         return res
 
-    mine = deal["deal"].get(name, [])
-    if mine:
-        shared.write_once(
-            f"{key}/control/{name}.json",
-            {"kind": "control", "worker": name, "controls": run(mine)},
-        )
+    # claim free chunks one by one (create-only), from a place of this worker's own in the list, and run them
+    mine: list[str] = []
+    chunks = deal["chunks"]
+    start = int(hashlib.sha256(name.encode()).hexdigest(), 16) % max(len(chunks), 1)
+    shared.refresh()
+    for i in [(start + j) % len(chunks) for j in range(len(chunks))] if chunks else []:
+        if shared.one(f"{key}/control-claim/{i}.json") or shared.one(
+            f"{key}/covering.json"
+        ):
+            continue
+        if shared.write_once(
+            f"{key}/control-claim/{i}.json",
+            {"kind": "control-claim", "worker": name, "chunk": i},
+        ):
+            shared.write_once(
+                f"{key}/control/{i}.json",
+                {
+                    "kind": "control",
+                    "worker": name,
+                    "chunk": i,
+                    "controls": run(chunks[i]),
+                },
+            )
+            mine += chunks[i]
     deadline = time.time() + wait
     while True:
         shared.refresh()

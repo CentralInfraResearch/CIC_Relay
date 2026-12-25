@@ -254,7 +254,10 @@ class FakeExecutor:
         "m/z"
     }  # a package with tests that covers nothing and does not pass unmutated
 
+    covering_delay = 0.0  # seconds the covering map takes
+
     def covering_only(self):
+        time.sleep(self.covering_delay)
         self.setups.append("covering")
         return {
             "schema": "objmutexec-covering/1",
@@ -514,7 +517,7 @@ WITH_TESTS = [
 ]  # every covering package (p, q, r) and one that covers nothing (z)
 
 
-def split_run(remote, ns, names, absent=(), wait=30.0, failing=None):
+def split_run(remote, ns, names, absent=(), wait=30.0, failing=None, gone_chunks=()):
     """shared_setup_split of every worker in names at once (absent: present, but never runs); {name: (map, setups)}."""
     ts = taskset(remote)
     ids = ts["catalogue_ids"]
@@ -526,10 +529,18 @@ def split_run(remote, ns, names, absent=(), wait=30.0, failing=None):
         absent
     ):  # every worker announces itself before the map is dealt
         logs[n].write_once(f"P1/present/{n}.json", {"kind": "present", "worker": n})
+    for i in gone_chunks:  # claimed by a worker that dies before it publishes them
+        logs[names[0]].write_once(
+            f"P1/control-claim/{i}.json",
+            {"kind": "control-claim", "worker": "gone", "chunk": i},
+        )
     exs = {n: FakeExecutor(ids) for n in names}
     for e in exs.values():
         if failing is not None:
             e.failing = failing
+    exs[names[0]].covering_delay = (
+        3.0  # the others claim the chunks while the first computes the map
+    )
     got: dict = {}
 
     def run(n):
@@ -560,13 +571,21 @@ def test_the_controls_are_split_over_the_workers_and_all_get_the_same_timeout(re
     res = split_run(remote, "objq/split1", ["w1", "w2", "w3"])
     maps = [m for m, _ in res.values()]
     assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
-    # w1 computed the covering map and ran no control; every package with tests ran once, on the others
+    # w1 computed the covering map and ran no control (the others claimed every chunk meanwhile); every package with
+    # tests ran once
     assert [n for n, (_, s) in res.items() if "covering" in s] == ["w1"]
     assert not any(isinstance(x, tuple) for x in res["w1"][1])
     ran = [x[1] for _, s in res.values() for x in s if isinstance(x, tuple)]
     assert (
         sorted(ran) == WITH_TESTS
     )  # m/z covers nothing and fails: run, and ignored like before
+
+
+def test_a_worker_alone_runs_every_control_after_its_map(remote):
+    res = split_run(remote, "objq/split4", ["w1"])
+    m, setups = res["w1"]
+    assert m["timeout_ms"] == 20_000 and setups[0] == "covering"
+    assert sorted(x[1] for x in setups if isinstance(x, tuple)) == WITH_TESTS
 
 
 def test_a_covering_package_that_does_not_pass_is_refused(remote):
@@ -578,15 +597,12 @@ def test_a_covering_package_that_does_not_pass_is_refused(remote):
 
 
 def test_the_controls_of_a_worker_that_never_comes_are_run_by_the_others(remote):
-    res = split_run(remote, "objq/split2", ["w1", "w2"], absent=["w9"], wait=2.0)
+    # chunk 0 (m/p, m/q, m/r) was claimed by a worker that died; the waiting workers run it themselves
+    res = split_run(remote, "objq/split2", ["w1", "w2"], wait=5.0, gone_chunks=[0])
     maps = [m for m, _ in res.values()]
-    assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
+    assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000, res
     ran = {x[1] for _, s in res.values() for x in s if isinstance(x, tuple)}
-    assert {
-        "m/p",
-        "m/q",
-        "m/r",
-    } <= ran  # w9's covering packages too (by the waiting workers)
+    assert {"m/p", "m/q", "m/r"} <= ran
 
 
 def test_test_packages_lists_the_packages_with_tests(tmp_path):

@@ -198,6 +198,10 @@ objects:
     in whole milliseconds.'
   references: []
   calls: []
+- name: CONTROL_CHUNK
+  kind: const
+  description: ''
+  references: []
 - name: test_packages
   kind: function
   decorators: []
@@ -229,6 +233,8 @@ objects:
   - mp.PoolError
   - c.get
   - shared.records
+  - hashlib.sha256
+  - name.encode
 - name: shared_setup
   kind: function
   decorators: []
