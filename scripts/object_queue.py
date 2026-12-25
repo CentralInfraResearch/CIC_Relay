@@ -72,9 +72,23 @@ class GitRefLog(mp.Log):
         self.mirror = "refs/objq-mirror/" + self.ns
         self.snapshot: dict[str, dict] = {}
         self._git = git or self._run
+        # CIR-01 P3 work stealing: records may also live on per-worker log branches (refs/<ns>/log/<worker>, one
+        # writer, fast-forward only); a blob already parsed is not parsed again; records() reads an index
+        self.refs: list[str] = (
+            []
+        )  # every ref of the namespace on the remote, as of the last refresh
+        self.branches: dict[str, str] = {}  # worker -> tip commit of its log branch
+        self.duplicates: list[str] = (
+            []
+        )  # a record path found in two places (never written so: refused by finalize)
+        self._blobs: dict[str, dict | None] = {}
+        self._index: dict[str, dict[str, dict]] | None = None
+        self._lock = threading.RLock()
+        self._append_lock = threading.Lock()
+        self._own_tip: dict[str, str] = {}
 
     def _run(
-        self, *args: str, data: bytes | None = None
+        self, *args: str, data: bytes | None = None, env: dict | None = None
     ) -> subprocess.CompletedProcess:
         """git in the repo, output captured."""
         return subprocess.run(
@@ -82,7 +96,14 @@ class GitRefLog(mp.Log):
             input=data,
             capture_output=True,
             check=False,
+            env={**os.environ, **env} if env else None,
         )
+
+    def _put(self, rel: str, rec: dict) -> None:
+        """A record written by this process, into the snapshot and its index."""
+        with self._lock:
+            self.snapshot[rel] = rec
+            self._index = None
 
     def ref(self, rel: str) -> str:
         """The remote ref of a record."""
@@ -117,7 +138,7 @@ class GitRefLog(mp.Log):
                 (x for x in text.splitlines() if ref in x and x[:1] in "*!= "), ""
             )
             if r.returncode == 0 and line.startswith("*"):
-                self.snapshot[rel] = rec
+                self._put(rel, rec)
                 return True
             if line.startswith("!") and (
                 "already exists" in line or "stale info" in line
@@ -164,7 +185,7 @@ class GitRefLog(mp.Log):
             text = r.stdout.decode(errors="replace") + r.stderr.decode(errors="replace")
             if r.returncode == 0:
                 for rel, rec in recs:
-                    self.snapshot[rel] = rec
+                    self._put(rel, rec)
                 return True
             if "already exists" in text or "stale info" in text:
                 # the records whose ref exists already (the others are refused only because the push is atomic)
@@ -184,7 +205,9 @@ class GitRefLog(mp.Log):
         return False  # not reached
 
     def refresh(self) -> None:
-        """Read every record of the namespace from the remote (one fetch), verifying each digest."""
+        """Read every record of the namespace from the remote (one fetch), verifying each digest: a ref that names a
+        blob is one record; a log branch (log/<worker>) holds the records of one worker as files of its tip tree.
+        A blob parsed before is not parsed again."""
         f = self._git(
             "fetch",
             "--no-tags",
@@ -197,27 +220,162 @@ class GitRefLog(mp.Log):
                 "LOG_IO", f"fetch: {f.stderr.decode(errors='replace').strip()[-400:]}"
             )
         listing = self._git(
-            "for-each-ref", "--format=%(objectname) %(refname)", self.mirror + "/"
+            "for-each-ref",
+            "--format=%(objectname) %(objecttype) %(refname)",
+            self.mirror + "/",
         )
-        pairs = [ln.split(" ", 1) for ln in listing.stdout.decode().splitlines() if ln]
-        if not pairs:
-            self.snapshot = {}
-            return
-        cat = self._git(
-            "cat-file", "--batch", data="".join(sha + "\n" for sha, _ in pairs).encode()
-        )
-        out, snap, pos = cat.stdout, {}, 0
-        for sha, name in pairs:
-            nl = out.index(b"\n", pos)
-            header = out[pos:nl].decode().split()
-            size = int(header[2]) if len(header) == 3 else -1
-            content = out[nl + 1 : nl + 1 + size] if size >= 0 else b""
-            pos = nl + 1 + max(size, 0) + (1 if size >= 0 else 0)
+        entries: list[tuple[str, str]] = []  # (blob sha, record path)
+        refs, branches = [], {}
+        for ln in listing.stdout.decode().splitlines():
+            if not ln:
+                continue
+            sha, kind, name = ln.split(" ", 2)
             rel = name[len(self.mirror) + 1 :]
-            rec = self._parse(content, rel)
-            if rec is not None:
-                snap[rel] = rec
-        self.snapshot = snap
+            refs.append(rel)
+            if kind == "commit" and rel.startswith("log/"):
+                branches[rel[len("log/") :]] = sha
+                tree = self._git("ls-tree", "-r", sha)
+                for t in tree.stdout.decode().splitlines():
+                    meta, path = t.split("\t", 1)
+                    entries.append((meta.split()[2], path))
+            elif kind == "blob":
+                entries.append((sha, rel))
+        first_rel: dict[str, str] = {}
+        for sha, rel in entries:
+            first_rel.setdefault(sha, rel)
+        new = sorted({sha for sha, _ in entries if sha not in self._blobs})
+        if new:
+            cat = self._git(
+                "cat-file", "--batch", data="".join(x + "\n" for x in new).encode()
+            )
+            out, pos = cat.stdout, 0
+            for sha in new:
+                nl = out.index(b"\n", pos)
+                header = out[pos:nl].decode().split()
+                size = int(header[2]) if len(header) == 3 else -1
+                content = out[nl + 1 : nl + 1 + size] if size >= 0 else b""
+                pos = nl + 1 + max(size, 0) + (1 if size >= 0 else 0)
+                self._blobs[sha] = self._parse(content, first_rel[sha])
+        snap: dict[str, dict] = {}
+        dups = []
+        for sha, rel in entries:
+            rec = self._blobs.get(sha)
+            if rec is None:
+                continue
+            if rel in snap and snap[rel] != rec:
+                dups.append(rel)
+                continue
+            snap[rel] = rec
+        with self._lock:
+            self.snapshot, self.refs, self.branches = snap, refs, branches
+            self.duplicates = sorted(set(dups))
+            self._index = None
+
+    def append(self, worker: str, items: list[tuple[str, dict]]) -> None:
+        """Add records to this worker's log branch (refs/<ns>/log/<worker>) as one commit, fast-forward only: the
+        push leases the tip this process wrote last, so a second writer of the branch is refused, never merged.
+        Every commit also renews alive/<worker>.json (the worker's last sign of life).
+        """
+        with self._append_lock:
+            ref = self.ref(f"log/{worker}")
+            tip = self._own_tip.get(worker, "")
+            stamped = []
+            for rel, body in items + [
+                (f"alive/{worker}.json", {"kind": "alive", "worker": worker})
+            ]:
+                rec = {
+                    "schema": mp.RECORD_SCHEMA,
+                    **body,
+                    "at": self.clock(),
+                    "wall": self.wall(),
+                }
+                rec["digest"] = mp.digest(rec)
+                stamped.append((rel, rec))
+            # a private index in the git directory, by an absolute path (a relative GIT_INDEX_FILE would be read
+            # against the directory git runs in, and a worktree's .git is a file)
+            gitdir = self._ok(self._git("rev-parse", "--absolute-git-dir"), "rev-parse")
+            idx = os.path.join(
+                gitdir, f"objq-index-{os.getpid()}-{threading.get_ident()}"
+            )
+            env = {"GIT_INDEX_FILE": idx}
+            try:
+                if tip:
+                    self._ok(self._git("read-tree", tip, env=env), "read-tree")
+                else:
+                    self._ok(self._git("read-tree", "--empty", env=env), "read-tree")
+                for rel, rec in stamped:
+                    blob = self._ok(
+                        self._git("hash-object", "-w", "--stdin", data=mp.canon(rec)),
+                        "hash-object",
+                    )
+                    self._ok(
+                        self._git(
+                            "update-index",
+                            "--add",
+                            "--cacheinfo",
+                            f"100644,{blob},{rel}",
+                            env=env,
+                        ),
+                        "update-index",
+                    )
+                tree = self._ok(self._git("write-tree", env=env), "write-tree")
+            finally:
+                try:
+                    os.unlink(idx)
+                except FileNotFoundError:
+                    pass
+            parent = ["-p", tip] if tip else []
+            commit = self._ok(
+                self._git(
+                    "commit-tree",
+                    tree,
+                    *parent,
+                    "-m",
+                    f"objq {worker}",
+                    env={
+                        "GIT_AUTHOR_NAME": "objq",
+                        "GIT_AUTHOR_EMAIL": "objq@invalid",
+                        "GIT_COMMITTER_NAME": "objq",
+                        "GIT_COMMITTER_EMAIL": "objq@invalid",
+                    },
+                ),
+                "commit-tree",
+            )
+            for attempt in range(5):
+                r = self._git(
+                    "push",
+                    "--porcelain",
+                    self.remote,
+                    f"--force-with-lease={ref}:{tip}",
+                    f"{commit}:{ref}",
+                )
+                text = r.stdout.decode(errors="replace") + r.stderr.decode(
+                    errors="replace"
+                )
+                if r.returncode == 0:
+                    break
+                if (
+                    "stale info" in text
+                    or "already exists" in text
+                    or "non-fast-forward" in text
+                ):
+                    raise mp.PoolError(
+                        "LOG_BRANCH", f"{ref}: another writer moved the branch"
+                    )
+                if attempt == 4:
+                    raise mp.PoolError("LOG_IO", f"{ref}: push: {text.strip()[-400:]}")
+                time.sleep(1.0 * (attempt + 1))
+            self._own_tip[worker] = commit
+            for rel, rec in stamped:
+                self._put(rel, rec)
+
+    def _ok(self, r: subprocess.CompletedProcess, what: str) -> str:
+        """The output of a local git command, or a refusal."""
+        if r.returncode:
+            raise mp.PoolError(
+                "LOG_IO", f"{what}: {r.stderr.decode(errors='replace').strip()[-300:]}"
+            )
+        return r.stdout.decode().strip()
 
     def _parse(self, content: bytes, rel: str) -> dict | None:
         """A record from its bytes, or None if it is not one (remembered in corrupt)."""
@@ -233,13 +391,15 @@ class GitRefLog(mp.Log):
         return rec
 
     def records(self, rel: str) -> dict[str, dict]:
-        """{name: record} of the records directly under rel."""
-        pre = rel.rstrip("/") + "/"
-        return {
-            k[len(pre) :]: v
-            for k, v in sorted(self.snapshot.items())
-            if k.startswith(pre) and "/" not in k[len(pre) :]
-        }
+        """{name: record} of the records directly under rel (from an index of the snapshot, built once per change)."""
+        with self._lock:
+            if self._index is None:
+                index: dict[str, dict[str, dict]] = {}
+                for k in sorted(self.snapshot):
+                    d, _, n = k.rpartition("/")
+                    index.setdefault(d, {})[n] = self.snapshot[k]
+                self._index = index
+            return dict(self._index.get(rel.rstrip("/"), {}))
 
     def one(self, rel: str) -> dict | None:
         """The record at rel, if it exists and is valid."""
@@ -248,7 +408,7 @@ class GitRefLog(mp.Log):
     def delete_all(self) -> int:
         """Delete every ref of the namespace on the remote (after the log was saved); the count deleted."""
         self.refresh()
-        refs = [self.ref(rel) for rel in self.snapshot]
+        refs = [self.ref(rel) for rel in self.refs]
         for i in range(0, len(refs), 200):
             r = self._git("push", self.remote, *(":" + x for x in refs[i : i + 200]))
             if r.returncode:
@@ -1250,6 +1410,8 @@ def finalize(log: GitRefLog, ts: dict, policy: dict, catalogue: dict) -> dict:
     if om.digest(catalogue["mutants"]) != ts["catalogue_digest"]:
         raise mp.PoolError("CATALOGUE", "not the catalogue of the task set")
     log.refresh()
+    if getattr(log, "duplicates", None):
+        raise mp.PoolError("DUPLICATE", f"records in two places: {log.duplicates[:5]}")
     states = mp.fold(log, ts, policy, log.clock())
     bad = Counter(s["state"] for s in states.values() if s["state"] != "DONE")
     if bad:
@@ -1386,6 +1548,12 @@ def main(argv: list[str] | None = None) -> int:
         help="measured seconds per mutant (objqueue-mutant-seconds/1): with a policy batch_size, the weight of a task",
     )
     w.add_argument(
+        "--planned-workers",
+        type=int,
+        default=0,
+        help="with a policy steal: the number of planned workers w1..wN the task set is dealt over",
+    )
+    w.add_argument(
         "--static",
         metavar="K/N",
         help="measure share K of N fixed shares of the task set (static_assignment), without the queue's coordination",
@@ -1518,6 +1686,16 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"{a.name}: session prepared {json.dumps({k: v for k, v in ex.prepared.items() if k != 'mutants'})}"
             )
+            if policy.get("steal"):
+                import object_steal  # noqa: PLC0415  (it imports this module)
+
+                if a.planned_workers < 1:
+                    raise mp.PoolError(
+                        "STEAL", "--planned-workers is required with a steal policy"
+                    )
+                acct = object_steal.main_worker(a, log, ts, policy, ex, shared)
+                ex.close()
+                return 0
             if "batch_size" in policy:
                 secs = (
                     om.read(a.seconds, "mutant seconds")["seconds"]

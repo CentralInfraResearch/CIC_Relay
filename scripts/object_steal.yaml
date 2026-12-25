@@ -1,0 +1,171 @@
+---
+module: object_steal
+description: 'CIR-01 P3 (research fork): work stealing for the object queue (scripts/object_queue.py).'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: deal
+  kind: function
+  decorators: []
+  description: '{worker: its share, heaviest first}: every task to the least loaded worker,
+    heaviest task first (ties by task id, then by the worker''s place in `workers`); decided
+    by the task set, the weights and the planned workers.'
+  references: []
+  calls:
+  - workers.index
+- name: active_workers
+  kind: function
+  decorators: []
+  description: The workers whose log branch moved within lease_seconds (by the wall stamp
+    of their alive record).
+  references: []
+  calls:
+  - log.records
+  - out.add
+  - rec.get
+  - name.endswith
+- name: pick
+  kind: function
+  decorators: []
+  description: 'A batch from candidates (heaviest first): add tasks until the batch weighs
+    at least `target`; never above max(the first task''s weight, cap) (a task heavier than
+    that goes alone).'
+  references: []
+  calls:
+  - out.append
+- name: Cycle
+  kind: class
+  decorators: []
+  description: 'The worker''s coordination cycle in seconds: a moving average of what a batch
+    cost besides measuring.'
+  references: []
+  calls:
+  - self.samples.append
+  methods:
+  - name: __init__
+    description: Start at `initial` seconds.
+  - name: add
+    description: One more observation.
+- name: Planner
+  kind: class
+  decorators: []
+  description: 'Chooses and claims this worker''s next batch: from its own share without a
+    read, then by stealing.'
+  references: []
+  calls:
+  - self.log.write_many
+  - self.log.refresh
+  - self.log.clock
+  - mp.fold
+  - mp.all_final
+  - random.Random
+  - time.time
+  - self.own_batch
+  - self.shares.get
+  - self._claim
+  - self.cycle.add
+  - self.shares.items
+  - weights.values
+  - self.struck.add
+  - self.policy.get
+  - self.target
+  - self.out
+  - rng.choices
+  - rng.randrange
+  - self.steal_batch
+  - self.tried.add
+  - per_owner.setdefault
+  - per_owner.items
+  - time.sleep
+  - mp.plain
+  - mp.epoch_name
+  - self.log.write_once
+  - self.owner.get
+  methods:
+  - name: __init__
+    description: The share of `name` in the deal over `planned`.
+  - name: _claim
+    description: One atomic push of claims; on a refusal the named tasks are struck and []
+      is returned.
+  - name: target
+    description: 'The weight a batch should reach: policy batch_cycles x the current cycle.'
+  - name: own_batch
+    description: The next batch of the own share, claimed at epoch 1 without reading the log.
+  - name: steal_batch
+    description: 'Read the log and claim a batch from another owner: ("got", batch), ("retry",
+      []) after a refused push, ("wait", []) when nothing is READY now and this worker stands
+      by, ("done", []) when every task is final or this worker leaves.'
+  - name: next_batch
+    description: The next batch to measure; [] when this worker is done (every task final,
+      or it leaves).
+- name: BranchHeartbeat
+  kind: class
+  decorators: []
+  description: Every interval, one commit on the worker's log branch with a beat for every
+    claimed, unfinished task.
+  references: []
+  calls:
+  - threading.Lock
+  - threading.Event
+  - self.halt.set
+  - self.join
+  - self.pending.pop
+  - self.halt.wait
+  - self.log.append
+  - self.pending.items
+  - mp.plain
+  methods:
+  - name: __init__
+    description: Beats of `worker` every `interval` seconds.
+  - name: add
+    description: Beat for (task, epoch) from now on.
+  - name: done
+    description: No more beats for (task, epoch).
+  - name: run
+    description: Beat until stopped; an empty beat still renews alive/<worker>.json.
+  - name: stop
+    description: Stop beating and wait for the thread.
+- name: steal_worker
+  kind: function
+  decorators: []
+  description: Measure the own share, then steal, until every task is final; returns this
+    worker's account.
+  references: []
+  calls:
+  - oq.check_taskset
+  - time.time
+  - log.append
+  - beat.start
+  - mp.PoolError
+  - policy.get
+  - oq.task_weight
+  - oq.shared_setup
+  - executor.setup
+  - plan.next_batch
+  - beat.stop
+  - pool.shutdown
+  - beat.add
+  - mp.plain
+  - executor.measure
+  - resp.get
+  - beat.done
+  - nxt.result
+  - statistics.median
+  - pool.submit
+  - plan.owner.get
+  - executor.ready.items
+  - mp.epoch_name
+  - v.get
+- name: main_worker
+  kind: function
+  decorators: []
+  description: 'The command line''s worker in steal mode (object_queue.py worker with a policy
+    "steal": true).'
+  references: []
+  calls:
+  - json.dumps
+  - oq.om.read

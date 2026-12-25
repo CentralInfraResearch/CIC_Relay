@@ -57,8 +57,10 @@ env:
   # (CIR-01 P3: on a research/cir-01-objqueue-module-gremlinslike-batch* branch the workers claim weighted batches:
   # scripts/objqueue_policy_batch.json (batch_size, batch_weight_seconds), weighted by the measured seconds per mutant
   # of the static reference runs; -t900 at the end of the branch: tasks of up to 900 predicted seconds)
-  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'scripts/objqueue_policy_batch.json' || 'scripts/objqueue_policy.json' }}
-  MUTANT_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
+  # (research/cir-01-objqueue-module-gremlinslike-steal*: work stealing, scripts/object_steal.py, with
+  # scripts/objqueue_policy_steal.json and the same measured seconds per mutant)
+  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-steal') && 'scripts/objqueue_policy_steal.json' || startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'scripts/objqueue_policy_batch.json' || 'scripts/objqueue_policy.json' }}
+  MUTANT_SECONDS: ${{ (startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') || startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-steal')) && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
   STATIC: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-static') && '15' || '' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
@@ -236,6 +238,7 @@ jobs:
           ops=(); for o in $GM_OPERATORS; do ops+=(--operator "$o"); done
           st=(); if [ -n "$STATIC" ]; then st=(--static "${{ matrix.worker }}/$STATIC"); fi
           if [ -n "$MUTANT_SECONDS" ]; then st+=(--seconds "$MUTANT_SECONDS"); fi
+          st+=(--planned-workers "${{ strategy.job-total }}")  # the workers w1..wN a steal policy deals over
           python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy "$POLICY" "${st[@]}" \
             --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
             --tests "$GM_TESTS" "${ops[@]}" "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"

@@ -32,6 +32,8 @@ objects:
     from a refreshed snapshot.'
   references: []
   calls:
+  - threading.RLock
+  - threading.Lock
   - subprocess.run
   - mp.digest
   - self._git
@@ -45,25 +47,43 @@ objects:
   - time.sleep
   - recs.append
   - ln.split
-  - out.index
-  - self._parse
+  - refs.append
+  - first_rel.setdefault
+  - self._blobs.get
+  - self._own_tip.get
+  - self._ok
+  - os.path.join
   - json.loads
   - self.corrupt.append
-  - rel.rstrip
   - mp.canon
   - r.stdout.decode
   - r.stderr.decode
   - line.startswith
+  - self._put
   - x.startswith
-  - rec.get
-  - blob.stdout.decode
-  - self.snapshot.items
-  - k.startswith
-  - text.splitlines
   - listing.stdout.decode
+  - rel.startswith
+  - out.index
+  - self._parse
+  - dups.append
+  - stamped.append
+  - rec.get
+  - self._index.get
+  - blob.stdout.decode
+  - t.split
+  - entries.append
+  - os.unlink
+  - k.rpartition
+  - rel.rstrip
+  - text.splitlines
+  - tree.stdout.decode
+  - os.getpid
+  - threading.get_ident
+  - index.setdefault
   - rec.items
   - blob.stderr.decode
   - text.strip
+  - meta.split
   - f.stderr.decode
   methods:
   - name: __init__
@@ -71,6 +91,8 @@ objects:
       namespace: refs/<namespace>/.'
   - name: _run
     description: git in the repo, output captured.
+  - name: _put
+    description: A record written by this process, into the snapshot and its index.
   - name: ref
     description: The remote ref of a record.
   - name: write_once
@@ -82,12 +104,22 @@ objects:
       then names those that exist, as far as the push said). Retried on an I/O error, then
       refused.'
   - name: refresh
-    description: Read every record of the namespace from the remote (one fetch), verifying
-      each digest.
+    description: 'Read every record of the namespace from the remote (one fetch), verifying
+      each digest: a ref that names a blob is one record; a log branch (log/<worker>) holds
+      the records of one worker as files of its tip tree. A blob parsed before is not parsed
+      again.'
+  - name: append
+    description: 'Add records to this worker''s log branch (refs/<ns>/log/<worker>) as one
+      commit, fast-forward only: the push leases the tip this process wrote last, so a second
+      writer of the branch is refused, never merged. Every commit also renews alive/<worker>.json
+      (the worker''s last sign of life).'
+  - name: _ok
+    description: The output of a local git command, or a refusal.
   - name: _parse
     description: A record from its bytes, or None if it is not one (remembered in corrupt).
   - name: records
-    description: '{name: record} of the records directly under rel.'
+    description: '{name: record} of the records directly under rel (from an index of the snapshot,
+      built once per change).'
   - name: one
     description: The record at rel, if it exists and is valid.
   - name: delete_all
@@ -430,10 +462,12 @@ objects:
   - os.environ.get
   - ex.close
   - om.read
+  - policy.get
   - mp.PoolError
   - ex.setup
   - log.write_once
   - a.namespace.rstrip
+  - object_steal.main_worker
   - json.dumps
   - fh.write
   - log.delete_all

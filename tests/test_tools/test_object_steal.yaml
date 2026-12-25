@@ -1,0 +1,160 @@
+---
+module: test_tools.test_object_steal
+description: Tests of scripts/object_steal.py (work stealing) and of the per-worker log branches
+  of object_queue.GitRefLog, against a real bare remote, with the fake executor of test_object_queue.
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: remote
+  kind: function
+  decorators:
+  - pytest.fixture
+  description: The bare remote and clone of test_object_queue (the same function).
+  references: []
+  calls:
+  - q.remote.__wrapped__
+- name: STEAL
+  kind: const
+  description: ''
+  references: []
+- name: test_records_on_a_worker_branch_are_read_by_another_clone
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.append
+  - other.refresh
+  - other.one
+  - other.records
+- name: test_a_branch_is_written_from_a_relative_repository_path
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - monkeypatch.chdir
+  - oq.GitRefLog
+  - log.append
+  - log.refresh
+  - log.one
+- name: test_a_second_writer_of_a_branch_is_refused_not_merged
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - a.append
+  - a.refresh
+  - pytest.raises
+  - b.append
+  - a.one
+- name: test_the_same_record_on_two_branches_is_a_duplicate_and_finalize_refuses
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.append
+  - log.refresh
+  - pytest.raises
+  - oq.finalize
+- name: test_delete_all_removes_the_branches_too
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.append
+  - log.write_once
+  - log.delete_all
+- name: test_the_deal_gives_the_heaviest_tasks_to_different_workers
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - osl.deal
+  - shares.items
+  - shares.values
+- name: test_a_batch_reaches_its_target_and_stays_within_the_fair_part
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - osl.pick
+- name: test_a_worker_is_active_while_its_branch_moves
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.append
+  - log.clock
+  - osl.active_workers
+- name: test_a_lone_worker_steals_the_share_of_a_planned_worker_that_never_came
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - osl.steal_worker
+  - oq.finalize
+- name: test_owner_and_thief_never_both_get_a_task_and_finalize_accepts_once
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.finalize
+  - osl.steal_worker
+  - threading.Thread
+  - t.start
+  - t.join
+- name: test_the_owner_moves_on_when_a_thief_took_its_task_and_takes_it_back_after_the_lease
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - thief.write_many
+  - osl.steal_worker
+  - oq.finalize
+  - ex.requests.count
+  - osl.deal
+  - mp.plain
+  - mp.epoch_name
+- name: test_a_failed_task_is_claimed_again_and_finalize_accepts
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - osl.steal_worker
+  - oq.finalize
+- name: test_a_thief_takes_from_an_inactive_owner_first_and_from_an_active_one_at_most_half
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.append
+  - osl.Planner
+  - plan.own_batch
+  - plan.steal_batch
+  - osl.Cycle
