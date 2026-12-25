@@ -182,10 +182,39 @@ objects:
     description: One JSON line of the executor, or a refusal if it ended.
   - name: setup
     description: Hand it a shared covering map, or let it compute one; returns the ready line.
+  - name: covering_only
+    description: 'The covering map alone (its controls split over the workers): the covering
+      line.'
+  - name: control
+    description: 'The two control runs of one package: the control line (second_ns).'
   - name: measure
     description: One request, one answer.
   - name: close
     description: End the session.
+- name: control_timeout_ms
+  kind: function
+  decorators: []
+  description: 'objmutexec''s timeoutRule: max(10 s, 5 x the slowest second control run),
+    in whole milliseconds.'
+  references: []
+  calls: []
+- name: shared_setup_split
+  kind: function
+  decorators: []
+  description: 'shared_setup with the control runs split over the workers (CIR-01 P3): the
+    shared map, or None after a fallback to computing everything here.'
+  references: []
+  calls:
+  - shared.write_once
+  - shared.refresh
+  - shared.one
+  - time.time
+  - executor.covering_only
+  - time.sleep
+  - cov.get
+  - got.update
+  - executor.control
+  - shared.records
 - name: shared_setup
   kind: function
   decorators: []

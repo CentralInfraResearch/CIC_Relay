@@ -350,3 +350,100 @@ func TestOwnRefsKeepsOnlyTheOwnPackage(t *testing.T) {
 		t.Fatalf("an unknown own package kept %+v", got)
 	}
 }
+
+// controlFake answers control runs from a table of durations per package (first, second) and covers from a map.
+type controlFake struct {
+	durations map[string][2]time.Duration
+	fail      string
+	covering  map[string][]gomutants.TestRef
+	runs      []string
+}
+
+func (c *controlFake) Control(_ context.Context, r gomutants.ControlRequest) (gomutants.ControlResult, error) {
+	n := 0
+	for _, p := range c.runs {
+		if p == r.Package {
+			n++
+		}
+	}
+	c.runs = append(c.runs, r.Package)
+	if r.Package == c.fail {
+		return gomutants.ControlResult{ExitCode: 1}, nil
+	}
+	return gomutants.ControlResult{Duration: c.durations[r.Package][n%2]}, nil
+}
+
+func (c *controlFake) CoveringTests(context.Context) (map[string][]gomutants.TestRef, error) {
+	return c.covering, nil
+}
+
+func TestControlsSplitPerPackageGiveTheSameTimeoutAsOneWorker(t *testing.T) {
+	c := &controlFake{durations: map[string][2]time.Duration{
+		"m/p": {9 * time.Second, 3 * time.Second}, "m/q": {time.Second, 4 * time.Second},
+	}}
+	one, err := controlTimeout(context.Background(), c, []string{"m/p", "m/q"})
+	if err != nil || one != 20*time.Second {
+		t.Fatalf("one worker: %v %v", one, err)
+	}
+	// split: each package on its own (another worker), the slowest second run over every answer
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	for _, p := range []string{"m/q", "m/p"} {
+		c2 := &controlFake{durations: c.durations}
+		if done, err := answerSetup(context.Background(), c2, "P", Setup{Control: p}, enc); done || err != nil {
+			t.Fatalf("control %s: %v %v", p, done, err)
+		}
+		if len(c2.runs) != 2 {
+			t.Fatalf("two control runs of %s: %v", p, c2.runs)
+		}
+	}
+	slowest := time.Duration(0)
+	for _, l := range strings.Split(strings.TrimSpace(buf.String()), "\n") {
+		var cl ControlLine
+		if err := json.Unmarshal([]byte(l), &cl); err != nil || cl.Schema != "objmutexec-control/1" {
+			t.Fatalf("control line %q: %v", l, err)
+		}
+		slowest = max(slowest, time.Duration(cl.SecondNS))
+	}
+	if timeoutRule(slowest) != one {
+		t.Fatalf("split %v, one worker %v", timeoutRule(slowest), one)
+	}
+	if timeoutRule(time.Second) != 10*time.Second {
+		t.Fatal("at least 10s")
+	}
+}
+
+func TestAFailingControlIsRefusedInTheSplitToo(t *testing.T) {
+	c := &controlFake{fail: "m/bad"}
+	var buf bytes.Buffer
+	if _, err := answerSetup(context.Background(), c, "P", Setup{Control: "m/bad"}, json.NewEncoder(&buf)); err == nil {
+		t.Fatal("a control that fails unmutated is refused")
+	}
+}
+
+func TestTheCoveringLineCarriesTheMapWithoutATimeoutAndItsPackages(t *testing.T) {
+	c := &controlFake{covering: map[string][]gomutants.TestRef{
+		id('a'): {{Package: "m/q", Name: "TestQ"}, {Package: "m/p", Name: "TestA"}},
+		id('b'): {{Package: "m/p", Name: "TestA"}},
+	}}
+	var buf bytes.Buffer
+	if done, err := answerSetup(context.Background(), c, "P", Setup{Covering: true}, json.NewEncoder(&buf)); done || err != nil {
+		t.Fatalf("covering: %v %v", done, err)
+	}
+	var cl CoveringLine
+	if err := json.Unmarshal(buf.Bytes(), &cl); err != nil || !reflect.DeepEqual(cl.Packages, []string{"m/p", "m/q"}) || cl.Shared.TimeoutMS != 0 {
+		t.Fatalf("covering line: %v %+v", err, cl)
+	}
+	// with the timeout set from the controls it is a shared map like any other
+	cl.Shared.TimeoutMS = 20000
+	cov, timeout, err := unpackShared(cl.Shared, "P")
+	if err != nil || timeout != 20*time.Second || !reflect.DeepEqual(cov, map[string][]gomutants.TestRef{
+		id('a'): {{Package: "m/q", Name: "TestQ"}, {Package: "m/p", Name: "TestA"}},
+		id('b'): {{Package: "m/p", Name: "TestA"}},
+	}) {
+		t.Fatalf("unpack: %v %v %v", cov, timeout, err)
+	}
+	if done, _ := answerSetup(context.Background(), c, "P", Setup{Compute: true}, json.NewEncoder(&buf)); !done {
+		t.Fatal("compute ends the setup")
+	}
+}

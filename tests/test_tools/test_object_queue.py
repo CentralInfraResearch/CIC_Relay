@@ -4,6 +4,7 @@ loop with a fake executor, fencing and the final check."""
 import json
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -242,6 +243,31 @@ class FakeExecutor:
             }
         return self.ready
 
+    # the covering map's controls split over the workers (shared_setup_split)
+    control_ns = {"m/p": 3_000_000_000, "m/q": 4_000_000_000, "m/r": 1_000_000_123}
+
+    def covering_only(self):
+        self.setups.append("covering")
+        return {
+            "schema": "objmutexec-covering/1",
+            "shared": {
+                "prepared_digest": self.prepared["prepared_digest"],
+                "tests": [],
+                "covering": {},
+                "timeout_ms": 0,
+            },
+            "packages": sorted(self.control_ns),
+            "covering_ms": 5,
+        }
+
+    def control(self, package):
+        self.setups.append(("control", package))
+        return {
+            "schema": "objmutexec-control/1",
+            "package": package,
+            "second_ns": self.control_ns[package],
+        }
+
     def measure(self, task: str, ids: list[str]) -> dict:
         self.requests.append(task)
         if self.fail_first > 0:
@@ -458,6 +484,73 @@ def test_one_worker_computes_the_covering_map_and_the_others_take_it(remote):
         oq.shared_setup(shared_b, late, "w4", 0, out=lambda *_: None) is None
         and late.setups == []
     )
+
+
+def test_the_timeout_rule_is_objmutexecs():
+    assert oq.control_timeout_ms([3_000_000_000, 4_000_000_000]) == 20_000
+    assert oq.control_timeout_ms([1_000_000_000]) == 10_000  # at least 10 s
+    assert oq.control_timeout_ms([]) == 10_000
+    assert (
+        oq.control_timeout_ms([2_500_000_401]) == 12_500
+    )  # whole milliseconds, truncated like Go's
+
+
+def split_run(remote, ns, names, absent=(), wait=30.0):
+    """shared_setup_split of every worker in names at once (absent: present, but never runs); {name: (map, setups)}."""
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    logs = {
+        n: oq.GitRefLog(other_clone(remote, n), "origin", ns)
+        for n in list(names) + list(absent)
+    }
+    for n in list(names) + list(
+        absent
+    ):  # every worker announces itself before the map is dealt
+        logs[n].write_once(f"P1/present/{n}.json", {"kind": "present", "worker": n})
+    exs = {n: FakeExecutor(ids) for n in names}
+    got: dict = {}
+
+    def run(n):
+        got[n] = oq.shared_setup(
+            logs[n], exs[n], n, wait, out=lambda *_: None, split_control=True
+        )
+
+    first = threading.Thread(target=run, args=(names[0],))
+    first.start()
+    time.sleep(0.5)  # the first claims the covering map
+    rest = [threading.Thread(target=run, args=(n,)) for n in names[1:]]
+    for t in rest:
+        t.start()
+    for t in [first, *rest]:
+        t.join(120)
+    return {n: (got.get(n), exs[n].setups) for n in names}
+
+
+def test_the_controls_are_split_over_the_workers_and_all_get_the_same_timeout(remote):
+    res = split_run(remote, "objq/split1", ["w1", "w2", "w3"])
+    maps = [m for m, _ in res.values()]
+    assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
+    # one worker computed the covering map, and every package's controls ran exactly once, on the worker dealt it
+    assert [n for n, (_, s) in res.items() if "covering" in s] == ["w1"]
+    ran = [
+        p for _, s in res.values() for x in s if isinstance(x, tuple) for p in [x[1]]
+    ]
+    assert sorted(ran) == ["m/p", "m/q", "m/r"]
+    assert all(
+        sum(isinstance(x, tuple) for x in s) == 1 for _, s in res.values()
+    )  # three packages over three workers
+
+
+def test_the_controls_of_a_worker_that_never_comes_are_run_by_the_others(remote):
+    res = split_run(remote, "objq/split2", ["w1", "w2"], absent=["w9"], wait=2.0)
+    maps = [m for m, _ in res.values()]
+    assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
+    ran = sorted(x[1] for _, s in res.values() for x in s if isinstance(x, tuple))
+    assert set(ran) == {
+        "m/p",
+        "m/q",
+        "m/r",
+    }  # w9's package too (by one or both waiting workers)
 
 
 def test_the_worker_sets_up_once_with_the_shared_map(remote):

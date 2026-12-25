@@ -507,6 +507,20 @@ class Executor:
         self.ready = self._line("during its setup")
         return self.ready
 
+    def covering_only(self) -> dict:
+        """The covering map alone (its controls split over the workers): the covering line."""
+        assert self.proc.stdin
+        self.proc.stdin.write(json.dumps({"covering": True}) + "\n")
+        self.proc.stdin.flush()
+        return self._line("while computing the covering map")
+
+    def control(self, package: str) -> dict:
+        """The two control runs of one package: the control line (second_ns)."""
+        assert self.proc.stdin
+        self.proc.stdin.write(json.dumps({"control": package}) + "\n")
+        self.proc.stdin.flush()
+        return self._line(f"in the control runs of {package}")
+
     def measure(self, task: str, ids: list[str]) -> dict:
         """One request, one answer."""
         assert self.proc.stdin and self.proc.stdout
@@ -527,8 +541,126 @@ class Executor:
         self.proc.wait(timeout=120)
 
 
-def shared_setup(
+def control_timeout_ms(second_ns: list[int]) -> int:
+    """objmutexec's timeoutRule: max(10 s, 5 x the slowest second control run), in whole milliseconds."""
+    return max(10_000_000_000, 5 * max(second_ns, default=0)) // 1_000_000
+
+
+def shared_setup_split(
     shared: GitRefLog, executor: Executor, name: str, wait: float, out=print
+) -> dict | None:
+    """shared_setup with the control runs split over the workers (CIR-01 P3): the shared map, or None after a
+    fallback to computing everything here.
+
+    Every worker announces itself (<key>/present/<worker>). The first to create <key>/claim.json computes the covering
+    map alone, deals its packages round robin over the workers present (itself included) and publishes map and deal
+    (<key>/covering-map.json). Every dealt worker runs the two control runs of its packages and publishes the second
+    run's duration (<key>/control/<worker>.json). When every package has one, each worker applies the timeout rule
+    (control_timeout_ms, the same as objmutexec's) to the same records, so all get the same timeout; the first writes
+    <key>/covering.json, which a worker coming later takes as it is. A dealt worker that does not publish within
+    `wait` has its packages run by the waiting workers themselves; no covering map within `wait`: computed here.
+    """
+    key = executor.prepared["prepared_digest"]
+    shared.write_once(f"{key}/present/{name}.json", {"kind": "present", "worker": name})
+    shared.refresh()
+    rec = shared.one(f"{key}/covering.json")
+    if rec:
+        return rec["shared"]
+    if shared.write_once(
+        f"{key}/claim.json", {"kind": "covering-claim", "worker": name}
+    ):
+        cov = executor.covering_only()
+        shared.refresh()
+        present = sorted(
+            {r["worker"] for r in shared.records(f"{key}/present").values()} | {name}
+        )
+        pkgs = list(cov["packages"])
+        cmap = {
+            "kind": "covering-map",
+            "worker": name,
+            "shared": cov["shared"],
+            "packages": pkgs,
+            "deal": {w: pkgs[i :: len(present)] for i, w in enumerate(present)},
+            "covering_ms": cov.get("covering_ms", 0),
+        }
+        shared.write_once(f"{key}/covering-map.json", cmap)
+        out(
+            f"{name}: computed and shared the covering map of {key[:16]} (covering {cmap['covering_ms']} ms;"
+            f" the controls of {len(pkgs)} packages dealt over {len(present)} workers)"
+        )
+    else:
+        deadline = time.time() + wait
+        cmap = None
+        while cmap is None:
+            shared.refresh()
+            rec = shared.one(f"{key}/covering.json")
+            if rec:
+                out(f"{name}: took the covering map of {key[:16]} from {rec['worker']}")
+                return rec["shared"]
+            cmap = shared.one(f"{key}/covering-map.json")
+            if cmap is None:
+                if time.time() >= deadline:
+                    out(
+                        f"{name}: no shared covering map within {wait:.0f}s, computing its own"
+                    )
+                    return None
+                time.sleep(2)
+    assert cmap is not None
+    mine = cmap["deal"].get(name, [])
+    t0 = time.time()
+    seconds = {p: int(executor.control(p)["second_ns"]) for p in mine}
+    if mine:
+        shared.write_once(
+            f"{key}/control/{name}.json",
+            {"kind": "control", "worker": name, "second_ns": seconds},
+        )
+    deadline = time.time() + wait
+    while True:
+        shared.refresh()
+        got: dict[str, int] = {}
+        for r in shared.records(f"{key}/control").values():
+            got.update(r["second_ns"])
+        missing = [p for p in cmap["packages"] if p not in got]
+        if not missing:
+            break
+        if time.time() >= deadline:
+            out(
+                f"{name}: the controls of {len(missing)} package(s) did not come within {wait:.0f}s; running them here"
+            )
+            late = {p: int(executor.control(p)["second_ns"]) for p in missing}
+            shared.write_once(
+                f"{key}/control/{name}-takeover.json",
+                {"kind": "control", "worker": name, "second_ns": late},
+            )
+            got.update(late)
+            break
+        time.sleep(1)
+    full = dict(
+        cmap["shared"],
+        timeout_ms=control_timeout_ms([got[p] for p in cmap["packages"]]),
+    )
+    if not shared.write_once(
+        f"{key}/covering.json",
+        {"kind": "covering", "worker": name, "shared": full, "split": True},
+    ):
+        shared.refresh()
+        rec = shared.one(f"{key}/covering.json")
+        if rec:
+            full = rec["shared"]
+    out(
+        f"{name}: timeout {full['timeout_ms']} ms from the controls of {len(cmap['packages'])} packages"
+        f" ({len(mine)} here, {time.time() - t0:.1f}s from the map)"
+    )
+    return full
+
+
+def shared_setup(
+    shared: GitRefLog,
+    executor: Executor,
+    name: str,
+    wait: float,
+    out=print,
+    split_control: bool = False,
 ) -> dict | None:
     """The covering map of this prepared session from another worker, or None after computing it here.
 
@@ -536,6 +668,8 @@ def shared_setup(
     others wait for it. A map is taken only for the same PreparedDigest (go-mutants' key for reusing evidence between
     sessions; objmutexec refuses any other). If it does not come within `wait`, a worker computes its own.
     """
+    if split_control:
+        return shared_setup_split(shared, executor, name, wait, out)
     key = executor.prepared["prepared_digest"]
     shared.refresh()
     rec = shared.one(f"{key}/covering.json")
@@ -908,7 +1042,18 @@ def batch_worker(
     jobs = int(policy.get("jobs", 4))
     weights = {t["task_id"]: task_weight(t, seconds, jobs) for t in ts["tasks"]}
     t_setup = time.time()
-    taken = shared_setup(shared, executor, name, share_wait, out) if shared else None
+    taken = (
+        shared_setup(
+            shared,
+            executor,
+            name,
+            share_wait,
+            out,
+            split_control=bool(policy.get("split_control")),
+        )
+        if shared
+        else None
+    )
     if not executor.ready:
         executor.setup(taken)
     setup_s = time.time() - t_setup

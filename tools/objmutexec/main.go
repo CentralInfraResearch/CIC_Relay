@@ -79,10 +79,31 @@ type Shared struct {
 	TimeoutMS      int64               `json:"timeout_ms"`
 }
 
-// Setup is the line serve reads after the prepared line.
+// Setup is the line serve reads after the prepared line. Compute and Shared end the setup. Covering and Control
+// (CIR-01 P3: the covering map's control runs split over the workers) are answered and the next setup line is read:
+// Covering computes the covering map alone (a CoveringLine, its Shared without a timeout), Control runs the two
+// control runs of one package (a ControlLine); the timeout rule over every package's ControlLine is controlTimeout's.
 type Setup struct {
-	Compute bool    `json:"compute"`
-	Shared  *Shared `json:"shared"`
+	Compute  bool    `json:"compute"`
+	Shared   *Shared `json:"shared"`
+	Covering bool    `json:"covering"`
+	Control  string  `json:"control"`
+}
+
+// CoveringLine answers Setup.Covering: the covering map without a timeout and the packages whose controls set it.
+type CoveringLine struct {
+	Schema     string   `json:"schema"`
+	Shared     *Shared  `json:"shared"`
+	Packages   []string `json:"packages"`
+	CoveringMS int64    `json:"covering_ms"`
+}
+
+// ControlLine answers Setup.Control: the duration of the second of the two control runs of one package.
+type ControlLine struct {
+	Schema    string `json:"schema"`
+	Package   string `json:"package"`
+	SecondNS  int64  `json:"second_ns"`
+	ElapsedMS int64  `json:"elapsed_ms"`
 }
 
 // Ready is the line serve writes once it can measure; the prepared line has the same shape, without the setup fields.
@@ -321,24 +342,45 @@ func (e *executor) loopScanner(ctx context.Context, sc *bufio.Scanner, enc *json
 	return sc.Err()
 }
 
-// controlTimeout is max(10s, 5 x the slowest second control run of every covering package), go-mutants' rule.
-func controlTimeout(ctx context.Context, s *gomutants.Session, pkgs []string) (time.Duration, error) {
-	slowest := time.Duration(0)
-	for _, p := range pkgs {
-		for run := 0; run < 2; run++ {
-			res, err := s.Control(ctx, gomutants.ControlRequest{Package: p, Timeout: 10 * time.Minute})
-			if err != nil {
-				return 0, fmt.Errorf("control of %s: %w", p, err)
-			}
-			if res.ExitCode != 0 || res.TimedOut {
-				return 0, fmt.Errorf("control of %s does not pass unmutated (exit %d)", p, res.ExitCode)
-			}
-			if run == 1 && res.Duration > slowest {
-				slowest = res.Duration
-			}
+// controller runs a control run of a package; *gomutants.Session is one.
+type controller interface {
+	Control(ctx context.Context, request gomutants.ControlRequest) (gomutants.ControlResult, error)
+}
+
+// controlSecond runs the two control runs of one package and returns the duration of the second.
+func controlSecond(ctx context.Context, s controller, p string) (time.Duration, error) {
+	second := time.Duration(0)
+	for run := 0; run < 2; run++ {
+		res, err := s.Control(ctx, gomutants.ControlRequest{Package: p, Timeout: 10 * time.Minute})
+		if err != nil {
+			return 0, fmt.Errorf("control of %s: %w", p, err)
+		}
+		if res.ExitCode != 0 || res.TimedOut {
+			return 0, fmt.Errorf("control of %s does not pass unmutated (exit %d)", p, res.ExitCode)
+		}
+		if run == 1 {
+			second = res.Duration
 		}
 	}
-	return max(10*time.Second, 5*slowest), nil
+	return second, nil
+}
+
+// timeoutRule is max(10s, 5 x the slowest second control run), go-mutants' rule.
+func timeoutRule(slowest time.Duration) time.Duration {
+	return max(10*time.Second, 5*slowest)
+}
+
+// controlTimeout is timeoutRule over the second control run of every covering package.
+func controlTimeout(ctx context.Context, s controller, pkgs []string) (time.Duration, error) {
+	slowest := time.Duration(0)
+	for _, p := range pkgs {
+		d, err := controlSecond(ctx, s, p)
+		if err != nil {
+			return 0, err
+		}
+		slowest = max(slowest, d)
+	}
+	return timeoutRule(slowest), nil
 }
 
 // packShared turns a covering map into its compact, deterministic form.
@@ -514,12 +556,21 @@ func serveLoggingOptions(ctx context.Context, root string, include []string, pro
 	}
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 1<<20), 256<<20)
-	if !sc.Scan() {
-		return errors.New("no setup line")
-	}
 	var setup Setup
-	if err := json.Unmarshal(sc.Bytes(), &setup); err != nil {
-		return fmt.Errorf("setup: %w", err)
+	for {
+		if !sc.Scan() {
+			return errors.New("no setup line")
+		}
+		setup = Setup{}
+		if err := json.Unmarshal(sc.Bytes(), &setup); err != nil {
+			return fmt.Errorf("setup: %w", err)
+		}
+		if done, err := answerSetup(ctx, s, cat.PreparedDigest, setup, enc); err != nil || done {
+			if err != nil {
+				return err
+			}
+			break
+		}
 	}
 	switch {
 	case setup.Shared != nil:
@@ -550,6 +601,40 @@ func serveLoggingOptions(ctx context.Context, root string, include []string, pro
 		return err
 	}
 	return e.loopScanner(ctx, sc, enc)
+}
+
+// setupSession is what answerSetup needs of a prepared session.
+type setupSession interface {
+	controller
+	CoveringTests(ctx context.Context) (map[string][]gomutants.TestRef, error)
+}
+
+// answerSetup answers a Covering or Control setup line (false: read the next one); true for a line that ends the
+// setup (Compute, Shared, or neither: serve decides).
+func answerSetup(ctx context.Context, s setupSession, prepared string, setup Setup, enc *json.Encoder) (bool, error) {
+	switch {
+	case setup.Control != "":
+		t := time.Now()
+		d, err := controlSecond(ctx, s, setup.Control)
+		if err != nil {
+			return false, err
+		}
+		return false, enc.Encode(ControlLine{
+			Schema: "objmutexec-control/1", Package: setup.Control, SecondNS: d.Nanoseconds(),
+			ElapsedMS: time.Since(t).Milliseconds(),
+		})
+	case setup.Covering:
+		t := time.Now()
+		covering, err := s.CoveringTests(ctx)
+		if err != nil {
+			return false, err
+		}
+		return false, enc.Encode(CoveringLine{
+			Schema: "objmutexec-covering/1", Shared: packShared(prepared, covering, 0),
+			Packages: coveringPackages(covering), CoveringMS: time.Since(t).Milliseconds(),
+		})
+	}
+	return true, nil
 }
 
 // main runs `objmutexec serve` with its flags; any error ends the process with status 1.
