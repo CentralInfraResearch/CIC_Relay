@@ -695,3 +695,78 @@ def test_the_plan_measures_in_its_own_session_when_one_worker_is_enough(
     args = ["covering", *common[:2], "--namespace", "objq/run16", "--out", str(cov)]
     assert oq.main([*args, "--decision", str(decision), *exe]) == 0
     assert "leaving the queue to the workers (leave)" in capsys.readouterr().out
+
+
+# --------------------------------------------------------------------------- static shares (CIR-01 P3)
+
+
+def test_write_many_creates_all_records_or_none(remote):
+    log = oq.GitRefLog(remote, "origin", "objq/many")
+    assert log.write_many([("a/1.json", {"k": 1}), ("a/2.json", {"k": 2})])
+    # one of the two exists already: the atomic push creates neither
+    assert not log.write_many([("a/3.json", {"k": 3}), ("a/2.json", {"k": 9})])
+    other = oq.GitRefLog(other_clone(remote, "many"), "origin", "objq/many")
+    other.refresh()
+    assert sorted(other.records("a")) == ["1.json", "2.json"]
+    assert other.one("a/2.json")["k"] == 2
+
+
+def test_static_shares_partition_the_task_set_the_same_way_everywhere(remote):
+    ts = taskset(remote)
+    shares = oq.static_assignment(ts, 2)
+    ids = sorted(t["task_id"] for s in shares for t in s)
+    assert ids == sorted(
+        t["task_id"] for t in ts["tasks"]
+    )  # each task in exactly one share
+    assert shares == oq.static_assignment(ts, 2)  # decided by the task set alone
+    assert shares[0][0] == ts["tasks"][0]  # the dearest task goes first, to share 1
+    assert all(len(s) for s in oq.static_assignment(ts, len(ts["tasks"])))
+    with pytest.raises(mp.PoolError):
+        oq.static_assignment(ts, 0)
+
+
+def test_two_static_workers_measure_their_shares_once_and_finalize_accepts(remote):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    a = oq.GitRefLog(remote, "origin", "objq/st1")
+    b = oq.GitRefLog(other_clone(remote, "st1"), "origin", "objq/st1")
+    ea, eb = FakeExecutor(ids), FakeExecutor(ids)
+    acct_a = oq.static_worker(a, ts, POLICY, "w1", ea, 1, 2, out=lambda *_: None)
+    acct_b = oq.static_worker(b, ts, POLICY, "w2", eb, 2, 2, out=lambda *_: None)
+    shares = oq.static_assignment(ts, 2)
+    assert ea.requests == [t["task_id"] for t in shares[0]]
+    assert eb.requests == [t["task_id"] for t in shares[1]]
+    assert acct_a["tasks"] + acct_b["tasks"] == len(ts["tasks"])
+    final = oq.finalize(b, ts, POLICY, CATALOGUE)
+    assert [m["id"] for m in final["mutants"]] == ids
+    assert final["epochs"] == {"1": len(ts["tasks"])}
+    assert set(final["workers"]) == {"w1", "w2"}
+
+
+def test_a_static_worker_refuses_a_task_someone_else_claimed(remote):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    log = oq.GitRefLog(remote, "origin", "objq/st2")
+    first = oq.static_assignment(ts, 1)[0][0]
+    assert (
+        mp.claim(log, ts, POLICY, "dyn")[0] == first
+    )  # a dynamic worker took the dearest task
+    ex = FakeExecutor(ids)
+    with pytest.raises(mp.PoolError) as e:
+        oq.static_worker(log, ts, POLICY, "w1", ex, 1, 1, out=lambda *_: None)
+    assert (
+        e.value.code == "STATIC_CONFLICT" and ex.requests == []
+    )  # never measured twice
+
+
+def test_a_failed_static_task_is_not_retried_and_finalize_refuses(remote):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    log = oq.GitRefLog(remote, "origin", "objq/st3")
+    ex = FakeExecutor(ids, fail_first=1)
+    acct = oq.static_worker(log, ts, POLICY, "w1", ex, 1, 1, out=lambda *_: None)
+    assert acct["failed"] == 1 and acct["tasks"] == len(ts["tasks"]) - 1
+    assert len(ex.requests) == len(ts["tasks"])  # each task asked once
+    with pytest.raises(mp.PoolError) as e:
+        oq.finalize(log, ts, POLICY, CATALOGUE)
+    assert e.value.code == "NOT_DONE"

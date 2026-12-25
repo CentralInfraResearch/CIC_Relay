@@ -43,6 +43,7 @@ objects:
   - mp.PoolError
   - self.ref
   - time.sleep
+  - recs.append
   - ln.split
   - out.index
   - self._parse
@@ -53,6 +54,7 @@ objects:
   - r.stdout.decode
   - r.stderr.decode
   - line.startswith
+  - x.startswith
   - rec.get
   - blob.stdout.decode
   - self.snapshot.items
@@ -74,6 +76,10 @@ objects:
   - name: write_once
     description: Create the record rel with body (stamped, digested); False if it exists already.
       Retried, then refused.
+  - name: write_many
+    description: 'Create several records in ONE atomic push (git push --atomic, a create-only
+      lease per ref): all are created, or none (False when one of them exists already). Retried
+      on an I/O error, then refused.'
   - name: refresh
     description: Read every record of the namespace from the remote (one fetch), verifying
       each digest.
@@ -256,6 +262,38 @@ objects:
   - mp.epoch_name
   - v.get
   - states.values
+- name: static_assignment
+  kind: function
+  decorators: []
+  description: 'The tasks of the task set in `count` fixed shares, decided before any worker
+    starts: longest processing time first (dearest task to the least loaded share; ties by
+    task id, then by share number), so every worker computes the same shares from the task
+    set alone. The tasks, their ids and their content are the task set''s, unchanged.'
+  references: []
+  calls:
+  - mp.PoolError
+- name: static_worker
+  kind: function
+  decorators: []
+  description: 'Measure share `index` (1-based) of static_assignment(ts, count), with the
+    queue''s records but without its coordination: no refresh of the log between tasks and
+    no race for a claim.'
+  references: []
+  calls:
+  - time.time
+  - log.write_once
+  - mp.PoolError
+  - executor.setup
+  - mp.plain
+  - mp.Heartbeat
+  - beat.start
+  - resp.get
+  - log.write_many
+  - executor.measure
+  - beat.stop
+  - executor.ready.items
+  - mp.epoch_name
+  - v.get
 - name: finalize
   kind: function
   decorators: []
@@ -316,5 +354,6 @@ objects:
   - fh.write
   - log.delete_all
   - shared.delete_all
+  - a.static.split
   - math.ceil
   - ex.prepared.items

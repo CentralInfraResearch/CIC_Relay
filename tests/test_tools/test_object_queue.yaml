@@ -279,3 +279,53 @@ objects:
   - oq.main
   - capsys.readouterr
   - cov.read_text
+- name: test_write_many_creates_all_records_or_none
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.write_many
+  - other.refresh
+  - other.records
+  - other.one
+- name: test_static_shares_partition_the_task_set_the_same_way_everywhere
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.static_assignment
+  - pytest.raises
+- name: test_two_static_workers_measure_their_shares_once_and_finalize_accepts
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.static_worker
+  - oq.static_assignment
+  - oq.finalize
+- name: test_a_static_worker_refuses_a_task_someone_else_claimed
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - pytest.raises
+  - oq.static_worker
+  - oq.static_assignment
+  - mp.claim
+- name: test_a_failed_static_task_is_not_retried_and_finalize_refuses
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.static_worker
+  - pytest.raises
+  - oq.finalize

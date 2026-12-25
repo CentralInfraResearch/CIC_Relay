@@ -127,6 +127,49 @@ class GitRefLog(mp.Log):
             time.sleep(1.0 * (attempt + 1))
         return False  # not reached
 
+    def write_many(self, items: list[tuple[str, dict]]) -> bool:
+        """Create several records in ONE atomic push (git push --atomic, a create-only lease per ref): all are created,
+        or none (False when one of them exists already). Retried on an I/O error, then refused.
+        """
+        recs, specs = [], []
+        for rel, body in items:
+            rec = {
+                "schema": mp.RECORD_SCHEMA,
+                **body,
+                "at": self.clock(),
+                "wall": self.wall(),
+            }
+            rec["digest"] = mp.digest(rec)
+            blob = self._git("hash-object", "-w", "--stdin", data=mp.canon(rec))
+            if blob.returncode:
+                raise mp.PoolError(
+                    "LOG_IO",
+                    f"{rel}: hash-object: {blob.stderr.decode(errors='replace').strip()}",
+                )
+            ref = self.ref(rel)
+            recs.append((rel, rec))
+            specs += [
+                f"--force-with-lease={ref}:",
+                f"{blob.stdout.decode().strip()}:{ref}",
+            ]
+        leases = [x for x in specs if x.startswith("--")]
+        refspecs = [x for x in specs if not x.startswith("--")]
+        for attempt in range(5):
+            r = self._git(
+                "push", "--porcelain", "--atomic", self.remote, *leases, *refspecs
+            )
+            text = r.stdout.decode(errors="replace") + r.stderr.decode(errors="replace")
+            if r.returncode == 0:
+                for rel, rec in recs:
+                    self.snapshot[rel] = rec
+                return True
+            if "already exists" in text or "stale info" in text:
+                return False
+            if attempt == 4:
+                raise mp.PoolError("LOG_IO", f"atomic push: {text.strip()[-400:]}")
+            time.sleep(1.0 * (attempt + 1))
+        return False  # not reached
+
     def refresh(self) -> None:
         """Read every record of the namespace from the remote (one fetch), verifying each digest."""
         f = self._git(
@@ -694,6 +737,187 @@ def worker(
     return {"worker": name, "tasks": done, "busy_seconds": round(busy, 1)}
 
 
+# --------------------------------------------------------------------------- static assignment (CIR-01 P3)
+
+
+def static_assignment(ts: dict, count: int) -> list[list[dict]]:
+    """The tasks of the task set in `count` fixed shares, decided before any worker starts: longest processing time
+    first (dearest task to the least loaded share; ties by task id, then by share number), so every worker computes
+    the same shares from the task set alone. The tasks, their ids and their content are the task set's, unchanged.
+    """
+    if count < 1:
+        raise mp.PoolError("STATIC", f"{count} shares")
+    shares: list[list[dict]] = [[] for _ in range(count)]
+    load = [0.0] * count
+    for t in sorted(ts["tasks"], key=lambda t: (-t["cost"], t["task_id"])):
+        k = min(range(count), key=lambda i: (load[i], i))
+        shares[k].append(t)
+        load[k] += t["cost"]
+    return shares
+
+
+def static_worker(
+    log: GitRefLog,
+    ts: dict,
+    policy: dict,
+    name: str,
+    executor: Executor,
+    index: int,
+    count: int,
+    out=print,
+    shared: GitRefLog | None = None,
+    share_wait: float = 600.0,
+) -> dict:
+    """Measure share `index` (1-based) of static_assignment(ts, count), with the queue's records but without its
+    coordination: no refresh of the log between tasks and no race for a claim.
+
+    The records are the dynamic worker's, unchanged (claim, heartbeat, result, cleanup, failed; epoch 1), so finalize,
+    the fencing of epochs and the exactly-once acceptance are the same. Only their writing differs: the result and the
+    cleanup of a task and the claim of the next one are created in one atomic push. A claim that already exists means
+    that someone else holds the task: refused (STATIC_CONFLICT), never measured twice. A failed task is recorded and
+    not retried: like a static shard, the run then has a task that is not DONE and finalize refuses it.
+    """
+    check_taskset(ts)
+    if not 1 <= index <= count:
+        raise mp.PoolError("STATIC", f"share {index} of {count}")
+    session_ids = sorted(m["id"] for m in executor.prepared["mutants"])
+    if session_ids != ts["catalogue_ids"]:
+        raise mp.PoolError(
+            "CATALOGUE_DRIFT",
+            f"the prepared session holds {len(session_ids)} mutants, the task set {len(ts['catalogue_ids'])}",
+        )
+    t_setup = time.time()
+    taken = shared_setup(shared, executor, name, share_wait, out) if shared else None
+    if not executor.ready:
+        executor.setup(taken)
+    setup_s = time.time() - t_setup
+    mine = static_assignment(ts, count)[index - 1]
+    out(
+        f"{name}: static share {index}/{count}: {len(mine)} tasks, {sum(t['cost'] for t in mine):.0f} s predicted"
+    )
+    log.write_once(
+        f"workers/{name}.json",
+        {
+            "kind": "worker",
+            "worker": name,
+            "static": {"index": index, "count": count, "tasks": len(mine)},
+            "ready": {
+                k: v
+                for k, v in executor.ready.items()
+                if k not in ("mutants", "shared")
+            },
+        },
+    )
+
+    def claim_body(t: dict) -> tuple[str, dict]:
+        return (
+            f"claims/{mp.plain(t['task_id'])}/{mp.epoch_name(1)}",
+            {
+                "kind": "claim",
+                "task_id": t["task_id"],
+                "epoch": 1,
+                "worker": name,
+                "lease_seconds": policy["lease_seconds"],
+            },
+        )
+
+    push_s = measure_s = 0.0
+    done = failed = 0
+    t0 = time.time()
+    if mine and not log.write_many([claim_body(mine[0])]):
+        raise mp.PoolError(
+            "STATIC_CONFLICT", f"{mine[0]['task_id'][:20]} is claimed already"
+        )
+    push_s += time.time() - t0
+    for i, task in enumerate(mine):
+        tid = mp.plain(task["task_id"])
+        beat = mp.Heartbeat(log, task["task_id"], 1, name, policy["heartbeat_seconds"])
+        beat.start()
+        t0 = time.time()
+        try:
+            resp = executor.measure(task["task_id"], task["expected"])
+        finally:
+            beat.stop()
+        seconds = time.time() - t0
+        measure_s += seconds
+        nxt = [claim_body(mine[i + 1])] if i + 1 < len(mine) else []
+        if resp.get("error"):
+            recs = [
+                (
+                    f"failed/{tid}/{mp.epoch_name(1)}",
+                    {
+                        "kind": "failed",
+                        "task_id": task["task_id"],
+                        "epoch": 1,
+                        "worker": name,
+                        "error": resp["error"],
+                    },
+                )
+            ]
+            failed += 1
+            out(f"{name}: task {tid[:12]} FAILED (not retried): {resp['error'][:200]}")
+        else:
+            recs = [
+                (
+                    f"results/{tid}/{mp.epoch_name(1)}",
+                    {
+                        "kind": "result",
+                        "plan_digest": ts["plan_digest"],
+                        "task_id": task["task_id"],
+                        "epoch": 1,
+                        "input_merkle_hash": task["input_merkle_hash"],
+                        "worker": name,
+                        "seconds": round(seconds, 3),
+                        "mutants": [
+                            {
+                                "id": v["id"],
+                                "status": v["status"],
+                                "duration_ms": v.get("duration_ms", 0),
+                                **({"retimed": True} if v.get("retimed") else {}),
+                                **(
+                                    {"attempts": v["attempts"]}
+                                    if v.get("attempts")
+                                    else {}
+                                ),
+                            }
+                            for v in resp["mutants"]
+                        ],
+                    },
+                ),
+                (
+                    f"cleanup/{tid}/{mp.epoch_name(1)}",
+                    {
+                        "kind": "cleanup",
+                        "task_id": task["task_id"],
+                        "epoch": 1,
+                        "worker": name,
+                        "ok": True,
+                        "problems": [],
+                    },
+                ),
+            ]
+            done += 1
+        t1 = time.time()
+        if not log.write_many(recs + nxt):
+            raise mp.PoolError(
+                "STATIC_CONFLICT",
+                f"a record of {tid[:20]} or the claim of the next task exists already",
+            )
+        push_s += time.time() - t1
+        out(
+            f"{name}: task {tid[:12]} ({len(task['expected'])} mutants) in {seconds:.1f}s"
+        )
+    return {
+        "worker": name,
+        "static": f"{index}/{count}",
+        "tasks": done,
+        "failed": failed,
+        "setup_seconds": round(setup_s, 1),
+        "measure_seconds": round(measure_s, 1),
+        "record_push_seconds": round(push_s, 1),
+    }
+
+
 # --------------------------------------------------------------------------- finalize
 
 
@@ -834,6 +1058,11 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--name", required=True)
     w.add_argument("--executor", nargs=argparse.REMAINDER, required=True)
     w.add_argument("--wait-taskset", type=float, default=900.0)
+    w.add_argument(
+        "--static",
+        metavar="K/N",
+        help="measure share K of N fixed shares of the task set (static_assignment), without the queue's coordination",
+    )
     wq = sub.choices["wanted"]
     wq.add_argument("--wait-taskset", type=float, default=900.0)
     wq.add_argument(
@@ -939,6 +1168,16 @@ def main(argv: list[str] | None = None) -> int:
                 raise mp.PoolError(
                     "TREE", "this checkout is not the tree of the task set"
                 )
+            if a.static:
+                share, shares = (int(x) for x in a.static.split("/"))
+                ex = Executor(a.executor)
+                print(
+                    f"{a.name}: session prepared {json.dumps({key: v for key, v in ex.prepared.items() if key != 'mutants'})}"
+                )
+                acct = static_worker(log, ts, policy, a.name, ex, share, shares, shared=shared)
+                ex.close()
+                print(json.dumps(acct))
+                return 0 if not acct["failed"] else 2
             why = work_for(log, ts, policy)
             if not why:
                 print(
