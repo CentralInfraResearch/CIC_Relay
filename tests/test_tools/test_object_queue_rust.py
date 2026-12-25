@@ -54,6 +54,8 @@ LISTING = [
     entry("pk/src/lib.rs", 11, "canonical", "Some(String::new())", 9),
     entry("pk/src/lib.rs", 30, "<impl Foo for Bar>::run", "Default::default()", 29),
     entry("pk/src/other.rs", 5, "helper", "None", 4),
+    # a struct-literal field deletion: cargo-mutants 27.1.0 adds it past -F (objmutexec_rust.FILTER_BYPASS)
+    entry("pk/src/lib.rs", 31, "<impl Foo for Bar>::run", "", 29, genre="StructField"),
 ]
 # what the fake reports per mutant name
 SUMMARY = {
@@ -61,6 +63,7 @@ SUMMARY = {
     LISTING[1]["name"]: "MissedMutant",
     LISTING[2]["name"]: "Timeout",
     LISTING[3]["name"]: "Unviable",
+    LISTING[4]["name"]: "CaughtMutant",
 }
 OBJECTS = [  # object_model's Rust objects (id, file, name, span) for the join
     {
@@ -96,7 +99,10 @@ FAKE = textwrap.dedent("""\
                      "phase_results": [{"phase": "Build", "duration": 4.0}, {"phase": "Test", "duration": cfg["baseline_test"]}]})
     if "--timeout" in a:
         open(os.environ["FAKE_CARGO_CFG"] + ".timeouts", "a").write(a[a.index("--timeout") + 1] + "\\n")
-    names = [m["name"] for m in cfg["listing"] if re.search(regex, m["name"])]
+    files = [a[i + 1] for i, x in enumerate(a) if x == "-f"]
+    pool = [m for m in cfg["listing"] if not files or m["file"] in files]
+    names = [m["name"] for m in pool if re.search(regex, m["name"]) or m["genre"] == "StructField"]
+    names += cfg.get("inject", [])
     names = [n for n in names if n not in cfg.get("drop", [])]
     for n in names:
         rows.append({"scenario": {"Mutant": {"name": n}}, "summary": cfg["summary"][n],
@@ -151,7 +157,7 @@ def test_mutant_ids_are_stable_unique_and_64_hex():
     assert [c["id"] for c in cat] == [
         c["id"] for c in oqr.catalogue(json.loads(json.dumps(LISTING)))
     ]
-    assert len({c["id"] for c in cat}) == 4 and all(len(c["id"]) == 64 for c in cat)
+    assert len({c["id"] for c in cat}) == 5 and all(len(c["id"]) == 64 for c in cat)
     other = dict(LISTING[0], replacement="Some(x)")
     assert (
         oqr.mutant_id(other) != cat[0]["id"]
@@ -206,6 +212,7 @@ def test_serve_computes_the_timeout_from_the_tools_baseline_and_maps_the_verdict
         ids[1]: "LIVED",
         ids[2]: "TIMED OUT",
         ids[3]: "NOT VIABLE",
+        ids[4]: "KILLED",
     }
     # the task ran with the computed timeout, without a baseline of its own
     assert Path(os.environ["FAKE_CARGO_CFG"] + ".timeouts").read_text().split() == [
@@ -284,7 +291,32 @@ def test_the_rust_queue_runs_end_to_end_through_object_queue(fake, remote):
     )
     ex.close()
     fin = oq.finalize(log, ts, q.POLICY, oqr.catalogue_doc(LISTING))
-    assert fin["statuses"] == {"KILLED": 1, "LIVED": 1, "TIMED OUT": 1, "NOT VIABLE": 1}
+    # the StructField mutant also ran in the other tasks of pk/src/lib.rs, but is answered once, by its own task
+    assert fin["statuses"] == {"KILLED": 2, "LIVED": 1, "TIMED OUT": 1, "NOT VIABLE": 1}
+
+
+def test_a_struct_field_mutant_past_the_name_filter_is_run_but_not_answered(fake):
+    ids = [c["id"] for c in oqr.catalogue(LISTING)]
+    _, _, ans = serve(fake, {"compute": True}, [{"task": "T1", "mutants": [ids[0]]}])
+    assert [m["id"] for m in ans["mutants"]] == [ids[0]] and ans["filter_bypassed"] == 1
+    # the file filter applies: pk/src/other.rs has no StructField mutant, so none comes in
+    _, _, ans = serve(fake, {"compute": True}, [{"task": "T2", "mutants": [ids[3]]}])
+    assert [m["id"] for m in ans["mutants"]] == [ids[3]] and ans["filter_bypassed"] == 0
+
+
+def test_an_unrequested_verdict_of_another_genre_is_an_error(fake):
+    ids = [c["id"] for c in oqr.catalogue(LISTING)]
+    _, _, ans = serve(
+        fake,
+        {"compute": True},
+        [{"task": "T1", "mutants": [ids[0]]}],
+        inject=[LISTING[1]["name"]],
+    )
+    assert (
+        "error" in ans
+        and "extra" in ans["error"]
+        and "Some(String::new())" in ans["error"]
+    )
 
 
 @pytest.fixture

@@ -132,6 +132,20 @@ objects:
   - oq.finalize
   - oq.tree_of
   - oqr.catalogue_doc
+- name: test_a_struct_field_mutant_past_the_name_filter_is_run_but_not_answered
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.catalogue
+- name: test_an_unrequested_verdict_of_another_genre_is_an_error
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oqr.catalogue
 - name: remote
   kind: function
   decorators:

@@ -21,6 +21,10 @@ objects:
   kind: const
   description: ''
   references: []
+- name: FILTER_BYPASS
+  kind: const
+  description: ''
+  references: []
 - name: REGEX_META
   kind: const
   description: ''
@@ -75,18 +79,20 @@ objects:
   - r.stderr.strip
   - b.stderr.strip
   - json.dumps
+  - self.by_name.get
   - dur.get
   methods:
   - name: __init__
     description: Hold the root and the cargo command; nothing runs yet.
   - name: _run
-    description: ''
+    description: Run cargo; refuse an exit code other than cargo-mutants' 0, 2 (missed) and
+      3 (timeout).
   - name: _version
-    description: ''
+    description: The stdout of a version command; empty if the program is missing.
   - name: prepare
     description: The listing, a test build, the prepared line.
   - name: _mutants
-    description: ''
+    description: One cargo-mutants run of these mutants (with -f for their files), its outcomes.json.
   - name: compute
     description: cargo-mutants' own baseline, with the first mutant of the listing; the test
       timeout by its rule.

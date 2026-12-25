@@ -50,6 +50,11 @@ MINIMUM_TEST_TIMEOUT_S = (
 TEST_TIMEOUT_MULTIPLIER = (
     5.0  # cargo-mutants 27.1.0 timeouts.rs: test_timeout_multiplier default
 )
+# cargo-mutants 27.1.0 (visit.rs, visit_expr_struct) adds every struct-literal field deletion (genre StructField)
+# without its name filter: -F and exclude_re never drop one. A file filter (-f) does apply (a file outside it is not
+# visited), so a task runs with -f for its own files, and a StructField mutant of those files that it did not ask for
+# (a listed one, its own task measures it) is run but not answered; any other unrequested verdict is an error.
+FILTER_BYPASS = {"StructField"}
 REGEX_META = set("\\.+*?()|[]{}^$#&-~")
 
 
@@ -83,10 +88,12 @@ class Session:
         self.cargo = cargo
         self.listing: list[dict] = []
         self.by_id: dict[str, dict] = {}
+        self.by_name: dict[str, dict] = {}
         self.timeout_s = 0.0
         self.prepared: dict = {}
 
     def _run(self, args: list[str], what: str) -> subprocess.CompletedProcess:
+        """Run cargo; refuse an exit code other than cargo-mutants' 0, 2 (missed) and 3 (timeout)."""
         r = subprocess.run(
             [self.cargo, *args], cwd=self.root, capture_output=True, text=True
         )
@@ -99,6 +106,7 @@ class Session:
         return r
 
     def _version(self, args: list[str]) -> str:
+        """The stdout of a version command; empty if the program is missing."""
         try:
             r = subprocess.run(args, cwd=self.root, capture_output=True, text=True)
         except FileNotFoundError:
@@ -112,6 +120,7 @@ class Session:
         self.listing = json.loads(r.stdout)
         cat = oqr.catalogue(self.listing)
         self.by_id = {c["id"]: m for c, m in zip(cat, self.listing)}
+        self.by_name = {m["name"]: m for m in self.listing}
         b = subprocess.run(
             [self.cargo, "test", "--workspace", "--no-run", "--locked"],
             cwd=self.root,
@@ -147,18 +156,13 @@ class Session:
         return self.prepared
 
     def _mutants(self, names: list[str], timeout_s: float | None) -> dict:
+        """One cargo-mutants run of these mutants (with -f for their files), its outcomes.json."""
         out = tempfile.mkdtemp(prefix="objmutexec-rust-")
+        files = sorted({self.by_name[n]["file"] for n in names})
         try:
-            args = [
-                "mutants",
-                "--workspace",
-                "--in-place",
-                "--no-shuffle",
-                "-F",
-                exact_regex(names),
-                "-o",
-                out,
-            ]
+            args = ["mutants", "--workspace", "--in-place", "--no-shuffle"]
+            args += [a for f in files for a in ("-f", f)]  # see FILTER_BYPASS
+            args += ["-F", exact_regex(names), "-o", out]
             args += (
                 ["--baseline", "skip", "--timeout", str(timeout_s)] if timeout_s else []
             )
@@ -201,9 +205,13 @@ class Session:
             verdicts = qg.rust_verdicts(outcomes, f"task {task[:20]}")
         except (ExecError, qg.GateError, OSError, ValueError) as e:
             return {"task": task, "error": str(e)}
-        if sorted(verdicts) != sorted(names):
-            missing = sorted(set(names) - set(verdicts))
-            extra = sorted(set(verdicts) - set(names))
+        missing = sorted(set(names) - set(verdicts))
+        extra = sorted(set(verdicts) - set(names))
+        bypassed = [
+            n for n in extra if self.by_name.get(n, {}).get("genre") in FILTER_BYPASS
+        ]
+        if missing or len(bypassed) != len(extra):
+            extra = sorted(set(extra) - set(bypassed))
             return {
                 "task": task,
                 "error": f"verdicts do not match the request: missing {missing[:2]}, extra {extra[:2]}",
@@ -235,7 +243,10 @@ class Session:
                     "duration_ms": int(dur.get(n, 0) * 1000),
                 }
                 for n, v in sorted(verdicts.items())
+                if n in names
             ],
+            # the bypassing mutants of the task's files that it did not ask for: measured, not answered
+            "filter_bypassed": len(bypassed),
             "seconds": round(time.time() - t0, 3),
         }
 
