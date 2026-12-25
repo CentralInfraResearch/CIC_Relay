@@ -100,6 +100,22 @@ objects:
   references: []
   calls:
   - subprocess.run
+- name: taskset_body
+  kind: function
+  decorators: []
+  description: 'The task set without its selection and plan digest: whole objects
+    as tasks, the dearest first, a dear object cut into parts, the small objects of
+    a file bundled up to min_task_seconds. Shared by the Go (make_tasks) and the Rust
+    (object_queue_rust.make_rust_tasks) task sets.'
+  references: []
+  calls:
+  - mp.digest
+  - tasks.sort
+  - groups.items
+  - open_by_file.get
+  - bundles.append
+  - tasks.append
+  - math.ceil
 - name: make_tasks
   kind: function
   decorators: []

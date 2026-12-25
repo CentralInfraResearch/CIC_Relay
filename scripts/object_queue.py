@@ -299,6 +299,49 @@ def make_tasks(
         if selection
         else all_muts
     )
+    ts_body = taskset_body(
+        all_muts,
+        muts,
+        owner,
+        om.digest(catalogue["mutants"]),
+        cost,
+        tree,
+        tools,
+        jobs,
+        min_task_seconds,
+        max_task_seconds,
+    )
+    if selection:
+        # diff mode: the tasks hold the selected mutants only; the session still prepares the whole catalogue
+        ts_body["selected_ids"] = sorted(m["id"] for m in muts)
+        ts_body["selection"] = {
+            k: selection[k] for k in ("base", "head", "full", "include")
+        } | {
+            "digest": om.digest(selection),
+            "tests_covering_nothing": tests_covering_nothing(
+                all_muts, selection, covering, module
+            ),
+        }
+    return {**ts_body, "plan_digest": mp.digest(ts_body)}
+
+
+def taskset_body(
+    all_muts: list[dict],
+    muts: list[dict],
+    owner: dict[str, str | None],
+    catalogue_digest: str,
+    cost: dict,
+    tree: str,
+    tools: dict,
+    jobs: int,
+    min_task_seconds: float,
+    max_task_seconds: float = float("inf"),
+) -> dict[str, Any]:
+    """The task set of any language (Go: make_tasks, Rust: make_rust_tasks): the mutants grouped by their object
+    (owner; a mutant in no single object is a group of its file), the dearest object first, an object dearer than
+    max_task_seconds cut into parts in source order (start_byte), the small objects of a file bundled up to
+    min_task_seconds.
+    """
     groups: dict[tuple[str, str], list[dict]] = {}
     for m in muts:
         # a mutant in no single object is a group of its file's own: measured, never attributed
@@ -344,7 +387,7 @@ def make_tasks(
     input_hash = mp.digest(
         {
             "tree": tree,
-            "catalogue": om.digest(catalogue["mutants"]),
+            "catalogue": catalogue_digest,
             "tools": tools,
             "rules": EXECUTOR_RULES,
         },
@@ -367,26 +410,14 @@ def make_tasks(
             }
         )
     tasks.sort(key=lambda t: (-t["cost"], t["task_id"]))
-    ts_body: dict[str, Any] = {
+    return {
         "schema": TASKSET_SCHEMA,
         "tree": tree,
         "tools": tools,
-        "catalogue_digest": om.digest(catalogue["mutants"]),
+        "catalogue_digest": catalogue_digest,
         "catalogue_ids": sorted(m["id"] for m in all_muts),
         "tasks": tasks,
     }
-    if selection:
-        # diff mode: the tasks hold the selected mutants only; the session still prepares the whole catalogue
-        ts_body["selected_ids"] = sorted(m["id"] for m in muts)
-        ts_body["selection"] = {
-            k: selection[k] for k in ("base", "head", "full", "include")
-        } | {
-            "digest": om.digest(selection),
-            "tests_covering_nothing": tests_covering_nothing(
-                all_muts, selection, covering, module
-            ),
-        }
-    return {**ts_body, "plan_digest": mp.digest(ts_body)}
 
 
 def planned_ids(ts: dict) -> list[str]:
