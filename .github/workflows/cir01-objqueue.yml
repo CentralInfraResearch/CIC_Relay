@@ -24,7 +24,7 @@ name: cir01-objqueue
 
 on:
   push:
-    branches: ["research/cir-01-objqueue*"]
+    branches: ["research/cir-01-objqueue*"]  # research/cir-01-objqueue-module*: the whole module (FULL_SCOPE below)
   pull_request:
     branches: ["research/cir-01-diffdemo-base*"]
 
@@ -41,9 +41,11 @@ env:
   # and the covering map could not be shared between them
   PYTHONDONTWRITEBYTECODE: "1"
   # an object dearer than this (predicted seconds of one worker) is cut into parts; the result stays the object's
-  MAX_TASK_SECONDS: "60"
+  MAX_TASK_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && '300' || '60' }}
   # the full mode's fixed research scope
-  FULL_SCOPE: "pkg/m5evidence/*.go pkg/hostsign/*.go tools/cidag/*.go pkg/principal/*.go"
+  # (CIR-01 P3: on a research/cir-01-objqueue-module* branch every package of the module, as gremlins' FULL measures)
+  FULL_SCOPE: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && 'module' || 'pkg/m5evidence/*.go pkg/hostsign/*.go tools/cidag/*.go pkg/principal/*.go' }}
+  MAX_WORKERS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && '15' || '16' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
 
@@ -91,6 +93,8 @@ jobs:
               --objinventory "$RUNNER_TEMP/objinventory" --out "$T/selection.json" | tee -a "$GITHUB_STEP_SUMMARY"
             include=$(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["include"]))' "$T/selection.json")
             sel=(--selection "$T/selection.json" --worker-seconds "$WORKER_SECONDS")
+          elif [ "$FULL_SCOPE" = module ]; then
+            include=$(go list -f '{{.Dir}}' ./... | sed "s#^$PWD/##; s#\$#/*.go#" | tr '\n' ' ')
           else
             include="$FULL_SCOPE"
           fi
@@ -124,7 +128,8 @@ jobs:
           fi
           python3 scripts/object_queue.py tasks --catalogue "$T/catalogue.json" --inventory "$T/inventory.json" \
             --module centralrelay --root . --costs docs/research/cir-01/p1a-evidence/objqueue/costs.json \
-            --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --out "$T/taskset.json" "${sel[@]}"
+            --tools "$T/tools.json" --jobs "$JOBS" --max-task-seconds "$MAX_TASK_SECONDS" --max-workers "$MAX_WORKERS" \
+            --out "$T/taskset.json" "${sel[@]}"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
           if [ -n "$solo" ]; then
             [ -f "$T/decision" ] || echo leave > "$T/decision"  # nothing to measure: tasks wrote no decision
@@ -150,7 +155,7 @@ jobs:
   worker:
     name: objqueue (worker ${{ matrix.worker }})
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     # A worker's failure is not the verdict: its tasks go back to the queue when the lease runs out, and finalize refuses
     # unless every task is DONE and every mutant has exactly one result. So a worker that dies (round 3: w2, a failed
     # instrumented verification) does not turn the run red; finalize does, and it names the workers that did not join.
@@ -188,11 +193,43 @@ jobs:
           INCLUDE: ${{ needs.plan.outputs.include }}
         run: |
           set -o pipefail
+          census() { python3 - "$1" <<'PY'
+          import json, os, subprocess, sys
+          c = subprocess.run(["go", "env", "GOCACHE"], capture_output=True, text=True).stdout.strip()
+          out = {}
+          for sub in sorted(os.listdir(c)) if os.path.isdir(c) else []:
+              d = os.path.join(c, sub)
+              if len(sub) != 2 or not os.path.isdir(d):
+                  continue
+              for n in os.listdir(d):
+                  if n.endswith("-a"):
+                      try:
+                          p = open(os.path.join(d, n)).read().split()
+                      except OSError:
+                          continue
+                      if len(p) >= 4 and p[0] == "v1" and p[1] == n[:-2]:
+                          out[n[:-2]] = [p[2], int(p[3])]
+          json.dump(out, open(sys.argv[1], "w"))
+          print(len(out), "cache entries")
+          PY
+          }
+          census "$RUNNER_TEMP/census-before.json"  # CIR-01 P3: the go command's cache entries before and after
           set -f  # the include patterns are globs for go-mutants, not for the shell
           inc=(); for i in $INCLUDE; do inc+=(--include "$i"); done
           python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
             --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
             "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
+          set +f
+          census "$RUNNER_TEMP/census-after.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: ${{ always() && steps.wanted.outputs.wanted == 'true' }}
+        with:
+          name: objqueue-census-w${{ matrix.worker }}
+          path: |
+            ${{ runner.temp }}/census-before.json
+            ${{ runner.temp }}/census-after.json
+            ${{ runner.temp }}/worker.log
+          if-no-files-found: warn
 
   finalize:
     name: objqueue (finalize)
