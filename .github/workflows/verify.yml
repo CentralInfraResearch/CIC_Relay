@@ -11,12 +11,13 @@ on:
   pull_request:
     branches: ["**"]
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
+# The jobs run the code of a pull request: read only, whatever the repository's default token permission is.
 permissions:
   contents: read
-  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
+  pull-requests: read   # the approval comments of a changed measuring-tool pin file (measurement-reference)
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   verify:
@@ -74,11 +75,6 @@ jobs:
       - name: Golden verify
         run: |
           BINARY=./output/dev/canonicalize make verify
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}
 
   coverage:
     runs-on: ubuntu-latest
@@ -223,11 +219,6 @@ jobs:
   # (.github/workflows/mutation.yml) — it runs daily on `main` and on demand
   # (workflow_dispatch), not on every PR, to conserve Actions minutes. Run it
   # locally before risky changes: `make mutate-all`, `make mutate-rust`.
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}
 
   python:
     # Quality + test gate for the Python tooling (tools/, tests/). Mirrors the
@@ -302,11 +293,6 @@ jobs:
         # `go test ./...`, so it is tested here.
         working-directory: tools/goastdump
         run: go test ./...
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}
 
   rust:
     # Quality + test gate for the Rust workspace (Cargo.toml + connections/…).
@@ -400,11 +386,6 @@ jobs:
           "$RUNNER_TEMP/$DENY/cargo-deny" --format json --manifest-path testdata/cargo-deny-probe/yanked/Cargo.toml \
             --all-features --config deny.toml check advisories 2> "$RUNNER_TEMP/deny-probe.jsonl" || code=$?
           python3 scripts/cargo_deny_probe_reason.py "$code" "$RUNNER_TEMP/deny-probe.jsonl" pin-project-lite 0.2.17
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}
 
   ffi:
     # Live Rust↔Go FFI bridge gate: builds the cic-ffi staticlib and links it
@@ -435,8 +416,3 @@ jobs:
           set -euo pipefail
           CGO_ENABLED=1 CGO_LDFLAGS="-L$PWD/target/release" \
             go test -tags ffi_cgo -count=1 -v ./pkg/cicffi/...
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}

@@ -13,12 +13,30 @@ objects:
     is configured with, none of them from a package.'
   implements: []
   references: []
+- name: DependentsPins
+  kind: struct
+  description: 'DependentsPins is the host''s dependents read the operator pinned:
+    the same facts the host is configured with, none of them from a package.'
+  implements: []
+  references: []
 - name: AbsencePins
   kind: struct
   description: AbsencePins are the provider's life-cycle semantics the operator pinned
     for reading an absence.
   implements: []
   references: []
+- name: complete
+  kind: method
+  receiver: DependentsPins
+  description: complete reports whether every pin of the dependents read is set.
+  references: []
+  calls: []
+- name: parseDependentsPins
+  kind: func
+  description: parseDependentsPins reads the dependents member of the delete_target
+    of a policy file.
+  references: []
+  calls: []
 - name: complete
   kind: method
   receiver: DeletePins
@@ -68,6 +86,34 @@ objects:
   references:
   - approval.DeleteDecision
   calls: []
+- name: withDependentsFiles
+  kind: func
+  description: withDependentsFiles adds the dependents files to the required files
+    and, right after the observation, to the proof chain. The input slices are not
+    changed.
+  references: []
+  calls: []
+- name: stepDeleteDependents
+  kind: method
+  receiver: run
+  description: 'stepDeleteDependents shows, from the retained bytes, what the host''s
+    own read of the object''s dependents showed when the delete was authorized: the
+    evidence is the one the observed state binds, it is a read the host made (its
+    record is the one the authority names), it is whole and shows no dependent, it
+    precedes the delete in the host''s order, and the observed state carries no list
+    of the caller''s. A package whose policy pins no dependents read is not asked
+    for it. Nothing here removes the risk that a dependent appeared after the read:
+    that is a statement about the moment of the observation only.'
+  references:
+  - resolutionjudge.DependentsRecord
+  - resolutionjudge.DependentsInteractionDigest
+  - resolutionjudge.DependentsOrigin
+  - resolutionjudge.DependentsJudge
+  - resolutionjudge.DependentsOrigin.Judge
+  calls:
+  - resolutionjudge.DependentsInteractionDigest
+  - resolutionjudge.DependentsOrigin.Judge
+  - resolutionjudge.DependentsRecord
 - name: stepDeleteRecord
   kind: method
   receiver: run
@@ -253,8 +299,24 @@ objects:
   description: 'ReasonDeleteNotReleased is a package of a delete the ledger has not
     released: accepted by the provider, absence not closed.'
   references: []
+- name: ReasonDependentsNotProven
+  kind: const
+  description: 'ReasonDependentsNotProven is a delete package whose dependents evidence
+    is missing, not the host''s own read, not bound by the observed state, not whole,
+    or that shows a dependent: dependency-freedom is not established.'
+  references: []
 - name: ReasonClosingMismatch
   kind: const
   description: ReasonClosingMismatch is a closing that does not name this delete,
     its Decision, or this evidence.
+  references: []
+- name: DependentsEvidenceFile
+  kind: const
+  description: DependentsEvidenceFile is the file of a delete package that retains
+    the host's own dependents read.
+  references: []
+- name: DependentsAuthzFile
+  kind: const
+  description: DependentsAuthzFile is the file that retains the authority that read
+    was made under; both follow the observation in the proof chain.
   references: []

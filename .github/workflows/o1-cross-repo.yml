@@ -16,7 +16,6 @@ on:
 # Reads and checks only.
 permissions:
   contents: read
-  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 env:
   # The module checkout this gate runs against. Moving it is a reviewed change to this file.
@@ -47,8 +46,3 @@ jobs:
         env:
           O1_MODULE_COMMIT: ${{ env.MODULE_COMMIT }}
         run: scripts/o1_int04_acceptance.sh module-repo
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}

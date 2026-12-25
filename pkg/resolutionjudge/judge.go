@@ -89,19 +89,22 @@ type document struct {
 // sha is the sha256: digest of the bytes.
 func sha(b []byte) string { s := sha256.Sum256(b); return "sha256:" + hex.EncodeToString(s[:]) }
 
-// decode reads the evidence strictly.
-func decode(evidence []byte) (*document, []byte, []byte, error) {
+// decode reads the evidence of the resolution read strictly.
+func decode(evidence []byte) (*document, []byte, []byte, error) { return decodeKind(evidence, Kind) }
+
+// decodeKind reads the evidence strictly as a document of the given kind.
+func decodeKind(evidence []byte, kind string) (*document, []byte, []byte, error) {
 	dec := json.NewDecoder(bytes.NewReader(evidence))
 	dec.DisallowUnknownFields()
 	var doc document
 	if err := dec.Decode(&doc); err != nil {
-		return nil, nil, nil, refuse("not a %s: %v", Kind, err)
+		return nil, nil, nil, refuse("not a %s: %v", kind, err)
 	}
 	if dec.More() {
 		return nil, nil, nil, refuse("trailing data after the document")
 	}
-	if doc.Kind != Kind {
-		return nil, nil, nil, refuse("kind is %q, not %s", doc.Kind, Kind)
+	if doc.Kind != kind {
+		return nil, nil, nil, refuse("kind is %q, not %s", doc.Kind, kind)
 	}
 	body, err := base64.StdEncoding.Strict().DecodeString(doc.BodyB64)
 	if err != nil || doc.BodyB64 == "" {
@@ -169,7 +172,11 @@ func ReadRecord(evidence []byte) (hostsign.Record, error) {
 // checkRead binds the record, the headers document and the body to the pinned read and to each other.
 func (j Judge) checkRead(doc *document, body, hdoc []byte) error {
 	r := doc.Interaction
-	wantQuery := sha([]byte(hostsign.CanonicalQuery(map[string]string{j.ScopeQueryKey: doc.ScopeID, j.NameQueryKey: doc.LogicalTarget})))
+	query := map[string]string{j.NameQueryKey: doc.LogicalTarget}
+	if j.ScopeQueryKey != "" { // a read of a provider that filters by the object alone carries no scope
+		query[j.ScopeQueryKey] = doc.ScopeID
+	}
+	wantQuery := sha([]byte(hostsign.CanonicalQuery(query)))
 	if r.Decision != "allowed" || r.Method != "GET" || r.Status == nil || *r.Status != 200 {
 		return refuse("the read is not an allowed GET answered 200")
 	}

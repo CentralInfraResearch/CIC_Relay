@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 env:
   # The Engine checkout this gate runs against. Moving it is a reviewed change to this file.
@@ -41,8 +40,3 @@ jobs:
           [ "$(git -C engine-repo rev-parse HEAD)" = "$ENGINE_COMMIT" ]
       - name: Real evaluator binary, real client
         run: scripts/engine_cross_repo.sh engine-repo "$ENGINE_COMMIT"
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}

@@ -8,9 +8,9 @@ on:
   push:
     branches: ["main"]
 
+# The job runs the code of a pull request: read only, whatever the repository's default token permission is.
 permissions:
   contents: read
-  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 jobs:
   manifest:
@@ -30,8 +30,3 @@ jobs:
             echo "MANIFEST drift detected. Run: scripts/gen_manifest.sh . MANIFEST.sha256"
             exit 1
           fi
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}

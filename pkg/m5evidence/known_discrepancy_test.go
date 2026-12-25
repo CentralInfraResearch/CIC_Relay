@@ -1,6 +1,7 @@
 // Known discrepancies between the signing side and the verifier, or inside the verifier, found by the CIR-01 survivor
-// review (docs/research/cir-01/p1a-evidence/objqueue/eqrev2). Each test pins the CURRENT behaviour so that a change to
-// it is seen; whether the behaviour is right is the owner's decision (CIR-01 D11, HOLD), not these tests'.
+// review (CentralInfraResearch/CIC_Relay PR #2, docs/research/cir-01/p1a-evidence/objqueue/eqrev2 at 375a248). Each test
+// pins the CURRENT behaviour so that a change to it is seen. A passing test does NOT accept the behaviour as correct:
+// that is the owner's decision in the linked issue (#329, #330, #331), not these tests'.
 package m5evidence_test
 
 import (
@@ -22,6 +23,7 @@ import (
 
 // An adoption Decision whose wire bytes carry an empty expected_relations is signed over canonical bytes that omit it: the
 // verifier's own digest of the retained bytes differs from the shared one, and the self-check refuses.
+// Open question: CentralInfraCore/CIC_Relay #329.
 func TestKnownDiscrepancyAnEmptyExpectedRelationsFailsTheSelfCheck(t *testing.T) {
 	d := newDeleteWorld(t)
 	files := d.adoptionFiles(adoptedItem, func(m map[string]any) { m["expected_relations"] = map[string]any{} })
@@ -68,6 +70,7 @@ func (d *deleteWorld) adoptionWithRawDecision(mut func(map[string]any), raw func
 
 // An adoption Decision whose wire bytes are not valid UTF-8 (a relation member name) is accepted by the shared parser, which
 // replaces the bytes, and signed: the verifier's own strict decoding of the retained Decision refuses it as malformed.
+// Open question: CentralInfraCore/CIC_Relay #330.
 func TestKnownDiscrepancyADecisionTheSignerAcceptsWithANonUTF8KeyIsMalformed(t *testing.T) {
 	d := newDeleteWorld(t)
 	files := d.adoptionWithRawDecision(func(m map[string]any) {
@@ -83,6 +86,7 @@ func TestKnownDiscrepancyADecisionTheSignerAcceptsWithANonUTF8KeyIsMalformed(t *
 // TestKnownDiscrepancyAResolvedDeleteOfAnObjectWithASlash: the resolution judge reads the object of the delete from the resolution's target, whose
 // last segment is not the object when the object's id holds a slash; the request record of the DELETE of the whole id is then not the
 // request it judges, and the resolution is refused. The same delete of an id without a slash verifies.
+// Open question: CentralInfraCore/CIC_Relay #331.
 func TestKnownDiscrepancyAResolvedDeleteOfAnObjectWithASlash(t *testing.T) {
 	d, good := resolvedGood(t)
 	r := m5evidence.VerifyDelete(mapFS(d.eqResolvedDeleteOf(good, "thing-2")), d.policy())

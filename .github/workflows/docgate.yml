@@ -14,7 +14,6 @@ on:
 # Reads and checks only.
 permissions:
   contents: read
-  actions: write  # cancel-siblings: a failed gate stops the other checks of the commit
 
 jobs:
   docgate:
@@ -39,8 +38,3 @@ jobs:
         env:
           RUSTUP_TOOLCHAIN: "1.96.1"
         run: python3 tools/docgate/docgate.py
-      - name: Stop the other checks of this commit (a gate failed)
-        if: ${{ failure() && !cancelled() }}
-        uses: ./.github/actions/cancel-siblings
-        with:
-          token: ${{ github.token }}
