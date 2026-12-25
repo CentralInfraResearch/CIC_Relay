@@ -41,7 +41,7 @@ env:
   # and the covering map could not be shared between them
   PYTHONDONTWRITEBYTECODE: "1"
   # an object dearer than this (predicted seconds of one worker) is cut into parts; the result stays the object's
-  MAX_TASK_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && '300' || '60' }}
+  MAX_TASK_SECONDS: ${{ endsWith(github.ref_name, '-t900') && '900' || startsWith(github.ref_name, 'research/cir-01-objqueue-module') && '300' || '60' }}
   # the full mode's fixed research scope
   # (CIR-01 P3: on a research/cir-01-objqueue-module* branch every package of the module, as gremlins' FULL measures)
   FULL_SCOPE: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && 'module' || 'pkg/m5evidence/*.go pkg/hostsign/*.go tools/cidag/*.go pkg/principal/*.go' }}
@@ -54,6 +54,11 @@ env:
   # STATIC fixed shares, one per worker (object_queue.py worker --static K/N): the queue's records, epochs, fencing and
   # finalize are kept, its coordination (refresh between tasks, claim races, standby) is not; a measurement of the tool
   # without the cost of the dynamic queue)
+  # (CIR-01 P3: on a research/cir-01-objqueue-module-gremlinslike-batch* branch the workers claim weighted batches:
+  # scripts/objqueue_policy_batch.json (batch_size, batch_weight_seconds), weighted by the measured seconds per mutant
+  # of the static reference runs; -t900 at the end of the branch: tasks of up to 900 predicted seconds)
+  POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'scripts/objqueue_policy_batch.json' || 'scripts/objqueue_policy.json' }}
+  MUTANT_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
   STATIC: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-static') && '15' || '' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
@@ -127,7 +132,7 @@ jobs:
             # is shared (the workers take it); and when one worker is enough, the plan measures the queue in this very
             # session, so no worker runner starts and nothing is prepared twice.
             python3 scripts/object_queue.py covering --namespace "$NAMESPACE" --out "$T/covering.json" \
-              --decision "$T/decision" --policy scripts/objqueue_policy.json \
+              --decision "$T/decision" --policy "$POLICY" \
               --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" "${inc[@]}" > "$T/plan-worker.log" 2>&1 &
             solo=$!
             until [ -s "$T/covering.json" ]; do
@@ -186,7 +191,7 @@ jobs:
         id: wanted
         run: |
           if [ -n "$STATIC" ]; then echo "wanted=true" >> "$GITHUB_OUTPUT"; echo "static share ${{ matrix.worker }}/$STATIC"; exit 0; fi
-          python3 scripts/object_queue.py wanted --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json
+          python3 scripts/object_queue.py wanted --namespace "$NAMESPACE" --policy "$POLICY"
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
         if: ${{ steps.wanted.outputs.wanted == 'true' }}
         with:
@@ -230,7 +235,8 @@ jobs:
           inc=(); for i in $INCLUDE; do inc+=(--include "$i"); done
           ops=(); for o in $GM_OPERATORS; do ops+=(--operator "$o"); done
           st=(); if [ -n "$STATIC" ]; then st=(--static "${{ matrix.worker }}/$STATIC"); fi
-          python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json "${st[@]}" \
+          if [ -n "$MUTANT_SECONDS" ]; then st+=(--seconds "$MUTANT_SECONDS"); fi
+          python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy "$POLICY" "${st[@]}" \
             --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
             --tests "$GM_TESTS" "${ops[@]}" "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
           set +f
@@ -267,7 +273,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$F"
-          python3 scripts/object_queue.py finalize --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
+          python3 scripts/object_queue.py finalize --namespace "$NAMESPACE" --policy "$POLICY" \
             --catalogue "$T/catalogue.json" --out "$F/final.json" --log-out "$F/log.json"
           python3 scripts/object_mutation.py objects --merged "$F/final.json" --inventory "$T/inventory.json" \
             --module centralrelay --root . --out "$F/objects.json" --markdown > "$F/objects.md"

@@ -30,6 +30,7 @@ import math
 import os
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -550,6 +551,127 @@ def shared_setup(
     return None
 
 
+# --------------------------------------------------------------------------- weighted, batched claims (CIR-01 P3)
+
+
+def task_weight(task: dict, seconds: dict[str, float] | None, jobs: int) -> float:
+    """The expected wall seconds of a task: from measured seconds per mutant when every mutant of the task has one
+    (a task runs `jobs` mutants at once, so it lasts at least its longest mutant and at least its sum over `jobs`),
+    else the task set's predicted cost. Only the order of claims depends on it, never what is measured.
+    """
+    if seconds and all(i in seconds for i in task["expected"]):
+        d = [seconds[i] for i in task["expected"]]
+        return max(max(d, default=0.0), sum(d) / max(jobs, 1))
+    return float(task["cost"])
+
+
+def claim_batch(
+    log: GitRefLog,
+    ts: dict,
+    policy: dict,
+    worker: str,
+    weights: dict[str, float],
+    tries: int = 20,
+) -> list[tuple[dict, int]]:
+    """Claim a batch of READY tasks in ONE atomic push: the heaviest READY task first, then the next heaviest while the
+    batch holds fewer than policy["batch_size"] tasks and its weight stays within max(the first task's weight,
+    policy["batch_weight_seconds"]); so a heavy task is claimed alone and small ones together.
+
+    Every task keeps its own claim record and epoch (claims/<task>/<epoch+1>), exactly as a single claim; the push
+    creates all of them or none. When another worker got one of them first, the state is read again and the batch
+    chosen again. [] when nothing is READY (or the log is sealed)."""
+    size = int(policy.get("batch_size", 1))
+    cap = float(policy.get("batch_weight_seconds", 0.0))
+    for _ in range(tries):
+        if log.sealed():
+            return []
+        states = mp.fold(log, ts, policy, log.clock())
+        ready = sorted(
+            (t for t in ts["tasks"] if states[t["task_id"]]["state"] == "READY"),
+            key=lambda t: (-weights[t["task_id"]], t["task_id"]),
+        )
+        if not ready:
+            return []
+        limit = max(weights[ready[0]["task_id"]], cap)
+        batch, load = [ready[0]], weights[ready[0]["task_id"]]
+        for t in ready[1:]:
+            if len(batch) >= size:
+                break
+            if load + weights[t["task_id"]] <= limit:
+                batch.append(t)
+                load += weights[t["task_id"]]
+        got = [(t, states[t["task_id"]]["epoch"] + 1) for t in batch]
+        if log.write_many(
+            [
+                (
+                    f"claims/{mp.plain(t['task_id'])}/{mp.epoch_name(e)}",
+                    {
+                        "kind": "claim",
+                        "task_id": t["task_id"],
+                        "epoch": e,
+                        "worker": worker,
+                        "lease_seconds": policy["lease_seconds"],
+                        "batch": len(got),
+                    },
+                )
+                for t, e in got
+            ]
+        ):
+            return got
+        log.refresh()
+    return []
+
+
+class BatchHeartbeat(threading.Thread):
+    """Beats for every claimed task of a batch that is not finished yet, all in one atomic push per interval, so a task
+    waiting behind others of its batch keeps its lease (the records are mutation_pool.Heartbeat's).
+    """
+
+    def __init__(self, log: GitRefLog, worker: str, interval: float):
+        """Beats of `worker` every `interval` seconds into `log`."""
+        super().__init__(daemon=True)
+        self.log, self.worker, self.interval = log, worker, interval
+        self.pending: dict[tuple[str, int], int] = {}
+        self.lock = threading.Lock()
+        self.halt = threading.Event()
+
+    def add(self, task_id: str, epoch: int) -> None:
+        """Beat for (task, epoch) from now on: it is claimed and waits or runs."""
+        with self.lock:
+            self.pending[(task_id, epoch)] = 0
+
+    def done(self, task_id: str, epoch: int) -> None:
+        """No more beats for (task, epoch): its records are written."""
+        with self.lock:
+            self.pending.pop((task_id, epoch), None)
+
+    def run(self) -> None:
+        """Every interval, one atomic push of a beat for every pending task, until stopped."""
+        while not self.halt.wait(self.interval):
+            with self.lock:
+                for k in self.pending:
+                    self.pending[k] += 1
+                items = [
+                    (
+                        f"beats/{mp.plain(tid)}/{e:06d}/{n:06d}.json",
+                        {
+                            "kind": "beat",
+                            "task_id": tid,
+                            "epoch": e,
+                            "worker": self.worker,
+                        },
+                    )
+                    for (tid, e), n in self.pending.items()
+                ]
+            if items:
+                self.log.write_many(items)
+
+    def stop(self) -> None:
+        """Stop beating and wait for the thread."""
+        self.halt.set()
+        self.join()
+
+
 def work_for(log: GitRefLog, ts: dict, policy: dict) -> str | None:
     """Why a worker that has not prepared yet is still wanted; None: it would only prepare to leave.
 
@@ -735,6 +857,190 @@ def worker(
             f"{name}: task {tid[:12]} ({len(task['expected'])} mutants, {len(task['objects'])} objects) in {time.time() - t0:.1f}s"
         )
     return {"worker": name, "tasks": done, "busy_seconds": round(busy, 1)}
+
+
+def batch_worker(
+    log: GitRefLog,
+    ts: dict,
+    policy: dict,
+    name: str,
+    executor: Executor,
+    seconds: dict[str, float] | None = None,
+    poll: float = 5.0,
+    out=print,
+    shared: GitRefLog | None = None,
+    share_wait: float = 600.0,
+) -> dict:
+    """worker() with weighted, batched claims (claim_batch): the heaviest tasks first, small ones claimed together.
+
+    The log is read once per batch, not once per task; the tasks of a batch are measured one after the other, each
+    with its own result and cleanup (created in one atomic push), and BatchHeartbeat keeps every unfinished task of the
+    batch alive. Standby and leaving are worker()'s. Records, epochs, fencing and finalize are unchanged.
+    """
+    check_taskset(ts)
+    session_ids = sorted(m["id"] for m in executor.prepared["mutants"])
+    if session_ids != ts["catalogue_ids"]:
+        raise mp.PoolError(
+            "CATALOGUE_DRIFT",
+            f"the prepared session holds {len(session_ids)} mutants, the task set {len(ts['catalogue_ids'])}",
+        )
+    jobs = int(policy.get("jobs", 4))
+    weights = {t["task_id"]: task_weight(t, seconds, jobs) for t in ts["tasks"]}
+    t_setup = time.time()
+    taken = shared_setup(shared, executor, name, share_wait, out) if shared else None
+    if not executor.ready:
+        executor.setup(taken)
+    setup_s = time.time() - t_setup
+    log.refresh()
+    log.write_once(
+        f"workers/{name}.json",
+        {
+            "kind": "worker",
+            "worker": name,
+            "batch": {
+                "size": int(policy.get("batch_size", 1)),
+                "weight_seconds": float(policy.get("batch_weight_seconds", 0.0)),
+                "weighted_by_measured_seconds": bool(seconds),
+            },
+            "ready": {
+                k: v
+                for k, v in executor.ready.items()
+                if k not in ("mutants", "shared")
+            },
+        },
+    )
+    done = batches = 0
+    measure_s = push_s = claim_s = 0.0
+    standby = False
+    beat = BatchHeartbeat(log, name, policy["heartbeat_seconds"])
+    beat.start()
+    try:
+        while True:
+            t0 = time.time()
+            log.refresh()
+            states = mp.fold(log, ts, policy, log.clock())
+            if mp.all_final(states):
+                break
+            got = claim_batch(log, ts, policy, name, weights)
+            claim_s += time.time() - t0
+            if not got:
+                if not standby and not any(
+                    st["state"] == "READY" for st in states.values()
+                ):
+                    slots = int(policy.get("standby_workers", 1))
+                    standby = any(
+                        log.write_once(
+                            f"standby/{k}.json",
+                            {"kind": "standby", "worker": name, "slot": k},
+                        )
+                        for k in range(1, slots + 1)
+                    )
+                    if not standby:
+                        out(
+                            f"{name}: nothing left to claim, {slots} standby worker(s) stay; leaving"
+                        )
+                        break
+                    out(
+                        f"{name}: nothing left to claim; standing by until every task is final"
+                    )
+                time.sleep(poll)
+                continue
+            batches += 1
+            for task, epoch in got:
+                beat.add(task["task_id"], epoch)
+            for task, epoch in got:
+                tid = mp.plain(task["task_id"])
+                t1 = time.time()
+                resp = executor.measure(task["task_id"], task["expected"])
+                secs = time.time() - t1
+                measure_s += secs
+                if resp.get("error"):
+                    recs = [
+                        (
+                            f"failed/{tid}/{mp.epoch_name(epoch)}",
+                            {
+                                "kind": "failed",
+                                "task_id": task["task_id"],
+                                "epoch": epoch,
+                                "worker": name,
+                                "error": resp["error"],
+                            },
+                        )
+                    ]
+                    out(
+                        f"{name}: task {tid[:12]} epoch {epoch} FAILED: {resp['error'][:200]}"
+                    )
+                else:
+                    recs = [
+                        (
+                            f"results/{tid}/{mp.epoch_name(epoch)}",
+                            {
+                                "kind": "result",
+                                "plan_digest": ts["plan_digest"],
+                                "task_id": task["task_id"],
+                                "epoch": epoch,
+                                "input_merkle_hash": task["input_merkle_hash"],
+                                "worker": name,
+                                "seconds": round(secs, 3),
+                                "mutants": [
+                                    {
+                                        "id": v["id"],
+                                        "status": v["status"],
+                                        "duration_ms": v.get("duration_ms", 0),
+                                        **(
+                                            {"retimed": True}
+                                            if v.get("retimed")
+                                            else {}
+                                        ),
+                                        **(
+                                            {"attempts": v["attempts"]}
+                                            if v.get("attempts")
+                                            else {}
+                                        ),
+                                    }
+                                    for v in resp["mutants"]
+                                ],
+                            },
+                        ),
+                        (
+                            f"cleanup/{tid}/{mp.epoch_name(epoch)}",
+                            {
+                                "kind": "cleanup",
+                                "task_id": task["task_id"],
+                                "epoch": epoch,
+                                "worker": name,
+                                "ok": True,
+                                "problems": [],
+                            },
+                        ),
+                    ]
+                t2 = time.time()
+                written = log.write_many(recs)
+                push_s += time.time() - t2
+                beat.done(task["task_id"], epoch)
+                if not written:
+                    # a newer epoch fenced this one (its lease ran out): the records of this epoch are not accepted
+                    out(
+                        f"{name}: task {tid[:12]} epoch {epoch}: records exist already, fenced"
+                    )
+                    continue
+                if not resp.get("error"):
+                    done += 1
+                out(
+                    f"{name}: task {tid[:12]} ({len(task['expected'])} mutants, weight "
+                    f"{weights[task['task_id']]:.0f}s, batch of {len(got)}) in {secs:.1f}s"
+                )
+    finally:
+        beat.stop()
+    return {
+        "worker": name,
+        "tasks": done,
+        "batches": batches,
+        "setup_seconds": round(setup_s, 1),
+        "measure_seconds": round(measure_s, 1),
+        "record_push_seconds": round(push_s, 1),
+        "claim_seconds": round(claim_s, 1),
+    }
 
 
 # --------------------------------------------------------------------------- static assignment (CIR-01 P3)
@@ -1059,6 +1365,10 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--executor", nargs=argparse.REMAINDER, required=True)
     w.add_argument("--wait-taskset", type=float, default=900.0)
     w.add_argument(
+        "--seconds",
+        help="measured seconds per mutant (objqueue-mutant-seconds/1): with a policy batch_size, the weight of a task",
+    )
+    w.add_argument(
         "--static",
         metavar="K/N",
         help="measure share K of N fixed shares of the task set (static_assignment), without the queue's coordination",
@@ -1174,7 +1484,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(
                     f"{a.name}: session prepared {json.dumps({key: v for key, v in ex.prepared.items() if key != 'mutants'})}"
                 )
-                acct = static_worker(log, ts, policy, a.name, ex, share, shares, shared=shared)
+                acct = static_worker(
+                    log, ts, policy, a.name, ex, share, shares, shared=shared
+                )
                 ex.close()
                 print(json.dumps(acct))
                 return 0 if not acct["failed"] else 2
@@ -1189,7 +1501,15 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"{a.name}: session prepared {json.dumps({k: v for k, v in ex.prepared.items() if k != 'mutants'})}"
             )
-            acct = worker(log, ts, policy, a.name, ex, shared=shared)
+            if "batch_size" in policy:
+                secs = (
+                    om.read(a.seconds, "mutant seconds")["seconds"]
+                    if a.seconds
+                    else None
+                )
+                acct = batch_worker(log, ts, policy, a.name, ex, secs, shared=shared)
+            else:
+                acct = worker(log, ts, policy, a.name, ex, shared=shared)
             ex.close()
             print(json.dumps(acct))
             return 0

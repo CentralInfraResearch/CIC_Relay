@@ -329,3 +329,61 @@ objects:
   - oq.static_worker
   - pytest.raises
   - oq.finalize
+- name: BATCH
+  kind: const
+  description: ''
+  references: []
+- name: test_task_weight_is_the_longest_mutant_or_the_sum_over_jobs_else_the_cost
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.task_weight
+- name: test_a_batch_takes_the_heaviest_first_a_heavy_task_alone_and_small_ones_together
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.claim_batch
+  - log.one
+  - mp.plain
+  - mp.epoch_name
+- name: test_a_batch_is_chosen_again_when_another_worker_claimed_one_of_it
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - b.refresh
+  - oq.claim_batch
+  - b.snapshot.items
+  - k.startswith
+- name: test_two_batch_workers_measure_every_task_once_heaviest_first_and_finalize_accepts
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.batch_worker
+  - oq.finalize
+- name: test_the_batch_heartbeat_beats_every_unfinished_task_of_the_batch
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - oq.BatchHeartbeat
+  - hb.add
+  - hb.start
+  - time.sleep
+  - hb.done
+  - log.refresh
+  - hb.stop
+  - log.records
+  - mp.plain

@@ -198,6 +198,61 @@ objects:
   - executor.setup
   - time.time
   - time.sleep
+- name: task_weight
+  kind: function
+  decorators: []
+  description: 'The expected wall seconds of a task: from measured seconds per mutant when
+    every mutant of the task has one (a task runs `jobs` mutants at once, so it lasts at least
+    its longest mutant and at least its sum over `jobs`), else the task set''s predicted cost.
+    Only the order of claims depends on it, never what is measured.'
+  references: []
+  calls: []
+- name: claim_batch
+  kind: function
+  decorators: []
+  description: 'Claim a batch of READY tasks in ONE atomic push: the heaviest READY task first,
+    then the next heaviest while the batch holds fewer than policy["batch_size"] tasks and
+    its weight stays within max(the first task''s weight, policy["batch_weight_seconds"]);
+    so a heavy task is claimed alone and small ones together.'
+  references: []
+  calls:
+  - policy.get
+  - log.sealed
+  - mp.fold
+  - log.write_many
+  - log.refresh
+  - log.clock
+  - batch.append
+  - mp.plain
+  - mp.epoch_name
+- name: BatchHeartbeat
+  kind: class
+  decorators: []
+  description: Beats for every claimed task of a batch that is not finished yet, all in one
+    atomic push per interval, so a task waiting behind others of its batch keeps its lease
+    (the records are mutation_pool.Heartbeat's).
+  references: []
+  calls:
+  - threading.Lock
+  - threading.Event
+  - self.halt.set
+  - self.join
+  - self.pending.pop
+  - self.halt.wait
+  - self.log.write_many
+  - self.pending.items
+  - mp.plain
+  methods:
+  - name: __init__
+    description: Beats of `worker` every `interval` seconds into `log`.
+  - name: add
+    description: 'Beat for (task, epoch) from now on: it is claimed and waits or runs.'
+  - name: done
+    description: 'No more beats for (task, epoch): its records are written.'
+  - name: run
+    description: Every interval, one atomic push of a beat for every pending task, until stopped.
+  - name: stop
+    description: Stop beating and wait for the thread.
 - name: work_for
   kind: function
   decorators: []
@@ -262,6 +317,35 @@ objects:
   - mp.epoch_name
   - v.get
   - states.values
+- name: batch_worker
+  kind: function
+  decorators: []
+  description: 'worker() with weighted, batched claims (claim_batch): the heaviest tasks first,
+    small ones claimed together.'
+  references: []
+  calls:
+  - time.time
+  - log.refresh
+  - log.write_once
+  - beat.start
+  - mp.PoolError
+  - policy.get
+  - executor.setup
+  - beat.stop
+  - mp.fold
+  - mp.all_final
+  - log.clock
+  - time.sleep
+  - beat.add
+  - mp.plain
+  - executor.measure
+  - resp.get
+  - log.write_many
+  - beat.done
+  - executor.ready.items
+  - states.values
+  - mp.epoch_name
+  - v.get
 - name: static_assignment
   kind: function
   decorators: []

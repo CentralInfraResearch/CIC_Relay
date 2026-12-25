@@ -4,6 +4,8 @@ loop with a fake executor, fencing and the final check."""
 import json
 import subprocess
 import sys
+import time
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -770,3 +772,114 @@ def test_a_failed_static_task_is_not_retried_and_finalize_refuses(remote):
     with pytest.raises(mp.PoolError) as e:
         oq.finalize(log, ts, POLICY, CATALOGUE)
     assert e.value.code == "NOT_DONE"
+
+
+# --------------------------------------------------------------------------- weighted batches (CIR-01 P3)
+
+BATCH = dict(POLICY, batch_size=3, batch_weight_seconds=5.0, jobs=2)
+
+
+def test_task_weight_is_the_longest_mutant_or_the_sum_over_jobs_else_the_cost(remote):
+    ts = taskset(remote)
+    t = next(
+        t for t in ts["tasks"] if t["objects"] == ["go:mod/p.A"]
+    )  # mutants 1 and 2
+    assert (
+        oq.task_weight(t, {mid(1): 9.0, mid(2): 1.0}, 2) == 9.0
+    )  # one endless mutant holds the task
+    assert oq.task_weight(t, {mid(1): 4.0, mid(2): 4.0}, 2) == 4.0  # two run at once
+    assert (
+        oq.task_weight(t, {mid(1): 4.0}, 2) == t["cost"]
+    )  # not every mutant measured: the prediction
+    assert oq.task_weight(t, None, 2) == t["cost"]
+
+
+def test_a_batch_takes_the_heaviest_first_a_heavy_task_alone_and_small_ones_together(
+    remote,
+):
+    ts = taskset(remote)
+    log = oq.GitRefLog(remote, "origin", "objq/b1")
+    w = {t["task_id"]: 1.0 for t in ts["tasks"]}
+    heavy = ts["tasks"][-1][
+        "task_id"
+    ]  # the cheapest by prediction is the heaviest by measurement
+    w[heavy] = 50.0
+    got = oq.claim_batch(log, ts, BATCH, "w1", w)
+    assert [t["task_id"] for t, _ in got] == [
+        heavy
+    ]  # 50 s: above the 5 s batch weight, alone
+    got = oq.claim_batch(log, ts, BATCH, "w2", w)
+    assert len(got) == 3 and all(
+        e == 1 for _, e in got
+    )  # three small ones in one push (batch_size 3)
+    for t, e in got:
+        rec = log.one(f"claims/{mp.plain(t['task_id'])}/{mp.epoch_name(e)}")
+        assert rec["worker"] == "w2" and rec["batch"] == 3
+    assert oq.claim_batch(log, ts, BATCH, "w3", w) == []  # nothing READY is left
+
+
+def test_a_batch_is_chosen_again_when_another_worker_claimed_one_of_it(remote):
+    ts = taskset(remote)
+    a = oq.GitRefLog(remote, "origin", "objq/b2")
+    b = oq.GitRefLog(other_clone(remote, "b2"), "origin", "objq/b2")
+    w = {t["task_id"]: 1.0 for t in ts["tasks"]}
+    b.refresh()  # b reads the empty log, then a takes the first task
+    first = oq.claim_batch(a, ts, dict(BATCH, batch_size=1), "wa", w)
+    assert len(first) == 1
+    got = oq.claim_batch(
+        b, ts, BATCH, "wb", w
+    )  # its first push fails atomically, then it reads again
+    ids = [t["task_id"] for t, _ in got]
+    assert first[0][0]["task_id"] not in ids and len(ids) == 3
+    b.refresh()
+    owners = Counter(
+        r["worker"] for k, r in b.snapshot.items() if k.startswith("claims/")
+    )
+    assert owners == {"wa": 1, "wb": 3}  # no task claimed twice
+
+
+def test_two_batch_workers_measure_every_task_once_heaviest_first_and_finalize_accepts(
+    remote,
+):
+    ts = taskset(remote)
+    ids = ts["catalogue_ids"]
+    secs = {i: 1.0 for i in ids}
+    last = ts["tasks"][-1]
+    for i in last["expected"]:
+        secs[i] = 40.0  # the measured heaviest task, predicted the cheapest
+    a = oq.GitRefLog(remote, "origin", "objq/b3")
+    b = oq.GitRefLog(other_clone(remote, "b3"), "origin", "objq/b3")
+    ea = FakeExecutor(ids, fail_first=1)
+    acct_a = oq.batch_worker(a, ts, BATCH, "w1", ea, secs, poll=0, out=lambda *_: None)
+    acct_b = oq.batch_worker(
+        b, ts, BATCH, "w2", FakeExecutor(ids), secs, poll=0, out=lambda *_: None
+    )
+    assert ea.requests[0] == last["task_id"]  # the heaviest first
+    assert acct_a["tasks"] + acct_b["tasks"] == len(ts["tasks"])
+    final = oq.finalize(b, ts, BATCH, CATALOGUE)
+    assert [m["id"] for m in final["mutants"]] == ids
+    assert final["epochs"] == {
+        "1": len(ts["tasks"]) - 1,
+        "2": 1,
+    }  # the failed attempt claimed again
+    assert final["statuses"] == {"KILLED": 4, "LIVED": 1}
+
+
+def test_the_batch_heartbeat_beats_every_unfinished_task_of_the_batch(remote):
+    log = oq.GitRefLog(remote, "origin", "objq/b4")
+    hb = oq.BatchHeartbeat(log, "w1", 0.05)
+    hb.add("t:1", 1)
+    hb.add("t:2", 1)
+    hb.start()
+    time.sleep(0.4)
+    hb.done("t:1", 1)
+    time.sleep(0.2)  # a beat already on its way when it finished may still land
+    log.refresh()
+    n1 = len(log.records("beats/" + mp.plain("t:1") + "/000001"))
+    time.sleep(0.3)
+    hb.stop()
+    log.refresh()
+    assert (
+        len(log.records("beats/" + mp.plain("t:1") + "/000001")) == n1 >= 1
+    )  # no beat after it finished
+    assert len(log.records("beats/" + mp.plain("t:2") + "/000001")) > n1
