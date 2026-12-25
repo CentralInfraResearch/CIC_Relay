@@ -130,8 +130,10 @@ class GitRefLog(mp.Log):
 
     def write_many(self, items: list[tuple[str, dict]]) -> bool:
         """Create several records in ONE atomic push (git push --atomic, a create-only lease per ref): all are created,
-        or none (False when one of them exists already). Retried on an I/O error, then refused.
+        or none (False when one of them exists already; last_conflicts then names those that exist, as far as the
+        push said). Retried on an I/O error, then refused.
         """
+        self.last_conflicts: list[str] = []
         recs, specs = [], []
         for rel, body in items:
             rec = {
@@ -165,6 +167,16 @@ class GitRefLog(mp.Log):
                     self.snapshot[rel] = rec
                 return True
             if "already exists" in text or "stale info" in text:
+                # the records whose ref exists already (the others are refused only because the push is atomic)
+                self.last_conflicts = [
+                    rel
+                    for rel, _ in recs
+                    if any(
+                        self.ref(rel) in ln
+                        and ("already exists" in ln or "stale info" in ln)
+                        for ln in text.splitlines()
+                    )
+                ]
                 return False
             if attempt == 4:
                 raise mp.PoolError("LOG_IO", f"atomic push: {text.strip()[-400:]}")
@@ -571,27 +583,30 @@ def claim_batch(
     policy: dict,
     worker: str,
     weights: dict[str, float],
-    tries: int = 20,
+    states: dict[str, dict] | None = None,
 ) -> list[tuple[dict, int]]:
     """Claim a batch of READY tasks in ONE atomic push: the heaviest READY task first, then the next heaviest while the
     batch holds fewer than policy["batch_size"] tasks and its weight stays within max(the first task's weight,
     policy["batch_weight_seconds"]); so a heavy task is claimed alone and small ones together.
 
     Every task keeps its own claim record and epoch (claims/<task>/<epoch+1>), exactly as a single claim; the push
-    creates all of them or none. When another worker got one of them first, the state is read again and the batch
-    chosen again. [] when nothing is READY (or the log is sealed)."""
+    creates all of them or none. When another worker got a task of the batch first, the refused push says which one:
+    it is struck from this worker's candidates and the next batch is built from the rest, WITHOUT reading the log
+    again (as mutation_pool.claim moves on to its next candidate); so the workers spread over the head of the list
+    instead of all re-reading and aiming at the same task. A worker that starts late begins with the heaviest task
+    still free. [] when no candidate is left (the caller reads the log again) or the log is sealed.
+    """
+    if log.sealed():
+        return []
     size = int(policy.get("batch_size", 1))
     cap = float(policy.get("batch_weight_seconds", 0.0))
-    for _ in range(tries):
-        if log.sealed():
-            return []
+    if states is None:
         states = mp.fold(log, ts, policy, log.clock())
-        ready = sorted(
-            (t for t in ts["tasks"] if states[t["task_id"]]["state"] == "READY"),
-            key=lambda t: (-weights[t["task_id"]], t["task_id"]),
-        )
-        if not ready:
-            return []
+    ready = sorted(
+        (t for t in ts["tasks"] if states[t["task_id"]]["state"] == "READY"),
+        key=lambda t: (-weights[t["task_id"]], t["task_id"]),
+    )
+    while ready:
         limit = max(weights[ready[0]["task_id"]], cap)
         batch, load = [ready[0]], weights[ready[0]["task_id"]]
         for t in ready[1:]:
@@ -601,24 +616,26 @@ def claim_batch(
                 batch.append(t)
                 load += weights[t["task_id"]]
         got = [(t, states[t["task_id"]]["epoch"] + 1) for t in batch]
-        if log.write_many(
-            [
-                (
-                    f"claims/{mp.plain(t['task_id'])}/{mp.epoch_name(e)}",
-                    {
-                        "kind": "claim",
-                        "task_id": t["task_id"],
-                        "epoch": e,
-                        "worker": worker,
-                        "lease_seconds": policy["lease_seconds"],
-                        "batch": len(got),
-                    },
-                )
-                for t, e in got
-            ]
-        ):
+        recs = [
+            (
+                f"claims/{mp.plain(t['task_id'])}/{mp.epoch_name(e)}",
+                {
+                    "kind": "claim",
+                    "task_id": t["task_id"],
+                    "epoch": e,
+                    "worker": worker,
+                    "lease_seconds": policy["lease_seconds"],
+                    "batch": len(got),
+                },
+            )
+            for t, e in got
+        ]
+        if log.write_many(recs):
             return got
-        log.refresh()
+        # unnamed by the push: strike the whole batch (its free tasks come back with the next read of the log)
+        taken = set(log.last_conflicts) or {r for r, _ in recs}
+        gone = {t["task_id"] for (t, _), (r, _) in zip(got, recs) if r in taken}
+        ready = [t for t in ready if t["task_id"] not in gone]
     return []
 
 
@@ -921,7 +938,7 @@ def batch_worker(
             states = mp.fold(log, ts, policy, log.clock())
             if mp.all_final(states):
                 break
-            got = claim_batch(log, ts, policy, name, weights)
+            got = claim_batch(log, ts, policy, name, weights, states)
             claim_s += time.time() - t0
             if not got:
                 if not standby and not any(

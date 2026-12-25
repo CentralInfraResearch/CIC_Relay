@@ -351,7 +351,15 @@ objects:
   - log.one
   - mp.plain
   - mp.epoch_name
-- name: test_a_batch_is_chosen_again_when_another_worker_claimed_one_of_it
+- name: test_a_refused_atomic_push_names_the_record_that_exists
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oq.GitRefLog
+  - log.write_many
+- name: test_after_a_refused_batch_the_worker_moves_on_without_reading_the_log_again
   kind: function
   decorators: []
   description: ''
@@ -360,6 +368,9 @@ objects:
   - oq.GitRefLog
   - b.refresh
   - oq.claim_batch
+  - monkeypatch.setattr
+  - monkeypatch.undo
+  - reads.append
   - b.snapshot.items
   - k.startswith
 - name: test_two_batch_workers_measure_every_task_once_heaviest_first_and_finalize_accepts

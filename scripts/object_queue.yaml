@@ -78,8 +78,9 @@ objects:
       Retried, then refused.
   - name: write_many
     description: 'Create several records in ONE atomic push (git push --atomic, a create-only
-      lease per ref): all are created, or none (False when one of them exists already). Retried
-      on an I/O error, then refused.'
+      lease per ref): all are created, or none (False when one of them exists already; last_conflicts
+      then names those that exist, as far as the push said). Retried on an I/O error, then
+      refused.'
   - name: refresh
     description: Read every record of the namespace from the remote (one fetch), verifying
       each digest.
@@ -216,11 +217,10 @@ objects:
     so a heavy task is claimed alone and small ones together.'
   references: []
   calls:
-  - policy.get
   - log.sealed
+  - policy.get
   - mp.fold
   - log.write_many
-  - log.refresh
   - log.clock
   - batch.append
   - mp.plain

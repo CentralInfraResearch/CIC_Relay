@@ -818,19 +818,35 @@ def test_a_batch_takes_the_heaviest_first_a_heavy_task_alone_and_small_ones_toge
     assert oq.claim_batch(log, ts, BATCH, "w3", w) == []  # nothing READY is left
 
 
-def test_a_batch_is_chosen_again_when_another_worker_claimed_one_of_it(remote):
+def test_a_refused_atomic_push_names_the_record_that_exists(remote):
+    log = oq.GitRefLog(remote, "origin", "objq/many2")
+    assert log.write_many([("a/1.json", {"k": 1})])
+    assert not log.write_many([("a/2.json", {"k": 2}), ("a/1.json", {"k": 9})])
+    assert log.last_conflicts == [
+        "a/1.json"
+    ]  # a/2.json was refused only because the push is atomic
+
+
+def test_after_a_refused_batch_the_worker_moves_on_without_reading_the_log_again(
+    remote, monkeypatch
+):
     ts = taskset(remote)
     a = oq.GitRefLog(remote, "origin", "objq/b2")
     b = oq.GitRefLog(other_clone(remote, "b2"), "origin", "objq/b2")
-    w = {t["task_id"]: 1.0 for t in ts["tasks"]}
-    b.refresh()  # b reads the empty log, then a takes the first task
+    w = {t["task_id"]: float(10 - i) for i, t in enumerate(ts["tasks"])}
+    b.refresh()  # b reads the empty log, then a takes the heaviest task
     first = oq.claim_batch(a, ts, dict(BATCH, batch_size=1), "wa", w)
-    assert len(first) == 1
-    got = oq.claim_batch(
-        b, ts, BATCH, "wb", w
-    )  # its first push fails atomically, then it reads again
+    assert first[0][0]["task_id"] == ts["tasks"][0]["task_id"]
+    reads = []
+    monkeypatch.setattr(b, "refresh", lambda: reads.append(1))
+    got = oq.claim_batch(b, ts, dict(BATCH, batch_weight_seconds=100.0), "wb", w)
+    assert (
+        reads == []
+    )  # refused once, it struck that task and went on: no second read of the log
     ids = [t["task_id"] for t, _ in got]
     assert first[0][0]["task_id"] not in ids and len(ids) == 3
+    assert ids[0] == ts["tasks"][1]["task_id"]  # the heaviest task still free
+    monkeypatch.undo()
     b.refresh()
     owners = Counter(
         r["worker"] for k, r in b.snapshot.items() if k.startswith("claims/")
