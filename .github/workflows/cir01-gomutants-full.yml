@@ -1,0 +1,104 @@
+# CIR-01 research P3 (fork only): go-mutants on the whole module, sharded on GitHub runners, with the build-cache
+# census of every shard. It measures; it gates nothing. It runs only on a push to research/cir-01-gomutants-full*.
+# The tool is pinned as in the P1A research (cir01-gomutants, a9232e6^) and installed through the Go module proxy,
+# whose checksum database verifies it; Go is the Relay's pinned 1.26.12. Each shard measures its share of one
+# catalogue (--shard K/N); `go-mutants report merge` proves the shards describe one run. The census lists the go
+# command's cache entries before and after the measurement (scripts/go_shards.py cache_census), written outside the
+# checkout and with python -B, so the snapshot every shard takes stays the same.
+name: cir01-gomutants-full
+
+on:
+  push:
+    branches: ["research/cir-01-gomutants-full*"]
+
+permissions:
+  contents: read
+
+env:
+  GO_MUTANTS: github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15
+  SHARDS: "15"
+
+jobs:
+  shard:
+    name: go-mutants (shard ${{ matrix.shard }}/15)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+          cache: false
+      - name: Tool, go-mutants (pinned)
+        run: |
+          go install "$GO_MUTANTS"
+          go version -m "$(command -v go-mutants)" | sed -n '1,3p'
+      - name: Modules
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: go mod download
+      - name: Census before
+        run: |
+          python3 -B -c 'import json, os, sys; sys.path.insert(0, "scripts"); import go_shards as g
+          c = g.go_cache_dir(); e = g.cache_census(c)
+          json.dump({"gocache": str(c), "entries": e}, open(os.environ["RUNNER_TEMP"] + "/census-before.json", "w"))
+          print(len(e), "entries in", c)'
+      - name: Mutation, one shard (whole module)
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: |
+          set -o pipefail
+          start=$(date +%s.%N)
+          go-mutants run --profile all --jobs 4 --cache off --no-tui --no-strict --json --shard "${{ matrix.shard }}/$SHARDS" \
+            > "$RUNNER_TEMP/shard-${{ matrix.shard }}.json"
+          echo "measure_seconds $(echo "$(date +%s.%N) - $start" | bc)" | tee "$RUNNER_TEMP/shard-${{ matrix.shard }}.time"
+      - name: Census after
+        if: ${{ always() }}
+        run: |
+          python3 -B -c 'import json, os, sys; sys.path.insert(0, "scripts"); import go_shards as g
+          t = os.environ["RUNNER_TEMP"]; b = json.load(open(t + "/census-before.json"))
+          now = g.cache_census(g.go_cache_dir(), b["entries"])
+          new = {a: v for a, v in now.items() if a not in b["entries"]}
+          json.dump({"shard": ${{ matrix.shard }}, "lower": b["entries"], "new": new}, open(t + "/census-${{ matrix.shard }}.json", "w"))
+          print(len(new), "new entries,", sum(v[1] for v in new.values()), "bytes")'
+          du -sh "$(go env GOCACHE)" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: gomutants-shard-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/shard-${{ matrix.shard }}.json
+            ${{ runner.temp }}/shard-${{ matrix.shard }}.time
+            ${{ runner.temp }}/census-${{ matrix.shard }}.json
+          if-no-files-found: warn
+
+  merge:
+    name: go-mutants (merge and summary)
+    needs: shard
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+          cache: false
+      - name: Tool, go-mutants (pinned)
+        run: go install "$GO_MUTANTS"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          pattern: gomutants-shard-*
+          merge-multiple: true
+      - name: Merge the shards (refuses shards that are not one run)
+        run: go-mutants report merge shard-*.json --output merged.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: gomutants-merged
+          path: merged.json
+          if-no-files-found: error
