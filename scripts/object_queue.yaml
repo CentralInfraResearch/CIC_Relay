@@ -199,6 +199,7 @@ objects:
   - executor.setup
   - time.time
   - time.sleep
+  - ready.get
 - name: task_weight
   kind: function
   decorators: []

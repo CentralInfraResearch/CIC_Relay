@@ -549,7 +549,11 @@ def shared_setup(
             f"{key}/covering.json",
             {"kind": "covering", "worker": name, "shared": ready["shared"]},
         )
-        out(f"{name}: computed and shared the covering map of {key[:16]}")
+        out(
+            f"{name}: computed and shared the covering map of {key[:16]}"
+            f" (prepare {ready.get('prepare_ms', 0)} ms, covering {ready.get('covering_ms', 0)} ms,"
+            f" control {ready.get('control_ms', 0)} ms, timeout {ready.get('timeout_ms', 0)} ms)"
+        )
         return None
     deadline = time.time() + wait
     while time.time() < deadline:

@@ -60,6 +60,11 @@ env:
   POLICY: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'scripts/objqueue_policy_batch.json' || 'scripts/objqueue_policy.json' }}
   MUTANT_SECONDS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-batch') && 'docs/research/cir-01/p1a-evidence/objqueue/mutant-seconds-gremlinslike.json' || '' }}
   STATIC: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike-static') && '15' || '' }}
+  # (CIR-01 P3: on a branch with -gocache in its name the go build cache is carried between runs: a worker restores
+  # the latest saved one, and the worker that computed the covering map (whose cache holds the instrumented build and
+  # the coverage binaries) saves its cache at the end. The go command keys its cache by content, and go-mutants only
+  # compiles with it (go test -c) and runs the binaries itself, so no test result comes from the cache)
+  GOCACHE_ARM: ${{ contains(github.ref_name, '-gocache') && 'true' || '' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
 
@@ -196,6 +201,14 @@ jobs:
         if: ${{ steps.wanted.outputs.wanted == 'true' }}
         with:
           go-version: "1.26.12"
+      - name: Go build cache of an earlier run (CIR-01 P3, -gocache)
+        id: gocache
+        if: ${{ steps.wanted.outputs.wanted == 'true' && env.GOCACHE_ARM == 'true' }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/go-build
+          key: cir01-gocache-go1.26.12-${{ github.run_id }}
+          restore-keys: cir01-gocache-go1.26.12-
       - name: Tool, objmutexec (go-mutants engine API, pinned in its go.mod)
         if: ${{ steps.wanted.outputs.wanted == 'true' }}
         env:
@@ -241,6 +254,18 @@ jobs:
             --tests "$GM_TESTS" "${ops[@]}" "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
           set +f
           census "$RUNNER_TEMP/census-after.json"
+      - name: Does this worker save the go build cache? (CIR-01 P3, -gocache)
+        id: gosave
+        if: ${{ steps.wanted.outputs.wanted == 'true' && env.GOCACHE_ARM == 'true' }}
+        run: |
+          echo "restored: ${{ steps.gocache.outputs.cache-matched-key }}"
+          if grep -q "computed and shared the covering map" "$RUNNER_TEMP/worker.log"; then echo "save=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Save the go build cache (CIR-01 P3, -gocache)
+        if: ${{ steps.gosave.outputs.save == 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ~/.cache/go-build
+          key: cir01-gocache-go1.26.12-${{ github.run_id }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: ${{ always() && steps.wanted.outputs.wanted == 'true' }}
         with:
