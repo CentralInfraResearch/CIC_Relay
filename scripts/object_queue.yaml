@@ -198,11 +198,23 @@ objects:
     in whole milliseconds.'
   references: []
   calls: []
+- name: test_packages
+  kind: function
+  decorators: []
+  description: 'The packages of the module with tests (go list), sorted: every package a covering
+    test can come from.'
+  references: []
+  calls:
+  - subprocess.run
+  - mp.PoolError
+  - r.stdout.split
+  - r.stderr.strip
 - name: shared_setup_split
   kind: function
   decorators: []
-  description: 'shared_setup with the control runs split over the workers (CIR-01 P3): the
-    shared map, or None after a fallback to computing everything here.'
+  description: 'shared_setup with the control runs split over the workers, run WHILE the covering
+    map is computed (CIR-01 P3): the shared map, or None after a fallback to computing everything
+    here.'
   references: []
   calls:
   - shared.write_once
@@ -212,8 +224,10 @@ objects:
   - executor.covering_only
   - time.sleep
   - cov.get
-  - got.update
   - executor.control
+  - got.update
+  - mp.PoolError
+  - c.get
   - shared.records
 - name: shared_setup
   kind: function

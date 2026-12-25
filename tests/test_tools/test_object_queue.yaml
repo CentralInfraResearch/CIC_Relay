@@ -208,6 +208,10 @@ objects:
   references: []
   calls:
   - oq.control_timeout_ms
+- name: WITH_TESTS
+  kind: const
+  description: ''
+  references: []
 - name: split_run
   kind: function
   decorators: []
@@ -215,13 +219,14 @@ objects:
     never runs); {name: (map, setups)}.'
   references: []
   calls:
+  - exs.values
   - threading.Thread
   - first.start
   - time.sleep
   - oq.GitRefLog
-  - oq.shared_setup
   - t.start
   - t.join
+  - oq.shared_setup_split
   - got.get
 - name: test_the_controls_are_split_over_the_workers_and_all_get_the_same_timeout
   kind: function
@@ -231,6 +236,13 @@ objects:
   calls:
   - res.values
   - res.items
+- name: test_a_covering_package_that_does_not_pass_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - res.values
 - name: test_the_controls_of_a_worker_that_never_comes_are_run_by_the_others
   kind: function
   decorators: []
@@ -238,6 +250,15 @@ objects:
   references: []
   calls:
   - res.values
+- name: test_test_packages_lists_the_packages_with_tests
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - subprocess.run
+  - pytest.skip
+  - oq.test_packages
 - name: test_the_worker_sets_up_once_with_the_shared_map
   kind: function
   decorators: []

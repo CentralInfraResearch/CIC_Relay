@@ -98,10 +98,15 @@ type CoveringLine struct {
 	CoveringMS int64    `json:"covering_ms"`
 }
 
-// ControlLine answers Setup.Control: the duration of the second of the two control runs of one package.
+// ControlLine answers Setup.Control: the duration of the second of the two control runs of one package, or that
+// the package does not pass unmutated (Passed false: refused by the caller only if the package covers a mutant, as
+// controlTimeout refuses it; the controls may run before the covering map says which packages cover).
 type ControlLine struct {
 	Schema    string `json:"schema"`
 	Package   string `json:"package"`
+	Passed    bool   `json:"passed"`
+	ExitCode  int    `json:"exit_code"`
+	TimedOut  bool   `json:"timed_out"`
 	SecondNS  int64  `json:"second_ns"`
 	ElapsedMS int64  `json:"elapsed_ms"`
 }
@@ -347,20 +352,33 @@ type controller interface {
 	Control(ctx context.Context, request gomutants.ControlRequest) (gomutants.ControlResult, error)
 }
 
-// controlSecond runs the two control runs of one package and returns the duration of the second.
-func controlSecond(ctx context.Context, s controller, p string) (time.Duration, error) {
-	second := time.Duration(0)
+// controlRuns runs the two control runs of one package: the duration of the second, or the failing run's exit code
+// and timeout (ok false; the second run is not made). err only when go-mutants could not run it.
+func controlRuns(ctx context.Context, s controller, p string) (second time.Duration, exit int, timedOut, ok bool, err error) {
 	for run := 0; run < 2; run++ {
 		res, err := s.Control(ctx, gomutants.ControlRequest{Package: p, Timeout: 10 * time.Minute})
 		if err != nil {
-			return 0, fmt.Errorf("control of %s: %w", p, err)
+			return 0, 0, false, false, fmt.Errorf("control of %s: %w", p, err)
 		}
 		if res.ExitCode != 0 || res.TimedOut {
-			return 0, fmt.Errorf("control of %s does not pass unmutated (exit %d)", p, res.ExitCode)
+			return 0, res.ExitCode, res.TimedOut, false, nil
 		}
 		if run == 1 {
 			second = res.Duration
 		}
+	}
+	return second, 0, false, true, nil
+}
+
+// controlSecond runs the two control runs of one package and returns the duration of the second; a package that
+// does not pass unmutated is an error.
+func controlSecond(ctx context.Context, s controller, p string) (time.Duration, error) {
+	second, exit, _, ok, err := controlRuns(ctx, s, p)
+	if err != nil {
+		return 0, err
+	}
+	if !ok {
+		return 0, fmt.Errorf("control of %s does not pass unmutated (exit %d)", p, exit)
 	}
 	return second, nil
 }
@@ -615,13 +633,13 @@ func answerSetup(ctx context.Context, s setupSession, prepared string, setup Set
 	switch {
 	case setup.Control != "":
 		t := time.Now()
-		d, err := controlSecond(ctx, s, setup.Control)
+		d, exit, timedOut, ok, err := controlRuns(ctx, s, setup.Control)
 		if err != nil {
 			return false, err
 		}
 		return false, enc.Encode(ControlLine{
-			Schema: "objmutexec-control/1", Package: setup.Control, SecondNS: d.Nanoseconds(),
-			ElapsedMS: time.Since(t).Milliseconds(),
+			Schema: "objmutexec-control/2", Package: setup.Control, Passed: ok, ExitCode: exit, TimedOut: timedOut,
+			SecondNS: d.Nanoseconds(), ElapsedMS: time.Since(t).Milliseconds(),
 		})
 	case setup.Covering:
 		t := time.Now()

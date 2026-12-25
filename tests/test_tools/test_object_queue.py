@@ -244,7 +244,15 @@ class FakeExecutor:
         return self.ready
 
     # the covering map's controls split over the workers (shared_setup_split)
-    control_ns = {"m/p": 3_000_000_000, "m/q": 4_000_000_000, "m/r": 1_000_000_123}
+    control_ns = {
+        "m/p": 3_000_000_000,
+        "m/q": 4_000_000_000,
+        "m/r": 1_000_000_123,
+        "m/z": 2_000_000_000,
+    }
+    failing: set = {
+        "m/z"
+    }  # a package with tests that covers nothing and does not pass unmutated
 
     def covering_only(self):
         self.setups.append("covering")
@@ -256,16 +264,19 @@ class FakeExecutor:
                 "covering": {},
                 "timeout_ms": 0,
             },
-            "packages": sorted(self.control_ns),
+            "packages": ["m/p", "m/q", "m/r"],  # m/z has tests but covers nothing
             "covering_ms": 5,
         }
 
     def control(self, package):
         self.setups.append(("control", package))
+        bad = package in self.failing
         return {
-            "schema": "objmutexec-control/1",
+            "schema": "objmutexec-control/2",
             "package": package,
-            "second_ns": self.control_ns[package],
+            "passed": not bad,
+            "exit_code": 1 if bad else 0,
+            "second_ns": 0 if bad else self.control_ns[package],
         }
 
     def measure(self, task: str, ids: list[str]) -> dict:
@@ -495,7 +506,15 @@ def test_the_timeout_rule_is_objmutexecs():
     )  # whole milliseconds, truncated like Go's
 
 
-def split_run(remote, ns, names, absent=(), wait=30.0):
+WITH_TESTS = [
+    "m/p",
+    "m/q",
+    "m/r",
+    "m/z",
+]  # every covering package (p, q, r) and one that covers nothing (z)
+
+
+def split_run(remote, ns, names, absent=(), wait=30.0, failing=None):
     """shared_setup_split of every worker in names at once (absent: present, but never runs); {name: (map, setups)}."""
     ts = taskset(remote)
     ids = ts["catalogue_ids"]
@@ -508,12 +527,23 @@ def split_run(remote, ns, names, absent=(), wait=30.0):
     ):  # every worker announces itself before the map is dealt
         logs[n].write_once(f"P1/present/{n}.json", {"kind": "present", "worker": n})
     exs = {n: FakeExecutor(ids) for n in names}
+    for e in exs.values():
+        if failing is not None:
+            e.failing = failing
     got: dict = {}
 
     def run(n):
-        got[n] = oq.shared_setup(
-            logs[n], exs[n], n, wait, out=lambda *_: None, split_control=True
-        )
+        try:
+            got[n] = oq.shared_setup_split(
+                logs[n],
+                exs[n],
+                n,
+                wait,
+                out=lambda *_: None,
+                packages=lambda: WITH_TESTS,
+            )
+        except mp.PoolError as e:
+            got[n] = e
 
     first = threading.Thread(target=run, args=(names[0],))
     first.start()
@@ -530,27 +560,49 @@ def test_the_controls_are_split_over_the_workers_and_all_get_the_same_timeout(re
     res = split_run(remote, "objq/split1", ["w1", "w2", "w3"])
     maps = [m for m, _ in res.values()]
     assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
-    # one worker computed the covering map, and every package's controls ran exactly once, on the worker dealt it
+    # w1 computed the covering map and ran no control; every package with tests ran once, on the others
     assert [n for n, (_, s) in res.items() if "covering" in s] == ["w1"]
-    ran = [
-        p for _, s in res.values() for x in s if isinstance(x, tuple) for p in [x[1]]
-    ]
-    assert sorted(ran) == ["m/p", "m/q", "m/r"]
+    assert not any(isinstance(x, tuple) for x in res["w1"][1])
+    ran = [x[1] for _, s in res.values() for x in s if isinstance(x, tuple)]
+    assert (
+        sorted(ran) == WITH_TESTS
+    )  # m/z covers nothing and fails: run, and ignored like before
+
+
+def test_a_covering_package_that_does_not_pass_is_refused(remote):
+    res = split_run(remote, "objq/split3", ["w1", "w2"], failing={"m/q"})
     assert all(
-        sum(isinstance(x, tuple) for x in s) == 1 for _, s in res.values()
-    )  # three packages over three workers
+        isinstance(m, mp.PoolError) and m.code == "CONTROL" and "m/q" in str(m)
+        for m, _ in res.values()
+    ), res
 
 
 def test_the_controls_of_a_worker_that_never_comes_are_run_by_the_others(remote):
     res = split_run(remote, "objq/split2", ["w1", "w2"], absent=["w9"], wait=2.0)
     maps = [m for m, _ in res.values()]
     assert all(m == maps[0] for m in maps) and maps[0]["timeout_ms"] == 20_000
-    ran = sorted(x[1] for _, s in res.values() for x in s if isinstance(x, tuple))
-    assert set(ran) == {
+    ran = {x[1] for _, s in res.values() for x in s if isinstance(x, tuple)}
+    assert {
         "m/p",
         "m/q",
         "m/r",
-    }  # w9's package too (by one or both waiting workers)
+    } <= ran  # w9's covering packages too (by the waiting workers)
+
+
+def test_test_packages_lists_the_packages_with_tests(tmp_path):
+    (tmp_path / "go.mod").write_text("module ex\n\ngo 1.26\n")
+    for d, files in {
+        "a": ["a.go", "a_test.go"],
+        "b": ["b.go"],
+        "c": ["c.go", "x_test.go"],
+    }.items():
+        (tmp_path / d).mkdir()
+        for f in files:
+            pkg = "c_test" if f == "x_test.go" else d
+            (tmp_path / d / f).write_text(f"package {pkg}\n")
+    if subprocess.run(["go", "version"], capture_output=True).returncode:
+        pytest.skip("no go")
+    assert oq.test_packages(str(tmp_path)) == ["ex/a", "ex/c"]
 
 
 def test_the_worker_sets_up_once_with_the_shared_map(remote):

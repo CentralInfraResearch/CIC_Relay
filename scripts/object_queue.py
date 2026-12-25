@@ -546,19 +546,45 @@ def control_timeout_ms(second_ns: list[int]) -> int:
     return max(10_000_000_000, 5 * max(second_ns, default=0)) // 1_000_000
 
 
-def shared_setup_split(
-    shared: GitRefLog, executor: Executor, name: str, wait: float, out=print
-) -> dict | None:
-    """shared_setup with the control runs split over the workers (CIR-01 P3): the shared map, or None after a
-    fallback to computing everything here.
+def test_packages(root: str = ".") -> list[str]:
+    """The packages of the module with tests (go list), sorted: every package a covering test can come from."""
+    r = subprocess.run(
+        [
+            "go",
+            "list",
+            "-f",
+            "{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}",
+            "./...",
+        ],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode:
+        raise mp.PoolError("CONTROL", f"go list: {r.stderr.strip()[-300:]}")
+    return sorted(p for p in r.stdout.split() if p)
 
-    Every worker announces itself (<key>/present/<worker>). The first to create <key>/claim.json computes the covering
-    map alone, deals its packages round robin over the workers present (itself included) and publishes map and deal
-    (<key>/covering-map.json). Every dealt worker runs the two control runs of its packages and publishes the second
-    run's duration (<key>/control/<worker>.json). When every package has one, each worker applies the timeout rule
-    (control_timeout_ms, the same as objmutexec's) to the same records, so all get the same timeout; the first writes
-    <key>/covering.json, which a worker coming later takes as it is. A dealt worker that does not publish within
-    `wait` has its packages run by the waiting workers themselves; no covering map within `wait`: computed here.
+
+def shared_setup_split(
+    shared: GitRefLog,
+    executor: Executor,
+    name: str,
+    wait: float,
+    out=print,
+    packages=test_packages,
+) -> dict | None:
+    """shared_setup with the control runs split over the workers, run WHILE the covering map is computed (CIR-01 P3):
+    the shared map, or None after a fallback to computing everything here.
+
+    Every worker announces itself (<key>/present/<worker>). The first to create <key>/claim.json deals the packages
+    with tests (packages(); every covering package is one of them) round robin over the OTHER workers present
+    (<key>/control-deal.json), then computes the covering map alone and publishes it (<key>/covering-map.json). The
+    dealt workers run their packages' controls meanwhile and publish the second run's duration, or that a package
+    does not pass (<key>/control/<worker>.json). The timeout rule (control_timeout_ms, objmutexec's) is applied to the
+    covering packages only, so a package that covers nothing changes nothing, as before; a covering package that does
+    not pass unmutated is refused (CONTROL), as objmutexec refuses it. Every worker applies it to the same records;
+    the first publishes <key>/covering.json, which a later worker takes as it is. Controls a dealt worker does not
+    publish within `wait` are run by the waiting workers; no deal or map within `wait`: computed here.
     """
     key = executor.prepared["prepared_digest"]
     shared.write_once(f"{key}/present/{name}.json", {"kind": "present", "worker": name})
@@ -569,87 +595,128 @@ def shared_setup_split(
     if shared.write_once(
         f"{key}/claim.json", {"kind": "covering-claim", "worker": name}
     ):
-        cov = executor.covering_only()
+        pkgs = packages()
         shared.refresh()
-        present = sorted(
-            {r["worker"] for r in shared.records(f"{key}/present").values()} | {name}
-        )
-        pkgs = list(cov["packages"])
-        cmap = {
+        others = sorted(
+            {r["worker"] for r in shared.records(f"{key}/present").values()} - {name}
+        ) or [name]
+        deal = {
+            "kind": "control-deal",
+            "worker": name,
+            "packages": pkgs,
+            "deal": {w: pkgs[i :: len(others)] for i, w in enumerate(others)},
+        }
+        shared.write_once(f"{key}/control-deal.json", deal)
+        cov = executor.covering_only()
+        cmap_new = {
             "kind": "covering-map",
             "worker": name,
             "shared": cov["shared"],
-            "packages": pkgs,
-            "deal": {w: pkgs[i :: len(present)] for i, w in enumerate(present)},
+            "packages": list(cov["packages"]),
             "covering_ms": cov.get("covering_ms", 0),
         }
-        shared.write_once(f"{key}/covering-map.json", cmap)
+        shared.write_once(f"{key}/covering-map.json", cmap_new)
+        cmap: dict | None = cmap_new
         out(
-            f"{name}: computed and shared the covering map of {key[:16]} (covering {cmap['covering_ms']} ms;"
-            f" the controls of {len(pkgs)} packages dealt over {len(present)} workers)"
+            f"{name}: computed and shared the covering map of {key[:16]} (covering {cov.get('covering_ms', 0)} ms;"
+            f" the controls of {len(pkgs)} packages with tests dealt over {len(others)} workers meanwhile)"
         )
     else:
         deadline = time.time() + wait
-        cmap = None
-        while cmap is None:
+        deal = None
+        while deal is None:
             shared.refresh()
             rec = shared.one(f"{key}/covering.json")
             if rec:
                 out(f"{name}: took the covering map of {key[:16]} from {rec['worker']}")
                 return rec["shared"]
-            cmap = shared.one(f"{key}/covering-map.json")
-            if cmap is None:
+            deal = shared.one(f"{key}/control-deal.json")
+            if deal is None:
                 if time.time() >= deadline:
                     out(
-                        f"{name}: no shared covering map within {wait:.0f}s, computing its own"
+                        f"{name}: no control deal within {wait:.0f}s, computing its own"
                     )
                     return None
                 time.sleep(2)
-    assert cmap is not None
-    mine = cmap["deal"].get(name, [])
+        cmap = None
+    assert deal is not None
     t0 = time.time()
-    seconds = {p: int(executor.control(p)["second_ns"]) for p in mine}
+
+    def run(pkgs: list[str]) -> dict[str, dict]:
+        res = {}
+        for p in pkgs:
+            c = executor.control(p)
+            res[p] = {
+                "passed": bool(c.get("passed", True)),
+                "second_ns": int(c["second_ns"]),
+                "exit_code": c.get("exit_code", 0),
+            }
+        return res
+
+    mine = deal["deal"].get(name, [])
     if mine:
         shared.write_once(
             f"{key}/control/{name}.json",
-            {"kind": "control", "worker": name, "second_ns": seconds},
+            {"kind": "control", "worker": name, "controls": run(mine)},
         )
     deadline = time.time() + wait
     while True:
         shared.refresh()
-        got: dict[str, int] = {}
-        for r in shared.records(f"{key}/control").values():
-            got.update(r["second_ns"])
-        missing = [p for p in cmap["packages"] if p not in got]
-        if not missing:
-            break
-        if time.time() >= deadline:
-            out(
-                f"{name}: the controls of {len(missing)} package(s) did not come within {wait:.0f}s; running them here"
-            )
-            late = {p: int(executor.control(p)["second_ns"]) for p in missing}
-            shared.write_once(
-                f"{key}/control/{name}-takeover.json",
-                {"kind": "control", "worker": name, "second_ns": late},
-            )
-            got.update(late)
-            break
-        time.sleep(1)
-    full = dict(
-        cmap["shared"],
-        timeout_ms=control_timeout_ms([got[p] for p in cmap["packages"]]),
-    )
-    if not shared.write_once(
-        f"{key}/covering.json",
-        {"kind": "covering", "worker": name, "shared": full, "split": True},
-    ):
-        shared.refresh()
         rec = shared.one(f"{key}/covering.json")
         if rec:
             full = rec["shared"]
+            break
+        cmap = cmap or shared.one(f"{key}/covering-map.json")
+        got: dict[str, dict] = {}
+        for r in shared.records(f"{key}/control").values():
+            got.update(r["controls"])
+        need = cmap["packages"] if cmap else deal["packages"]
+        missing = [p for p in need if p not in got]
+        if cmap and not missing:
+            full = None
+            break
+        if time.time() >= deadline:
+            if cmap is None:
+                out(f"{name}: no covering map within {wait:.0f}s, computing its own")
+                return None
+            out(
+                f"{name}: the controls of {len(missing)} package(s) did not come within {wait:.0f}s; running them here"
+            )
+            late = run(missing)
+            shared.write_once(
+                f"{key}/control/{name}-takeover.json",
+                {"kind": "control", "worker": name, "controls": late},
+            )
+            got.update(late)
+            full = None
+            break
+        time.sleep(1)
+    if full is None:
+        assert cmap is not None
+        failing = [p for p in cmap["packages"] if not got[p]["passed"]]
+        if failing:
+            raise mp.PoolError(
+                "CONTROL",
+                f"covering package(s) do not pass unmutated: {', '.join(failing[:5])}"
+                f" (exit {got[failing[0]]['exit_code']})",
+            )
+        full = dict(
+            cmap["shared"],
+            timeout_ms=control_timeout_ms(
+                [got[p]["second_ns"] for p in cmap["packages"]]
+            ),
+        )
+        if not shared.write_once(
+            f"{key}/covering.json",
+            {"kind": "covering", "worker": name, "shared": full, "split": True},
+        ):
+            shared.refresh()
+            rec = shared.one(f"{key}/covering.json")
+            if rec:
+                full = rec["shared"]
     out(
-        f"{name}: timeout {full['timeout_ms']} ms from the controls of {len(cmap['packages'])} packages"
-        f" ({len(mine)} here, {time.time() - t0:.1f}s from the map)"
+        f"{name}: timeout {full['timeout_ms']} ms from the controls of the covering packages"
+        f" ({len(mine)} of {len(deal['packages'])} packages with tests here, {time.time() - t0:.1f}s from the deal)"
     )
     return full
 

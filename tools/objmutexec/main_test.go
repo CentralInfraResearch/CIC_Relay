@@ -400,7 +400,7 @@ func TestControlsSplitPerPackageGiveTheSameTimeoutAsOneWorker(t *testing.T) {
 	slowest := time.Duration(0)
 	for _, l := range strings.Split(strings.TrimSpace(buf.String()), "\n") {
 		var cl ControlLine
-		if err := json.Unmarshal([]byte(l), &cl); err != nil || cl.Schema != "objmutexec-control/1" {
+		if err := json.Unmarshal([]byte(l), &cl); err != nil || cl.Schema != "objmutexec-control/2" || !cl.Passed {
 			t.Fatalf("control line %q: %v", l, err)
 		}
 		slowest = max(slowest, time.Duration(cl.SecondNS))
@@ -413,11 +413,18 @@ func TestControlsSplitPerPackageGiveTheSameTimeoutAsOneWorker(t *testing.T) {
 	}
 }
 
-func TestAFailingControlIsRefusedInTheSplitToo(t *testing.T) {
+func TestAFailingControlIsAnsweredNotEndedAndRefusedByControlTimeout(t *testing.T) {
 	c := &controlFake{fail: "m/bad"}
 	var buf bytes.Buffer
-	if _, err := answerSetup(context.Background(), c, "P", Setup{Control: "m/bad"}, json.NewEncoder(&buf)); err == nil {
-		t.Fatal("a control that fails unmutated is refused")
+	if _, err := answerSetup(context.Background(), c, "P", Setup{Control: "m/bad"}, json.NewEncoder(&buf)); err != nil {
+		t.Fatalf("a failing control is an answer (the caller decides whether the package covers): %v", err)
+	}
+	var cl ControlLine
+	if err := json.Unmarshal(buf.Bytes(), &cl); err != nil || cl.Passed || cl.ExitCode != 1 || cl.Package != "m/bad" {
+		t.Fatalf("control line of a failing package: %v %+v", err, cl)
+	}
+	if _, err := controlTimeout(context.Background(), c, []string{"m/bad"}); err == nil {
+		t.Fatal("one worker's controlTimeout still refuses a covering package that fails unmutated")
 	}
 }
 
