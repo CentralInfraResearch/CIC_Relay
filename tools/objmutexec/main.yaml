@@ -14,18 +14,23 @@ description: 'Command objmutexec is the CIR-01 (research fork) mutation executor
   run widens a package to its whole binary when it cannot narrow it (GOM7603/GOM7604),
   and a kill the narrowing missed is a kill; - the timeout is max(10s, 5 x the slowest
   control run), the rule go-mutants derives its own timeout by, measured here with
-  Session.Control on the covering packages. Protocol (JSON lines): `objmutexec serve`
-  prepares the session and writes a prepared line (the catalogue and its PreparedDigest).
-  It then reads ONE setup line: {"compute": true} measures the covering tests and
-  the timeout here, {"shared": {"prepared_digest", "tests", "covering", "timeout_ms"}}
-  takes them from another worker''s identical session (refused unless the PreparedDigest
-  is this session''s: go-mutants'' key for reusing evidence between sessions). It
-  writes the ready line (with the covering map when it computed it), then reads one
-  request per line, {"task": "...", "mutants": ["<64-hex id>", ...]}, and answers
-  each with {"task": "...", "mutants": [{"id", "status", "outcome", "killed_by", "duration_ms"}]}
-  in the request''s order. status is the vocabulary of scripts/go_shards.py: KILLED,
-  LIVED, TIMED OUT, NOT COVERED, NOT VIABLE. An outcome go-mutants could not decide
-  (inconclusive, errored) fails the request; it is never turned into a verdict.'
+  Session.Control on the covering packages. --tests own (CIR-01 P3, the gremlins-like
+  mode) keeps only the tests of the mutant''s own package, as gremlins measures: a
+  mutant no test of its own package covers is NOT COVERED, and a survivor is confirmed
+  against its own package''s whole binary only. --operator narrows the catalogue to
+  named go-mutants families or rules (PrepareOptions.Operators). Protocol (JSON lines):
+  `objmutexec serve` prepares the session and writes a prepared line (the catalogue
+  and its PreparedDigest). It then reads ONE setup line: {"compute": true} measures
+  the covering tests and the timeout here, {"shared": {"prepared_digest", "tests",
+  "covering", "timeout_ms"}} takes them from another worker''s identical session (refused
+  unless the PreparedDigest is this session''s: go-mutants'' key for reusing evidence
+  between sessions). It writes the ready line (with the covering map when it computed
+  it), then reads one request per line, {"task": "...", "mutants": ["<64-hex id>",
+  ...]}, and answers each with {"task": "...", "mutants": [{"id", "status", "outcome",
+  "killed_by", "duration_ms"}]} in the request''s order. status is the vocabulary
+  of scripts/go_shards.py: KILLED, LIVED, TIMED OUT, NOT COVERED, NOT VIABLE. An outcome
+  go-mutants could not decide (inconclusive, errored) fails the request; it is never
+  turned into a verdict.'
 tags:
 - core
 - gateway
@@ -83,6 +88,12 @@ objects:
   implements: []
   references:
   - gomutants.TestRef
+- name: options
+  kind: struct
+  description: options are the gremlins-like narrowing of a session (CIR-01 P3); the
+    zero value is the full research mode.
+  implements: []
+  references: []
 - name: session
   kind: interface
   description: session is what the executor needs of a prepared go-mutants session
@@ -145,6 +156,12 @@ objects:
   - gomutants.OutcomeKilled
   - gomutants.OutcomeTimedOut
   - gomutants.OutcomeSurvived
+  calls: []
+- name: ownRefs
+  kind: func
+  description: ownRefs keeps the references to tests of package own.
+  references:
+  - gomutants.TestRef
   calls: []
 - name: serveOne
   kind: method
@@ -223,10 +240,20 @@ objects:
     line, then answers one request per input line until the input ends.
   references: []
   calls: []
+- name: serveOptions
+  kind: func
+  description: serveOptions is serve with options.
+  references: []
+  calls: []
 - name: serveLogging
   kind: func
   description: serveLogging is serve with the log of a retried preparation written
     to log.
+  references: []
+  calls: []
+- name: serveLoggingOptions
+  kind: func
+  description: serveLoggingOptions is serveLogging with options.
   references:
   - gomutants.Workspace
   - gomutants.Session

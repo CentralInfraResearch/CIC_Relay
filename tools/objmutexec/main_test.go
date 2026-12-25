@@ -314,3 +314,39 @@ func TestATimedOutExecutionIsRunOnceMoreWithALongerTimeout(t *testing.T) {
 		t.Fatalf("no retime: %+v %v", v, s.calls)
 	}
 }
+
+func TestOwnOnlyMeasuresWithTheOwnPackageAlone(t *testing.T) {
+	// a is covered by m/p (its own package) and m/q; m/q would kill it, but in own mode only m/p runs: it lives, and its
+	// confirmation is m/p's whole binary only. b is covered only by m/p, not its own package m/own: NOT COVERED.
+	f := &fake{answers: map[string]gomutants.Outcome{id('a') + "@m/q": gomutants.OutcomeKilled}}
+	e := newExecutor(f)
+	e.ownOnly = true
+	v, err := e.measure(context.Background(), id('a'))
+	if err != nil || v.Status != "LIVED" {
+		t.Fatalf("a: %+v %v", v, err)
+	}
+	v, err = e.measure(context.Background(), id('b'))
+	if err != nil || v.Status != "NOT COVERED" {
+		t.Fatalf("b: %+v %v", v, err)
+	}
+	var pkgs []string
+	for _, c := range f.calls {
+		pkgs = append(pkgs, c.Package)
+		if c.Mutant == id('b') {
+			t.Fatalf("b was executed: %+v", c)
+		}
+	}
+	if strings.Join(pkgs, ",") != "m/p,m/p" {
+		t.Fatalf("calls: %v", pkgs)
+	}
+}
+
+func TestOwnRefsKeepsOnlyTheOwnPackage(t *testing.T) {
+	refs := []gomutants.TestRef{{Package: "m/p", Name: "A"}, {Package: "m/q", Name: "B"}, {Package: "m/p", Name: "C"}}
+	if got := ownRefs(refs, "m/p"); len(got) != 2 || got[0].Name != "A" || got[1].Name != "C" {
+		t.Fatalf("%+v", got)
+	}
+	if got := ownRefs(refs, ""); len(got) != 0 {
+		t.Fatalf("an unknown own package kept %+v", got)
+	}
+}

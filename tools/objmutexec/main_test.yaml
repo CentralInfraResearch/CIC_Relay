@@ -121,3 +121,16 @@ objects:
   - gomutants.OutcomeSurvived
   - gomutants.OutcomeTimedOut
   calls: []
+- name: TestOwnOnlyMeasuresWithTheOwnPackageAlone
+  kind: func
+  description: ''
+  references:
+  - gomutants.Outcome
+  - gomutants.OutcomeKilled
+  calls: []
+- name: TestOwnRefsKeepsOnlyTheOwnPackage
+  kind: func
+  description: ''
+  references:
+  - gomutants.TestRef
+  calls: []

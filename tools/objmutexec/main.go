@@ -14,6 +14,10 @@
 //   - the timeout is max(10s, 5 x the slowest control run), the rule go-mutants derives its own timeout by,
 //     measured here with Session.Control on the covering packages.
 //
+// --tests own (CIR-01 P3, the gremlins-like mode) keeps only the tests of the mutant's own package, as gremlins measures:
+// a mutant no test of its own package covers is NOT COVERED, and a survivor is confirmed against its own package's whole
+// binary only. --operator narrows the catalogue to named go-mutants families or rules (PrepareOptions.Operators).
+//
 // Protocol (JSON lines): `objmutexec serve` prepares the session and writes a prepared line (the catalogue and its
 // PreparedDigest). It then reads ONE setup line: {"compute": true} measures the covering tests and the timeout here,
 // {"shared": {"prepared_digest", "tests", "covering", "timeout_ms"}} takes them from another worker's identical session
@@ -147,7 +151,8 @@ type executor struct {
 	covering map[string][]gomutants.TestRef
 	timeout  time.Duration
 	jobs     int
-	retime   int // the timeout factor of the second run of a timed-out execution; below 2 nothing is run again
+	retime   int  // the timeout factor of the second run of a timed-out execution; below 2 nothing is run again
+	ownOnly  bool // --tests own: only the tests of the mutant's own package (gremlins' scope)
 }
 
 // retimeFactor is the timeout factor of the one repeated run of a timed-out execution (executor.exec).
@@ -208,6 +213,9 @@ func (e *executor) measure(ctx context.Context, id string) (Verdict, error) {
 		return Verdict{ID: id, Status: "NOT VIABLE"}, nil
 	}
 	refs := e.covering[id]
+	if e.ownOnly {
+		refs = ownRefs(refs, e.pkgOf[id])
+	}
 	if len(refs) == 0 {
 		return Verdict{ID: id, Status: "NOT COVERED"}, nil
 	}
@@ -235,7 +243,7 @@ func (e *executor) measure(ctx context.Context, id string) (Verdict, error) {
 	}
 	// confirmation: the whole binaries of its own and of the covering packages
 	whole := append([]string(nil), pkgs...)
-	if own := e.pkgOf[id]; own != "" && !slices.Contains(whole, own) {
+	if own := e.pkgOf[id]; own != "" && !slices.Contains(whole, own) && !e.ownOnly {
 		whole = append(whole, own)
 	}
 	sort.Strings(whole)
@@ -257,6 +265,17 @@ func (e *executor) measure(ctx context.Context, id string) (Verdict, error) {
 		}
 	}
 	return v, nil
+}
+
+// ownRefs keeps the references to tests of package own.
+func ownRefs(refs []gomutants.TestRef, own string) []gomutants.TestRef {
+	var out []gomutants.TestRef
+	for _, r := range refs {
+		if own != "" && r.Package == own {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // serveOne measures the mutants of one request with e.jobs concurrent executions.
@@ -430,8 +449,24 @@ func serve(ctx context.Context, root string, include []string, profile string, j
 	return serveLogging(ctx, root, include, profile, jobs, in, out, os.Stderr)
 }
 
+// options are the gremlins-like narrowing of a session (CIR-01 P3); the zero value is the full research mode.
+type options struct {
+	operators []string
+	ownOnly   bool
+}
+
+// serveOptions is serve with options.
+func serveOptions(ctx context.Context, root string, include []string, profile string, jobs int, o options, in io.Reader, out io.Writer) error {
+	return serveLoggingOptions(ctx, root, include, profile, jobs, o, in, out, os.Stderr)
+}
+
 // serveLogging is serve with the log of a retried preparation written to log.
 func serveLogging(ctx context.Context, root string, include []string, profile string, jobs int, in io.Reader, out, log io.Writer) error {
+	return serveLoggingOptions(ctx, root, include, profile, jobs, options{}, in, out, log)
+}
+
+// serveLoggingOptions is serveLogging with options.
+func serveLoggingOptions(ctx context.Context, root string, include []string, profile string, jobs int, o options, in io.Reader, out, log io.Writer) error {
 	t0 := time.Now()
 	// every attempt opens its own workspace: go-mutants prepares a workspace once ("workspace has already been
 	// prepared"), so the retry of a flaky verification needs a fresh one; a failed attempt's workspace is closed
@@ -451,13 +486,13 @@ func serveLogging(ctx context.Context, root string, include []string, profile st
 			return nil, err
 		}
 		ws = w
-		return w.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Include: include, Jobs: jobs})
+		return w.Prepare(ctx, gomutants.PrepareOptions{Profile: profile, Operators: o.operators, Include: include, Jobs: jobs})
 	}, log)
 	if err != nil {
 		return err
 	}
 	cat := s.Catalog()
-	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs, retime: retimeFactor}
+	e := &executor{session: s, accepted: map[string]bool{}, pkgOf: map[string]string{}, jobs: jobs, retime: retimeFactor, ownOnly: o.ownOnly}
 	ready := Ready{
 		Schema: "objmutexec-ready/2", CatalogDigest: cat.Digest, WorkspaceDigest: cat.WorkspaceDigest,
 		PreparedDigest: cat.PreparedDigest, Toolchain: cat.Toolchain, PrepareMS: time.Since(t0).Milliseconds(),
@@ -520,17 +555,24 @@ func serveLogging(ctx context.Context, root string, include []string, profile st
 // main runs `objmutexec serve` with its flags; any error ends the process with status 1.
 func main() {
 	if len(os.Args) < 2 || os.Args[1] != "serve" {
-		fmt.Fprintln(os.Stderr, "usage: objmutexec serve --root DIR [--include GLOB]... [--profile NAME] [--jobs N]")
+		fmt.Fprintln(os.Stderr, "usage: objmutexec serve --root DIR [--include GLOB]... [--profile NAME] [--operator NAME]... [--tests covering|own] [--jobs N]")
 		os.Exit(2)
 	}
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
 	root := fs.String("root", ".", "module root")
 	profile := fs.String("profile", "all", "go-mutants operator profile")
 	jobs := fs.Int("jobs", gomutants.DefaultJobs(), "concurrent mutant executions and builds")
-	var include stringList
+	tests := fs.String("tests", "covering", "covering: every covering test of the module; own: only the mutant's own package (gremlins)")
+	var include, operators stringList
 	fs.Var(&include, "include", "mutation glob, repeatable")
+	fs.Var(&operators, "operator", "go-mutants family or rule, repeatable; narrows the catalogue")
 	_ = fs.Parse(os.Args[2:])
-	if err := serve(context.Background(), *root, include, *profile, *jobs, os.Stdin, os.Stdout); err != nil {
+	if *tests != "covering" && *tests != "own" {
+		fmt.Fprintln(os.Stderr, "objmutexec: --tests is covering or own")
+		os.Exit(2)
+	}
+	o := options{operators: operators, ownOnly: *tests == "own"}
+	if err := serveOptions(context.Background(), *root, include, *profile, *jobs, o, os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "objmutexec:", err)
 		os.Exit(1)
 	}

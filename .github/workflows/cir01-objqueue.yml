@@ -45,6 +45,10 @@ env:
   # the full mode's fixed research scope
   # (CIR-01 P3: on a research/cir-01-objqueue-module* branch every package of the module, as gremlins' FULL measures)
   FULL_SCOPE: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && 'module' || 'pkg/m5evidence/*.go pkg/hostsign/*.go tools/cidag/*.go pkg/principal/*.go' }}
+  # (CIR-01 P3: on a research/cir-01-objqueue-module-gremlinslike* branch go-mutants is narrowed towards what gremlins
+  # measures: the families nearest to gremlins' five operators, and only the tests of the mutant's own package)
+  GM_OPERATORS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike') && 'comparison condition-negation integer-arithmetic float-arithmetic arithmetic-assignment' || '' }}
+  GM_TESTS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module-gremlinslike') && 'own' || 'covering' }}
   MAX_WORKERS: ${{ startsWith(github.ref_name, 'research/cir-01-objqueue-module') && '15' || '16' }}
   # diff mode: one worker per this many predicted seconds of tasks (at most 16)
   WORKER_SECONDS: "240"
@@ -105,7 +109,8 @@ jobs:
             exit 0
           fi
           inc=(); for i in $include; do inc+=(--include "$i"); done
-          go-mutants list --json --profile all "${inc[@]}" > "$T/catalogue.json"
+          ops=(); for o in $GM_OPERATORS; do ops+=(--operator "$o"); done
+          go-mutants list --json --profile all "${ops[@]}" "${inc[@]}" > "$T/catalogue.json"
           set +f
           for i in $include; do ls $i; done | command grep -v '_test\.go$' | sort > "$T/files.txt"
           set -f
@@ -216,9 +221,10 @@ jobs:
           census "$RUNNER_TEMP/census-before.json"  # CIR-01 P3: the go command's cache entries before and after
           set -f  # the include patterns are globs for go-mutants, not for the shell
           inc=(); for i in $INCLUDE; do inc+=(--include "$i"); done
+          ops=(); for o in $GM_OPERATORS; do ops+=(--operator "$o"); done
           python3 scripts/object_queue.py worker --namespace "$NAMESPACE" --policy scripts/objqueue_policy.json \
             --name "w${{ matrix.worker }}" --executor "$RUNNER_TEMP/objmutexec" serve --root . --jobs "$JOBS" \
-            "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
+            --tests "$GM_TESTS" "${ops[@]}" "${inc[@]}" | tee "$RUNNER_TEMP/worker.log"
           set +f
           census "$RUNNER_TEMP/census-after.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
