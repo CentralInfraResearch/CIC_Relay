@@ -1,0 +1,10 @@
+{
+ "comment": "Expected outcomes fixed before the run (K5). Cases: P = the three keyed trees as built; N = planted mixes.",
+ "P-ddcd0a4": "SAME_TREE",
+ "P-c34274e": "SAME_TREE",
+ "P-head": "SAME_TREE",
+ "N1 graph of c34274e with the ddcd0a4 tree, keys, catalogue": "NOT_SAME_TREE by G1 (the changed test files of pkg/hostsign and pkg/m5evidence)",
+ "N2 the ddcd0a4 documents against a tree with a blank first line in the cited packages": "NOT_SAME_TREE by TREE, G1 and C1",
+ "N3 keys of c34274e with the ddcd0a4 graph and catalogue": "NOT_SAME_TREE by K1 (label)",
+ "N4 catalogue and table of c34274e with the ddcd0a4 graph and keys": "SAME_TREE if the catalogues are byte-identical (no non-test source of the four measured packages changed): content-identical, so not detectable and not harmful; NOT_SAME_TREE by C1/T1/T2 otherwise"
+}

@@ -1,0 +1,152 @@
+16:06:34 [shard 3] start: 4 units, predicted 469.8 s
+16:07:06 [shard 3 ./pkg/m5evidence adoption_verify.go] selection proven: 49 planned mutants; measuring
+16:07:06 [shard 3 ./pkg/m5evidence adoption_verify.go] Starting...
+16:07:14 [shard 3 ./pkg/m5evidence adoption_verify.go] Gathering coverage... done in 8.59490355s
+16:07:28 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:103:35
+16:07:28 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:91:9
+16:07:42 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:107:8
+16:07:42 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:107:23
+16:07:55 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:130:7
+16:07:56 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:133:17
+16:08:08 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:133:51
+16:08:08 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:143:46
+16:08:20 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:148:22
+16:08:20 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:152:9
+16:08:36 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:155:65
+16:08:36 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:158:61
+16:08:50 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:162:31
+16:08:50 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:162:63
+16:08:50 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:172:10
+16:09:04 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:166:9
+16:09:04 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:178:9
+16:09:18 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:182:9
+16:09:18 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:199:13
+16:09:18 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED ARITHMETIC_BASE at adoption_verify.go:203:49
+16:09:32 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:204:9
+16:09:33 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:207:18
+16:09:46 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:207:58
+16:09:47 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:207:91
+16:10:01 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:212:37
+16:10:01 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:221:29
+16:10:01 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:227:9
+16:10:01 [shard 3 ./pkg/m5evidence adoption_verify.go] LIVED CONDITIONALS_NEGATION at adoption_verify.go:216:23
+16:10:15 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:252:8
+16:10:15 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:258:17
+16:10:29 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:261:14
+16:10:30 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:261:33
+16:10:43 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:266:8
+16:10:44 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:270:17
+16:10:58 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:270:56
+16:10:58 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:270:87
+16:11:11 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:270:144
+16:11:11 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:271:15
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] KILLED CONDITIONALS_NEGATION at adoption_verify.go:289:15
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:293:14
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_BOUNDARY at adoption_verify.go:301:13
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:301:13
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:304:15
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:304:38
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED ARITHMETIC_BASE at adoption_verify.go:304:93
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:305:13
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED CONDITIONALS_NEGATION at adoption_verify.go:305:38
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] NOT COVERED ARITHMETIC_BASE at adoption_verify.go:305:94
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] LIVED CONDITIONALS_NEGATION at adoption_verify.go:274:50
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] Mutation testing completed in 4 minutes 10 seconds
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] Killed: 35, Lived: 2, Not covered: 12
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] Test efficacy: 94.59%
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] Mutator coverage: 75.51%
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] ERROR: below mutant coverage-threshold
+16:11:25 [shard 3 ./pkg/m5evidence adoption_verify.go] unit done in 259 s: KILLED 35, LIVED 2, NOT COVERED 12
+16:11:36 [shard 3 ./pkg/m5evidence binding_verify.go] selection proven: 45 planned mutants; measuring
+16:11:36 [shard 3 ./pkg/m5evidence binding_verify.go] Starting...
+16:11:47 [shard 3 ./pkg/m5evidence binding_verify.go] Gathering coverage... done in 11.511582909s
+16:12:02 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:87:9
+16:12:03 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:99:35
+16:12:17 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:103:23
+16:12:17 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_NEGATION at binding_verify.go:103:8
+16:12:32 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:126:19
+16:12:32 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:126:7
+16:12:47 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:129:51
+16:12:47 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:129:17
+16:13:03 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:138:46
+16:13:03 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:143:57
+16:13:17 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:150:65
+16:13:17 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:147:9
+16:13:31 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:153:61
+16:13:31 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:157:31
+16:13:46 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:161:9
+16:13:46 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:157:63
+16:13:46 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED ARITHMETIC_BASE at binding_verify.go:164:48
+16:14:00 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:168:13
+16:14:01 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_NEGATION at binding_verify.go:165:8
+16:14:15 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:168:33
+16:14:15 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:168:73
+16:14:29 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:168:106
+16:14:29 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:173:9
+16:14:44 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:176:53
+16:14:44 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_NEGATION at binding_verify.go:187:8
+16:14:58 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:193:17
+16:14:59 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:200:13
+16:15:14 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:208:9
+16:15:14 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:208:23
+16:15:30 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:208:39
+16:15:31 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_NEGATION at binding_verify.go:211:24
+16:15:48 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_NEGATION at binding_verify.go:211:53
+16:15:48 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:211:80
+16:16:03 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:211:109
+16:16:03 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_BOUNDARY at binding_verify.go:211:109
+16:16:20 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_BOUNDARY at binding_verify.go:211:130
+16:16:20 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:211:130
+16:16:38 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_BOUNDARY at binding_verify.go:215:15
+16:16:38 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:215:15
+16:16:54 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:215:36
+16:16:54 [shard 3 ./pkg/m5evidence binding_verify.go] LIVED CONDITIONALS_BOUNDARY at binding_verify.go:215:36
+16:17:09 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:220:20
+16:17:09 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:220:62
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:220:96
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] KILLED CONDITIONALS_NEGATION at binding_verify.go:220:147
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] Mutation testing completed in 5 minutes 36 seconds
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] Killed: 36, Lived: 9, Not covered: 0
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] Test efficacy: 80.00%
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] Mutator coverage: 100.00%
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] ERROR: below efficacy-threshold
+16:17:24 [shard 3 ./pkg/m5evidence binding_verify.go] unit done in 348 s: KILLED 36, LIVED 9
+16:17:36 [shard 3 ./pkg/m5evidence facts.go] selection proven: 14 planned mutants; measuring
+16:17:36 [shard 3 ./pkg/m5evidence facts.go] Starting...
+16:17:48 [shard 3 ./pkg/m5evidence facts.go] Gathering coverage... done in 12.195003016s
+16:17:48 [shard 3 ./pkg/m5evidence facts.go] NOT COVERED ARITHMETIC_BASE at facts.go:116:80
+16:18:03 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:122:10
+16:18:03 [shard 3 ./pkg/m5evidence facts.go] NOT COVERED CONDITIONALS_BOUNDARY at facts.go:126:70
+16:18:03 [shard 3 ./pkg/m5evidence facts.go] NOT COVERED CONDITIONALS_NEGATION at facts.go:126:70
+16:18:03 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:122:37
+16:18:17 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:128:10
+16:18:17 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:128:34
+16:18:31 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:134:17
+16:18:31 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:130:17
+16:18:45 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:142:17
+16:18:46 [shard 3 ./pkg/m5evidence facts.go] LIVED CONDITIONALS_NEGATION at facts.go:138:42
+16:19:00 [shard 3 ./pkg/m5evidence facts.go] LIVED CONDITIONALS_NEGATION at facts.go:148:13
+16:19:01 [shard 3 ./pkg/m5evidence facts.go] LIVED CONDITIONALS_NEGATION at facts.go:148:44
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] KILLED CONDITIONALS_NEGATION at facts.go:156:8
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] Mutation testing completed in 1 minute 25 seconds
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] Killed: 8, Lived: 3, Not covered: 3
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] Test efficacy: 72.73%
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] Mutator coverage: 78.57%
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] ERROR: below efficacy-threshold
+16:19:14 [shard 3 ./pkg/m5evidence facts.go] unit done in 97 s: KILLED 8, LIVED 3, NOT COVERED 3
+16:19:29 [shard 3 ./pkg/m5evidence secrets.go] selection proven: 2 planned mutants; measuring
+16:19:29 [shard 3 ./pkg/m5evidence secrets.go] Starting...
+16:19:41 [shard 3 ./pkg/m5evidence secrets.go] Gathering coverage... done in 11.972149812s
+16:19:41 [shard 3 ./pkg/m5evidence secrets.go] KILLED ARITHMETIC_BASE at secrets.go:32:33
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] KILLED CONDITIONALS_NEGATION at secrets.go:26:9
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] Mutation testing completed in 15 seconds 603 milliseconds
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] Killed: 2, Lived: 0, Not covered: 0
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] Timed out: 0, Not viable: 0, Skipped: 0
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] Test efficacy: 100.00%
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] Mutator coverage: 100.00%
+16:19:56 [shard 3 ./pkg/m5evidence secrets.go] unit done in 28 s: KILLED 2
+16:19:56 [shard 3] end after 802 s: 110 mutants
+shard 3/6: 110 mutants

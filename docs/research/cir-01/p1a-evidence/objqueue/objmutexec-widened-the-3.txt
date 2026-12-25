@@ -1,0 +1,7 @@
+ready 31423 42293
+None
+{'id': '41bac2538d7d1d7d6f22c619e15c9e9be98d9f3d42eff0f638630b2d7d5488bc', 'status': 'LIVED', 'outcome': 'survived', 'duration_ms': 621}
+{'id': '616d6267d158638826ddc4220eea8eb3951e43570fe1e965c945171571ce6fba', 'status': 'KILLED', 'outcome': 'killed', 'killed_by': 'centralrelay/pkg/hostsign', 'widened': True, 'duration_ms': 627}
+{'id': 'e269a2191bee1fd6ef5dc6d5ce5654ca1f9d14d12b62a499184c1b4b3fef9f5f', 'status': 'KILLED', 'outcome': 'killed', 'killed_by': 'centralrelay/pkg/hostsign', 'widened': True, 'duration_ms': 10}
+
+[exited with code 0]

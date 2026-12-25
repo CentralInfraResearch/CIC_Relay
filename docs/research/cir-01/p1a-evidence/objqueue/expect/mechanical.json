@@ -1,0 +1,69 @@
+{
+ "comment": "Checked by hand against the code (CIR-01 survivor review, eqrev/README.md). Statuses: round 7 (51378580444, ddcd0a4).",
+ "mutants": [
+  {
+   "id": "1481623e14d8071b0cd690d77276a9ee6f9c92c43fa7e015e7cf332d2cd51585",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 560,
+   "rule": "nil-error-branch",
+   "category": "EQUIVALENT",
+   "reason": "the same parser ran on the same bytes just before and succeeded: approval.VerifyResolution / VerifyAbsenceClose / VerifyUpdateClose call verifyKind with ParseResolutionDecision / ParseAbsenceClose / ParseUpdateClose (pkg/approval/create.go:278, delete.go:299, update_close.go:113, verify.go:136), so the second call cannot fail"
+  },
+  {
+   "id": "367d8deddb733a7be10b26542de2e9c2ebd943d076e70ac0e3470656b5f77141",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 426,
+   "rule": "return-empty-slice",
+   "category": "EQUIVALENT",
+   "reason": "ledgerBase returns the slices next to a non-nil refusal; all 8 callers (adoption_verify.go:251, binding_verify.go:186, create_verify.go:466, :508, delete_verify.go:639, facts.go:155, ledger.go:390, write_resolution_verify.go:538) return on rf != nil and discard them"
+  },
+  {
+   "id": "4bc6788951656ac37d1c077d87a450d65f36e0b0c49d697733ce2d2b6245888d",
+   "path": "pkg/m5evidence/delete_verify.go",
+   "line": 506,
+   "rule": "nil-error-branch",
+   "category": "EQUIVALENT",
+   "reason": "the same parser ran on the same bytes just before and succeeded: approval.VerifyResolution / VerifyAbsenceClose / VerifyUpdateClose call verifyKind with ParseResolutionDecision / ParseAbsenceClose / ParseUpdateClose (pkg/approval/create.go:278, delete.go:299, update_close.go:113, verify.go:136), so the second call cannot fail"
+  },
+  {
+   "id": "5623fc3bdf7d65559480a8766469214a6e7e7942bc96d6f0259d44fdbbe23472",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 432,
+   "rule": "return-empty-slice",
+   "category": "EQUIVALENT",
+   "reason": "ledgerBase returns the slices next to a non-nil refusal; all 8 callers (adoption_verify.go:251, binding_verify.go:186, create_verify.go:466, :508, delete_verify.go:639, facts.go:155, ledger.go:390, write_resolution_verify.go:538) return on rf != nil and discard them"
+  },
+  {
+   "id": "661b95677bf3c55ebe08f5f78c15d88e92a3eccded4d4155f5224377e60458ee",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 471,
+   "rule": "nil-error-branch",
+   "category": "EQUIVALENT",
+   "reason": "the same parser ran on the same bytes just before and succeeded: approval.VerifyResolution / VerifyAbsenceClose / VerifyUpdateClose call verifyKind with ParseResolutionDecision / ParseAbsenceClose / ParseUpdateClose (pkg/approval/create.go:278, delete.go:299, update_close.go:113, verify.go:136), so the second call cannot fail"
+  },
+  {
+   "id": "825a4ec8c4a82e19dd403f2d3c80e3bab402de81e2bb365a27419ebfe9ab66f6",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 437,
+   "rule": "return-empty-slice",
+   "category": "EQUIVALENT",
+   "reason": "ledgerBase returns the slices next to a non-nil refusal; all 8 callers (adoption_verify.go:251, binding_verify.go:186, create_verify.go:466, :508, delete_verify.go:639, facts.go:155, ledger.go:390, write_resolution_verify.go:538) return on rf != nil and discard them"
+  },
+  {
+   "id": "8f342d61a64eadb0479ddeb73a34e931fd6cbe49ecfa7f13b311c2fc9bdd5fd7",
+   "path": "pkg/m5evidence/write_resolution_verify.go",
+   "line": 416,
+   "rule": "nil-error-branch",
+   "category": "EQUIVALENT",
+   "reason": "the same parser ran on the same bytes just before and succeeded: approval.VerifyResolution / VerifyAbsenceClose / VerifyUpdateClose call verifyKind with ParseResolutionDecision / ParseAbsenceClose / ParseUpdateClose (pkg/approval/create.go:278, delete.go:299, update_close.go:113, verify.go:136), so the second call cannot fail"
+  },
+  {
+   "id": "f8aff01a3cd3d535ad53527eecfa4a1d282415a95869f7b46c4e807f8a000378",
+   "path": "pkg/m5evidence/ledger.go",
+   "line": 440,
+   "rule": "return-empty-slice",
+   "category": "EQUIVALENT",
+   "reason": "ledgerBase returns the slices next to a non-nil refusal; all 8 callers (adoption_verify.go:251, binding_verify.go:186, create_verify.go:466, :508, delete_verify.go:639, facts.go:155, ledger.go:390, write_resolution_verify.go:538) return on rf != nil and discard them"
+  }
+ ]
+}

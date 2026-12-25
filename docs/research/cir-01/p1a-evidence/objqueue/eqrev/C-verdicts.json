@@ -1,0 +1,177 @@
+[
+ {
+  "id": "dd0e312d61a4db96a527310f72246028829478c987f849545c71ac8760956214",
+  "verdict": "equivalent-verified",
+  "evidence": "pinnedRequest is called only from stepWriteRequest (write_resolution_verify.go:321) and requestJudge (write_resolution_verify.go:379, used at write_resolution_verify.go:432), both after the write-gates step; for a create that step is stepCreateGates (create_verify.go:240-243), which refuses unless pins.complete(), and complete() requires c != nil (create_verify.go:157-158). No other caller (grep). So c != nil always holds there."
+ },
+ {
+  "id": "9ee91bcc06f8d6d9e1edef26b43d3f19bf6e4bfa5ddc454e1f73ba1b5c851784",
+  "verdict": "equivalent-verified",
+  "evidence": "stepWriteRequest refuses wp == nil (write_resolution_verify.go:316-319) before calling pinnedRequest; requestJudge runs in a later step. r.decision for an update is set by verifyApproval's parse (evidence.go:522,541-543), which refuses on parse error, and stepGates dereferences r.decision (evidence.go:667-672) before the request step. So both atoms are false whenever evaluated."
+ },
+ {
+  "id": "385906a5c27254a2bafc8223a45f1fc7f61c0145ebfe0c220583f936d45608c2",
+  "verdict": "equivalent-verified",
+  "evidence": "Same facts as 9ee91bcc: w != nil and r.decision != nil at every evaluation, so || and && are both false."
+ },
+ {
+  "id": "640ebe9437c6c35b92eccadff84469e68162d1d232a90a0eef657d03b0e51d65",
+  "verdict": "equivalent-verified",
+  "evidence": "WriteRequestJudge.Judge calls Known only once, with hostsign.RecordDigest(doc.Interaction) of decodeWriteRequest(evidence) (resolutionjudge/write_request.go:115,155-159); WriteRequestDigest computes exactly that (write_request.go:72-78) and write_resolution_verify.go:429 refuses unless it equals r.reqDigest before Judge is called at write_resolution_verify.go:432. Known is always true there."
+ },
+ {
+  "id": "a91b5f1572722d38c144952832bfa0e6892455c73233a719a5e50e9f541f47ef",
+  "verdict": "equivalent-verified",
+  "evidence": "VerifyResolution = verifyKind(ParseApproval, ParseResolutionDecision) (approval/create.go:278-279); every error path in verifyKind (approval/verify.go:136-232), ParseApproval (objects.go:247-284) and ParseResolutionDecision (create.go:199-237, incl. parseTime with bad=decisionMalformed) returns *Error built by fail/malformed/decisionMalformed with a non-empty approvalid code; CodeOf returns e.Code (verify.go:36-42). code is never \"\"."
+ },
+ {
+  "id": "19358dfd37a1ca44b4e9ae08c9b3161b1f208deabfd5e9d60235bae3fccabb4c",
+  "verdict": "equivalent-verified",
+  "evidence": "verifyKind returns ref.DecisionDigest = dec.Digest() of a CICResolutionDecisionV1 and requires p.DecisionDigest == decDigest (approval/verify.go:220-229); r.apRef comes from Verify/VerifyCreate of a Decision of another kind (evidence.go:522-540). Equal DecisionDigests need a SHA-256 collision; equal ApprovalDigests (digest of the payload, which carries DecisionDigest) would imply equal DecisionDigests. Both atoms false."
+ },
+ {
+  "id": "2c856617d06098d74b7d66c01c779f286a4968d4d259ff55f70482aaf3ff663e",
+  "verdict": "equivalent-verified",
+  "evidence": "Same facts as 19358dfd: both atoms always false, so && == ||."
+ },
+ {
+  "id": "292caebe91aa69a941f0e83fa05c0d233586c9220b621af5af26b4d761ef95df",
+  "verdict": "equivalent-verified",
+  "evidence": "WriteRequestDigest returns \"\" with every error (write_request.go:72-77; hostsign.RecordDigest returns \"\", err at hostsign/record.go:140-144). r.reqDigest = dg from a successful RecordDigest (write_resolution_verify.go:301-305,358), i.e. \"sha256:<hex>\" non-empty. So err != nil implies dg != r.reqDigest: same refusal code and detail."
+ },
+ {
+  "id": "4909920fb320a1f1ce2ce9cdf7afef619c62c104d9db54254b9182b006eef225",
+  "verdict": "equivalent-verified",
+  "evidence": "VerifyUpdateClose = verifyKind(ParseApproval, ParseUpdateClose) (approval/update_close.go:113-114); all error returns of ParseUpdateClose (update_close.go:39-77) use decisionMalformed/parseTime(bad=decisionMalformed), verifyKind and ParseApproval as in a91b5f15. CodeOf never \"\"."
+ },
+ {
+  "id": "7716f0d110d0fafca7514f2849803894b0c32bba6cc46b03a80579b3cd78e021",
+  "verdict": "equivalent-verified",
+  "evidence": "ref is a CICUpdateCloseV1 Decision digest with an Approval naming it (verify.go:220-229); r.apRef is of an update Decision, r.delResRef of a CICResolutionDecisionV1 (already distinct kinds). Equality of any Decision digest needs a SHA-256 collision; equal Approval digests imply equal Decision digests (payload carries decision_digest). All four atoms false."
+ },
+ {
+  "id": "e6e6bc6c58aaee32758017d9be6f15b550f7df155eea08308eb5644ec0afc84f",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as 7716f0d1: all atoms false."
+ },
+ {
+  "id": "b983c168764cd1e6547d8bd9e60a6c87fa2f986d1108435e23401c7c0db68ab0",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as 7716f0d1: all atoms false."
+ },
+ {
+  "id": "eb73105490c66fbda7b4318692a46527b94d46150cf52148085c4d2ab54a38ca",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as 7716f0d1: all atoms false."
+ },
+ {
+  "id": "74f700fab6d815c6fba10610d7e461df10a901e4b9d4316a4f1f277d546010f4",
+  "verdict": "equivalent-verified",
+  "evidence": "JudgeUpdateState calls Known once, with ReadInteractionDigest(evidence) (resolutionjudge/update_state.go:57-61), the same bytes and function as sd (write_resolution_verify.go:488); checkGrant(am[sd]) refuses a missing/non-object member (resolution_v1.go:72-76), so am[sd] exists and Known(sd) is true."
+ },
+ {
+  "id": "3778a8f8f9f239fd4209408211449966bff17137fcd44fe451153ac702df88df",
+  "verdict": "equivalent-verified",
+  "evidence": "JudgeUpdateState calls RequestOf only with its updateApproval argument (update_state.go:53), which write_resolution_verify.go:520 passes as r.apRef.ApprovalDigest; comparison always true."
+ },
+ {
+  "id": "ad6a9a5f06e29a0cb3ffed4230a9b561995d6f5b7de7480aaf6aea241b9ebca0",
+  "verdict": "equivalent-verified",
+  "evidence": "SeqOf is called only with RequestOf's result (r.reqDigest) and the read digest (= sd) (update_state.go:53-65); seq map has both keys (write_resolution_verify.go:515), so ok is always true and s is unchanged."
+ },
+ {
+  "id": "4e82bb461552891fed73bb4312f15143d59d7aa164b5f05b6109be4b1de55b58",
+  "verdict": "equivalent-verified",
+  "evidence": "parseLedger RESOLVED requires state UNCERTAIN (ledger.go:349), UNCERTAIN requires state RESERVED (ledger.go:300), RESERVED once per approval (ledger.go:171); so rsv != nil implies res and unc non-nil in stepWriteLedger's collection, and with rsv == nil both forms refuse with the same message."
+ },
+ {
+  "id": "e430758f977793399820e9f5628f00ec08fcef2610a20ad79c6abd5f14d4db7c",
+  "verdict": "equivalent-verified",
+  "evidence": "parseLedger forces e.seq == line index (ledger.go:167) so seqs are distinct and increasing in entry order, and the RESERVED -> UNCERTAIN -> RESOLVED transitions (ledger.go:171,300,349) force that order; each state appears at most once per approval. res.seq < unc.seq < rsv.seq always."
+ },
+ {
+  "id": "ccb20db0dfd9d64cb74b51e1ad0ad2cd44a68af502a9e39c84d9b9de2b3c58c1",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as e430758f: seqs are distinct, so < and <= agree."
+ },
+ {
+  "id": "d1569e0062bc5983116e13b37194c2e53f22c482d6411263a830c5e68f4c607a",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as e430758f: both comparisons always true."
+ },
+ {
+  "id": "14d6fe222754e27da0680266d79cad25edc22408194e9fead2dcb6b00dbca6c9",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as e430758f."
+ },
+ {
+  "id": "7fe6d16f396f170cc8ae0a6320af3ea983af349c458bcebc77105a7c8b14bb1f",
+  "verdict": "equivalent-verified",
+  "evidence": "RELEASED requires effected[ap] (ledger.go:334); effected is set only by REQUESTED (ledger.go:314, but a REQUESTED entry of this approval hits the default refusal in stepWriteLedger write_resolution_verify.go:555-557) or by an EFFECTED RESOLVED (ledger.go:367-371), which precedes it; seqs strictly increase, so rel.seq > rsv.seq."
+ },
+ {
+  "id": "aaa8508448d3bbb0e242f45931bfb6a39b33c1adfc5371a9c57b74de1d63eb14",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as 7fe6d16f: rel.seq never equals rsv.seq (distinct seqs)."
+ },
+ {
+  "id": "499de1bd8d10ebadee1f73473703615ffd4f457299fdd2f12248ac0a6c457bba",
+  "verdict": "equivalent-verified",
+  "evidence": "r.completed is read only in set.go:56-57 (stepSet); grep shows no other read; stepSet is not in writeResolutionRun's step list (write_resolution_verify.go:222-238) and facts.go does not read it."
+ },
+ {
+  "id": "6e9da2553ae9395ec9caae4d7bea587bfae3a2fd120f9229b1e89899344f872d",
+  "verdict": "equivalent-verified",
+  "evidence": "Same as 499de1bd."
+ },
+ {
+  "id": "80e6553c0db0426970e88bc686ad96e8193125162dc461933360194a5c84827d",
+  "verdict": "equivalent-verified",
+  "evidence": "If the type assertion fails n is json.Number(\"\"), and n.Int64() (strconv.ParseInt(\"\")) errors, so line 64 returns (0,false) - identical to line 61 (ledger.go:58-65)."
+ },
+ {
+  "id": "176379333e3973684434ddd026b5f88d716ab572dd23dafdce6edbe6f4ec2665",
+  "verdict": "equivalent-verified",
+  "evidence": "Callers: seq (ledger.go:117,167): seq 0 != n>=1, same gap refusal and message; status (ledger.go:164): sets e.status=0, same as default; high-water (ledger.go:434-437): hs 0 hits hs < 1, same refusal; set.go:34-36: seq 0 hits seq < 1, same refusal. No other callers (grep)."
+ },
+ {
+  "id": "fb64f7a9673a265de53ef1033b614688d9b5ddcaf916da56cd3318486e69ce60",
+  "verdict": "equivalent-verified",
+  "evidence": "Only value 0 changes (true->false). Same callers as 17637933: seq 0 refused either way with the same detail (sok false vs e.seq != n in one condition), status 0 equals default, high-water and set.go refuse with the same detail either way."
+ },
+ {
+  "id": "042e6c738de8aeeb3db4e54c3225cc874f3131cfa734930df9dfd898af10c41c",
+  "verdict": "killed",
+  "evidence": "TestEqrevC_RefsOnDeletingCreate: RESERVED entry with creates:true, deletes:true, refs, realization. Original refuses at ledger.go:158 ('refs belong to a RESERVED create...'); mutant passes 158 and refuses at 161 ('the object and delete marks are inconsistent'). Same code LEDGER_CORRUPT, different detail only (Result.Detail is public). The claim missed the deletes&&creates case, which 161 refuses only after 158."
+ },
+ {
+  "id": "5700fa0b8263099ba571f36d3690948aec64fb463d75f2e34c43f1eca60eff25",
+  "verdict": "equivalent-verified",
+  "evidence": "Differs only for state not COMPLETED/RESOLVED with creates[ap] and occupied[target]==ap. occupied is set to ap only by COMPLETED of a 2xx create (ledger.go:317), EFFECTED RESOLVED create (ledger.go:373-375) - states never changed afterwards (all transitions need RESERVED/UNCERTAIN, RELEASED needs effected which a create (object \"\") never gets) - or by ADOPTED (ledger.go:293) where creates[ap] is false. Occupied keys are never overwritten (RESERVED/ADOPTED refuse an occupied target). Kill test with this mutation applied passes."
+ },
+ {
+  "id": "c58198c02f2b3bcce42f073946d987d209f9615314b798daab2b19fef6301c72",
+  "verdict": "killed",
+  "evidence": "TestEqrevC_BoundTwiceToAnotherObject: RESERVED create, COMPLETED 201, BOUND obj|one, BOUND obj|two. Original refuses ('is bound already', via boundTo != \"\"); mutant (!creates && boundTo != \"\") is false for a create, and the object check passes for a different object, so the ledger is accepted. The claim only considered the !creates-true case."
+ },
+ {
+  "id": "001e24a6c8237786e23594b00f169b192625da5366a0c2197a0343b36ba8f0f6",
+  "verdict": "equivalent-verified",
+  "evidence": "effected[ap] is set only by REQUESTED (requires mk.deletes, and deletes requires a non-empty object, ledger.go:161) or under mk.object != \"\" in RESOLVED (ledger.go:368); pendingObj[x]=ap is set only together with effected[ap] (ledger.go:314-315, 369-370). So (object==\"\" xor !effected) with pendingObj==ap cannot occur."
+ },
+ {
+  "id": "89b82d94c0780512256cd9c2f8fb34ab098e67b08dfd365893374fb6c18b81e0",
+  "verdict": "equivalent-verified",
+  "evidence": "Without the assignment the approval stays REQUESTED or RESOLVED. state is read for seen (key present), == RESERVED (ledger.go:300,323), == UNCERTAIN (ledger.go:349), COMPLETED/RESOLVED with creates (ledger.go:242; a released approval has an object so it is not a create). A second RELEASED needs pendingObj[obj]==ap, deleted at ledger.go:342-ish (delete(pendingObj)), and nothing re-sets it for that approval. Entries returned carry e.state, not the map."
+ },
+ {
+  "id": "16af1c26d96aa55f9a9d6a589a129b53279ff023e38eda45e6466e68890379a5",
+  "verdict": "equivalent-verified",
+  "evidence": "Forced true only matters for mk.object == \"\": delete(blockedObj, \"\") is a no-op (only set under mk.object != \"\", ledger.go:309-311); effected[ap] is read only at RELEASED after mk.object == \"\" short-circuits (ledger.go:334); pendingObj[\"\"] is never looked up (RESERVED guarded by e.object != \"\", refs from strings.Fields, BOUND/ADOPTED objects non-empty by ledger.go:143/146, RELEASED short-circuits)."
+ },
+ {
+  "id": "fdce2316cc47559207993d2ab17646cd460fe4503c96c64325a71c7efb8d2a93",
+  "verdict": "killed",
+  "evidence": "TestEqrevC_StepLedgerReservedOnly: ledger with only the RESERVED entry of this Approval (res != nil, fin == nil). Original refuses CHAIN_GAP; mutant evaluates (res==nil && fin==nil) false then fin.state -> nil pointer panic (run.execute has no recover). The claim missed res != nil, fin == nil."
+ }
+]

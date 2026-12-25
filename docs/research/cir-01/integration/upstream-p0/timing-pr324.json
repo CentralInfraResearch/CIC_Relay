@@ -1,0 +1,421 @@
+{
+ "repo": "CentralInfraCore/CIC_Relay",
+ "sha": "8428f8f0066b1514e4849dde5b18b088f493b0e8",
+ "event": "pull_request",
+ "runs": {
+  "engine-cross-repo-v2": {
+   "id": 51003060405,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.28,
+   "runner_min": 0.8,
+   "max_queue_s": 25,
+   "longest_job": "evaluator-boundary-v2",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary-v2",
+     "conclusion": "success",
+     "run_min": 0.85,
+     "queue_s": 25,
+     "start": "2026-12-22T07:44:15Z",
+     "end": "2026-12-22T07:45:06Z"
+    }
+   ]
+  },
+  "engine-cross-repo": {
+   "id": 51003060274,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 7.48,
+   "runner_min": 0.6,
+   "max_queue_s": 412,
+   "longest_job": "evaluator-boundary",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary",
+     "conclusion": "success",
+     "run_min": 0.6,
+     "queue_s": 412,
+     "start": "2026-12-22T07:50:42Z",
+     "end": "2026-12-22T07:51:18Z"
+    }
+   ]
+  },
+  "object-evidence": {
+   "id": 51003060333,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 10.12,
+   "runner_min": 2.0,
+   "max_queue_s": 484,
+   "longest_job": "object-evidence",
+   "job_detail": [
+    {
+     "name": "object-evidence",
+     "conclusion": "success",
+     "run_min": 2.03,
+     "queue_s": 484,
+     "start": "2026-12-22T07:51:54Z",
+     "end": "2026-12-22T07:53:56Z"
+    }
+   ]
+  },
+  "wp4-acceptance": {
+   "id": 51003060302,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 11.42,
+   "runner_min": 3.8,
+   "max_queue_s": 454,
+   "longest_job": "wp4-acceptance",
+   "job_detail": [
+    {
+     "name": "wp4-acceptance",
+     "conclusion": "success",
+     "run_min": 3.83,
+     "queue_s": 454,
+     "start": "2026-12-22T07:51:24Z",
+     "end": "2026-12-22T07:55:14Z"
+    }
+   ]
+  },
+  "manifest-check": {
+   "id": 51003060369,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 3.75,
+   "runner_min": 0.1,
+   "max_queue_s": 219,
+   "longest_job": "manifest",
+   "job_detail": [
+    {
+     "name": "manifest",
+     "conclusion": "success",
+     "run_min": 0.08,
+     "queue_s": 219,
+     "start": "2026-12-22T07:47:29Z",
+     "end": "2026-12-22T07:47:34Z"
+    }
+   ]
+  },
+  "o1-cross-repo": {
+   "id": 51003060315,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 7.23,
+   "runner_min": 1.9,
+   "max_queue_s": 317,
+   "longest_job": "producer-to-admission",
+   "job_detail": [
+    {
+     "name": "producer-to-admission",
+     "conclusion": "success",
+     "run_min": 1.93,
+     "queue_s": 317,
+     "start": "2026-12-22T07:49:07Z",
+     "end": "2026-12-22T07:51:03Z"
+    }
+   ]
+  },
+  "docgate": {
+   "id": 51003060300,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 8.45,
+   "runner_min": 1.1,
+   "max_queue_s": 440,
+   "longest_job": "docgate",
+   "job_detail": [
+    {
+     "name": "docgate",
+     "conclusion": "success",
+     "run_min": 1.1,
+     "queue_s": 440,
+     "start": "2026-12-22T07:51:10Z",
+     "end": "2026-12-22T07:52:16Z"
+    }
+   ]
+  },
+  "verify": {
+   "id": 51003060396,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 5,
+   "wall_min": 17.3,
+   "runner_min": 12.2,
+   "max_queue_s": 780,
+   "longest_job": "rust",
+   "job_detail": [
+    {
+     "name": "coverage",
+     "conclusion": "success",
+     "run_min": 4.32,
+     "queue_s": 494,
+     "start": "2026-12-22T07:52:04Z",
+     "end": "2026-12-22T07:56:23Z"
+    },
+    {
+     "name": "verify",
+     "conclusion": "success",
+     "run_min": 1.2,
+     "queue_s": 673,
+     "start": "2026-12-22T07:55:03Z",
+     "end": "2026-12-22T07:56:15Z"
+    },
+    {
+     "name": "rust",
+     "conclusion": "success",
+     "run_min": 4.33,
+     "queue_s": 777,
+     "start": "2026-12-22T07:56:47Z",
+     "end": "2026-12-22T08:01:07Z"
+    },
+    {
+     "name": "ffi",
+     "conclusion": "success",
+     "run_min": 0.97,
+     "queue_s": 613,
+     "start": "2026-12-22T07:54:03Z",
+     "end": "2026-12-22T07:55:01Z"
+    },
+    {
+     "name": "python",
+     "conclusion": "success",
+     "run_min": 1.33,
+     "queue_s": 780,
+     "start": "2026-12-22T07:56:50Z",
+     "end": "2026-12-22T07:58:10Z"
+    }
+   ]
+  },
+  "mutation-pr": {
+   "id": 51003060466,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 26,
+   "wall_min": 46.8,
+   "runner_min": 157.8,
+   "max_queue_s": 955,
+   "longest_job": "go (shard 0/14)",
+   "job_detail": [
+    {
+     "name": "baseline-guard",
+     "conclusion": "success",
+     "run_min": 0.08,
+     "queue_s": 314,
+     "start": "2026-12-22T07:49:04Z",
+     "end": "2026-12-22T07:49:09Z"
+    },
+    {
+     "name": "plan",
+     "conclusion": "success",
+     "run_min": 2.78,
+     "queue_s": 612,
+     "start": "2026-12-22T07:54:02Z",
+     "end": "2026-12-22T07:56:49Z"
+    },
+    {
+     "name": "rust (shard 0/8)",
+     "conclusion": "success",
+     "run_min": 0.92,
+     "queue_s": 627,
+     "start": "2026-12-22T08:07:16Z",
+     "end": "2026-12-22T08:08:11Z"
+    },
+    {
+     "name": "rust (shard 4/8)",
+     "conclusion": "success",
+     "run_min": 2.07,
+     "queue_s": 589,
+     "start": "2026-12-22T08:06:38Z",
+     "end": "2026-12-22T08:08:42Z"
+    },
+    {
+     "name": "rust (shard 6/8)",
+     "conclusion": "success",
+     "run_min": 2.03,
+     "queue_s": 560,
+     "start": "2026-12-22T08:06:09Z",
+     "end": "2026-12-22T08:08:11Z"
+    },
+    {
+     "name": "rust (shard 1/8)",
+     "conclusion": "success",
+     "run_min": 1.08,
+     "queue_s": 458,
+     "start": "2026-12-22T08:04:27Z",
+     "end": "2026-12-22T08:05:32Z"
+    },
+    {
+     "name": "rust (shard 5/8)",
+     "conclusion": "success",
+     "run_min": 2.18,
+     "queue_s": 265,
+     "start": "2026-12-22T08:01:14Z",
+     "end": "2026-12-22T08:03:25Z"
+    },
+    {
+     "name": "rust (shard 7/8)",
+     "conclusion": "success",
+     "run_min": 2.35,
+     "queue_s": 529,
+     "start": "2026-12-22T08:05:38Z",
+     "end": "2026-12-22T08:07:59Z"
+    },
+    {
+     "name": "rust (shard 3/8)",
+     "conclusion": "success",
+     "run_min": 1.83,
+     "queue_s": 689,
+     "start": "2026-12-22T08:08:18Z",
+     "end": "2026-12-22T08:10:08Z"
+    },
+    {
+     "name": "rust (shard 2/8)",
+     "conclusion": "success",
+     "run_min": 0.53,
+     "queue_s": 375,
+     "start": "2026-12-22T08:03:04Z",
+     "end": "2026-12-22T08:03:36Z"
+    },
+    {
+     "name": "go (shard 1/14)",
+     "conclusion": "success",
+     "run_min": 8.4,
+     "queue_s": 102,
+     "start": "2026-12-22T07:58:31Z",
+     "end": "2026-12-22T08:06:55Z"
+    },
+    {
+     "name": "go (shard 2/14)",
+     "conclusion": "success",
+     "run_min": 11.48,
+     "queue_s": 106,
+     "start": "2026-12-22T07:58:35Z",
+     "end": "2026-12-22T08:10:04Z"
+    },
+    {
+     "name": "go (shard 5/14)",
+     "conclusion": "success",
+     "run_min": 10.02,
+     "queue_s": 735,
+     "start": "2026-12-22T08:09:04Z",
+     "end": "2026-12-22T08:19:05Z"
+    },
+    {
+     "name": "go (shard 3/14)",
+     "conclusion": "success",
+     "run_min": 9.7,
+     "queue_s": 821,
+     "start": "2026-12-22T08:10:30Z",
+     "end": "2026-12-22T08:20:12Z"
+    },
+    {
+     "name": "go (shard 0/14)",
+     "conclusion": "success",
+     "run_min": 18.22,
+     "queue_s": 887,
+     "start": "2026-12-22T08:11:36Z",
+     "end": "2026-12-22T08:29:49Z"
+    },
+    {
+     "name": "go (shard 10/14)",
+     "conclusion": "success",
+     "run_min": 10.18,
+     "queue_s": 802,
+     "start": "2026-12-22T08:10:11Z",
+     "end": "2026-12-22T08:20:22Z"
+    },
+    {
+     "name": "go (shard 7/14)",
+     "conclusion": "success",
+     "run_min": 11.23,
+     "queue_s": 800,
+     "start": "2026-12-22T08:10:09Z",
+     "end": "2026-12-22T08:21:23Z"
+    },
+    {
+     "name": "go (shard 11/14)",
+     "conclusion": "success",
+     "run_min": 12.75,
+     "queue_s": 689,
+     "start": "2026-12-22T08:08:18Z",
+     "end": "2026-12-22T08:21:03Z"
+    },
+    {
+     "name": "go (shard 13/14)",
+     "conclusion": "success",
+     "run_min": 10.57,
+     "queue_s": 812,
+     "start": "2026-12-22T08:10:21Z",
+     "end": "2026-12-22T08:20:55Z"
+    },
+    {
+     "name": "go (shard 6/14)",
+     "conclusion": "success",
+     "run_min": 8.32,
+     "queue_s": 928,
+     "start": "2026-12-22T08:12:17Z",
+     "end": "2026-12-22T08:20:36Z"
+    },
+    {
+     "name": "go (shard 9/14)",
+     "conclusion": "success",
+     "run_min": 8.8,
+     "queue_s": 715,
+     "start": "2026-12-22T08:08:44Z",
+     "end": "2026-12-22T08:17:32Z"
+    },
+    {
+     "name": "go (shard 12/14)",
+     "conclusion": "success",
+     "run_min": 7.9,
+     "queue_s": 719,
+     "start": "2026-12-22T08:08:48Z",
+     "end": "2026-12-22T08:16:42Z"
+    },
+    {
+     "name": "go (shard 8/14)",
+     "conclusion": "success",
+     "run_min": 9.25,
+     "queue_s": 891,
+     "start": "2026-12-22T08:11:40Z",
+     "end": "2026-12-22T08:20:55Z"
+    },
+    {
+     "name": "go (shard 4/14)",
+     "conclusion": "success",
+     "run_min": 4.9,
+     "queue_s": 955,
+     "start": "2026-12-22T08:12:44Z",
+     "end": "2026-12-22T08:17:38Z"
+    },
+    {
+     "name": "completeness",
+     "conclusion": "success",
+     "run_min": 0.2,
+     "queue_s": 23,
+     "start": "2026-12-22T08:30:12Z",
+     "end": "2026-12-22T08:30:24Z"
+    },
+    {
+     "name": "mutation-pr",
+     "conclusion": "success",
+     "run_min": 0.07,
+     "queue_s": 7,
+     "start": "2026-12-22T08:30:33Z",
+     "end": "2026-12-22T08:30:37Z"
+    }
+   ]
+  }
+ },
+ "total_runner_min": 180.4,
+ "pipeline_wall_min": 46.37
+}

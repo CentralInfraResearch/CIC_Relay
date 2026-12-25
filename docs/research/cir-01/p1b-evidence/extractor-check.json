@@ -1,0 +1,65 @@
+{
+ "schema": "cir01-extractor-check/1",
+ "patterns": [
+  "./pkg/m5evidence",
+  "./pkg/hostsign",
+  "./pkg/principal",
+  "./tools/cidag"
+ ],
+ "measure": {
+  "go": "go version go1.26.12 linux/amd64",
+  "context": {
+   "CGO_ENABLED": "1",
+   "GO111MODULE": "",
+   "GOAMD64": "v1",
+   "GOARCH": "amd64",
+   "GOEXPERIMENT": "",
+   "GOFLAGS": "-mod=readonly",
+   "GOOS": "linux"
+  },
+  "build_tags": "[]"
+ },
+ "extract": {
+  "go": "go version go1.27.2 linux/amd64",
+  "context": {
+   "CGO_ENABLED": "1",
+   "GO111MODULE": "",
+   "GOAMD64": "v1",
+   "GOARCH": "amd64",
+   "GOEXPERIMENT": "",
+   "GOFLAGS": "-mod=readonly",
+   "GOOS": "linux"
+  },
+  "build_tags": "[]"
+ },
+ "packages_compared": 35,
+ "standard_packages": {
+  "measure": 211,
+  "extract": 222
+ },
+ "differences": [],
+ "standard_closure": {
+  "equal": false,
+  "only_measure": [
+   "go/internal/scannerhooks",
+   "internal/mediatype"
+  ],
+  "only_extract": [
+   "crypto/internal/fips140/mldsa",
+   "crypto/mldsa",
+   "encoding/base32",
+   "encoding/json/internal",
+   "encoding/json/internal/jsonflags",
+   "encoding/json/internal/jsonopts",
+   "encoding/json/internal/jsonwire",
+   "encoding/json/jsontext",
+   "encoding/json/v2",
+   "internal/gate",
+   "internal/nettest",
+   "net/http/internal/http2",
+   "net/http/internal/httpsfv"
+  ],
+  "note": "reported, not refused: the standard library is outside the graph; a proof limit"
+ },
+ "verdict": "EQUAL"
+}

@@ -1,0 +1,1325 @@
+{
+ "error": null,
+ "mutants": [
+  {
+   "id": "./pkg/m5evidence|evidence.go|ARITHMETIC_BASE|571:83",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|ARITHMETIC_BASE|969:31",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|ARITHMETIC_BASE|969:38",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|ARITHMETIC_BASE|969:45",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|ARITHMETIC_BASE|969:52",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_BOUNDARY|571:64",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_BOUNDARY|571:95",
+   "status": "LIVED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_BOUNDARY|613:23",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_BOUNDARY|942:20",
+   "status": "LIVED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_BOUNDARY|942:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|118:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|124:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|130:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|136:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|142:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:120",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:141",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:22",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:43",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:65",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|152:94",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|153:22",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|153:47",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|153:72",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|322:23",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|345:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|359:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|363:7",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|364:17",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|364:28",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|370:25",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|370:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|407:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|421:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|425:28",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|429:36",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|432:35",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|455:16",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|465:52",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|465:64",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|473:37",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|481:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|486:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|491:16",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|495:14",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|503:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|507:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|523:13",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|525:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|527:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|529:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|533:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|535:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|541:49",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|553:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|557:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|567:54",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|571:31",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|571:46",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|571:64",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|571:95",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|582:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|589:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|589:29",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|606:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|609:11",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|610:80",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|613:23",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|625:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|629:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|633:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|636:56",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|639:53",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|642:53",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|651:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|659:24",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|659:61",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|669:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|676:32",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|680:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|684:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|690:63",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|694:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|697:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|702:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|705:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|709:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|712:38",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|712:55",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|722:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|732:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|735:35",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|735:75",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|743:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|752:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|756:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|765:53",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|769:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|784:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|787:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|791:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|794:140",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|794:36",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|794:87",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|799:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|804:42",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|836:60",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|839:48",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|855:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|859:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|862:54",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|871:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|880:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|884:17",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|887:55",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|892:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|896:37",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|896:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|900:13",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|902:87",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|907:57",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|910:55",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|913:57",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|922:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|925:35",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|925:71",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|933:16",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|942:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|942:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|952:8",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|955:82",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|975:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|979:35",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|979:63",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|982:16",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|988:43",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|988:65",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|98:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|992:39",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|CONDITIONALS_NEGATION|997:35",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|evidence.go|INVERT_NEGATIVES|571:83",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|138:72",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|157:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|157:53",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|185:29",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|185:36",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|185:43",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|185:50",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|ARITHMETIC_BASE|195:33",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|146:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|150:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|159:85",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|192:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|200:22",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|211:29",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|211:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|215:27",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|218:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|224:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|229:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|236:89",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|239:92",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|242:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|246:103",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|254:29",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|254:73",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|254:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|258:27",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|261:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|267:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|272:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|280:89",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|283:98",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|286:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|290:72",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|298:27",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|299:104",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|299:42",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|299:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|306:55",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|310:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|315:27",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|319:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|323:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|327:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|331:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|335:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|339:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|346:66",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|351:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|364:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|368:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|372:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|376:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|387:49",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|390:96",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|393:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|396:57",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|405:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|409:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|413:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|417:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|421:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|425:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|433:23",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|434:67",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|441:49",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|444:77",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|447:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|450:57",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|459:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|463:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|467:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|471:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|475:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|479:51",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|479:68",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|486:27",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|495:42",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|499:44",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|503:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|507:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|513:53",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|516:43",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|520:12",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|562:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|566:54",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|570:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|574:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|578:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|582:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|586:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|590:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|594:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|598:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|611:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|614:39",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|623:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|626:39",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|630:153",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|637:13",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|639:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|643:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|647:10",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|651:10",
+   "status": "NOT COVERED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|655:10",
+   "status": "NOT COVERED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|662:46",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|665:105",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|668:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|671:110",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|671:96",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|689:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|693:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|697:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|701:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|705:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|709:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|713:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|721:46",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|724:98",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|727:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|730:78",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|751:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|755:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|759:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|763:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|767:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|771:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|775:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|783:46",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|786:97",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|789:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|CONDITIONALS_NEGATION|792:77",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|pkgwriter/writer.go|INVERT_NEGATIVES|195:33",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|ARITHMETIC_BASE|59:56",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_BOUNDARY|36:72",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_BOUNDARY|44:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_BOUNDARY|52:21",
+   "status": "LIVED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_BOUNDARY|52:8",
+   "status": "LIVED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_BOUNDARY|59:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|14:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|18:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|22:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|36:21",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|36:72",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|39:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|44:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|47:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|52:21",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|52:8",
+   "status": "LIVED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|56:17",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|56:60",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|59:20",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|CONDITIONALS_NEGATION|59:60",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|INCREMENT_DECREMENT|40:7",
+   "status": "KILLED"
+  },
+  {
+   "id": "./pkg/m5evidence|set.go|INVERT_NEGATIVES|59:56",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|ARITHMETIC_BASE|143:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_BOUNDARY|132:33",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_BOUNDARY|56:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|104:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|114:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|119:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|123:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|132:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|132:33",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|137:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|142:34",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|145:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|149:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|153:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|38:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|56:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|59:15",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|59:31",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|79:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|84:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|88:19",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|88:41",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|88:65",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|CONDITIONALS_NEGATION|92:9",
+   "status": "KILLED"
+  },
+  {
+   "id": "./tools/cidag|main.go|INVERT_NEGATIVES|143:19",
+   "status": "KILLED"
+  }
+ ],
+ "plan_digest": "sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f",
+ "schema": "mutation-shard-report/2",
+ "shard": 4,
+ "shards": 6,
+ "units": [
+  {
+   "files": [
+    "evidence.go"
+   ],
+   "pkg": "./pkg/m5evidence",
+   "runnable": 141,
+   "seconds": 375.6
+  },
+  {
+   "files": [
+    "pkgwriter/writer.go"
+   ],
+   "pkg": "./pkg/m5evidence",
+   "runnable": 131,
+   "seconds": 77.8
+  },
+  {
+   "files": [
+    "set.go"
+   ],
+   "pkg": "./pkg/m5evidence",
+   "runnable": 22,
+   "seconds": 60.0
+  },
+  {
+   "files": null,
+   "pkg": "./tools/cidag",
+   "runnable": 25,
+   "seconds": 0.7
+  }
+ ]
+}

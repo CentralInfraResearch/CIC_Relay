@@ -1,0 +1,41 @@
+{
+  "schema": "cir01-forms-tools-lock/1",
+  "comment": "CIR-01 P1B (decision D2, D13a): the Forms tools taken over pinned and unchanged. The extractor is built with its own Go toolchain (go1.27.2, checked against sum.golang.org) in an environment apart from the measurement toolchain (go1.26.12).",
+  "repository": "CentralInfraCore/cic-primitive-forms",
+  "commit": "3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+  "files": {
+    "tools/proof-plan/extractor/typeddeps/go.mod": "e90529876c659648a29db9bf4e657c1b7f35ff1008194586e17a87199f96a4de",
+    "tools/proof-plan/extractor/typeddeps/go.sum": "18eae4604c2ec0cfee6c8f9889a9aeaacdab4ce033125c9b4e85fb1df9710b4b",
+    "tools/proof-plan/extractor/typeddeps/main.go": "cc0c563fe24898bd55468726a5f786a2e69a03f4e91dade05c0255825cc70e2a",
+    "tools/proof-plan/merkle.py": "e739bd80d97dd652edaeebf5634b1e2c82dbad41d643a764a3d7554de22a6948",
+    "tools/proof-plan/test_merkle.py": "6ad2d67bc03fa96f2af79cb826cd9b428b5af5adbe81ad2007cd9577c468c85c",
+    "tools/proof-plan/trace.py": "2a488ae79c96f88dfb79480e2f3c4d7147da5bedb2bf54c8df3cbd71107e4090"
+  },
+  "extractor_toolchain": {
+    "module": "golang.org/toolchain@v0.0.1-go1.27.2.linux-amd64",
+    "h1": "h1:N6Xv/1OLzI0jVVkUwkrxHRZc/GCTARUo6idcngKwlDE="
+  },
+  "build": {
+    "env": {
+      "CGO_ENABLED": "0",
+      "GOFLAGS": "-mod=readonly",
+      "GOTOOLCHAIN": "local"
+    },
+    "flags": [
+      "-trimpath",
+      "-buildvcs=false"
+    ],
+    "reproducible": "built twice into separate paths and compared byte for byte"
+  },
+  "observer": {
+    "comment": "Decision D16: trace.py is taken over pinned as an observer; its result is observed evidence, not proof that the dependency model is complete. Only trace.parse is used, on a trace this repository runs itself with a wider syscall set (scripts/runtime_trace.py).",
+    "strace": {
+      "version": "6.19",
+      "flags": [
+        "-f",
+        "-qq",
+        "-y"
+      ]
+    }
+  }
+}

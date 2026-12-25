@@ -1,0 +1,10 @@
+{
+ "a": "/tmp/claude-1000/s/640956621512/scratchpad/p1a/b2",
+ "b": "/tmp/claude-1000/s/640956621512/scratchpad/p1a/c-log",
+ "conflict": [],
+ "detected_split": [],
+ "mutants": 1354,
+ "plan_digest": "sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f",
+ "same": 1354,
+ "schema": "pool-compare/1"
+}

@@ -1,0 +1,32 @@
+package p
+
+import _ "embed"
+
+// Limit is the bound. A doc comment.
+const Limit = 3
+
+var table = build(Limit)
+
+var mode = "a"
+
+//go:embed data.txt
+var data string
+
+func init() {
+	mode = "b"
+}
+
+func build(n int) []int { return make([]int, n) }
+
+// SetMode writes the package state.
+func SetMode(m string) { mode = m }
+
+// Reader reads state written by init and SetMode.
+//
+//go:noinline
+func Reader() string {
+	// a comment in the body
+	return mode + data
+}
+
+func UsesTable() int { return len(table) }

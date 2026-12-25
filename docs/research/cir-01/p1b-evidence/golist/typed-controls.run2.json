@@ -1,0 +1,385 @@
+{
+ "T-ENV": {
+  "checks": {
+   "for the environment": true,
+   "typed UNVERIFIABLE": true
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "19457064f5c56d25900328b1448972f58a4e8a2899dae513263293010ef2f0be",
+   "primary_status": "COMPLETE",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.core",
+     "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ]
+   ],
+   "typed": null,
+   "typed_reasons": [
+    "hostsign.arch.cmd-relay: its environment is not the test's (CIR01_CTL)",
+    "hostsign.arch.core: its environment is not the test's (CIR01_CTL)",
+    "hostsign.arch.hostsign: its environment is not the test's (CIR01_CTL)",
+    "hostsign.arch.ociprofile: its environment is not the test's (CIR01_CTL)",
+    "typed state: hostsign.arch.cmd-relay: its environment is not the test's (CIR01_CTL)",
+    "typed state: hostsign.arch.core: its environment is not the test's (CIR01_CTL)",
+    "typed state: hostsign.arch.hostsign: its environment is not the test's (CIR01_CTL)",
+    "typed state: hostsign.arch.ociprofile: its environment is not the test's (CIR01_CTL)"
+   ],
+   "typed_status": "UNVERIFIABLE"
+  },
+  "pass": true
+ },
+ "T-INSTR": {
+  "checks": {
+   "context INSTRUMENTED": true,
+   "every state differs from CLEAN": true,
+   "observed": true,
+   "the extra ./gomutants_rt query": true
+  },
+  "observed": {
+   "context": "INSTRUMENTED",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     9175
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     9175
+    ],
+    [
+     "hostsign.arch.core",
+     8420
+    ],
+    [
+     "hostsign.arch.gomutants-rt",
+     976
+    ],
+    [
+     "hostsign.arch.hostsign",
+     3707
+    ],
+    [
+     "hostsign.arch.hostsign",
+     3707
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     3744
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     3744
+    ]
+   ]
+  },
+  "pass": true
+ },
+ "T-KINV4": {
+  "checks": {
+   "typed does not move": false
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "89acdb0c24bd9a2ef8174355ad151123fbb13b2c6fda9d7e54c59e9c6413ed61",
+   "primary_status": "COMPLETE",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.core",
+     "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ]
+   ],
+   "typed": "b1702206c02f9e93aea611777a0cefc322de7a93c7b8cf48e356fa20623c845c",
+   "typed_reasons": [],
+   "typed_status": "COMPLETE"
+  },
+  "pass": false
+ },
+ "T-KINV6": {
+  "checks": {
+   "primary moves (as K-INV6 found)": true,
+   "typed does not move": false
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "e15e54f6427055abe4a32ece4c5aa431ee6c29b0de10ed6be472f85c6dd0510a",
+   "primary_status": "COMPLETE",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.core",
+     "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ]
+   ],
+   "typed": "b1702206c02f9e93aea611777a0cefc322de7a93c7b8cf48e356fa20623c845c",
+   "typed_reasons": [],
+   "typed_status": "COMPLETE"
+  },
+  "pass": false
+ },
+ "T-POS": {
+  "checks": {
+   "typed moves": false
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "15c7dc5c4e5858f2f17edba2574b2630df84f94f9249813d8e8dc2d2522ed885",
+   "primary_status": "UNVERIFIABLE",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     "hostsign.arch.core",
+     "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "4ca6febd48ace436d3fad388f875076c00f1fb8fe200db4e110715a9547f5ac4"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "4ca6febd48ace436d3fad388f875076c00f1fb8fe200db4e110715a9547f5ac4"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "6d0bde09b8e5956ee303702133f8088922d0e03c01b1295e42371dee46fde7c0"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "6d0bde09b8e5956ee303702133f8088922d0e03c01b1295e42371dee46fde7c0"
+    ]
+   ],
+   "typed": null,
+   "typed_reasons": [
+    "the tests failed under the trace (exit 1)",
+    "typed state: the tests failed under the trace (exit 1)"
+   ],
+   "typed_status": "UNVERIFIABLE"
+  },
+  "pass": false
+ },
+ "T-POS2": {
+  "checks": {
+   "typed moves": true
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "55544bcf5625993d210e40bc628f0c29e147e82cf56da38546232cc90de0c4b1",
+   "primary_status": "COMPLETE",
+   "states": [
+    [
+     "hostsign.arch.cmd-relay",
+     "b95b355db6c109b2f64447f9cb717266bfc17883b0a93c7d2277b101a800ddeb"
+    ],
+    [
+     "hostsign.arch.cmd-relay",
+     "b95b355db6c109b2f64447f9cb717266bfc17883b0a93c7d2277b101a800ddeb"
+    ],
+    [
+     "hostsign.arch.core",
+     "f702939b1d35c0d6f6cd4b85b611d21c0a76f35e6d887259d6f222ed027b59fe"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "096297a32c4ae34362cdce36f49e425ef5fab343367b0d06f60fd475d43f6588"
+    ],
+    [
+     "hostsign.arch.hostsign",
+     "096297a32c4ae34362cdce36f49e425ef5fab343367b0d06f60fd475d43f6588"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "d65e637e8e16e95ef116172a0af0b43003d04a6ac9225074a7344282ec02e587"
+    ],
+    [
+     "hostsign.arch.ociprofile",
+     "d65e637e8e16e95ef116172a0af0b43003d04a6ac9225074a7344282ec02e587"
+    ]
+   ],
+   "typed": "c98949151e7a7c0571cf0df7452676b9d180a1e29e854fda97ae4b5c5f5ae6ab",
+   "typed_reasons": [],
+   "typed_status": "COMPLETE"
+  },
+  "pass": true
+ },
+ "T-UNK": {
+  "checks": {
+   "for an unknown parameter": true,
+   "typed UNVERIFIABLE": true
+  },
+  "observed": {
+   "context": "CLEAN",
+   "primary": "e1e2ad5277c67a245837d097756f778cf406c159b084376c09a2f69738737378",
+   "primary_status": "COMPLETE",
+   "states": [
+    [
+     null,
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     null,
+     "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+    ],
+    [
+     null,
+     "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+    ],
+    [
+     null,
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     null,
+     "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+    ],
+    [
+     null,
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ],
+    [
+     null,
+     "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+    ]
+   ],
+   "typed": null,
+   "typed_reasons": [
+    "an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./cmd/relay in .",
+    "an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./core/... in .",
+    "an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./pkg/hostsign in .",
+    "an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./pkg/hostsign/ociprofile in .",
+    "typed state: an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./cmd/relay in .",
+    "typed state: an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./core/... in .",
+    "typed state: an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./pkg/hostsign in .",
+    "typed state: an unknown go command or parameter: go list -e -buildvcs=false -deps -f {{.ImportPath}} ./pkg/hostsign/ociprofile in ."
+   ],
+   "typed_status": "UNVERIFIABLE"
+  },
+  "pass": true
+ },
+ "base": {
+  "context": "CLEAN",
+  "primary": "15c7dc5c4e5858f2f17edba2574b2630df84f94f9249813d8e8dc2d2522ed885",
+  "primary_status": "UNVERIFIABLE",
+  "states": [
+   [
+    "hostsign.arch.cmd-relay",
+    "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+   ],
+   [
+    "hostsign.arch.cmd-relay",
+    "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+   ],
+   [
+    "hostsign.arch.core",
+    "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+   ],
+   [
+    "hostsign.arch.hostsign",
+    "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+   ],
+   [
+    "hostsign.arch.hostsign",
+    "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+   ],
+   [
+    "hostsign.arch.ociprofile",
+    "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+   ],
+   [
+    "hostsign.arch.ociprofile",
+    "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+   ]
+  ],
+  "typed": null,
+  "typed_reasons": [
+   "the audit trace is UNVERIFIABLE"
+  ],
+  "typed_status": "UNVERIFIABLE"
+ },
+ "summary": {
+  "controls": 7,
+  "failed": [
+   "T-KINV6",
+   "T-KINV4",
+   "T-POS"
+  ],
+  "passed": 4
+ }
+}

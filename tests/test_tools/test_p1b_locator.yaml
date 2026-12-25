@@ -1,0 +1,93 @@
+---
+module: test_tools.test_p1b_locator
+description: 'CIR-01 P1B.4: the object-bound mutant locator.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: SCRIPTS
+  kind: const
+  description: ''
+  references: []
+- name: SRC
+  kind: const
+  description: ''
+  references: []
+- name: _mutant
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: _setup
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - src.index
+- name: _cat
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_every_mutant_is_accounted_for_and_the_locator_is_relative_to_the_object
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - SRC.index
+  - ml.table
+  - hashlib.sha256
+- name: test_a_span_that_is_not_the_typeddeps_declaration_is_unverifiable
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - SRC.index
+  - ml.table
+- name: test_identical_mutants_get_ordinals_and_a_shift_outside_the_object_keeps_the_locator
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - SRC.index
+  - ml.table
+  - copy.deepcopy
+  - shifted.index
+  - ml.locate
+- name: test_locate_refuses_a_changed_or_gone_object_and_reports_missing_and_ambiguous
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - SRC.index
+  - ml.table
+  - copy.deepcopy
+  - ml.locate
+- name: test_a_non_bijective_table_and_a_foreign_document_are_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - monkeypatch.setattr
+  - SRC.index
+  - pytest.raises
+  - ml.table
+- name: test_offsets_are_checked
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ml.offset
+  - pytest.raises

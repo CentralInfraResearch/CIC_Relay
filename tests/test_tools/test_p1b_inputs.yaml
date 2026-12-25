@@ -1,0 +1,180 @@
+---
+module: test_tools.test_p1b_inputs
+description: 'Tests of the P1B inputs: the pinned Forms tools, the toolchain comparison and
+  the declared/observed correspondence.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: ROOT
+  kind: const
+  description: ''
+  references: []
+- name: _forms_repo
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - subprocess.run
+  - hashlib.sha256
+- name: test_the_locked_files_come_from_the_commit_not_the_working_tree
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ft.fetch
+- name: test_an_altered_or_missing_locked_file_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ft.fetch
+  - pytest.raises
+  - ft.verify
+- name: test_a_build_that_is_not_reproducible_is_refused
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - fake.write_text
+  - fake.chmod
+  - pytest.raises
+  - ft.build
+  - hashlib.sha256
+- name: test_the_lock_names_the_forms_commit_and_the_extractor_toolchain
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - ft.lock
+- name: _snap
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - base.update
+- name: test_equal_selections_compare_equal_and_cache_paths_are_relative
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - xc.relative
+  - xc.compare
+- name: test_a_different_file_import_context_or_package_is_a_difference
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - xc.compare
+- name: test_the_standard_closure_is_reported_apart
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - xc.compare
+  - xc.standard_difference
+- name: test_a_go_list_stream_is_decoded
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - xc.decode_stream
+- name: _pkg
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: HEAD
+  kind: const
+  description: ''
+  references: []
+- name: _node
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: test_declared_and_observed_objects_are_classified
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oc.correspond
+- name: test_a_kind_mismatch_and_a_double_declaration_are_ambiguous
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oc.correspond
+- name: test_a_missing_unparsable_or_invalid_companion_is_reported
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oc.correspond
+  - HEAD.replace
+- name: test_an_init_and_a_build_constraint_get_their_object_id
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oc.correspond
+- name: test_relations_are_named_as_a_companion_names_them
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - oc.declared_seen
+  - oc.short
+- name: test_the_cli_refuses_a_graph_that_is_not_typeddeps
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - g.write_text
+  - json.dumps
+  - oc.main
+  - capsys.readouterr
+- name: _cmc
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - spec.loader.exec_module
+- name: test_merge_check_refuses_a_changed_manual_field_and_a_name_collision
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - cmc.compare
+- name: test_merge_check_reports_every_dropped_declaration_and_relation
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - cmc.compare

@@ -1,0 +1,177 @@
+{
+ "a": "/tmp/claude-1000/s/640956621512/scratchpad/p1a/b1",
+ "b": "/tmp/claude-1000/s/640956621512/scratchpad/p1a/c-log",
+ "conflict": [
+  {
+   "a": "TIMED OUT",
+   "b": "LIVED",
+   "id": "./pkg/hostsign|policy.go|ARITHMETIC_BASE|521:52"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "LIVED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:16"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "LIVED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_BOUNDARY|672:37"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "LIVED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|567:33"
+  }
+ ],
+ "detected_split": [
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:17"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:43"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_BOUNDARY|336:70"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|408:67"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|408:86"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|434:16"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|470:23"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|481:23"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|495:33"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|516:77"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:127"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:27"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|537:70"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:116"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:136"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:21"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:43"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|policy.go|CONDITIONALS_NEGATION|540:73"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/hostsign|record.go|CONDITIONALS_BOUNDARY|89:11"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|669:142"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|669:96"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|672:16"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|672:37"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|677:23"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|delete_verify.go|CONDITIONALS_NEGATION|677:9"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|561:37"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:106"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:18"
+  },
+  {
+   "a": "TIMED OUT",
+   "b": "KILLED",
+   "id": "./pkg/m5evidence|write_resolution_verify.go|CONDITIONALS_NEGATION|564:58"
+  }
+ ],
+ "mutants": 1354,
+ "plan_digest": "sha256:2a0d501654c75a6f22d43425067cc934a450d149097cdebb321be9adb3dacc2f",
+ "same": 1321,
+ "schema": "pool-compare/1"
+}

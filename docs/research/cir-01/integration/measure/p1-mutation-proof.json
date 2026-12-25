@@ -1,0 +1,85 @@
+{
+ "./pkg/hostsign": {
+  "pr": [
+   {
+    "KILLED": 290,
+    "LIVED": 3,
+    "NOT COVERED": 11
+   },
+   98.98
+  ],
+  "nightly_c629b2b": [
+   {
+    "KILLED": 286,
+    "LIVED": 7,
+    "NOT COVERED": 11
+   },
+   97.61
+  ],
+  "same_ids": true,
+  "newly_detected": 4,
+  "lost": []
+ },
+ "./pkg/m5evidence": {
+  "pr": [
+   {
+    "KILLED": 1026,
+    "NOT COVERED": 5,
+    "LIVED": 22,
+    "TIMED OUT": 1
+   },
+   97.9
+  ],
+  "nightly_c629b2b": [
+   {
+    "KILLED": 894,
+    "NOT COVERED": 84,
+    "LIVED": 76
+   },
+   92.16
+  ],
+  "same_ids": true,
+  "newly_detected": 133,
+  "lost": []
+ },
+ "./pkg/realizationrel": {
+  "pr": [
+   {
+    "KILLED": 264,
+    "LIVED": 12,
+    "NOT COVERED": 9,
+    "TIMED OUT": 3
+   },
+   95.7
+  ],
+  "nightly_c629b2b": [
+   {
+    "KILLED": 265,
+    "LIVED": 12,
+    "NOT COVERED": 9,
+    "TIMED OUT": 2
+   },
+   95.7
+  ],
+  "same_ids": true,
+  "newly_detected": 0,
+  "lost": []
+ },
+ "./tools/cidag": {
+  "pr": [
+   {
+    "KILLED": 25
+   },
+   100.0
+  ],
+  "nightly_c629b2b": [
+   {
+    "KILLED": 25
+   },
+   100.0
+  ],
+  "same_ids": true,
+  "newly_detected": 0,
+  "lost": []
+ }
+}

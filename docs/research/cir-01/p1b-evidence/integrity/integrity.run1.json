@@ -1,0 +1,300 @@
+{
+ "N1": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2710,
+   "of": 8516,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 786,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "N2": {
+  "C1": {
+   "bad": 5983,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 3103,
+   "of": 8508,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [
+    "pkg/approval/adopt.go",
+    "pkg/approval/create.go",
+    "pkg/approval/delete.go",
+    "pkg/approval/objects.go",
+    "pkg/approval/update_close.go",
+    "pkg/approval/verify.go",
+    "pkg/canonicaljson/canonicaljson.go",
+    "pkg/hostsign/authority.go",
+    "pkg/hostsign/engine.go",
+    "pkg/hostsign/headers.go"
+   ],
+   "extra_go_files": [],
+   "go_files": 786,
+   "n_changed": 50,
+   "n_extra": 0,
+   "status": "MISMATCH"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "N3": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2668,
+   "of": 8508,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 7,
+   "provenance_tree_matches": false
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 786,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "N4": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2668,
+   "of": 8508,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 786,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "P-c34274e": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2669,
+   "of": 8516,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "P-ddcd0a4": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2668,
+   "of": 8508,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 786,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "P-head": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 2669,
+   "of": 8516,
+   "sample": [
+    "centralrelay/cmd/o1verify.forgery",
+    "centralrelay/cmd/o1verify.goodPolicy",
+    "centralrelay/cmd/o1verify.key",
+    "centralrelay/cmd/o1verify.now",
+    "centralrelay/cmd/o1verify.recordedOrigin"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ }
+}

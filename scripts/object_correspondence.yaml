@@ -1,0 +1,139 @@
+---
+module: object_correspondence
+description: 'CIR-01 P1B.1 (research fork): the declared object model (companion YAML) against
+  the observed one (typeddeps).'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: REPORT_SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: SCHEMA_FILE
+  kind: const
+  description: ''
+  references: []
+- name: KIND
+  kind: const
+  description: ''
+  references: []
+- name: BUILD
+  kind: const
+  description: ''
+  references: []
+- name: build_line
+  kind: function
+  decorators: []
+  description: The //go:build constraint before the package clause, '' if none (objinventory's
+    rule).
+  references: []
+  calls:
+  - src.splitlines
+  - ln.strip
+  - s.startswith
+  - BUILD.match
+  - m.group
+- name: validate_companions
+  kind: function
+  decorators: []
+  description: '{companion path: {status: OK | PARSE_ERROR | SCHEMA_ERROR | MISSING, errors}}
+    for every .go file of dirs.'
+  references: []
+  calls:
+  - go.with_suffix
+  - go.relative_to
+  - y.relative_to
+  - y.exists
+  - yaml.safe_load
+  - y.read_text
+  - jsonschema.Draft202012Validator
+- name: observed_name
+  kind: function
+  decorators: []
+  description: '(receiver, name) of a typeddeps node: method ids are <pkg>.<Recv>.<Name>,
+    init ids <pkg>.init@<file>:<line>.'
+  references: []
+  calls:
+  - tail.startswith
+  - nid.rfind
+  - tail.split
+- name: GOPKG
+  kind: const
+  description: ''
+  references: []
+- name: MAJOR_ELEM
+  kind: const
+  description: ''
+  references: []
+- name: short
+  kind: function
+  decorators: []
+  description: 'A dependency id as a companion writes a relation: Name in the same package,
+    else <package name>.Name, the package name being the last import path element, without
+    the gopkg.in major-version suffix (gopkg.in/yaml.v3 is package yaml), and the element
+    before a /vN major-version element (example.com/x/v2 is package x).'
+  references: []
+  calls:
+  - dep.startswith
+  - GOPKG.match
+  - MAJOR_ELEM.match
+  - dep.rfind
+  - m.group
+  - head.rsplit
+- name: declared_seen
+  kind: function
+  decorators: []
+  description: 'A declared relation is observed: the same <pkg>.<Name>, or, for the bare selector
+    name the generator writes for a method call (`calls: [Validate]`, the receiver type not
+    recorded), an observed edge ending in that name.'
+  references: []
+  calls:
+  - o.rsplit
+- name: observed_said
+  kind: function
+  decorators: []
+  description: The converse of declared_seen for one pair.
+  references: []
+  calls:
+  - observed.rsplit
+- name: correspond
+  kind: function
+  decorators: []
+  description: The N6 validation and the N7 classification of every object of the given directories.
+  references: []
+  calls:
+  - yaml.safe_load
+  - comps.items
+  - rows.append
+  - observed.get
+  - declared.get
+  - object_model.go_object_id
+  - r.get
+  - count.items
+  - v.items
+  - KIND.get
+  - o.get
+  - comps.values
+- name: _count
+  kind: function
+  decorators: []
+  description: How often each item occurs.
+  references: []
+  calls: []
+- name: main
+  kind: function
+  decorators: []
+  description: Write the correspondence report of the given directories.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - json.loads
+  - graph.get
+  - json.dumps
+  - __doc__.splitlines

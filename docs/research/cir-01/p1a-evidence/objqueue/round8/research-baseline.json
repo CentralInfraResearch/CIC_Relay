@@ -1,0 +1,51 @@
+{
+ "schema": "cir01-research-baseline/1",
+ "status": "RESEARCH_REFERENCE",
+ "comment": "Round 8, accepted by the owner on 2026-12-23 as the CIR-01 research reference baseline. It does not replace the production mutation baseline (.mutation-baseline.json) or any gate. Raw measurement, no expect-list exclusion.",
+ "run": {
+  "id": 51389853450,
+  "commit": "c34274e",
+  "tree": "39709cb3651ed22ba13860694e805d1324b1c449",
+  "input_merkle_hash": "sha256:237091461ce7a4b376c56df4317c11fc78df4066be84cda37fc75a2ac02bfbd8",
+  "input_scope": "run",
+  "tools": {
+   "go-mutants": "github.com/P4suta/go-mutants/cmd/go-mutants@v0.0.0-20261021125843-e9c9682eed15",
+   "objmutexec_go_sum": "b8f4da12828d0495a74e5716c00963338170353d54da33eeec050e96c1657f72"
+  },
+  "plan_digest": "sha256:4a6f6804a7d585051cf272c6fbb17efa6e572ae1fb6b84b53701f67767e690f1"
+ },
+ "statuses": {
+  "KILLED": 5764,
+  "LIVED": 282,
+  "NOT COVERED": 48,
+  "TIMED OUT": 7
+ },
+ "efficacy_raw": 95.34,
+ "packages": {
+  "pkg/hostsign": {
+   "KILLED": 1482,
+   "LIVED": 16,
+   "NOT COVERED": 4,
+   "TIMED OUT": 2
+  },
+  "pkg/m5evidence": {
+   "KILLED": 4141,
+   "LIVED": 264,
+   "NOT COVERED": 44,
+   "TIMED OUT": 5
+  },
+  "pkg/principal": {
+   "KILLED": 24,
+   "LIVED": 1
+  },
+  "tools/cidag": {
+   "KILLED": 117,
+   "LIVED": 1
+  }
+ },
+ "retimed": {
+  "TIMED OUT": 7
+ },
+ "final_json_sha256": "708a907948ea3011167b9cbbedf221d14d01ef3ca159a21be52217009a744b22",
+ "decided_by": "owner, 2026-12-23"
+}

@@ -1,0 +1,1065 @@
+{
+ "cmd/relay": {
+  "classes": [
+   {
+    "n": 24,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "maintenance"
+   }
+  ],
+  "connects": [
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "45399"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "35917"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "39997"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "36127"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "46025"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "40817"
+   },
+   {
+    "family": "AF_UNIX",
+    "n": 2,
+    "to": "/var/run/nscd/socket"
+   },
+   {
+    "family": "AF_UNIX",
+    "n": 4,
+    "to": "/run/systemd/resolve/io.systemd.Resolve"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "46339"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "43673"
+   }
+  ],
+  "exit": [
+   0,
+   0
+  ],
+  "kills": [
+   {
+    "by": "2955619",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955621",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955619",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955619",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955622",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955622",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955623",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955623",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955619",
+    "signal": "SIGURG",
+    "target": "2955615"
+   },
+   {
+    "by": "2955621",
+    "signal": "SIGURG",
+    "target": "2955615"
+   }
+  ],
+  "same_commands_both_runs": true,
+  "samples": [
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitHostModule_EndToEnd1890956118/001/work",
+    "pid": "2955635",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059756 +0100",
+     "GIT_AUTHOR_EMAIL": "t@t",
+     "GIT_AUTHOR_NAME": "t",
+     "GIT_COMMITTER_EMAIL": "t@t",
+     "GIT_COMMITTER_NAME": "t",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitDisabled_ARealRepositoryIsLeftAsItWas469503073/001/work",
+    "pid": "2955642",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059756 +0100",
+     "GIT_AUTHOR_EMAIL": "t@t",
+     "GIT_AUTHOR_NAME": "t",
+     "GIT_COMMITTER_EMAIL": "t@t",
+     "GIT_COMMITTER_NAME": "t",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitFromARealGuest2721013683/001/work",
+    "pid": "2955658",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059756 +0100",
+     "GIT_AUTHOR_EMAIL": "t@t",
+     "GIT_AUTHOR_NAME": "t",
+     "GIT_COMMITTER_EMAIL": "t@t",
+     "GIT_COMMITTER_NAME": "t",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyauthor2653739490/001",
+    "pid": "2955673",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyauthor2653739490/001",
+    "pid": "2955680",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencycompil783821137/001",
+    "pid": "2955688",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencycompil783821137/001",
+    "pid": "2955693",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyproof_1631944568/001",
+    "pid": "2955701",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyproof_1631944568/001",
+    "pid": "2955706",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyeviden1406779247/001",
+    "pid": "2955724",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyan_unp54218603/001",
+    "pid": "2955732",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestHardeningIntegration_AuthorizationProofAndConcurrencyan_unp54218603/001",
+    "pid": "2955737",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059757 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   }
+  ],
+  "steering_vars": [
+   "GIT_AUTHOR_DATE",
+   "GIT_AUTHOR_EMAIL",
+   "GIT_AUTHOR_NAME",
+   "GIT_COMMITTER_EMAIL",
+   "GIT_COMMITTER_NAME",
+   "GIT_CONFIG_PARAMETERS",
+   "GIT_EXEC_PATH",
+   "GIT_PREFIX",
+   "HOME"
+  ]
+ },
+ "core/nexus/iac": {
+  "classes": [
+   {
+    "n": 4,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "maintenance"
+   },
+   {
+    "n": 1,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "rev-list"
+   },
+   {
+    "n": 3,
+    "program": "sh",
+    "repo_at": "measured tree",
+    "sub": "-c"
+   },
+   {
+    "n": 1,
+    "program": "sh",
+    "repo_at": "test tmp",
+    "sub": "-c"
+   }
+  ],
+  "connects": [
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "35953"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "42927"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "35065"
+   },
+   {
+    "family": "AF_INET",
+    "n": 3,
+    "to": "46385"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "39083"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "42669"
+   },
+   {
+    "family": "AF_INET",
+    "n": 1,
+    "to": "45397"
+   }
+  ],
+  "exit": [
+   0,
+   0
+  ],
+  "kills": [
+   {
+    "by": "2956551",
+    "signal": "SIGURG",
+    "target": "2956547"
+   },
+   {
+    "by": "2956555",
+    "signal": "SIGURG",
+    "target": "2956547"
+   }
+  ],
+  "same_commands_both_runs": true,
+  "samples": [
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_CloneFresh3210634068/001",
+    "pid": "2956561",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_AUTHOR_DATE": "@1798059778 +0100",
+     "GIT_AUTHOR_EMAIL": "test@test.local",
+     "GIT_AUTHOR_NAME": "Test",
+     "GIT_COMMITTER_EMAIL": "test@test.local",
+     "GIT_COMMITTER_NAME": "Test",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null' 'user.email'='test@test.local' 'user.name'='Test'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "git-upload-pack '<tmp>/t/TestGitSource_CloneFresh3210634068/001/.git'",
+     "git-upload-pack '<tmp>/t/TestGitSource_CloneFresh3210634068/001/.git'"
+    ],
+    "cwd": "<tree>/core/nexus/iac",
+    "pid": "2956564",
+    "program": "/bin/sh",
+    "repo_at": "measured tree",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PROTOCOL": "version=2",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_FetchExisting1063297070/001",
+    "pid": "2956569",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_AUTHOR_DATE": "@1798059778 +0100",
+     "GIT_AUTHOR_EMAIL": "test@test.local",
+     "GIT_AUTHOR_NAME": "Test",
+     "GIT_COMMITTER_EMAIL": "test@test.local",
+     "GIT_COMMITTER_NAME": "Test",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null' 'user.email'='test@test.local' 'user.name'='Test'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "git-upload-pack '<tmp>/t/TestGitSource_FetchExisting1063297070/001/.git'",
+     "git-upload-pack '<tmp>/t/TestGitSource_FetchExisting1063297070/001/.git'"
+    ],
+    "cwd": "<tree>/core/nexus/iac",
+    "pid": "2956572",
+    "program": "/bin/sh",
+    "repo_at": "measured tree",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PROTOCOL": "version=2",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "git-upload-pack '<tmp>/t/TestGitSource_FetchExisting1063297070/001'",
+     "git-upload-pack '<tmp>/t/TestGitSource_FetchExisting1063297070/001'"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_FetchExisting1063297070/002/clone",
+    "pid": "2956575",
+    "program": "/bin/sh",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PROTOCOL": "version=2",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "rev-list",
+     "--objects",
+     "--stdin",
+     "--not",
+     "--exclude-hidden=fetch",
+     "--all",
+     "--quiet",
+     "--alternate-refs"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_FetchExisting1063297070/002/clone",
+    "pid": "2956577",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_FetchExisting1063297070/002/clone",
+    "pid": "2956578",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "git-upload-pack '/nonexistent/path/to/repo'",
+     "git-upload-pack '/nonexistent/path/to/repo'"
+    ],
+    "cwd": "<tree>/core/nexus/iac",
+    "pid": "2956582",
+    "program": "/bin/sh",
+    "repo_at": "measured tree",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PROTOCOL": "version=2",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestGitSource_Timeout2465179731/001",
+    "pid": "2956587",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_ASKPASS": "/bin/false",
+     "GIT_AUTHOR_DATE": "@1798059778 +0100",
+     "GIT_AUTHOR_EMAIL": "test@test.local",
+     "GIT_AUTHOR_NAME": "Test",
+     "GIT_COMMITTER_EMAIL": "test@test.local",
+     "GIT_COMMITTER_NAME": "Test",
+     "GIT_CONFIG_NOSYSTEM": "1",
+     "GIT_CONFIG_PARAMETERS": "'core.hooksPath'='/dev/null' 'user.email'='test@test.local' 'user.name'='Test'",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "GIT_TERMINAL_PROMPT": "0",
+     "HOME": "/home/sinkog"
+    }
+   }
+  ],
+  "steering_vars": [
+   "GIT_ASKPASS",
+   "GIT_AUTHOR_DATE",
+   "GIT_AUTHOR_EMAIL",
+   "GIT_AUTHOR_NAME",
+   "GIT_COMMITTER_EMAIL",
+   "GIT_COMMITTER_NAME",
+   "GIT_CONFIG_NOSYSTEM",
+   "GIT_CONFIG_PARAMETERS",
+   "GIT_EXEC_PATH",
+   "GIT_PREFIX",
+   "GIT_PROTOCOL",
+   "GIT_TERMINAL_PROMPT",
+   "HOME"
+  ]
+ },
+ "core/nexus/recorder": {
+  "classes": [
+   {
+    "n": 1,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "add"
+   },
+   {
+    "n": 60,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "maintenance"
+   },
+   {
+    "n": 1,
+    "program": "git",
+    "repo_at": "test tmp",
+    "sub": "show"
+   }
+  ],
+  "connects": [],
+  "exit": [
+   0,
+   0
+  ],
+  "kills": [
+   {
+    "by": "2956786",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956786",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956786",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956758",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956758",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956758",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956762",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956936",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956759",
+    "signal": "SIGURG",
+    "target": "2956758"
+   },
+   {
+    "by": "2956759",
+    "signal": "SIGURG",
+    "target": "2956758"
+   }
+  ],
+  "same_commands_both_runs": false,
+  "samples": [
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestActuationProof_PersistsDurably644719854/001",
+    "pid": "2956771",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059779 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestActuationProof_PersistsDurably644719854/001",
+    "pid": "2956776",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059779 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956784",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059779 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956790",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059779 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956797",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059779 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956803",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956809",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "git",
+     "add",
+     "."
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956813",
+    "program": "/usr/bin/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956815",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956821",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956827",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   },
+   {
+    "argv": [
+     "/usr/lib/git-core/git",
+     "maintenance",
+     "run",
+     "--auto",
+     "--no-quiet",
+     "--detach"
+    ],
+    "cwd": "<tmp>/t/TestSignAndCommit_ConcurrentRecordsKeepChainVerifiable687519543/001",
+    "pid": "2956833",
+    "program": "/usr/lib/git-core/git",
+    "repo_at": "test tmp",
+    "steer": {
+     "GIT_AUTHOR_DATE": "@1798059780 +0100",
+     "GIT_AUTHOR_EMAIL": "nexus@cic-relay.local",
+     "GIT_AUTHOR_NAME": "CIC Nexus",
+     "GIT_EXEC_PATH": "/usr/lib/git-core",
+     "GIT_PREFIX": "",
+     "HOME": "/home/sinkog"
+    }
+   }
+  ],
+  "steering_vars": [
+   "GIT_AUTHOR_DATE",
+   "GIT_AUTHOR_EMAIL",
+   "GIT_AUTHOR_NAME",
+   "GIT_EXEC_PATH",
+   "GIT_PREFIX",
+   "HOME"
+  ]
+ }
+}

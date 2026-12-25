@@ -1,0 +1,416 @@
+"""CIR-01 P1B.3 key controls: KP1-KP12, K-INV1-6, KN1, KN2, KN6 on a copy of the Relay; KT1-KT11 (decision D16) on a probe module.
+
+    python3 -I controls.py.txt <relay checkout> <scratch dir> <out.json>
+
+The EXPECTED outcome of every control is written below BEFORE the run (K5: predetermined, not read back from the result).
+Every control runs the whole pipeline on its own tree: typeddeps (the extractor environment), object_correspondence,
+runtime_trace (strace, the measurement environment), object_keys; and is compared with the baseline of the same pipeline
+on the unchanged tree. A control passes only when every expectation holds.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO, SCR, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+XENV = SCR / "xenv"
+MENV = SCR / "menv.sh"  # the measurement environment file
+FORMS = XENV / "forms"
+PY = sys.executable
+MEASURED = ["pkg/m5evidence", "pkg/hostsign", "pkg/principal", "tools/cidag"]
+M = "centralrelay/"
+
+
+def sh(cmd, cwd, env_file=None, check=True):
+    if env_file:
+        cmd = ["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec "$@"', str(env_file), *cmd]
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError("%s: %s" % (" ".join(map(str, cmd))[:200], (r.stderr or r.stdout)[-800:]))
+    return r
+
+
+def closure_dirs(tree, env_file, pkgs, module):
+    r = sh(["go", "list", "-deps", "-test", "-f", "{{.ImportPath}}", *["./" + p for p in pkgs]], tree, env_file)
+    names = set()
+    for line in r.stdout.splitlines():
+        ip = line.split(" [")[0]
+        if ip.endswith(".test") or not (ip == module or ip.startswith(module + "/")):
+            continue
+        ip = ip[: -len("_test")] if ip.endswith("_test") else ip
+        names.add("./" + ip[len(module) + 1:] if ip != module else ".")
+    return sorted(names)
+
+
+def pipeline(tree, work, pkgs, module, env_file, corr_rows=None, tree_id="control"):
+    """{graph, keys} of a tree, or {"failed": stage, "detail"}."""
+    work.mkdir(parents=True, exist_ok=True)
+    dirs = closure_dirs(tree, env_file, pkgs, module)
+    g = sh([str(FORMS / "bin/typeddeps"), "-tests", ".", *dirs], tree, XENV / "env.sh", check=False)
+    if g.returncode != 0:
+        return {"failed": "typeddeps", "exit": g.returncode, "detail": g.stderr[-400:]}
+    (work / "graph.json").write_text(g.stdout)
+    if corr_rows is None:
+        sh([PY, str(REPO / "scripts/object_correspondence.py"), "--root", str(tree), "--graph", str(work / "graph.json"),
+            "--module", module, "--out", str(work / "corr.json"), *pkgs], REPO)
+    else:
+        (work / "corr.json").write_text(json.dumps({"objects": corr_rows(json.loads(g.stdout))}))
+    sh([PY, str(REPO / "scripts/runtime_trace.py"), "--repo", str(tree), "--forms", str(FORMS), "--env", str(env_file),
+        "--out", str(work / "rt.json"), *pkgs], REPO)
+    k = sh([PY, str(REPO / "scripts/object_keys.py"), "--root", str(tree), "--graph", str(work / "graph.json"),
+            "--correspondence", str(work / "corr.json"), "--runtime", str(work / "rt.json"),
+            "--identity", str(REPO / "docs/research/cir-01/p1b-evidence/extractor-identity.json"), "--forms", str(FORMS),
+            "--env", str(env_file), "--module", module, "--tree", tree_id, "--out", str(work / "keys.json"), *pkgs], REPO,
+           check=False)
+    if k.returncode != 0:
+        return {"failed": "object_keys", "exit": k.returncode, "detail": k.stderr[-400:]}
+    return {"graph": json.loads(g.stdout), "keys": json.loads((work / "keys.json").read_text()),
+            "rt": json.loads((work / "rt.json").read_text())}
+
+
+def reach(graph, target):
+    """Node ids whose closure in the graph (with the R2 var->init edges) holds target."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import object_keys as ok
+
+    aug, _ = ok.augment(graph, Path("/nonexistent"), {}, {})  # the R2 var->init edges, no synthetic nodes
+    nodes = {n["id"]: n for n in aug["nodes"]}
+    rev = {}
+    for n in nodes.values():
+        for d in n["deps"]:
+            rev.setdefault(d, set()).add(n["id"])
+    seen, st = set(), [target]
+    while st:
+        x = st.pop()
+        if x in seen:
+            continue
+        seen.add(x)
+        st.extend(rev.get(x, ()))
+    return seen
+
+
+def diff(base, var):
+    """What moved between two object-keys documents."""
+    bo, vo = base["keys"]["objects"], var["keys"]["objects"]
+    return {
+        "own": sorted(o for o in bo if o in vo and bo[o]["own"] != vo[o]["own"]),
+        "in": sorted(o for o in bo if o in vo and bo[o]["in"] != vo[o]["in"]),
+        "gone": sorted(set(bo) - set(vo)), "new": sorted(set(vo) - set(bo)),
+        "env": base["keys"]["env"]["key"] != var["keys"]["env"]["key"],
+        "env_status": var["keys"]["env"]["status"],
+        "test_set": sorted(p for p in base["keys"]["packages"]
+                           if base["keys"]["packages"][p]["test_set"] != var["keys"]["packages"].get(p, {}).get("test_set")),
+        "runtime": sorted(p for p in base["keys"]["packages"]
+                          if base["keys"]["packages"][p]["runtime"] != var["keys"]["packages"].get(p, {}).get("runtime")),
+        "unverifiable": sorted(o for o, x in vo.items() if x["status"] != "COMPLETE"),
+        "pkg_unverifiable": sorted(p for p, x in var["keys"]["packages"].items() if x["status"] != "COMPLETE"),
+        "tests_moved": sorted(t for p in base["keys"]["packages"] for t, k in base["keys"]["packages"][p]["tests"].items()
+                              if var["keys"]["packages"].get(p, {}).get("tests", {}).get(t) != k),
+    }
+
+
+def edit(tree, rel, old, new, count=1):
+    p = tree / rel
+    t = p.read_text()
+    assert t.count(old) >= 1, (rel, old)
+    p.write_text(t.replace(old, new, count))
+
+
+def write(tree, rel, text):
+    (tree / rel).parent.mkdir(parents=True, exist_ok=True)
+    (tree / rel).write_text(text)
+
+
+# ---------------------------------------------------------------- the Relay controls (expected written before the run)
+P_ML = M + "pkg/m5evidence"
+PL = "go:" + P_ML + ".parseLedger"
+PL_N = P_ML + ".parseLedger"
+
+
+def objs_reaching(base, node):
+    r = reach(base["graph"], node)
+    return sorted(o for o, x in base["keys"]["objects"].items() if x["node"] in r)
+
+
+RELAY = [
+    ("KP1", "one byte in the body of a classified object (parseLedger)",
+     lambda t: edit(t, "pkg/m5evidence/ledger.go", "func parseLedger(raw []byte) ([]ledgerEntry, []string, *refusal) {\n",
+                    "func parseLedger(raw []byte) ([]ledgerEntry, []string, *refusal) {\n\t_ = 0\n"),
+     lambda b, d: {"own == {parseLedger}": d["own"] == [PL], "in == the objects reaching it": d["in"] == objs_reaching(b, PL_N),
+                   "m5evidence test set moves": P_ML in d["test_set"], "env same": not d["env"]}),
+    ("KP2", "the body of a function in the closure (validLedgerRefs)",
+     lambda t: edit(t, "pkg/m5evidence/ledger.go", "func validLedgerRefs(refs string) bool {\n",
+                    "func validLedgerRefs(refs string) bool {\n\t_ = 0\n"),
+     lambda b, d: {"parseLedger own same": PL not in d["own"], "parseLedger in moves": PL in d["in"],
+                   "in == the objects reaching validLedgerRefs": d["in"] == objs_reaching(b, P_ML + ".validLedgerRefs")}),
+    ("KP3", "a field of a type in the closure (ledgerEntry)",
+     lambda t: edit(t, "pkg/m5evidence/ledger.go", "type ledgerEntry struct {\n", "type ledgerEntry struct {\n\tctl int\n"),
+     lambda b, d: {"parseLedger in moves": PL in d["in"],
+                   "in == the objects reaching ledgerEntry": d["in"] == objs_reaching(b, P_ML + ".ledgerEntry")}),
+    ("KP4", "a new test reaching parseLedger",
+     lambda t: write(t, "pkg/m5evidence/ctl_kp4_test.go", 'package m5evidence\n\nimport "testing"\n\n'
+                     'func TestCtlKP4(t *testing.T) {\n\tif _, _, r := parseLedger(nil); r == nil {\n\t\tt.Fatal("x")\n\t}\n}\n'),
+     lambda b, d: {"m5evidence test set moves": P_ML in d["test_set"], "no object own/in moves": not d["own"] and not d["in"]}),
+    ("KP5", "the body of a test helper (replay) used by the tests reaching parseLedger",
+     lambda t: edit(t, "pkg/m5evidence/ledger_mutation_test.go", "func replay(t *testing.T, lines ...lv) *refusal {\n",
+                    "func replay(t *testing.T, lines ...lv) *refusal {\n\t_ = 0\n"),
+     lambda b, d: {"m5evidence test set moves": P_ML in d["test_set"], "the callers' test keys move": len(d["tests_moved"]) > 0,
+                   "no production object moves": not [o for o in d["in"] if not b["keys"]["objects"][o]["test"]]}),
+    ("KP6", "a test reaching parseLedger deleted",
+     lambda t: edit(t, "pkg/m5evidence/ledger_mutation_test.go",
+                    "func TestTheLedgerRefusesARefusalWithAStatus(t *testing.T) {",
+                    "func ctlDeleted(t *testing.T) {"),
+     lambda b, d: {"m5evidence test set moves": P_ML in d["test_set"]}),
+    ("KP7", "a TestMain added to tools/cidag",
+     lambda t: write(t, "tools/cidag/ctl_main_test.go", 'package main\n\nimport (\n\t"os"\n\t"testing"\n)\n\n'
+                     'func TestMain(m *testing.M) { os.Exit(m.Run()) }\n'),
+     lambda b, d: {"cidag test set moves": M + "tools/cidag" in d["test_set"], "others do not": d["test_set"] == [M + "tools/cidag"]}),
+    ("KP8a", "a read testdata file of the package itself (hostsign vectors, one trailing newline)",
+     lambda t: (t / "pkg/hostsign/testdata/chain-and-interaction-vectors.json").write_bytes(
+         (t / "pkg/hostsign/testdata/chain-and-interaction-vectors.json").read_bytes() + b"\n"),
+     lambda b, d: {"hostsign runtime moves": M + "pkg/hostsign" in d["runtime"], "hostsign test set moves": M + "pkg/hostsign" in d["test_set"],
+                   "no object own/in moves": not d["own"] and not d["in"]}),
+    ("KP8b", "a read testdata file of ANOTHER package (pkg/cidag/testdata/vectors.json, read by tools/cidag)",
+     lambda t: (t / "pkg/cidag/testdata/vectors.json").write_bytes((t / "pkg/cidag/testdata/vectors.json").read_bytes() + b"\n"),
+     lambda b, d: {"tools/cidag runtime moves": M + "tools/cidag" in d["runtime"], "tools/cidag test set moves": M + "tools/cidag" in d["test_set"]}),
+    ("KP9", "a classified object renamed (parseLedger -> parseLedgerCtl everywhere)",
+     lambda t: [p.write_text(p.read_text().replace("parseLedger(", "parseLedgerCtl(")) for p in (t / "pkg/m5evidence").glob("*.go")],
+     lambda b, d: {"parseLedger gone": PL in d["gone"], "parseLedgerCtl new": PL + "Ctl" in d["new"]}),
+    ("KP10a", "the build flags of the measurement environment (GOFLAGS -tags)", "ENV:-tags=circtl",
+     lambda b, d: {"env key moves": d["env"]}),
+    ("KP10b", "the go-mutants pin (.measurement-tools.json)",
+     lambda t: (t / ".measurement-tools.json").write_text((t / ".measurement-tools.json").read_text() + "\n"),
+     lambda b, d: {"env key moves": d["env"], "no object own/in moves": not d["own"] and not d["in"]}),
+    ("KP11", "one member of a cycle (hostsign Policy.Bytes, SCC with Policy.Digest)",
+     lambda t: edit(t, "pkg/hostsign/policy.go", "func (p Policy) Bytes() []byte {\n", "func (p Policy) Bytes() []byte {\n\t_ = 0\n"),
+     lambda b, d: {"Bytes and Digest in move": {"go:" + M + "pkg/hostsign.Policy.Bytes", "go:" + M + "pkg/hostsign.Policy.Digest"} <= set(d["in"]),
+                   "Digest own same": "go:" + M + "pkg/hostsign.Policy.Digest" not in d["own"]}),
+    ("KP12", "a new implementation of the Signer interface the engine calls",
+     lambda t: write(t, "pkg/hostsign/ctl_signer.go", 'package hostsign\n\nimport "context"\n\ntype ctlSigner struct{}\n\n'
+                     'func (ctlSigner) Sign(context.Context, []byte) (string, error) { return "", nil }\n'),
+     lambda b, d: {"Engine.handle in moves": "go:" + M + "pkg/hostsign.Engine.handle" in d["in"]}),
+    ("K-INV1", "the expect list, an evidence file, a Markdown file",
+     lambda t: [(t / f).write_text((t / f).read_text() + "\n") for f in
+                (".mutation-expect.json", "docs/research/cir-01/P1B-TERV.md", "docs/research/cir-01/p1b-evidence/correspondence.json")],
+     lambda b, d: {"nothing moves": not any(d[k] for k in ("own", "in", "gone", "new", "env", "test_set"))}),
+    ("K-INV2", "the scheduler: workers, policy, cost table",
+     lambda t: [(t / f).write_text((t / f).read_text().replace('"', '"', 1) + "\n") for f in
+                ("scripts/objqueue_policy.json", "scripts/pool_policy.json", ".github/workflows/cir01-objqueue.yml")],
+     lambda b, d: {"nothing moves": not any(d[k] for k in ("own", "in", "gone", "new", "env", "test_set"))}),
+    ("K-INV3", "a function outside every closure, in the same file as parseLedger",
+     lambda t: (t / "pkg/m5evidence/ledger.go").write_text((t / "pkg/m5evidence/ledger.go").read_text() + "\nfunc ctlUnused() int { return 1 }\n"),
+     lambda b, d: {"no existing object own/in moves": not d["own"] and not d["in"], "one new object": d["new"] == ["go:" + P_ML + ".ctlUnused"],
+                   "test sets: at most hostsign (its go list reads sources)": set(d["test_set"]) <= {M + "pkg/hostsign"}}),
+    ("K-INV4", "a comment and a blank line outside the objects",
+     lambda t: edit(t, "pkg/m5evidence/ledger.go", "func parseLedger(raw []byte)", "// a control comment\n\nfunc parseLedger(raw []byte)"),
+     lambda b, d: {"no object own/in moves": not d["own"] and not d["in"],
+                   "test sets: at most hostsign (its go list reads sources)": set(d["test_set"]) <= {M + "pkg/hostsign"}}),
+    ("K-INV6", "a descriptive field of a companion YAML",
+     lambda t: edit(t, "pkg/m5evidence/ledger.yaml", "description: ledgerEntry is one decoded line", "description: ledgerEntry is one decoded (ctl) line"),
+     lambda b, d: {"nothing moves": not any(d[k] for k in ("own", "in", "gone", "new", "env", "test_set"))}),
+    ("KN1", "typeddeps fails on a package error",
+     lambda t: (t / "pkg/m5evidence/ledger.go").write_text((t / "pkg/m5evidence/ledger.go").read_text() + "\nfunc ctlBroken() { undefinedCtl() }\n"),
+     "FAILS:typeddeps"),
+    ("KN2", "an opaque node in a closure (go:embed in ledger.go)",
+     lambda t: (write(t, "pkg/m5evidence/ctl.txt", "x\n"), edit(t, "pkg/m5evidence/ledger.go", "import (", 'import (\n\t_ "embed"', 1),
+                (t / "pkg/m5evidence/ledger.go").write_text((t / "pkg/m5evidence/ledger.go").read_text() + "\n//go:embed ctl.txt\nvar ctlData string\n")),
+     lambda b, d: {"parseLedger UNVERIFIABLE": PL in d["unverifiable"],
+                   "every object reaching it UNVERIFIABLE": set(objs_reaching(b, PL_N)) <= set(d["unverifiable"]),
+                   "m5evidence test set UNVERIFIABLE": P_ML in d["pkg_unverifiable"]}),
+    ("KN6", "a missing environment component (tools/objmutexec/go.sum)",
+     lambda t: (t / "tools/objmutexec/go.sum").unlink(),
+     lambda b, d: {"env UNVERIFIABLE": d["env_status"] == "UNVERIFIABLE"}),
+]
+
+
+def relay():
+    wt = SCR / "ctl-wt"
+    if wt.exists():
+        sh(["git", "worktree", "remove", "--force", str(wt)], REPO, check=False)
+    sh(["git", "worktree", "add", "--detach", str(wt), "HEAD"], REPO)
+    res = {}
+    try:
+        base = pipeline(wt, SCR / "ctl-work/base", MEASURED, M.rstrip("/"), MENV)
+        assert "failed" not in base, base
+        res["base"] = {"objects": base["keys"]["counts"], "env": base["keys"]["env"]["status"],
+                       "packages": {p: x["status"] for p, x in base["keys"]["packages"].items()}}
+        for cid, what, change, expect in RELAY:
+            env_file = MENV
+            if isinstance(change, str) and change.startswith("ENV:"):
+                env_file = SCR / ("menv-%s.sh" % cid)
+                env_file.write_text(MENV.read_text() + "\nexport GOFLAGS=\"$GOFLAGS %s\"\n" % change[4:])
+            else:
+                change(wt)
+            try:
+                v = pipeline(wt, SCR / "ctl-work" / cid, MEASURED, M.rstrip("/"), env_file)
+                if isinstance(expect, str):
+                    ok = {"pipeline fails at " + expect[6:]: v.get("failed") == expect[6:]}
+                    res[cid] = {"what": what, "checks": ok, "pass": all(ok.values()), "observed": {k: v.get(k) for k in ("failed", "exit")}}
+                elif "failed" in v:
+                    res[cid] = {"what": what, "checks": {}, "pass": False, "observed": v}
+                else:
+                    d = diff(base, v)
+                    ok = expect(base, d)
+                    res[cid] = {"what": what, "checks": ok, "pass": all(ok.values()),
+                                "observed": {k: (x if not isinstance(x, list) or len(x) < 12 else x[:12] + ["... %d" % len(x)])
+                                             for k, x in d.items()}}
+            finally:
+                sh(["git", "checkout", "--", "."], wt)
+                sh(["git", "clean", "-fdq"], wt)
+            print(cid, res[cid]["pass"], flush=True)
+    finally:
+        sh(["git", "worktree", "remove", "--force", str(wt)], REPO, check=False)
+    return res
+
+
+# ---------------------------------------------------------------- KT1-KT11 on a probe module (decision D16)
+PROBE = {
+    "go.mod": "module probe\n\ngo 1.26\n",
+    "c/c.go": "package c\n\n// Hooks is shared state an init of another package fills.\nvar Hooks []string\n\n// Mode is state the tests share.\nvar Mode = \"base\"\n",
+    "b/b.go": 'package b\n\nimport "probe/c"\n\nfunc init() { c.Hooks = append(c.Hooks, "b1") }\n',
+    "a/a.go": ('package a\n\nimport (\n\t_ "probe/b"\n\t"probe/c"\n)\n\n'
+               "// Count reads the state the init of b left.\nfunc Count() int { return len(c.Hooks) }\n\n"
+               "// Run calls the function value it is given.\nfunc Run(f func() int) int { return f() }\n\n"
+               "// Get reads the shared mode.\nfunc Get() string { return c.Mode }\n"),
+    "a/a_test.go": ('package a\n\nimport (\n\t"os"\n\t"os/exec"\n\t"testing"\n\n\t"probe/c"\n)\n\n'
+                    "const outside = OUTSIDE\n\n"
+                    "func helperValue() int { return 1 }\n\n"
+                    "func TestHelperProcess(t *testing.T) {\n"
+                    "\tswitch os.Getenv(\"PROBE_HELPER\") {\n"
+                    "\tcase \"read\":\n\t\tif _, err := os.ReadFile(\"testdata/child.txt\"); err != nil {\n\t\t\tos.Exit(3)\n\t\t}\n\t\tos.Exit(0)\n"
+                    "\tcase \"rel\":\n\t\tif _, err := os.ReadFile(\"rel.txt\"); err != nil {\n\t\t\tos.Exit(4)\n\t\t}\n\t\tos.Exit(0)\n"
+                    "\t}\n}\n\n"
+                    "func child(t *testing.T, mode, dir string) {\n\tcmd := exec.Command(os.Args[0], \"-test.run=^TestHelperProcess$\")\n"
+                    "\tcmd.Env = append(os.Environ(), \"PROBE_HELPER=\"+mode)\n\tcmd.Dir = dir\n"
+                    "\tif out, err := cmd.CombinedOutput(); err != nil {\n\t\tt.Fatal(err, string(out))\n\t}\n}\n\n"
+                    "func TestKT1Child(t *testing.T) { child(t, \"read\", \".\") }\n\n"
+                    "func TestKT2ChildDir(t *testing.T) { child(t, \"rel\", \"../data\") }\n\n"
+                    "func TestKT3OtherPackage(t *testing.T) {\n\tif _, err := os.ReadFile(\"../shared/testdata/x.json\"); err != nil {\n\t\tt.Fatal(err)\n\t}\n}\n\n"
+                    "func TestKT4Outside(t *testing.T) {\n\tif _, err := os.ReadFile(outside); err != nil {\n\t\tt.Fatal(err)\n\t}\n}\n\n"
+                    "func TestKT5Link(t *testing.T) {\n\tif _, err := os.ReadFile(\"testdata/link.txt\"); err != nil {\n\t\tt.Fatal(err)\n\t}\n}\n\n"
+                    "func TestKT6Conditional(t *testing.T) {\n\tif _, err := os.Stat(\"testdata/flag\"); err == nil {\n"
+                    "\t\tif _, err := os.ReadFile(\"testdata/cond.txt\"); err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t}\n}\n\n"
+                    "func TestKT7Temp(t *testing.T) {\n\tp := t.TempDir() + \"/x\"\n\tif err := os.WriteFile(p, []byte(\"y\"), 0o600); err != nil {\n\t\tt.Fatal(err)\n\t}\n"
+                    "\tif b, err := os.ReadFile(p); err != nil || string(b) != \"y\" {\n\t\tt.Fatal(err)\n\t}\n}\n\n"
+                    "func TestKT9Init(t *testing.T) {\n\tif Count() != 1 {\n\t\tt.Fatal(Count())\n\t}\n}\n\n"
+                    "func TestKT10ASets(t *testing.T) { c.Mode = \"set\" }\n\n"
+                    "func TestKT10BReads(t *testing.T) {\n\tif Get() == \"\" {\n\t\tt.Fatal(\"empty\")\n\t}\n}\n\n"
+                    "func TestKT11Value(t *testing.T) {\n\tif Run(helperValue) != 1 {\n\t\tt.Fatal(\"value\")\n\t}\n}\n"),
+    "a/testdata/child.txt": "child\n",
+    "a/testdata/real.txt": "real\n",
+    "a/testdata/cond.txt": "cond\n",
+    "data/rel.txt": "rel\n",
+    "shared/testdata/x.json": "{}\n",
+}
+A = "probe/a"
+
+
+def probe_rows(graph):
+    rows = []
+    for n in graph["nodes"]:
+        if n["kind"] in ("func", "method"):
+            rows.append({"object_id": "go:" + n["id"], "node_id": n["id"], "status": "MATCH", "file": n["file"]})
+    return rows
+
+
+def KT(cid, what, change, expect):
+    return (cid, what, change, expect)
+
+
+def probe_controls():
+    root = SCR / "probe"
+    outside_dir = SCR / "probe-outside"
+    outside = outside_dir / "in.txt"
+
+    def fresh():
+        if root.exists():
+            shutil.rmtree(root)
+        if outside_dir.exists():
+            os.chmod(outside, 0o600) if outside.exists() else None
+            shutil.rmtree(outside_dir)
+        outside_dir.mkdir(parents=True)
+        outside.write_text("outside\n")
+        for rel, text in PROBE.items():
+            write(root, rel, text.replace("OUTSIDE", json.dumps(str(outside))))
+        os.symlink("real.txt", root / "a/testdata/link.txt")
+
+    t = lambda name: A + "." + name  # noqa: E731
+    cases = [
+        KT("KT1", "a file read by a child process", lambda r: (r / "a/testdata/child.txt").write_text("child2\n"),
+           lambda d: {"runtime moves": A in d["runtime"], "test set moves": A in d["test_set"]}),
+        KT("KT2", "a relative read from a child whose working directory changed (../data/rel.txt)",
+           lambda r: (r / "data/rel.txt").write_text("rel2\n"),
+           lambda d: {"runtime moves": A in d["runtime"]}),
+        KT("KT3", "testdata of another package", lambda r: (r / "shared/testdata/x.json").write_text("{ }\n"),
+           lambda d: {"runtime moves": A in d["runtime"]}),
+        KT("KT4a", "an input outside the repository, changed", lambda r: outside.write_text("outside2\n"),
+           lambda d: {"runtime moves": A in d["runtime"]}),
+        KT("KT4b", "an input outside the repository whose state cannot be pinned (a device, /dev/zero)",
+           lambda r: write(r, "a/kt4b_test.go", 'package a\n\nimport (\n\t"os"\n\t"testing"\n)\n\n'
+                           'func TestKT4bDevice(t *testing.T) {\n\tf, err := os.Open("/dev/zero")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n'
+                           '\tb := make([]byte, 1)\n\t_, _ = f.Read(b)\n\t_ = f.Close()\n}\n'),
+           lambda d: {"package UNVERIFIABLE": A in d["pkg_unverifiable"]}),
+        KT("KT5a", "the target of a symlink in the repository", lambda r: (r / "a/testdata/real.txt").write_text("real2\n"),
+           lambda d: {"runtime moves": A in d["runtime"]}),
+        KT("KT5b", "a symlink pointing out of the repository",
+           lambda r: ((r / "a/testdata/link.txt").unlink(), os.symlink(str(outside), r / "a/testdata/link.txt")),
+           lambda d: {"package UNVERIFIABLE": A in d["pkg_unverifiable"]}),
+        KT("KT6a", "the condition of a conditional read becomes true (testdata/flag created)",
+           lambda r: (r / "a/testdata/flag").write_text("1\n"),
+           lambda d: {"runtime moves": A in d["runtime"]}),
+        KT("KT6b", "the file of an untaken conditional read changes (flag absent: cond.txt is not read)",
+           lambda r: (r / "a/testdata/cond.txt").write_text("cond2\n"),
+           lambda d: {"runtime does not move (the absence of the flag is pinned)": A not in d["runtime"]}),
+        KT("KT7", "a temporary file created and read back (no change)", lambda r: None,
+           lambda d: {"runtime does not move": A not in d["runtime"], "not UNVERIFIABLE": A not in d["pkg_unverifiable"]}),
+        KT("KT8a", "a failed trace: a test fails under the trace",
+           lambda r: edit(r, "a/a_test.go", 'func TestKT10ASets(t *testing.T) { c.Mode = "set" }',
+                          'func TestKT10ASets(t *testing.T) { c.Mode = "set"; t.Fatal("ctl") }'),
+           lambda d: {"package UNVERIFIABLE": A in d["pkg_unverifiable"]}),
+        KT("KT8b", "an incomplete trace: a child process killed by a signal",
+           lambda r: edit(r, "a/a_test.go", "func TestKT1Child(t *testing.T) { child(t, \"read\", \".\") }",
+                          "func TestKT1Child(t *testing.T) {\n\tchild(t, \"read\", \".\")\n\tcmd := exec.Command(os.Args[0], \"-test.run=^TestHelperProcess$\")\n"
+                          "\tcmd.Env = append(os.Environ(), \"PROBE_HELPER=sleep\")\n\t_ = cmd.Start()\n\t_ = cmd.Process.Kill()\n\t_ = cmd.Wait()\n}"),
+           lambda d: {"package UNVERIFIABLE": A in d["pkg_unverifiable"]}),
+        KT("KT9", "the init of an imported package (b, imported for its side effect)",
+           lambda r: edit(r, "b/b.go", 'append(c.Hooks, "b1")', 'append(c.Hooks, "b2")'),
+           lambda d: {"test set moves": A in d["test_set"], "binary init moves": True}),
+        KT("KT10", "a test that leaves shared state for another (TestKT10ASets changed)",
+           lambda r: edit(r, "a/a_test.go", 'c.Mode = "set"', 'c.Mode = "set2"'),
+           lambda d: {"test set moves": A in d["test_set"], "the reader's own key need not move; R3 covers it": True}),
+        KT("KT11", "the function value a test passes through a func-typed parameter (helperValue)",
+           lambda r: edit(r, "a/a_test.go", "func helperValue() int { return 1 }", "func helperValue() int { return 0 + 1 }"),
+           lambda d: {"the passing test's key moves": t("TestKT11Value") in d["tests_moved"], "test set moves": A in d["test_set"]}),
+    ]
+    res = {}
+    fresh()
+    base = pipeline(root, SCR / "probe-work/base", ["a"], "probe", MENV, probe_rows)
+    assert "failed" not in base, base
+    res["base"] = {"packages": {p: x["status"] for p, x in base["keys"]["packages"].items()},
+                   "runtime": base["rt"]["packages"]["a"]}
+    for cid, what, change, expect in cases:
+        fresh()
+        try:
+            change(root)
+            v = pipeline(root, SCR / "probe-work" / cid, ["a"], "probe", MENV, probe_rows)
+            if "failed" in v:
+                res[cid] = {"what": what, "checks": {}, "pass": False, "observed": v}
+            else:
+                d = diff(base, v)
+                ok = expect(d)
+                res[cid] = {"what": what, "checks": ok, "pass": all(ok.values()),
+                            "observed": {k: x for k, x in d.items() if x}, "runtime_reasons": v["rt"]["packages"]["a"]["reasons"]}
+        except Exception as e:  # a control that cannot run is a failed control
+            res[cid] = {"what": what, "checks": {}, "pass": False, "error": repr(e)[:500]}
+        print(cid, res[cid]["pass"], flush=True)
+    return res
+
+
+if __name__ == "__main__":
+    out = {"schema": "cir01-key-controls/1", "probe": probe_controls(), "relay": relay()}
+    rows = [(k, v["pass"]) for part in ("probe", "relay") for k, v in out[part].items() if k != "base"]
+    out["summary"] = {"controls": len(rows), "passed": sum(1 for _, p in rows if p), "failed": [k for k, p in rows if not p]}
+    OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(json.dumps(out["summary"]))

@@ -1,0 +1,75 @@
+{
+ "cmd/relay": {
+  "reason_kinds": {
+   "a program outside the toolchain was started": 11,
+   "network outside loopback": 4
+  },
+  "tests": 715,
+  "unverifiable": 8,
+  "unverifiable_tests": {
+   "TestBuildOperatorIfConfigured_WithGitSource": [
+    "a program outside the toolchain was started: /usr/bin/git"
+   ],
+   "TestBuildOperatorIfConfigured_WithUpstreamSource": [
+    "network outside loopback: AF_UNIX /run/systemd/resolve/io.systemd.Resolve",
+    "network outside loopback: AF_UNIX /var/run/nscd/socket"
+   ],
+   "TestEgressClient_DialGuard_MalformedAddressNotDialed": [
+    "network outside loopback: AF_UNIX /run/systemd/resolve/io.systemd.Resolve",
+    "network outside loopback: AF_UNIX /var/run/nscd/socket"
+   ],
+   "TestGitDisabled_ARealRepositoryIsLeftAsItWas": [
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ],
+   "TestGitFromARealGuest": [
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ],
+   "TestGitHostModule_EndToEnd": [
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ],
+   "TestHardeningIntegration_AuthorizationProofAndConcurrency": [
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ],
+   "TestSigningComponentSignatureIsNotARecordSignature": [
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ]
+  }
+ },
+ "core/nexus/iac": {
+  "reason_kinds": {
+   "a process was killed": 1,
+   "a program outside the toolchain was started": 13
+  },
+  "tests": 101,
+  "unverifiable": 4,
+  "unverifiable_tests": {
+   "TestGitSource_CloneFresh": [
+    "a program outside the toolchain was started: /bin/sh",
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git-upload-pack"
+   ],
+   "TestGitSource_FetchExisting": [
+    "a program outside the toolchain was started: /bin/sh",
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git-upload-pack"
+   ],
+   "TestGitSource_InvalidURL": [
+    "a program outside the toolchain was started: /bin/sh",
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git-upload-pack"
+   ],
+   "TestGitSource_Timeout": [
+    "a process was killed",
+    "a program outside the toolchain was started: /usr/bin/git",
+    "a program outside the toolchain was started: /usr/lib/git-core/git"
+   ]
+  }
+ }
+}

@@ -1,0 +1,372 @@
+{
+ "base": {
+  "FULL": [
+   "AS_EXPECTED",
+   "98d3824 equals c34274e's final.json on all 6101 mutants"
+  ]
+ },
+ "C01": {
+  "FULL": [
+   "AS_EXPECTED",
+   "25 ValidType mutants renumbered, no status change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "principal moved; 118 cidag mutants carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "122 carried, FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "2e1f49ab not carried (242)"
+  ]
+ },
+ "C02": {
+  "FULL": [
+   "AS_EXPECTED",
+   "11 readInput mutants renumbered, no status change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "runTemplate's own key equal, but the cidag test set moves: 0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "437 carried, 0 in cidag beyond the unchanged ones; FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "13323a97 carried (243)"
+  ]
+ },
+ "C03": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "13323a97 not carried (242)"
+  ]
+ },
+ "C04": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change of the existing mutants"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "KP12: the keys of 327 objects that call Error through the interface moved (m5evidence 253, hostsign 74; the same 327 are UNVERIFIABLE on B0); cidag carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "118 carried"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "vacuous: none of the 60 objects of the 337 calls Error through the interface; 243 carried, 0 raw change"
+  ]
+ },
+ "C05": {
+  "FULL": [
+   "NOT_AS_EXPECTED",
+   "6aee1e9f LIVED->KILLED as expected, and b0cc6e13 (delete_verify.go:160 return-err-to-nil) NOT COVERED->KILLED: the new test also covers a mutant no test reached; the expectation said no other change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "nothing in m5evidence carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "intList not carried; FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "S does not carry 6aee1e9f (CONDITION_UNTYPED), so no divergence arises"
+  ]
+ },
+ "C06": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag 0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C07": {
+  "FULL": [
+   "AS_EXPECTED",
+   "4 mutants only TestWriterFailure killed: 1 KILLED->LIVED, 3 KILLED->NOT COVERED"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag 0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "none of the 4 carried"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C08": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag 0 carried"
+  ],
+  "T": [
+   "NOT_AS_EXPECTED",
+   "T carried 118 cidag mutants (555 in all): TestMain is not in a test's typed closure, so T does not see it; the expectation said nothing in cidag. FULL unchanged, so no false carry, but T misses a dependency A1-A4 has (R3)"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C09": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 carried, i.e. everything carryable; the expectation said 'everything carried', but on B0 only cidag's 118 are carryable (m5evidence, hostsign UNVERIFIABLE; principal reached by UNVERIFIABLE binaries)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "213 carried"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C10": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag test set UNVERIFIABLE, 0 carried"
+  ],
+  "T": [
+   "NOT_AS_EXPECTED",
+   "T carried 1 cidag mutant reached only by tests that do not call the helper with MethodByName; the expectation said none. FULL unchanged"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C11": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "122; per-test runtime not used (cmd/relay changed)"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C12": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag runtime digest moved, 0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C13": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "AS_EXPECTED",
+   "cidag 0 carried"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "FALSE_CARRY 0"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "-"
+  ]
+ },
+ "C14": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C15": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09); 42 of 2561 tests skippable"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C16": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09); every key equal (K-INV4 holds)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C17": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "no test set moved: tools/cidag/main.yaml is stat-ed by no observed run (cidag's runtime has no YAML input; hostsign's 434 stat-ed YAMLs do not include it). The K-INV6 deviation is real (P1B.3) but this case does not reach it; the expectation named cidag. FULL unchanged"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ]
+ },
+ "C18": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09); keys equal (E8)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "NOT_AS_EXPECTED",
+   "the moved citation is not seen: lines 161 and 162 are both in parseLedger, so neither the keys, the evidence binding nor an object-id/1 typed reference changes (aux.json); the expectation said refs would report it"
+  ]
+ },
+ "C19": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "535"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "243"
+  ],
+  "integrity": [
+   "AS_EXPECTED",
+   "own documents SAME_TREE; B0 documents NOT_SAME_TREE (G1 8)"
+  ]
+ },
+ "C20": {
+  "FULL": [
+   "AS_EXPECTED",
+   "no change"
+  ],
+  "A1-A4": [
+   "NOT_AS_EXPECTED",
+   "118 = all carryable (see C09)"
+  ],
+  "T": [
+   "AS_EXPECTED",
+   "555"
+  ],
+  "S": [
+   "AS_EXPECTED",
+   "27 entries bound to C-verdicts.json refused (EVIDENCE): 216 carried"
+  ]
+ }
+}

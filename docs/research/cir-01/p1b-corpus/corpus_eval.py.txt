@@ -1,0 +1,285 @@
+"""CIR-01 P1B.6 control corpus: FULL-DELTA of the three models on the 20 planted cases. Report only: nothing is
+skipped, no verdict is overwritten, no gate is changed (D10 HOLD). Expected outcomes: expected.json, fixed before
+any case was applied.
+
+    python3 -I corpus_eval.py.txt <relay checkout> <corpus root> <reflection.json> <pertest-rt.json> <out.json> [case ...]
+
+With cases named, only those are evaluated (out.json then holds them only; corpus_merge joins the parts).
+
+<corpus root>/<case>/sel        keys, graph, table, meta, rt of the case tree (tree.py.txt, MEASURED)
+<corpus root>/<case>/final      final.json of the case's cir01-objqueue full run
+<corpus root>/<case>/tests.json go test -count=1 -json ./... of the case tree
+<corpus root>/<case>/tree       not used; the trees are <work>/trees/k-<case>
+Every pair is B0 -> Ck. A mutant of B0 is CARRIED by a model or not; carried, its status on Ck (the located mutant,
+mutant-locator/1) is compared with B0's.
+
+  A1-A4  the rule in force: mutation_expect.bind on B0, mutation_expect.select on Ck (synthetic entry per attributed
+         mutant, as fulldelta.py.txt); tests: SKIP iff env equal, package COMPLETE both sides, test key equal
+  T      per test (P1B.6 t_model): R(o) = the tests whose typed closure contains o, on either side; carried iff own and
+         in of o equal, env equal, R(o) equal on both sides, and every t in R(o): key equal, no opaque node in its
+         closure (reflection variant R+E2: the scoped classes of reflection.json and go:embed by content), its package's
+         binary-init and runtime digest equal and the runtime observed (per test for cmd/relay and core/nexus/iac,
+         from pertest-rt.json, only when neither package changed against B0; otherwise the package's status)
+  S      the claim domain (domain.py.txt), on the 337 entries of the expect list in force on Ck, rebound on B0:
+         carried iff select on Ck reports no CLAIM-domain violation and the mutant is located; RAW-domain codes
+         (TEST_SET_*, RUNTIME_INPUT_CHANGED, the executor files) do not block it
+
+Counts per case and model: carried, FALSE_CARRY (status changed, excluding the instabilities of P1B.6:
+LIVED<->TIMED OUT and 41bac253, reported apart as UNSTABLE), UNNECESSARY_INVALIDATION. Tests: SKIP, FALSE_SKIP.
+"""
+import collections, hashlib, json, sys, tempfile
+from pathlib import Path
+
+REPO, ROOT, REFL, PTRT, OUT = (Path(a).resolve() for a in sys.argv[1:6])
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+M = "centralrelay/"
+TREES = Path("~/cic-research/cir-01/trees").expanduser()
+UNSTABLE_IDS = {"41bac253"}
+CASES = sys.argv[6:] or ["C%02d" % i for i in range(1, 21)]
+RAW_CODES = {"TEST_SET_CHANGED", "TEST_SET_UNKEYED", "RUNTIME_INPUT_CHANGED"}
+refl = json.loads(REFL.read_text())
+ptrt = json.loads(PTRT.read_text())
+SCOPED = {r["node"] for r in refl["part2"]["inventory"] if r["class"] in ("TYPE_INSPECTION", "IDENTITY", "VALUE_CALL")}
+
+
+def load(c):
+    s = ROOT / c / "sel"
+    d = {k: json.loads((s / f"{k}.json").read_text()) for k in ("keys", "graph", "table", "meta", "rt")}
+    d["final"] = {m["id"]: m["status"] for m in json.loads((ROOT / c / "final" / "final.json").read_text())["mutants"]}
+    res = {}
+    for line in (ROOT / c / "tests.json").read_text().splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        t = e.get("Test")
+        if t and "/" not in t and e.get("Action") in ("pass", "fail", "skip"):
+            res[(e["Package"], t)] = e["Action"]
+    d["tests"] = res
+    d["by"] = {n["id"]: n for n in d["graph"]["nodes"]}
+    d["doc"] = json.loads((TREES / f"k-{c}" / ".mutation-expect.json").read_text())
+    return d
+
+
+def pkg_of(nid):
+    head, _, tail = nid[len(M):].rpartition("/")
+    return (head + "/" if head else "") + tail.split(".")[0].removesuffix("_test")
+
+
+def unstable(mid, sa, sb):
+    return mid[:8] in UNSTABLE_IDS or {sa, sb} == {"LIVED", "TIMED OUT"}
+
+
+def env_wo_executor(keys):
+    comp = dict(keys["env"]["components"])
+    comp.pop("files", None)
+    return hashlib.sha256(json.dumps(comp, sort_keys=True).encode()).hexdigest()
+
+
+def test_key(keys, pkg, t):
+    p = keys["packages"].get(pkg)
+    if not p:
+        return None, None
+    return p["tests"].get(f"{pkg}.{t}") or p["tests"].get(f"{pkg}_test.{t}"), p["status"]
+
+
+# ---- T: per-test closures
+def t_index(d):
+    keyed = {p[len(M):] for p in d["keys"]["packages"]}
+    tests = [n["id"] for n in d["graph"]["nodes"] if n["test"] and n["kind"] == "func"
+             and n["id"].rsplit(".", 1)[1].startswith(("Test", "Example", "Fuzz")) and pkg_of(n["id"]) in keyed]
+    opq = {n["id"] for n in d["graph"]["nodes"]
+           if [o for o in n.get("opaque", []) if not (n["id"] in SCOPED and o.startswith("uses reflect."))
+               and o != "go:embed in the file"]}
+    reach = collections.defaultdict(set)
+    tok = {}
+    for t in tests:
+        seen, st = {t}, [t]
+        while st:
+            for x in d["by"].get(st.pop(), {}).get("deps", []):
+                if x not in seen:
+                    seen.add(x)
+                    st.append(x)
+        for o in seen:
+            reach[o].add(t)
+        tok[t] = not (seen & opq)
+    return reach, tok
+
+
+def changed_pkgs(a, b):
+    out = set()
+    for nid, n in b["by"].items():
+        m = a["by"].get(nid)
+        if m is None or m.get("src_sha256") != n.get("src_sha256"):
+            out.add(pkg_of(nid))
+    for nid in set(a["by"]) - set(b["by"]):
+        out.add(pkg_of(nid))
+    return out
+
+
+def runtime_ok(d, t, per_test_ok):
+    p = pkg_of(t)
+    if p in ptrt and per_test_ok:
+        return t.rsplit(".", 1)[1] not in ptrt[p]["unverifiable_tests"]
+    return (d["rt"]["packages"].get(p) or {}).get("status") == "OBSERVED"
+
+
+def pkg_digest(d, p, what):
+    return (d["keys"]["packages"].get(M + p) or {}).get(what)
+
+
+def t_carry(A, B, TA, TB, oid, per_test_ok):
+    oa, ob = A["keys"]["objects"].get(oid), B["keys"]["objects"].get(oid)
+    if not oa or not ob or oa["own"] != ob["own"] or oa["in"] != ob["in"]:
+        return "OBJECT_CHANGED"
+    if env_wo_executor(A["keys"]) != env_wo_executor(B["keys"]) or \
+            A["keys"]["env"]["components"].get("files") != B["keys"]["env"]["components"].get("files"):
+        return "ENV_CHANGED"
+    node = oid[3:]
+    ra, rb = TA[0].get(node, set()), TB[0].get(node, set())
+    if ra != rb:
+        return "TEST_SET_DIFFERS"
+    if not rb:
+        return "NO_TEST"
+    for t in rb:
+        p, name = pkg_of(t), t.rsplit(".", 1)[1]
+        ka, _ = test_key(A["keys"], M + p, name)
+        kb, _ = test_key(B["keys"], M + p, name)
+        if ka is None or ka != kb:
+            return "TEST_KEY_CHANGED"
+        if not (TA[1][t] and TB[1][t]):
+            return "OPAQUE_CLOSURE"
+        for what in ("binary_init", "runtime"):
+            if pkg_digest(A, p, what) != pkg_digest(B, p, what):
+                return what.upper() + "_CHANGED"
+        if not (runtime_ok(A, t, per_test_ok) and runtime_ok(B, t, per_test_ok)):
+            return "RUNTIME_UNVERIFIABLE"
+    return "CARRIED"
+
+
+ev_root = Path(tempfile.mkdtemp(prefix="cir01-corpus-"))
+(ev_root / "ev.txt").write_text("FULL-DELTA synthetic entry\n")
+EV = {"path": "ev.txt", "sha256": hashlib.sha256(b"FULL-DELTA synthetic entry\n").hexdigest()}
+
+
+def synthetic(d):
+    return [{"mutant_id": mid, "object_id": r["locator"]["object_id"], "rule": r["rule"],
+             "input": {"scope": "run", "input_merkle_hash": "sha256:" + "0" * 64, "tree": d["meta"]["tree"]},
+             "tool": {"go-mutants": "corpus", "objmutexec_go_sum": "0" * 64}, "category": "UNRESOLVED",
+             "review": "PROPOSED", "reason": "corpus synthetic entry", "evidence": [EV]}
+            for mid, r in d["table"]["mutants"].items() if r.get("status") == "ATTRIBUTED"]
+
+
+def rebind(doc, tree):
+    out = json.loads(json.dumps(doc))
+    for e in out["entries"]:
+        if e["input"]["scope"] == "run":
+            e["input"]["tree"] = tree
+    return out
+
+
+A = load("B0")
+TA = t_index(A)
+report = {"base": {"tree": A["meta"]["tree"], "mutants": len(A["final"]),
+                   "statuses": dict(collections.Counter(A["final"].values()))}, "cases": {}}
+for c in CASES:
+    if not (ROOT / c / "final" / "final.json").is_file() or not (ROOT / c / "tests.json").is_file():
+        report["cases"][c] = {"missing": True}
+        continue
+    B = load(c)
+    TB = t_index(B)
+    ch = changed_pkgs(A, B)
+    per_test_ok = not ({"cmd/relay", "core/nexus/iac"} & ch)
+    env_eq = A["keys"]["env"]["key"] == B["keys"]["env"]["key"]
+    # tests (A1-A4 and T share the test-level rule here: a test is skipped iff its key, env and package are equal)
+    tc, fs = collections.Counter(), []
+    for (pkg, t), rb in B["tests"].items():
+        ka, sa = test_key(A["keys"], pkg, t)
+        kb, sb = test_key(B["keys"], pkg, t)
+        ra = A["tests"].get((pkg, t))
+        tc["tests"] += 1
+        skip_a = env_eq and sa == sb == "COMPLETE" and ka is not None and ka == kb
+        p = pkg[len(M):]
+        tnode = next((n for n in (f"{pkg}.{t}", f"{pkg}_test.{t}") if n in TB[1]), None)
+        skip_t = (env_eq and ka is not None and ka == kb and tnode is not None and TA[1].get(tnode) and TB[1][tnode]
+                  and pkg_digest(A, p, "binary_init") == pkg_digest(B, p, "binary_init")
+                  and pkg_digest(A, p, "runtime") == pkg_digest(B, p, "runtime")
+                  and runtime_ok(A, tnode, per_test_ok) and runtime_ok(B, tnode, per_test_ok))
+        for name, skip in (("A1-A4", skip_a), ("T", skip_t)):
+            if skip:
+                tc[f"{name} SKIP"] += 1
+                if ra != rb:
+                    tc[f"{name} FALSE_SKIP"] += 1
+                    fs.append([name, pkg, t, ra, rb])
+        if ra != rb:
+            tc["FULL result changed (incl. new/removed)"] += 1
+    removed = [k for k in A["tests"] if k not in B["tests"]]
+    tc["tests removed"] = len(removed)
+    # mutants: A1-A4 via mutation_expect
+    doc = {"schema": "mutation-expect/1", "entries": synthetic(A)}
+    bound = {"inputs": {e["mutant_id"]: me.bind(e, A["keys"], A["graph"], A["table"]) for e in doc["entries"]}}
+    sel = me.select(doc, bound, B["keys"], B["graph"], B["table"], ev_root, B["meta"]["tree"])
+    mc = collections.Counter()
+    fc, unst, trans, t_reasons = collections.defaultdict(list), collections.defaultdict(list), collections.Counter(), collections.Counter()
+    for r in sel["rows"]:
+        mid, oid = r["mutant_id"], r["object_id"]
+        sa, nb = A["final"].get(mid), r.get("new_mutant_id")
+        sb = B["final"].get(nb) if nb else None
+        mc["mutants"] += 1
+        if nb is None:
+            mc["not located on case"] += 1
+        tv = t_carry(A, B, TA, TB, oid, per_test_ok)
+        t_reasons[tv] += 1
+        if nb is not None and sa != sb:
+            trans[f"{sa} -> {sb}"] += 1
+        for name, carried in (("A1-A4", r["verdict"] == "CARRIED"), ("T", tv == "CARRIED" and nb is not None)):
+            if not carried:
+                if nb is not None and sa == sb:
+                    mc[f"{name} UNNECESSARY_INVALIDATION"] += 1
+                continue
+            mc[f"{name} CARRIED"] += 1
+            if sa != sb:
+                (unst if unstable(mid, sa, sb) else fc)[name].append([mid, oid, sa, sb])
+    for name in ("A1-A4", "T"):
+        mc[f"{name} FALSE_CARRY"] = len(fc[name])
+        mc[f"{name} UNSTABLE carried"] = len(unst[name])
+    # S on the 337 (the expect list in force on the case tree), rebound on B0, evidence read from the case tree
+    sdoc_a, sdoc_b = rebind(A["doc"], A["meta"]["tree"]), rebind(B["doc"], A["meta"]["tree"])
+    sbound = {"inputs": {e["mutant_id"]: me.bind(e, A["keys"], A["graph"], A["table"]) for e in sdoc_a["entries"]}}
+    ssel = me.select(sdoc_b, sbound, B["keys"], B["graph"], B["table"], TREES / f"k-{c}", B["meta"]["tree"])
+    sc, s_fc, s_codes, a_337 = collections.Counter(), [], collections.Counter(), 0
+    for r in ssel["rows"]:
+        claim = [v for v in r["violations"] if v["code"] not in RAW_CODES
+                 and not (v["code"] == "TOOL_CHANGED" and v["detail"] == "moved: files")]
+        a_337 += r["verdict"] == "CARRIED"
+        if claim or not r.get("new_mutant_id"):
+            s_codes[claim[0]["code"] if claim else "MUTANT_UNLOCATED"] += 1
+            continue
+        sc["S CARRIED"] += 1
+        sa, sb = A["final"].get(r["mutant_id"]), B["final"].get(r["new_mutant_id"])
+        if sa != sb:
+            s_fc.append([r["mutant_id"], r["object_id"], sa, sb, "UNSTABLE" if unstable(r["mutant_id"], sa, sb) else "RAW_CHANGE"])
+    report["cases"][c] = {
+        "tree": B["meta"]["tree"], "env_key_equal": env_eq, "changed_packages": sorted(ch),
+        "per_test_runtime_used": per_test_ok,
+        "tests": dict(tc), "false_skip": fs[:40], "tests_removed": removed[:20],
+        "mutants": dict(mc), "full_transitions": dict(trans),
+        "false_carry": {k: v[:40] for k, v in fc.items()}, "unstable_carried": {k: v[:40] for k, v in unst.items()},
+        "A1-A4 first codes": sel["first_code"], "T reasons": dict(t_reasons),
+        "337": {"A1-A4 CARRIED": a_337, "S CARRIED": sc["S CARRIED"], "S first claim codes": dict(s_codes),
+                "S carried with raw change": s_fc, "select any_code": ssel["any_code"]}}
+    print(c, json.dumps({"tests": dict(tc), "mutants": dict(mc), "trans": dict(trans),
+                         "337": {"A": a_337, "S": sc["S CARRIED"], "S_raw": len(s_fc)}}), flush=True)
+tot = collections.Counter()
+for v in report["cases"].values():
+    for k, n in list(v.get("tests", {}).items()) + list(v.get("mutants", {}).items()):
+        tot[k] += n
+    if "337" in v:
+        tot["337 A1-A4 CARRIED"] += v["337"]["A1-A4 CARRIED"]
+        tot["337 S CARRIED"] += v["337"]["S CARRIED"]
+        tot["337 S carried with raw change"] += len(v["337"]["S carried with raw change"])
+report["totals"] = dict(sorted(tot.items()))
+OUT.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+print(json.dumps(report["totals"], indent=1))

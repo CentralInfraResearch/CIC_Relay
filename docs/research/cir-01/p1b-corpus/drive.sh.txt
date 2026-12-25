@@ -1,0 +1,21 @@
+#!/bin/bash
+# push the corpus commits one by one to research/cir-01-objqueue-p1b-corpus; one FULL run each, sequentially
+set -u
+R=/home/sinkog/sync/git.partners/CentralInfraResearch/CIC_Relay; W=~/cic-research/cir-01; B=research/cir-01-objqueue-p1b-corpus
+cd $R
+while read -r c sha; do
+  [ -s $W/corpus/$c/final/final.json ] && { echo "$c done already"; continue; }
+  git push -q -f origin $sha:refs/heads/$B || { echo "$c push failed"; exit 1; }
+  id=""; for i in $(seq 60); do
+    id=$(gh run list --workflow cir01-objqueue.yml --commit $sha --event push --json databaseId -q '.[0].databaseId' 2>/dev/null)
+    [ -n "$id" ] && break; sleep 10; done
+  [ -z "$id" ] && { echo "$c no run"; exit 1; }
+  echo "$c $sha run $id started $(date -u +%H:%M:%S)"
+  gh run watch $id --exit-status --interval 60 >/dev/null 2>&1; rc=$?
+  concl=$(gh run view $id --json conclusion -q .conclusion)
+  mkdir -p $W/corpus/$c/final
+  gh run download $id -n objqueue-final -D $W/corpus/$c/final >/dev/null 2>&1
+  gh run view $id --json jobs -q '[.jobs[]|{name,conclusion,startedAt,completedAt}]' > $W/corpus/$c/jobs.json
+  echo "$c run $id $concl (rc $rc) $(date -u +%H:%M:%S) final=$(ls $W/corpus/$c/final | tr '\n' ' ')"
+done < $W/corpus-commits.txt
+echo ALL DONE

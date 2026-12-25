@@ -1,0 +1,159 @@
+"""CIR-01 P1B.5 studies (report only, nothing here is a rule): what the go:embed content model, a tighter interface
+call model and typed git state would change. Counterfactual variants of the graph / the runtime observation of ONE
+tree (ddcd0a4, the classification tree, RECONSTRUCTED), keyed by the unchanged scripts/object_keys.py, then the 337
+classifications bound and selected against the same tree (no change: what could be carried at all).
+
+    python3 -I counterfactual.py.txt <relay checkout> <tree dir> <work dir of the tree> <out dir>
+
+  base   as measured
+  E1     go:embed opacity on the embedding var only (typeddeps marks every node of the file)
+  E2     go:embed content modelled: the embedding var is not opaque (its content would be part of its own hash)
+  I      interface edges a CHA over the scope adds and the source package cannot reach statically dropped: an edge
+         X -> method M is dropped when M's package is not in the transitive imports of X's package. UNSOUND as a rule
+         (an implementation can flow in through an interface value): the upper bound of what an exact type-flow
+         analysis could give
+  X      a package runtime whose only unverifiable reasons are programs outside the toolchain (git, sh) counted
+         OBSERVED: the upper bound of typed external-command state
+  and the combinations E2+X, E2+I, E2+I+X.
+"""
+import collections, copy, hashlib, json, os, re, subprocess, sys
+from pathlib import Path
+
+REPO, TREE, WK, OUT = (Path(a).resolve() for a in sys.argv[1:5])
+sys.path.insert(0, str(REPO / "scripts"))
+import mutation_expect as me  # noqa: E402
+
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+PY = str(WORK / "venv/bin/python")
+M = "centralrelay"
+OUT.mkdir(parents=True, exist_ok=True)
+graph = json.loads((WK / "graph.json").read_text())
+rt = json.loads((WK / "rt.json").read_text())
+meta = json.loads((WK / "meta.json").read_text())
+EMBED = re.compile(r"^//go:embed\s+(.+)$")
+
+
+def embeds():
+    """Every //go:embed in the graph's files: the var it is on, its patterns, the files and bytes it takes in."""
+    out = []
+    for f in sorted({n["file"] for n in graph["nodes"]}):
+        lines = (TREE / f).read_text().splitlines()
+        for i, l in enumerate(lines):
+            m = EMBED.match(l.strip())
+            if not m:
+                continue
+            nxt = next((x for x in lines[i + 1:] if x.strip() and not x.strip().startswith("//")), "")
+            pats = m.group(1).split()
+            files = set()
+            for p in pats:
+                for hit in (TREE / f).parent.glob(p.removeprefix("all:")):
+                    files.update([hit] if hit.is_file() else [x for x in hit.rglob("*") if x.is_file()])
+            out.append({"file": f, "line": i + 1, "decl": nxt.strip()[:80], "patterns": pats, "files": len(files),
+                        "bytes": sum(x.stat().st_size for x in files)})
+    return out
+
+
+def embed_vars(emb):
+    v = set()
+    for e in emb:
+        for n in graph["nodes"]:
+            if n["file"] == e["file"] and n["kind"] == "var" and n["line"] <= e["line"] + 3 and n["end_line"] >= e["line"] + 1:
+                v.add(n["id"])
+    return v
+
+
+def imports():
+    r = subprocess.run(["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec go list -e -deps -test -f "{{.ImportPath}} {{join .Deps \\" \\"}}" ./...',
+                        str(WORK / "menv.sh")], cwd=TREE, capture_output=True, text=True)
+    out = {}
+    for l in r.stdout.splitlines():
+        ip, *deps = l.split()
+        out.setdefault(re.sub(r" \[.*", "", ip).removesuffix("_test"), set()).update(deps + [ip])
+    return out
+
+
+def node_pkg(nid, files_pkg):
+    n = by_id.get(nid)
+    return files_pkg.get(str(Path(n["file"]).parent)) if n else None
+
+
+by_id = {n["id"]: n for n in graph["nodes"]}
+files_pkg = {str(Path(n["file"]).parent): M + "/" + str(Path(n["file"]).parent) for n in graph["nodes"]}
+
+
+def variant(name, e_mode=None, iface=False, ext=False, emb=None, imps=None):
+    g = copy.deepcopy(graph)
+    dropped = 0
+    ev = embed_vars(emb)
+    for n in g["nodes"]:
+        if "opaque" in n and e_mode:
+            keep = [o for o in n["opaque"] if o != "go:embed in the file" or (e_mode == "E1" and n["id"] in ev)]
+            if keep:
+                n["opaque"] = keep
+            else:
+                n.pop("opaque")
+        if iface:
+            src = node_pkg(n["id"], files_pkg)
+            reach = imps.get(src, set()) | {src}
+            nd = []
+            for d in n["deps"]:
+                t = by_id.get(d)
+                if t is not None and t["kind"] == "method" and node_pkg(d, files_pkg) not in reach:
+                    dropped += 1
+                    continue
+                nd.append(d)
+            n["deps"] = nd
+    r = copy.deepcopy(rt)
+    lifted = []
+    if ext:
+        for p, v in r["packages"].items():
+            rs = v.get("reasons") or []
+            if v.get("status") != "OBSERVED" and rs and all("outside the toolchain" in x for x in rs):
+                v.update(status="OBSERVED", reasons=[], digest=hashlib.sha256(("typed:" + p).encode()).hexdigest())
+                lifted.append(p)
+    d = OUT / name
+    d.mkdir(exist_ok=True)
+    (d / "graph.json").write_text(json.dumps(g))
+    (d / "rt.json").write_text(json.dumps(r))
+    k = subprocess.run([PY, str(REPO / "scripts/object_keys.py"), "--root", str(TREE), "--graph", str(d / "graph.json"),
+                        "--correspondence", str(WK / "corr.json"), "--runtime", str(d / "rt.json"), "--identity",
+                        str(REPO / "docs/research/cir-01/p1b-evidence/extractor-identity.json"), "--forms", str(WORK / "forms"),
+                        "--env", str(WORK / "menv.sh"), "--module", M, "--tree", meta["tree"], "--mode", meta["mode"],
+                        "--out", str(d / "keys.json"), *meta["keyed"]], cwd=REPO, capture_output=True, text=True)
+    if k.returncode:
+        return {"variant": name, "error": k.stderr[-600:]}
+    keys = json.loads((d / "keys.json").read_text())
+    table = json.loads((WK / "table.json").read_text())
+    doc = me.load(REPO / ".mutation-expect.json", REPO)
+    bound = {"inputs": {e["mutant_id"]: me.bind(e, keys, g, table) for e in doc["entries"]}}
+    sel = me.select(doc, bound, keys, g, table, REPO, meta["tree"])
+    meas = [o for oid, o in keys["objects"].items()]
+    return {"variant": name, "interface_edges_dropped": dropped, "runtimes_lifted": lifted,
+            "objects_complete": sum(o["status"] == "COMPLETE" for o in meas), "objects": len(meas),
+            "test_sets_complete": sorted(p for p, v in keys["packages"].items() if v["status"] == "COMPLETE"),
+            "test_sets": len(keys["packages"]), "carried": sel["carried"], "first_code": sel["first_code"],
+            "any_code": sel["any_code"]}
+
+
+emb = embeds()
+imps = imports()
+res = {"embeds": emb, "opaque_reasons": dict(collections.Counter(o for n in graph["nodes"] for o in n.get("opaque", []))),
+       "embed_vars": sorted(embed_vars(emb))}
+# the interface edges a CHA adds: deps to a method of a package the source package cannot reach statically
+cha = collections.Counter()
+for n in graph["nodes"]:
+    src = node_pkg(n["id"], files_pkg)
+    for d in n["deps"]:
+        t = by_id.get(d)
+        if t is not None and t["kind"] == "method" and node_pkg(d, files_pkg) not in imps.get(src, set()) | {src}:
+            cha[t["id"]] += 1
+res["dynamic_only_edges"] = {"edges": sum(cha.values()), "targets": len(cha), "top": dict(cha.most_common(10))}
+res["variants"] = []
+for name, kw in (("base", {}), ("E1", {"e_mode": "E1"}), ("E2", {"e_mode": "E2"}), ("I", {"iface": True}),
+                 ("X", {"ext": True}), ("E2+X", {"e_mode": "E2", "ext": True}), ("E2+I", {"e_mode": "E2", "iface": True}),
+                 ("E2+I+X", {"e_mode": "E2", "iface": True, "ext": True})):
+    v = variant(name, emb=emb, imps=imps, **kw)
+    res["variants"].append(v)
+    print(json.dumps({k: v.get(k) for k in ("variant", "objects_complete", "carried", "first_code", "error")}), flush=True)
+(OUT / "counterfactual.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")

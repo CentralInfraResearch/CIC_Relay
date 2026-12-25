@@ -1,0 +1,6 @@
+{
+ "D1": {"expected": "8 byte-identical object-keys/1", "observed": "8 byte-identical, sha256 6d5ec5e2573f1e9918590091410795ed8700b1ea3bf2cb81f98d641933716289", "verdict": "AS_EXPECTED"},
+ "D2": {"expected": "keys, graph, table byte-identical", "observed": "keys, graph (5e78b695...), table (09c2cbe6...), catalogue (a6b5e925...) byte-identical", "verdict": "AS_EXPECTED"},
+ "D3": {"expected": "byte-identical", "observed": "the 2 pipeline documents equal the 8 of D1", "verdict": "AS_EXPECTED"},
+ "note": "rt.json differs between the two runs only in the 'outside' counters (accesses outside the tree, not keyed: e.g. cmd/relay RUN 86198 vs 86203, hostsign RUNTIME 41 vs 40); the keyed runtime digests are equal, so the keys are. Seeds: 0 1 2 3 42 1000 123456 4294967295 (D1), 7 and 11 (D2)."
+}

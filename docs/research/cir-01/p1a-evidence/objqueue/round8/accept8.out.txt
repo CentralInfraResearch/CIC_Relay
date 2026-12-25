@@ -1,0 +1,18 @@
+statuses {'KILLED': 5764, 'LIVED': 282, 'NOT COVERED': 48, 'TIMED OUT': 7}
+   28f6e293 select.go 103 TIMED OUT [(38501, 'timed_out', 38502), (77002, 'timed_out', 77003)]
+   5e46ec9f jsonx.go 55 TIMED OUT [(38501, 'timed_out', 38502), (77002, 'timed_out', 77003)]
+   626de644 jsonx.go 70 TIMED OUT [(38501, 'timed_out', 38503), (77002, 'timed_out', 77004)]
+   74b17672 jsonx.go 63 TIMED OUT [(38501, 'timed_out', 38502), (77002, 'timed_out', 77003)]
+   853c1c3e jsonx.go 57 TIMED OUT [(38501, 'timed_out', 38502), (77002, 'timed_out', 77003)]
+   dedd273f record.go 88 TIMED OUT [(38501, 'timed_out', 38503), (77002, 'timed_out', 77004)]
+   e39fb1ce jsonx.go 68 TIMED OUT [(38501, 'timed_out', 38506), (77002, 'timed_out', 77003)]
+final retimed {'TIMED OUT': 7}
+raw {'statuses': {'KILLED': 5764, 'LIVED': 282, 'NOT COVERED': 48, 'TIMED OUT': 7}, 'efficacy': 95.34, 'retimed': {'TIMED OUT': 7}} evaluated {'efficacy': 95.34, 'stale': 337, 'verdicts': {'STALE': 337}}
+cir01 research workflows touched: ['.github/workflows/cir01-objqueue.yml']
+1 planned executed: 6101/6101
+2 six newly tested: 6/6 KILLED {'3fd0f96f': 'KILLED', '4d95219f': 'KILLED', '54aa1f26': 'KILLED', '5b5d91ce': 'KILLED', '9ba5bf97': 'KILLED', 'bf787855': 'KILLED'}
+3 killed before, not now: 0 []; ids not in round 8: 0
+4 timeout raw evidence: 7/7 with both attempts
+5 automatic evidence reuse: 0 (STALE 337, excluded 0)
+6 expect list status: {'PROPOSED': 337}
+7 production gates changed: ['.github/actions/cancel-siblings/action.yml', '.github/workflows/docgate.yml', '.github/workflows/engine-cross-repo-v2.yml', '.github/workflows/engine-cross-repo.yml', '.github/workflows/manifest-check.yml', '.github/workflows/mutation-pr.yml', '.github/workflows/o1-cross-repo.yml', '.github/workflows/verify.yml', '.github/workflows/wp4-acceptance.yml']

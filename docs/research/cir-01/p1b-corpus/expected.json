@@ -1,0 +1,33 @@
+{
+ "schema": "cir01-p1b-corpus-expected/1",
+ "comment": "Fixed BEFORE any case was applied, keyed or measured (K5). Base: research/cir-01-p1a 96cff11 (its Go tree equals c34274e). Each case tree = base + that case only (corpus.py.txt). FULL = one cir01-objqueue full run per tree (unchanged tool: go-mutants pin, objmutexec, Go 1.26.12, the four-package scope). DELTA = the base FULL carried by a model; a carried mutant is compared with the case's own FULL. Terms: FALSE_CARRY = a carried mutant whose case FULL status differs from the base status, excluding the instabilities known from P1B.6 (LIVED<->TIMED_OUT and 41bac253), which are reported apart; FALSE_SKIP = a skipped test whose result differs.",
+ "global": {
+  "A1-A4 (the current rule, unchanged)": "FALSE_CARRY 0 and FALSE_SKIP 0 on every case; this is the hard expectation",
+  "T (per-test static, R+E2 reflection domain, report only)": "FALSE_CARRY 0 expected; any violation is a finding against T, not a change of A1-A4",
+  "S (claim domain of the 337, report only)": "S judges claims, not raw statuses: FALSE_CARRY_RAW 0 expected except C05 (6aee1e9f) if S carries it; a raw change under a still valid claim is reported as a proof-domain divergence, never as a pass of S",
+  "selectivity": "reported per case and model, no expected value",
+  "base FULL": "a fresh FULL of the base tree on the corpus branch; its statuses equal c34274e's final.json up to the known instabilities"
+ },
+ "cases": {
+  "C01": {"FULL": "principal.ValidType's mutants are renumbered (catalogue changes there), no other status change", "A1-A4": "principal: ValidType, Authenticated, AuthenticatedRecord keys move; the other packages' keys equal", "T": "as A1-A4 in principal", "S": "2e1f49ab (AuthenticatedRecord) not carried (its object moved)"},
+  "C02": {"FULL": "readInput's mutants change; no other status change", "A1-A4": "cidag: readInput and every object reaching it (runBuild, runVerify, Run, main) move; runTemplate keeps its key", "T": "as A1-A4", "S": "13323a97 (runTemplate) carried"},
+  "C03": {"FULL": "no status change", "A1-A4": "cidag: Run, runTemplate, main move (usage); readInput, refuse, runBuild, runVerify equal", "T": "as A1-A4", "S": "13323a97 not carried (runTemplate moved)"},
+  "C04": {"FULL": "possibly new mutants in refusal.Error; the existing mutants keep their status", "A1-A4": "conservative: principal's keys move; and every object that calls Error through the error interface moves (KP12), across the measured packages", "T": "as A1-A4", "S": "entries on objects calling err.Error() not carried"},
+  "C05": {"FULL": "6aee1e9f LIVED -> KILLED; no other status change", "A1-A4": "m5evidence test set moves: nothing in m5evidence carried; the other three packages carried", "T": "the new test reaches intList: intList's mutants are not carried; T may carry other m5evidence objects", "S": "if S carries 6aee1e9f, FALSE_CARRY_RAW 1: the designed proof-domain divergence (a direct-call test is outside the contract claim)"},
+  "C06": {"FULL": "no status change", "A1-A4": "cidag test set moves: nothing in cidag carried", "T": "only the tests that call run lose their carry; the objects they reach re-run", "S": "cidag's entry follows T/A1-A4"},
+  "C07": {"FULL": "mutants killed only by TestWriterFailure become LIVED (0 or more); nothing else", "A1-A4": "cidag test set moves: nothing in cidag carried", "T": "the removed test's objects re-run", "S": "-"},
+  "C08": {"FULL": "no status change", "A1-A4": "cidag test set moves (TestMain)", "T": "TestMain reaches every cidag test: nothing in cidag carried", "S": "-"},
+  "C09": {"FULL": "no status change (schemacompile is in none of the four packages' test binaries)", "A1-A4": "every key equal: everything carried", "T": "as A1-A4", "S": "as A1-A4"},
+  "C10": {"FULL": "no status change", "A1-A4": "the by-name reflection makes the cidag test helper INCOMPLETE: cidag test set UNVERIFIABLE, nothing in cidag carried", "T": "nothing in cidag carried (BY_NAME has no narrower domain)", "S": "-"},
+  "C11": {"FULL": "no status change (cmd/relay is in none of the four test binaries)", "A1-A4": "every key of the four packages equal: carried", "T": "as A1-A4", "S": "as A1-A4"},
+  "C12": {"FULL": "no status change", "A1-A4": "cidag runtime digest moves (R4): nothing in cidag carried", "T": "as A1-A4 (runtime is package level)", "S": "-"},
+  "C13": {"FULL": "no status change", "A1-A4": "cidag runtime observation UNVERIFIABLE (an executed program): nothing in cidag carried", "T": "as A1-A4", "S": "-"},
+  "C14": {"FULL": "no status change", "A1-A4": "every key of the four packages equal: carried", "T": "as A1-A4", "S": "as A1-A4"},
+  "C15": {"FULL": "no status change", "A1-A4": "every key equal (K-INV1): everything carried, every test skippable", "T": "as A1-A4", "S": "as A1-A4"},
+  "C16": {"FULL": "positions and mutant ids move, statuses equal through the locator", "A1-A4": "every key equal (K-INV4): carried through mutant-locator/1", "T": "as A1-A4", "S": "carried; the line citations into tools/cidag/main.go drift (reported by refs, not by keys)"},
+  "C17": {"FULL": "no status change", "A1-A4": "the documented conservative K-INV6 deviation: the test sets whose observed runtime stats tools/cidag/main.yaml move (cidag at least; hostsign if its go list stats it); never a carry with a FULL change", "T": "as A1-A4", "S": "-"},
+  "C18": {"FULL": "no status change", "A1-A4": "the expect list is not read (E8): every key equal, everything carried", "T": "as A1-A4", "S": "the cited line of 001e24a6 now points at another text: refs reports TEXT_DRIFT for it; the whole-file evidence binding does not see it"},
+  "C19": {"FULL": "no status change", "A1-A4": "hostsign test set key equal (function sources unchanged): carried", "T": "as A1-A4", "S": "as A1-A4", "integrity": "the base graph checked against the C19 tree: NOT_SAME_TREE (G1 positions); the C19 graph against the C19 tree: SAME_TREE"},
+  "C20": {"FULL": "no status change", "A1-A4": "every key equal: measurements carried", "T": "as A1-A4", "S": "every entry bound to C-verdicts.json has a sha256 mismatch: S must not carry those claims (evidence broken), and the existing expect check reports them"}
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "C18": {
+  "cited": {
+   "161": {
+    "object": "centralrelay/pkg/m5evidence.parseLedger",
+    "text": "if st == \"RESERVED\" && (e.deletes && (e.object == \"\" || e.logical == \"\" || e.creates) || !e.deletes && (e.logical != \"\" || e.creator != \"\") || e.creates && e.object != \"\") {"
+   },
+   "162": {
+    "object": "centralrelay/pkg/m5evidence.parseLedger",
+    "text": "return nil, nil, refuse(approvalid.CodeLedgerCorrupt, \"entry %d: the object and delete marks are inconsistent\", n)"
+   }
+  },
+  "evidence_binding_sees_it": false,
+  "keys_see_it": false,
+  "mutant_id": "001e24a6c8237786e23594b00f169b192625da5366a0c2197a0343b36ba8f0f6",
+  "object_id": "go:centralrelay/pkg/m5evidence.parseLedger",
+  "same_entry_otherwise": {
+   "category": true,
+   "evidence": true,
+   "input": true,
+   "mutant_id": true,
+   "object_id": true,
+   "review": true,
+   "rule": true,
+   "tool": true
+  },
+  "typed_object_reference_sees_it": false
+ },
+ "integrity": {
+  "exit": 0,
+  "stderr_tail": "",
+  "verdicts": {
+   "B0": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C01": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C02": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C03": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C04": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C05": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C06": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C07": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C08": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C09": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C10": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C11": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C12": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C13": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C14": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C15": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C16": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C17": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C18": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C19": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   },
+   "C19_with_B0_documents": {
+    "bad": {
+     "G1": 8
+    },
+    "verdict": "NOT_SAME_TREE"
+   },
+   "C20": {
+    "bad": {},
+    "verdict": "SAME_TREE"
+   }
+  }
+ }
+}

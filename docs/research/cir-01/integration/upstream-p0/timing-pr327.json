@@ -1,0 +1,309 @@
+{
+ "repo": "CentralInfraCore/CIC_Relay",
+ "sha": "5784943ebb3474ec6f49f573177d5d15eef24f33",
+ "event": "pull_request",
+ "runs": {
+  "wp4-acceptance": {
+   "id": 51091171307,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 3.62,
+   "runner_min": 3.2,
+   "max_queue_s": 22,
+   "longest_job": "wp4-acceptance",
+   "job_detail": [
+    {
+     "name": "wp4-acceptance",
+     "conclusion": "success",
+     "run_min": 3.23,
+     "queue_s": 22,
+     "start": "2026-12-22T15:07:47Z",
+     "end": "2026-12-22T15:11:01Z"
+    }
+   ]
+  },
+  "verify": {
+   "id": 51091166809,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 5,
+   "wall_min": 5.45,
+   "runner_min": 13.8,
+   "max_queue_s": 19,
+   "longest_job": "coverage",
+   "job_detail": [
+    {
+     "name": "rust",
+     "conclusion": "success",
+     "run_min": 4.95,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:12:28Z"
+    },
+    {
+     "name": "python",
+     "conclusion": "success",
+     "run_min": 1.3,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:08:49Z"
+    },
+    {
+     "name": "verify",
+     "conclusion": "success",
+     "run_min": 1.32,
+     "queue_s": 6,
+     "start": "2026-12-22T15:07:30Z",
+     "end": "2026-12-22T15:08:49Z"
+    },
+    {
+     "name": "coverage",
+     "conclusion": "success",
+     "run_min": 5.32,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:12:50Z"
+    },
+    {
+     "name": "ffi",
+     "conclusion": "success",
+     "run_min": 0.9,
+     "queue_s": 19,
+     "start": "2026-12-22T15:07:43Z",
+     "end": "2026-12-22T15:08:37Z"
+    }
+   ]
+  },
+  "mutation-pr": {
+   "id": 51091166775,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 12,
+   "wall_min": 16.52,
+   "runner_min": 89.5,
+   "max_queue_s": 18,
+   "longest_job": "go (shard 6/8)",
+   "job_detail": [
+    {
+     "name": "baseline-guard",
+     "conclusion": "success",
+     "run_min": 0.1,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:07:37Z"
+    },
+    {
+     "name": "plan",
+     "conclusion": "success",
+     "run_min": 1.62,
+     "queue_s": 6,
+     "start": "2026-12-22T15:07:30Z",
+     "end": "2026-12-22T15:09:07Z"
+    },
+    {
+     "name": "go (shard 1/8)",
+     "conclusion": "success",
+     "run_min": 8.75,
+     "queue_s": 7,
+     "start": "2026-12-22T15:09:15Z",
+     "end": "2026-12-22T15:18:00Z"
+    },
+    {
+     "name": "go (shard 2/8)",
+     "conclusion": "success",
+     "run_min": 12.53,
+     "queue_s": 6,
+     "start": "2026-12-22T15:09:14Z",
+     "end": "2026-12-22T15:21:46Z"
+    },
+    {
+     "name": "go (shard 0/8)",
+     "conclusion": "success",
+     "run_min": 13.65,
+     "queue_s": 5,
+     "start": "2026-12-22T15:09:13Z",
+     "end": "2026-12-22T15:22:52Z"
+    },
+    {
+     "name": "go (shard 3/8)",
+     "conclusion": "success",
+     "run_min": 13.12,
+     "queue_s": 7,
+     "start": "2026-12-22T15:09:15Z",
+     "end": "2026-12-22T15:22:22Z"
+    },
+    {
+     "name": "go (shard 4/8)",
+     "conclusion": "success",
+     "run_min": 10.62,
+     "queue_s": 6,
+     "start": "2026-12-22T15:09:14Z",
+     "end": "2026-12-22T15:19:51Z"
+    },
+    {
+     "name": "go (shard 5/8)",
+     "conclusion": "success",
+     "run_min": 8.17,
+     "queue_s": 5,
+     "start": "2026-12-22T15:09:13Z",
+     "end": "2026-12-22T15:17:23Z"
+    },
+    {
+     "name": "go (shard 7/8)",
+     "conclusion": "success",
+     "run_min": 6.75,
+     "queue_s": 5,
+     "start": "2026-12-22T15:09:13Z",
+     "end": "2026-12-22T15:15:58Z"
+    },
+    {
+     "name": "go (shard 6/8)",
+     "conclusion": "success",
+     "run_min": 14.05,
+     "queue_s": 7,
+     "start": "2026-12-22T15:09:15Z",
+     "end": "2026-12-22T15:23:18Z"
+    },
+    {
+     "name": "completeness",
+     "conclusion": "success",
+     "run_min": 0.12,
+     "queue_s": 7,
+     "start": "2026-12-22T15:23:25Z",
+     "end": "2026-12-22T15:23:32Z"
+    },
+    {
+     "name": "mutation-pr",
+     "conclusion": "success",
+     "run_min": 0.07,
+     "queue_s": 18,
+     "start": "2026-12-22T15:23:50Z",
+     "end": "2026-12-22T15:23:54Z"
+    }
+   ]
+  },
+  "object-evidence": {
+   "id": 51091166820,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 3.05,
+   "runner_min": 2.9,
+   "max_queue_s": 7,
+   "longest_job": "object-evidence",
+   "job_detail": [
+    {
+     "name": "object-evidence",
+     "conclusion": "success",
+     "run_min": 2.92,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:10:26Z"
+    }
+   ]
+  },
+  "manifest-check": {
+   "id": 51091166688,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.23,
+   "runner_min": 0.1,
+   "max_queue_s": 7,
+   "longest_job": "manifest",
+   "job_detail": [
+    {
+     "name": "manifest",
+     "conclusion": "success",
+     "run_min": 0.1,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:07:37Z"
+    }
+   ]
+  },
+  "engine-cross-repo": {
+   "id": 51091166703,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.88,
+   "runner_min": 0.8,
+   "max_queue_s": 7,
+   "longest_job": "evaluator-boundary",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary",
+     "conclusion": "success",
+     "run_min": 0.75,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:08:16Z"
+    }
+   ]
+  },
+  "docgate": {
+   "id": 51091166525,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.18,
+   "runner_min": 1.1,
+   "max_queue_s": 7,
+   "longest_job": "docgate",
+   "job_detail": [
+    {
+     "name": "docgate",
+     "conclusion": "success",
+     "run_min": 1.05,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:08:34Z"
+    }
+   ]
+  },
+  "engine-cross-repo-v2": {
+   "id": 51091166878,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.02,
+   "runner_min": 0.6,
+   "max_queue_s": 22,
+   "longest_job": "evaluator-boundary-v2",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary-v2",
+     "conclusion": "success",
+     "run_min": 0.63,
+     "queue_s": 22,
+     "start": "2026-12-22T15:07:46Z",
+     "end": "2026-12-22T15:08:24Z"
+    }
+   ]
+  },
+  "o1-cross-repo": {
+   "id": 51091167323,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 2.33,
+   "runner_min": 2.2,
+   "max_queue_s": 7,
+   "longest_job": "producer-to-admission",
+   "job_detail": [
+    {
+     "name": "producer-to-admission",
+     "conclusion": "success",
+     "run_min": 2.2,
+     "queue_s": 7,
+     "start": "2026-12-22T15:07:31Z",
+     "end": "2026-12-22T15:09:43Z"
+    }
+   ]
+  }
+ },
+ "total_runner_min": 114.2,
+ "pipeline_wall_min": 16.4
+}

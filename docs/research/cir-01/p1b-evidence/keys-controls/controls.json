@@ -1,0 +1,1152 @@
+{
+ "probe": {
+  "KT1": {
+   "checks": {
+    "runtime moves": true,
+    "test set moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "a file read by a child process"
+  },
+  "KT10": {
+   "checks": {
+    "test set moves": true,
+    "the reader's own key need not move; R3 covers it": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "in": [
+     "go:probe/a.TestKT10ASets"
+    ],
+    "own": [
+     "go:probe/a.TestKT10ASets"
+    ],
+    "test_set": [
+     "probe/a"
+    ],
+    "tests_moved": [
+     "probe/a.TestKT10ASets"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "a test that leaves shared state for another (TestKT10ASets changed)"
+  },
+  "KT11": {
+   "checks": {
+    "test set moves": true,
+    "the passing test's key moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "in": [
+     "go:probe/a.TestKT11Value",
+     "go:probe/a.helperValue"
+    ],
+    "own": [
+     "go:probe/a.helperValue"
+    ],
+    "test_set": [
+     "probe/a"
+    ],
+    "tests_moved": [
+     "probe/a.TestKT11Value"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "the function value a test passes through a func-typed parameter (helperValue)"
+  },
+  "KT2": {
+   "checks": {
+    "runtime moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "a relative read from a child whose working directory changed (../data/rel.txt)"
+  },
+  "KT3": {
+   "checks": {
+    "runtime moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "testdata of another package"
+  },
+  "KT4a": {
+   "checks": {
+    "runtime moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "an input outside the repository, changed"
+  },
+  "KT4b": {
+   "checks": {
+    "package UNVERIFIABLE": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "new": [
+     "go:probe/a.TestKT4bDevice"
+    ],
+    "pkg_unverifiable": [
+     "probe/a"
+    ],
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [
+    "an input outside the repository whose state cannot be pinned: /dev/zero"
+   ],
+   "what": "an input outside the repository whose state cannot be pinned (a device, /dev/zero)"
+  },
+  "KT5a": {
+   "checks": {
+    "runtime moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "the target of a symlink in the repository"
+  },
+  "KT5b": {
+   "checks": {
+    "package UNVERIFIABLE": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "pkg_unverifiable": [
+     "probe/a"
+    ],
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [
+    "a link out of the repository: a/testdata/link.txt"
+   ],
+   "what": "a symlink pointing out of the repository"
+  },
+  "KT6a": {
+   "checks": {
+    "runtime moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "the condition of a conditional read becomes true (testdata/flag created)"
+  },
+  "KT6b": {
+   "checks": {
+    "runtime does not move (the absence of the flag is pinned)": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE"
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "the file of an untaken conditional read changes (flag absent: cond.txt is not read)"
+  },
+  "KT7": {
+   "checks": {
+    "not UNVERIFIABLE": true,
+    "runtime does not move": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE"
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "a temporary file created and read back (no change)"
+  },
+  "KT8a": {
+   "checks": {
+    "package UNVERIFIABLE": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "in": [
+     "go:probe/a.TestKT10ASets"
+    ],
+    "own": [
+     "go:probe/a.TestKT10ASets"
+    ],
+    "pkg_unverifiable": [
+     "probe/a"
+    ],
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ],
+    "tests_moved": [
+     "probe/a.TestKT10ASets"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [
+    "the tests failed under the trace (exit 1): --- FAIL: TestKT10ASets (0.00s)\n    a_test.go:85: ctl\nFAIL"
+   ],
+   "what": "a failed trace: a test fails under the trace"
+  },
+  "KT8b": {
+   "checks": {
+    "package UNVERIFIABLE": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "in": [
+     "go:probe/a.TestKT1Child"
+    ],
+    "own": [
+     "go:probe/a.TestKT1Child"
+    ],
+    "pkg_unverifiable": [
+     "probe/a"
+    ],
+    "runtime": [
+     "probe/a"
+    ],
+    "test_set": [
+     "probe/a"
+    ],
+    "tests_moved": [
+     "probe/a.TestKT1Child"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [
+    "a process was killed"
+   ],
+   "what": "an incomplete trace: a child process killed by a signal"
+  },
+  "KT9": {
+   "checks": {
+    "binary init moves": true,
+    "test set moves": true
+   },
+   "observed": {
+    "env_status": "UNVERIFIABLE",
+    "in": [
+     "go:probe/b.init@b.go:5"
+    ],
+    "own": [
+     "go:probe/b.init@b.go:5"
+    ],
+    "test_set": [
+     "probe/a"
+    ]
+   },
+   "pass": true,
+   "runtime_reasons": [],
+   "what": "the init of an imported package (b, imported for its side effect)"
+  },
+  "base": {
+   "packages": {
+    "probe/a": "COMPLETE"
+   },
+   "runtime": {
+    "digest": "05125a06c44c00fa5bf7aee91787f075cbf3040631ac283c50997e7e0402b4e4",
+    "exec": [
+     "BINARY <test binary>"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "external": {
+     "/tmp/claude-1000/s/640956621512/scratchpad/p1b/probe-outside/in.txt": "file 92a214fa61579091222f97eaf8e9bf11c1a728af5a077a3b5568231b6dc5be43"
+    },
+    "inputs": {
+     "a": "isdir",
+     "a/testdata/child.txt": "file 2fa14f53e6b15cac9ac77846c7be87862c2a7e9ec0c6cea319db939317f126ed",
+     "a/testdata/flag": "absent",
+     "a/testdata/link.txt": "link real.txt -> file 9e1fe97c167ed2ce9731346671caf23ed428ba645102b3d0c1cdde09980528e5",
+     "data": "isdir",
+     "data/rel.txt": "file 877730ba5fd0839581c610bb09134f29ccec77201813e686dfe2c5bccfce33af",
+     "shared/testdata/x.json": "file ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "network": {},
+    "outside": {
+     "EXTERNAL": 1,
+     "RUN": 14,
+     "RUNTIME": 14
+    },
+    "package": "a",
+    "reasons": [],
+    "repo_writes": [],
+    "runs": 2,
+    "status": "OBSERVED"
+   }
+  }
+ },
+ "relay": {
+  "K-INV1": {
+   "checks": {
+    "nothing moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the expect list, an evidence file, a Markdown file"
+  },
+  "K-INV2": {
+   "checks": {
+    "nothing moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the scheduler: workers, policy, cost table"
+  },
+  "K-INV3": {
+   "checks": {
+    "no existing object own/in moves": true,
+    "one new object": true,
+    "test sets: at most hostsign (its go list reads sources)": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [
+     "go:centralrelay/pkg/m5evidence.ctlUnused"
+    ],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [],
+    "unverifiable": [
+     "go:centralrelay/pkg/m5evidence.ctlUnused"
+    ]
+   },
+   "pass": true,
+   "what": "a function outside every closure, in the same file as parseLedger"
+  },
+  "K-INV4": {
+   "checks": {
+    "no object own/in moves": true,
+    "test sets: at most hostsign (its go list reads sources)": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "a comment and a blank line outside the objects"
+  },
+  "K-INV6": {
+   "checks": {
+    "nothing moves": false
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": false,
+   "what": "a descriptive field of a companion YAML"
+  },
+  "KN1": {
+   "checks": {
+    "pipeline fails at typeddeps": true
+   },
+   "observed": {
+    "exit": 1,
+    "failed": "typeddeps"
+   },
+   "pass": true,
+   "what": "typeddeps fails on a package error"
+  },
+  "KN2": {
+   "checks": {
+    "every object reaching it UNVERIFIABLE": true,
+    "m5evidence test set UNVERIFIABLE": true,
+    "parseLedger UNVERIFIABLE": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [
+     "centralrelay/pkg/m5evidence"
+    ],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [],
+    "unverifiable": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABindingOfAnUncertainCreateResolvedAsEffectedVerifies",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAClosingIsHeldToThisDelete",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsDerivedWithTheParentsTheLedgerBinds",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsNotReadWithoutItsLedgerMark",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestACreatePackageIsRefusedWhereItDeparts",
+     "... 280"
+    ]
+   },
+   "pass": true,
+   "what": "an opaque node in a closure (go:embed in ledger.go)"
+  },
+  "KN6": {
+   "checks": {
+    "env UNVERIFIABLE": true
+   },
+   "observed": {
+    "env": true,
+    "env_status": "UNVERIFIABLE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "a missing environment component (tools/objmutexec/go.sum)"
+  },
+  "KP1": {
+   "checks": {
+    "env same": true,
+    "in == the objects reaching it": true,
+    "m5evidence test set moves": true,
+    "own == {parseLedger}": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABindingOfAnUncertainCreateResolvedAsEffectedVerifies",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAClosingIsHeldToThisDelete",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsDerivedWithTheParentsTheLedgerBinds",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsNotReadWithoutItsLedgerMark",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestACreatePackageIsRefusedWhereItDeparts",
+     "... 270"
+    ],
+    "new": [],
+    "own": [
+     "go:centralrelay/pkg/m5evidence.parseLedger"
+    ],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "centralrelay/pkg/m5evidence.TestAHistoryVersionThatDoesNotScanIsRefused",
+     "centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "... 216"
+    ],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "one byte in the body of a classified object (parseLedger)"
+  },
+  "KP10a": {
+   "checks": {
+    "env key moves": true
+   },
+   "observed": {
+    "env": true,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the build flags of the measurement environment (GOFLAGS -tags)"
+  },
+  "KP10b": {
+   "checks": {
+    "env key moves": true,
+    "no object own/in moves": true
+   },
+   "observed": {
+    "env": true,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the go-mutants pin (.measurement-tools.json)"
+  },
+  "KP11": {
+   "checks": {
+    "Bytes and Digest in move": true,
+    "Digest own same": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/hostsign.Engine.Handle",
+     "go:centralrelay/pkg/hostsign.Engine.HandleWithPhase",
+     "go:centralrelay/pkg/hostsign.Engine.handle",
+     "go:centralrelay/pkg/hostsign.Engine.retention",
+     "go:centralrelay/pkg/hostsign.NewEngine",
+     "go:centralrelay/pkg/hostsign.Policy.Bytes",
+     "go:centralrelay/pkg/hostsign.Policy.Digest",
+     "go:centralrelay/pkg/hostsign.TestA299ListIsASuccess",
+     "go:centralrelay/pkg/hostsign.TestABlankIdentifierIsNoIdentifier",
+     "go:centralrelay/pkg/hostsign.TestABodyReadPastTheDeadlineIsATimeout",
+     "go:centralrelay/pkg/hostsign.TestABootVolumeIsReadOnlyUnderTheIdentifierTheHostDerivedFromTheAttachmentList",
+     "go:centralrelay/pkg/hostsign.TestABrokenResponseBodyIsATransportError",
+     "... 90"
+    ],
+    "new": [],
+    "own": [
+     "go:centralrelay/pkg/hostsign.Policy.Bytes"
+    ],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/hostsign.TestA299ListIsASuccess",
+     "centralrelay/pkg/hostsign.TestABlankIdentifierIsNoIdentifier",
+     "centralrelay/pkg/hostsign.TestABodyReadPastTheDeadlineIsATimeout",
+     "centralrelay/pkg/hostsign.TestABootVolumeIsReadOnlyUnderTheIdentifierTheHostDerivedFromTheAttachmentList",
+     "centralrelay/pkg/hostsign.TestABrokenResponseBodyIsATransportError",
+     "centralrelay/pkg/hostsign.TestAC_SS01_ResponseHasNoSignatureOrAuthorization",
+     "centralrelay/pkg/hostsign.TestAC_SS02_ForbiddenHeaders",
+     "centralrelay/pkg/hostsign.TestAC_SS03_PathExactness",
+     "centralrelay/pkg/hostsign.TestAC_SS03_ReferenceCases",
+     "centralrelay/pkg/hostsign.TestAC_SS03_StepOrder",
+     "centralrelay/pkg/hostsign.TestAC_SS04_DateFromHostClock",
+     "centralrelay/pkg/hostsign.TestAC_SS05_DeniedAndFailedAreRecorded",
+     "... 75"
+    ],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "one member of a cycle (hostsign Policy.Bytes, SCC with Policy.Digest)"
+  },
+  "KP12": {
+   "checks": {
+    "Engine.handle in moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/hostsign.Engine.Handle",
+     "go:centralrelay/pkg/hostsign.Engine.HandleWithPhase",
+     "go:centralrelay/pkg/hostsign.Engine.handle",
+     "go:centralrelay/pkg/hostsign.TestA299ListIsASuccess",
+     "go:centralrelay/pkg/hostsign.TestABlankIdentifierIsNoIdentifier",
+     "go:centralrelay/pkg/hostsign.TestABodyReadPastTheDeadlineIsATimeout",
+     "go:centralrelay/pkg/hostsign.TestABootVolumeIsReadOnlyUnderTheIdentifierTheHostDerivedFromTheAttachmentList",
+     "go:centralrelay/pkg/hostsign.TestABrokenResponseBodyIsATransportError",
+     "go:centralrelay/pkg/hostsign.TestAC_SS01_ResponseHasNoSignatureOrAuthorization",
+     "go:centralrelay/pkg/hostsign.TestAC_SS02_ForbiddenHeaders",
+     "go:centralrelay/pkg/hostsign.TestAC_SS03_PathExactness",
+     "go:centralrelay/pkg/hostsign.TestAC_SS03_ReferenceCases",
+     "... 73"
+    ],
+    "new": [
+     "go:centralrelay/pkg/hostsign.ctlSigner.Sign"
+    ],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/hostsign.TestA299ListIsASuccess",
+     "centralrelay/pkg/hostsign.TestABlankIdentifierIsNoIdentifier",
+     "centralrelay/pkg/hostsign.TestABodyReadPastTheDeadlineIsATimeout",
+     "centralrelay/pkg/hostsign.TestABootVolumeIsReadOnlyUnderTheIdentifierTheHostDerivedFromTheAttachmentList",
+     "centralrelay/pkg/hostsign.TestABrokenResponseBodyIsATransportError",
+     "centralrelay/pkg/hostsign.TestAC_SS01_ResponseHasNoSignatureOrAuthorization",
+     "centralrelay/pkg/hostsign.TestAC_SS02_ForbiddenHeaders",
+     "centralrelay/pkg/hostsign.TestAC_SS03_PathExactness",
+     "centralrelay/pkg/hostsign.TestAC_SS03_ReferenceCases",
+     "centralrelay/pkg/hostsign.TestAC_SS03_StepOrder",
+     "centralrelay/pkg/hostsign.TestAC_SS04_DateFromHostClock",
+     "centralrelay/pkg/hostsign.TestAC_SS05_DeniedAndFailedAreRecorded",
+     "... 64"
+    ],
+    "unverifiable": [
+     "go:centralrelay/pkg/hostsign.ctlSigner.Sign"
+    ]
+   },
+   "pass": true,
+   "what": "a new implementation of the Signer interface the engine calls"
+  },
+  "KP2": {
+   "checks": {
+    "in == the objects reaching validLedgerRefs": true,
+    "parseLedger in moves": true,
+    "parseLedger own same": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABindingOfAnUncertainCreateResolvedAsEffectedVerifies",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAClosingIsHeldToThisDelete",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsDerivedWithTheParentsTheLedgerBinds",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsNotReadWithoutItsLedgerMark",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestACreatePackageIsRefusedWhereItDeparts",
+     "... 271"
+    ],
+    "new": [],
+    "own": [
+     "go:centralrelay/pkg/m5evidence.validLedgerRefs"
+    ],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "centralrelay/pkg/m5evidence.TestAHistoryVersionThatDoesNotScanIsRefused",
+     "centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "... 216"
+    ],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the body of a function in the closure (validLedgerRefs)"
+  },
+  "KP3": {
+   "checks": {
+    "in == the objects reaching ledgerEntry": true,
+    "parseLedger in moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABindingOfAnUncertainCreateResolvedAsEffectedVerifies",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAClosingIsHeldToThisDelete",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsDerivedWithTheParentsTheLedgerBinds",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsNotReadWithoutItsLedgerMark",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestACreatePackageIsRefusedWhereItDeparts",
+     "... 271"
+    ],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "centralrelay/pkg/m5evidence.TestAHistoryVersionThatDoesNotScanIsRefused",
+     "centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "... 216"
+    ],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "a field of a type in the closure (ledgerEntry)"
+  },
+  "KP4": {
+   "checks": {
+    "m5evidence test set moves": true,
+    "no object own/in moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [
+     "go:centralrelay/pkg/m5evidence.TestCtlKP4"
+    ],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [],
+    "unverifiable": [
+     "go:centralrelay/pkg/m5evidence.TestCtlKP4"
+    ]
+   },
+   "pass": true,
+   "what": "a new test reaching parseLedger"
+  },
+  "KP5": {
+   "checks": {
+    "m5evidence test set moves": true,
+    "no production object moves": true,
+    "the callers' test keys move": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "go:centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "go:centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "go:centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "go:centralrelay/pkg/m5evidence.TestARequestIsATwoHundredAnswerToADelete",
+     "go:centralrelay/pkg/m5evidence.TestAResolutionClosesTheUncertainWriteOnItsTarget",
+     "go:centralrelay/pkg/m5evidence.TestAnAdoptedEntryNamesExactlyItsObjectLogicalTargetAndEvidence",
+     "... 22"
+    ],
+    "new": [],
+    "own": [
+     "go:centralrelay/pkg/m5evidence.replay"
+    ],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "centralrelay/pkg/m5evidence.TestARequestIsATwoHundredAnswerToADelete",
+     "centralrelay/pkg/m5evidence.TestAResolutionClosesTheUncertainWriteOnItsTarget",
+     "centralrelay/pkg/m5evidence.TestAnAdoptedEntryNamesExactlyItsObjectLogicalTargetAndEvidence",
+     "... 19"
+    ],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "the body of a test helper (replay) used by the tests reaching parseLedger"
+  },
+  "KP6": {
+   "checks": {
+    "m5evidence test set moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [
+     "go:centralrelay/pkg/m5evidence.TestTheLedgerRefusesARefusalWithAStatus"
+    ],
+    "in": [],
+    "new": [
+     "go:centralrelay/pkg/m5evidence.ctlDeleted"
+    ],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestTheLedgerRefusesARefusalWithAStatus"
+    ],
+    "unverifiable": [
+     "go:centralrelay/pkg/m5evidence.ctlDeleted"
+    ]
+   },
+   "pass": true,
+   "what": "a test reaching parseLedger deleted"
+  },
+  "KP7": {
+   "checks": {
+    "cidag test set moves": true,
+    "others do not": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [
+     "go:centralrelay/tools/cidag.TestMain"
+    ],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [],
+    "test_set": [
+     "centralrelay/tools/cidag"
+    ],
+    "tests_moved": [],
+    "unverifiable": [
+     "go:centralrelay/tools/cidag.TestMain"
+    ]
+   },
+   "pass": true,
+   "what": "a TestMain added to tools/cidag"
+  },
+  "KP8a": {
+   "checks": {
+    "hostsign runtime moves": true,
+    "hostsign test set moves": true,
+    "no object own/in moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "a read testdata file of the package itself (hostsign vectors, one trailing newline)"
+  },
+  "KP8b": {
+   "checks": {
+    "tools/cidag runtime moves": true,
+    "tools/cidag test set moves": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [],
+    "in": [],
+    "new": [],
+    "own": [],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/tools/cidag"
+    ],
+    "test_set": [
+     "centralrelay/tools/cidag"
+    ],
+    "tests_moved": [],
+    "unverifiable": []
+   },
+   "pass": true,
+   "what": "a read testdata file of ANOTHER package (pkg/cidag/testdata/vectors.json, read by tools/cidag)"
+  },
+  "KP9": {
+   "checks": {
+    "parseLedger gone": true,
+    "parseLedgerCtl new": true
+   },
+   "observed": {
+    "env": false,
+    "env_status": "COMPLETE",
+    "gone": [
+     "go:centralrelay/pkg/m5evidence.parseLedger"
+    ],
+    "in": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestABindingOfAnUncertainCreateResolvedAsEffectedVerifies",
+     "go:centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "go:centralrelay/pkg/m5evidence.TestAClosingIsHeldToThisDelete",
+     "go:centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "go:centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsDerivedWithTheParentsTheLedgerBinds",
+     "go:centralrelay/pkg/m5evidence.TestACreateIsNotReadWithoutItsLedgerMark",
+     "go:centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "go:centralrelay/pkg/m5evidence.TestACreatePackageIsRefusedWhereItDeparts",
+     "... 269"
+    ],
+    "new": [
+     "go:centralrelay/pkg/m5evidence.parseLedgerCtl"
+    ],
+    "own": [
+     "go:centralrelay/pkg/m5evidence.LedgerBindings",
+     "go:centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "go:centralrelay/pkg/m5evidence.TestRefsOnADeletingCreateAreRefusedAsMisplaced",
+     "go:centralrelay/pkg/m5evidence.TestTheLedgerRefusesALineItCannotRead",
+     "go:centralrelay/pkg/m5evidence.TestTheReplayRefusesABindingTheLedgerCouldNotHaveWritten",
+     "go:centralrelay/pkg/m5evidence.TestTheVerifierReadsTheDeleteStatesOfTheLedger",
+     "go:centralrelay/pkg/m5evidence.replay",
+     "go:centralrelay/pkg/m5evidence.run.ledgerBase"
+    ],
+    "pkg_unverifiable": [],
+    "runtime": [
+     "centralrelay/pkg/hostsign"
+    ],
+    "test_set": [
+     "centralrelay/pkg/hostsign",
+     "centralrelay/pkg/m5evidence"
+    ],
+    "tests_moved": [
+     "centralrelay/pkg/m5evidence.TestABindingIsForACreateThatTookEffect",
+     "centralrelay/pkg/m5evidence.TestABoundEntryNamesExactlyItsObjectAndEvidence",
+     "centralrelay/pkg/m5evidence.TestACompletionCarriesNoResolutionAndNoMarks",
+     "centralrelay/pkg/m5evidence.TestAContractOfTheCreateOnlyKindIsVerifiedLikeAnyOther",
+     "centralrelay/pkg/m5evidence.TestACreateBoundTwiceToAnotherObjectIsRefused",
+     "centralrelay/pkg/m5evidence.TestACreateOccupiesItsTargetOnlyWhenItTookEffect",
+     "centralrelay/pkg/m5evidence.TestADeleteNamesTheWriteThatHoldsItsLogicalTargetAndObject",
+     "centralrelay/pkg/m5evidence.TestADeleteOfAParentIsRefusedWhileItsDependentCreateHoldsItsTarget",
+     "centralrelay/pkg/m5evidence.TestAHistoryVersionThatDoesNotScanIsRefused",
+     "centralrelay/pkg/m5evidence.TestARealizationBelongsToABindingAnAdoptionOrACreateWithParents",
+     "centralrelay/pkg/m5evidence.TestARefusalCarriesExactlyACodeAndItsEvidence",
+     "centralrelay/pkg/m5evidence.TestAReleaseClosesAnAcceptedDeleteOnceUnderAFreshApproval",
+     "... 216"
+    ],
+    "unverifiable": [
+     "go:centralrelay/pkg/m5evidence.parseLedgerCtl"
+    ]
+   },
+   "pass": true,
+   "what": "a classified object renamed (parseLedger -> parseLedgerCtl everywhere)"
+  },
+  "base": {
+   "env": "COMPLETE",
+   "objects": {
+    "extended_own": 613,
+    "objects": 805,
+    "unverifiable": 0
+   },
+   "packages": {
+    "centralrelay/pkg/hostsign": "COMPLETE",
+    "centralrelay/pkg/m5evidence": "COMPLETE",
+    "centralrelay/pkg/principal": "COMPLETE",
+    "centralrelay/tools/cidag": "COMPLETE"
+   }
+  }
+ },
+ "schema": "cir01-key-controls/1",
+ "summary": {
+  "controls": 37,
+  "failed": [
+   "K-INV6"
+  ],
+  "passed": 36
+ }
+}

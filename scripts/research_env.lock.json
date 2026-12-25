@@ -1,0 +1,62 @@
+{
+  "schema": "cir01-research-env-lock/1",
+  "comment": "CIR-01 research fork: everything the P1B pipeline needs, rebuilt by scripts/research_env.py from pinned sources and checked. The working directory and the caches are disposable; this lock and the script are the record. Tool binaries are built twice into separate paths and compared byte for byte; a pinned sha256 that is null is recorded by the first bootstrap and must not change afterwards.",
+  "work": "~/cic-research/cir-01",
+  "cache": "~/.cache/cic-research",
+  "go": {
+    "measurement": {
+      "version": "go1.26.12",
+      "archive": "go1.26.12.linux-amd64.tar.gz",
+      "sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f"
+    },
+    "extractor": {
+      "version": "go1.27.2",
+      "archive": "go1.27.2.linux-amd64.tar.gz",
+      "sha256": "ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5"
+    },
+    "source": "https://go.dev/dl/ (sha256 from https://go.dev/dl/?mode=json&include=all)"
+  },
+  "measurement_env": {
+    "GOPROXY": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOTOOLCHAIN": "local",
+    "GOTELEMETRY": "off"
+  },
+  "module_fill": {
+    "comment": "The module caches are filled once from the Go module proxy and checked by go.sum and the checksum database; every measurement then runs with GOPROXY=off.",
+    "GOPROXY": "https://proxy.golang.org",
+    "GOSUMDB": "sum.golang.org"
+  },
+  "tools": {
+    "typeddeps": {
+      "from": "scripts/forms_tools.lock.json (the Forms commit), built by scripts/forms_tools.py build with the extractor toolchain",
+      "sha256": "cd9ff8d2281e068e5fea41865a8470850eb596bd64467ae47796d043aa21601b"
+    },
+    "go-mutants": {
+      "module": "github.com/P4suta/go-mutants/cmd/go-mutants",
+      "version_from": "tools/objmutexec/go.mod",
+      "toolchain": "measurement",
+      "flags": [
+        "-trimpath",
+        "-buildvcs=false"
+      ],
+      "sha256": "d67d70dc7e3384b748713625cb35f63ac70661a59b1554b15ebeb0b9384fab0c"
+    },
+    "objinventory": {
+      "dir": "tools/objinventory",
+      "toolchain": "measurement",
+      "flags": [
+        "-trimpath",
+        "-buildvcs=false"
+      ],
+      "sha256": "14198b7259cf46c72e2995ec02f45367dde640e01485a8fa9139a02a1c09df94"
+    }
+  },
+  "python": {
+    "requirements": "requirements.txt",
+    "install": "pip install --require-hashes --no-deps"
+  },
+  "strace": {
+    "version": "6.19"
+  }
+}

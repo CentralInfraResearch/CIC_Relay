@@ -1,0 +1,20 @@
+{
+ "schema": "cir01-extractor-identity/1",
+ "forms_commit": "3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+ "typeddeps_sha256": "cd9ff8d2281e068e5fea41865a8470850eb596bd64467ae47796d043aa21601b",
+ "merkle_py_sha256": "e739bd80d97dd652edaeebf5634b1e2c82dbad41d643a764a3d7554de22a6948",
+ "go": "go version go1.27.2 linux/amd64",
+ "build": {
+  "env": {
+   "CGO_ENABLED": "0",
+   "GOFLAGS": "-mod=readonly",
+   "GOTOOLCHAIN": "local"
+  },
+  "flags": [
+   "-trimpath",
+   "-buildvcs=false"
+  ],
+  "reproducible": "built twice into separate paths and compared byte for byte"
+ },
+ "binary": "<the extractor environment>/forms/bin/typeddeps"
+}

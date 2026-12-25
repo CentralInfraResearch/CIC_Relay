@@ -1,0 +1,93 @@
+---
+module: test_tools.test_p1b_golist
+description: 'CIR-01 D18b (experimental): the go list children of the hostsign tests as typed
+  state.'
+tags:
+- test
+category: []
+used_in: []
+entrypoint: false
+related_nodes: []
+objects:
+- name: SCRIPTS
+  kind: const
+  description: ''
+  references: []
+- name: ARGV
+  kind: const
+  description: ''
+  references: []
+- name: _q
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls: []
+- name: _trace
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - pkg.mkdir
+  - p.write_text
+- name: test_identify_exact_argv_and_cwd_only
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.identify
+- name: test_env_key_ignores_only_run_dirs_and_pwd
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.env_key
+- name: test_joined_merges_unfinished_calls
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.joined
+- name: test_children_collects_combined_output_in_kernel_order
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.children
+  - f.get
+- name: test_children_flags_split_descriptors
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.children
+- name: test_children_counts_only_written_bytes
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.children
+- name: test_replay_is_combined_output_not_concatenation
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - gs.replay
+- name: test_module_of
+  kind: function
+  decorators: []
+  description: ''
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - ok.loader.exec_module
+  - m.module_of

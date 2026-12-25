@@ -1,0 +1,372 @@
+[
+ {
+  "id": "ee4717ecf8c6def88f85ab2509e8376e1936ee711debb1ff0960eb73bbc1e674",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (unknown member, empty policy pin): orig EVIDENCE_MALFORMED at record; mutant leaves r.record nil and passes record, refused POLICY_INCOMPLETE at approval-chain"
+ },
+ {
+  "id": "3ce0692eb1981ed0d7524901c3a77d7f2a10189a1fe618cbb7ffe3b0c0b5560c",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (format 1 manifest, record without interaction_digest): orig EVIDENCE_MALFORMED at record; mutant POLICY_INCOMPLETE at approval-chain"
+ },
+ {
+  "id": "feeeda48aaf5e9b8f9647fc9d69b30a5074601ac31a644ffcd874c7f6cf063dd",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (kind CICM5RecordV1): orig EVIDENCE_MALFORMED at record; mutant POLICY_INCOMPLETE"
+ },
+ {
+  "id": "5cf8228f41340c4cda9ccaad91ca6e925a9f2e0091a3da6489760beda419a0fd",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (if_match missing): orig EVIDENCE_MALFORMED at record; mutant POLICY_INCOMPLETE"
+ },
+ {
+  "id": "cdeb260ab9326c5dac3e61314bd6a690d8d9fd6401eef3d5d4c88e7d9adc4975",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (bundle_version missing): orig EVIDENCE_MALFORMED at record; mutant POLICY_INCOMPLETE"
+ },
+ {
+  "id": "84315aec8e9b23cfe36992a7f82fc78e21b20ba637a24b81ee590596a97e09ea",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_RecordRefusedBeforeThePolicyPin (bundle_version \"2\" string): orig EVIDENCE_MALFORMED at record; mutant passes record, POLICY_INCOMPLETE"
+ },
+ {
+  "id": "19663fc8dc50527d9fb4b618304d7786047f1bc7da4ce158ec42893948828903",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_SignedAtMustBeACalendarTime: signed_at 2026-02-30T10:30:01Z matches timeRE but time.Parse fails; orig SIGNED_AT_MISSING, mutant ACCEPTED"
+ },
+ {
+  "id": "94e24559e0ab4ed126b6050924b357e0e95e0eaef4d974f7514bb9303e3a98ac",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_SignedAtOnlyWhenThePolicyRequiresIt: RecordSignedAt=false, record without signed_at; orig ACCEPTED, mutant SIGNED_AT_MISSING"
+ },
+ {
+  "id": "6ca1700a7ff005a2ba5147455b008a69a38307e6db03ba7f5cdf3c7810a04136",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_HistoryIsReadStrictly (a float in history.json): orig NUMBER_NOT_SUPPORTED; mutant m=nil -> EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "b10947b891ee9552fbce4847de910150c3c5ace497dcf1c4e9a80c6dfed210a6",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_HistoryIsReadStrictly (a float): orig NUMBER_NOT_SUPPORTED; mutant returns nil,nil -> empty history -> BUNDLE_MISMATCH"
+ },
+ {
+  "id": "65247dcc0a1927ae0cb0651f4e33fd159b2555bc0446e6f339861ff8c5b1ebad",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_HistoryIsReadStrictly (entry {version:1,digest:5}): orig EVIDENCE_MALFORMED; mutant admits {1,\"\"} -> BUNDLE_MISMATCH from approval.Verify"
+ },
+ {
+  "id": "79600c2ad00a3ecf69406df7efc71e8da2083fb8afe8abd69a519c27b0916ee9",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_HistoryIsReadStrictly (entry with a third member): orig EVIDENCE_MALFORMED; mutant ACCEPTED"
+ },
+ {
+  "id": "16f3fd5fd217df6d1953f8d895f946b191e91822d89f65db4cb6cc08b9972cc3",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_HistoryIsReadStrictly (version 1 repeated): orig EVIDENCE_MALFORMED; mutant ACCEPTED"
+ },
+ {
+  "id": "4ae185bdf1ff4571dba0712debbba3d6047dadb8aebf8dc10c02e1c270d108ea",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_KeysWithAFloat: keys.json {\"k\":1.5}; orig NUMBER_NOT_SUPPORTED; mutant empty key map -> APPROVAL_SIGNATURE_INVALID"
+ },
+ {
+  "id": "a8eb815c7aa684c560f5f1f9005ac75946c22540880eb0bde3e2c622de810e2d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_KeysWithAFloat: orig NUMBER_NOT_SUPPORTED; mutant returns nil,nil -> APPROVAL_SIGNATURE_INVALID"
+ },
+ {
+  "id": "97ed4f3536d47d2fc2a046228b54f191bf3c0ddc8aaf04ae3989b93725ff4684",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_MonotoneSkipsAnUnmatchedLaterBundle: history entry 3 (digest sha256:99..) with garbage bundles/3.json after valid 1,2; orig skips it, ACCEPTED; mutant prev=adm(nil) dereferenced -> panic"
+ },
+ {
+  "id": "286bb7a7819d7cc3b2fcb15593ac6e25b3cb3c31b4bad8bc568d368c7715bd7d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_BoundSCSOfAnotherKind: scs kind CICSCSV9 bound by the Decision; orig EVIDENCE_MALFORMED at integration-gates; mutant scs=nil, scs.Digest() nil deref panic"
+ },
+ {
+  "id": "63a43984044eabe35a2fdef9e09b4289984cbf8698382fad2fd13848bae1b2fe",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_Observe2WithAnEmptyETag: observe2 etag \"\"; orig EVIDENCE_MALFORMED at post-state; mutant ACCEPTED (observe2 etag is discarded)"
+ },
+ {
+  "id": "bd1581d758a523db1d8ddbcabf466753d0425cdbffeb47a9553b502547b98fbd",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_Observe2WithAnEmptyETag: orig EVIDENCE_MALFORMED; mutant returns nil refusal with nil obs2 -> refused with a different code"
+ },
+ {
+  "id": "235ba12269b1eec5977900da887b67ae4d7030c4971e19a2f07493736a4e748e",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_Observe1WithAFloat: orig NUMBER_NOT_SUPPORTED at integration-gates; mutant m=nil -> EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "501b5073e22da58753fd25fbe57021ab797196f0780703d5b7516e171b9c23fb",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ContractWithAFloat: contract \"version\":1.5; orig NUMBER_NOT_SUPPORTED; mutant realizationrel.Admit refuses as malformed contract -> EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "283fbf241fe94baa6c967a84b5b6bd6573c6fc69596f29de9c8bf73dbf157113",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ContractNotTheDecisionsEvenWithAnAgreeingRecord: Decision and record both name sha256:99..; orig CONTRACT_DIGEST_MISMATCH at integration-gates; mutant ACCEPTED"
+ },
+ {
+  "id": "52e0b90f434d94ea9e3c48ec618b51f87249fabf3b9be8c0bbc75ce7f206c580",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ContractNotTheDecisionsEvenWithAnAgreeingRecord: orig CONTRACT_DIGEST_MISMATCH; mutant returns nil before r.adm is set -> nil deref panic later"
+ },
+ {
+  "id": "c369808fcf51313fb796bac338ec66372456cf9584aa32d9a0a6227c7ed4e1fd",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_MeasurementWithAnExtraMember: measurement evidence with one member more than the contract; orig MEASUREMENT_EVIDENCE_INVALID; mutant ACCEPTED"
+ },
+ {
+  "id": "f953c36c88dc5d4625c3a6743a0823957035d9f14d018b29a2d6d5869c4048ce",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2D_MeasurementRefusalsSayWhy: measurement.json not retained; same code MEASUREMENT_EVIDENCE_INVALID at same check; detail \"no retained measurement evidence\" vs mutant \"measurement.json: EOF\""
+ },
+ {
+  "id": "92249a1db39cd10d40c1096599198e10932d738717205c9bbf43a2bc3932c71d",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2D_MeasurementRefusalsSayWhy: measurement.json with a float; same code; detail \"measurement.json: number ...\" vs mutant \"the retained measurement evidence is , the contract names ...\""
+ },
+ {
+  "id": "333f832445f592e903813f1322a7b62b06b678093bd3191ec84278faf2657eef",
+  "verdict": "killed-detail-only",
+  "evidence": "TestEqrev2D_MeasurementRefusalsSayWhy: measurement.json is a JSON array whose digest the contract names; same code; detail \"not a JSON object\" vs mutant \"does not describe this contract\""
+ },
+ {
+  "id": "4b5422f188030021102118b661dbb63a8c13cb5207e6c1015d397bfca42671c4",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ExecuteResultWithAFloat: \"status\":200.5; orig NUMBER_NOT_SUPPORTED at execution; mutant m=nil -> EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "2ac873b802f24963c61e338bd1c7245a07f0b73a13bbb2052e5e97d3c2ebe475",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ExecuteResultWithAFloat: orig NUMBER_NOT_SUPPORTED at execution; mutant passes execution with zero facts -> refused later with another code"
+ },
+ {
+  "id": "18971c8f841b2e8718f5add8a6dce84e02dbffca3f453ce3727e2c00802b2c4d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_Status299IsASuccess: execute_result and ledger status 299; orig ACCEPTED; mutant EXECUTION_NOT_SUCCESSFUL"
+ },
+ {
+  "id": "16712fcd2e37fb76c90b99b6114781b83dc5d539566c4f2787dae294276c7376",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_ProofWithAFloat: orig NUMBER_NOT_SUPPORTED at proof-chain; mutant m=nil -> EVIDENCE_MALFORMED"
+ },
+ {
+  "id": "161416504c946caad5979b755c6d8abb33d794cbd84dc8aa16b8c1c775bd6c18",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_EachFileIsReadOnce: Verify over an fs.FS that serves each name once; orig caches (bundles/2.json read again by stepMonotone/checkRevokesDigest from r.files) -> ACCEPTED; mutant re-reads and gets a miss -> refused"
+ },
+ {
+  "id": "527023b1c656be4d848671fe2d5bf692b0a5451133eb6e41f22977ea77de31fe",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_AdoptionEmptyExpectedRelationsFailsTheSelfCheck (external pkg, adoption package): Decision wire has \"expected_relations\":{} which ParseAdopt drops from Canonical (adopt.go:118-120) so approval Ref digest != own canonicalDigest; orig VERIFIER_SELF_CHECK_FAILED at digests; mutant skips crossCheck -> another code"
+ },
+ {
+  "id": "2dc581d780ab524a5104ea5192f9ecb1caad8f7cb42e873b23e43faaf2c1b69d",
+  "verdict": "killed",
+  "evidence": "TestEqrev2D_AdoptionDecisionThatIsNotUTF8IsMalformed (external pkg): adopt Decision with an invalid-UTF-8 expected_relations key is accepted and signed by approval/controlledwrite (json.Unmarshal substitutes U+FFFD) but decodeStrict refuses it; orig DECISION_MALFORMED at digests; mutant decDigest=\"\" -> VERIFIER_SELF_CHECK_FAILED"
+ },
+ {
+  "id": "c2c4f4bdba009ab9e68f80c7fc15b8c2fe95616c778b106c2dd1738a5b756033",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:166-176 when v is not []any, arr is nil, the range does nothing and out stays nil: the same nil is returned"
+ },
+ {
+  "id": "59d9572de269dabfa01c75928ae15d713e90df067ae195b6d90193dae62ff09a",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:340-350 r.read miss returns []byte{} instead of nil; every caller checks ok (354,387,498,510->trustbundle.go:501-503,601,779, secrets.go:37, delete_verify.go:487) except checkRevokesDigest :853, which only runs after stepApproval read and cached the same bundle (:498); and AdmitHistorical(nil) behaves as AdmitHistorical([]byte{}) (trustbundle.go:412-422)"
+ },
+ {
+  "id": "13c85832adc92730c92393a27536b51771b6d25c9a1ecd3dd6e54a0b2f2c620e",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:460-466 when bundle_version is no json.Number n is \"\" and fmt.Sscanf(\"\", \"%d\") fails, so 0,false is returned either way"
+ },
+ {
+  "id": "4012d610057709853379d775e1dc4c60f8ef9b9d55912cec8498ddc870e94604",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:464-466 fmt.Sscanf assigns v only after a successful scan (errors are panics recovered before the store), v is a fresh 0, so err != nil implies v == 0; the numeric profile (jsonx.go:32-44) leaves only canonical ints within 2^53"
+ },
+ {
+  "id": "9c5a822003b8ad2f42edd570f62b3fc491fd763bc5b8b1e6f6af80b4a00708e2",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:522,532-543 approval.Verify already ran ParseDecision on the same r.files[\"decision.json\"] bytes (approval/verify.go:115-117,141-144) and succeeded; the parser is pure, so parse never errs after verify passed"
+ },
+ {
+  "id": "1e75e0831375786dfa0847f37a3c1f4e7df7e9f0f8bf1bf30cfe9647bef66849",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:524,532-543 VerifyAdopt ran ParseAdopt on the same bytes (approval/adopt.go:150-151); pure parser, cannot fail afterwards"
+ },
+ {
+  "id": "87aff15a253eb593355a382dcbbde3646a42776e92bbfee61da9a7d0a2f6acbc",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:526 VerifyDelete ran ParseDeleteDecision on the same bytes (approval/delete.go:192-193); cannot fail afterwards"
+ },
+ {
+  "id": "69187efb71e9b9a712cea20c154388fb8a7d37c51a3ee518df4f3d894443fc0d",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:528 VerifyCreate ran ParseCreateDecision on the same bytes (approval/create.go:163-164); cannot fail afterwards"
+ },
+ {
+  "id": "f685ca399b53a2a764ca6d3e13bd4106ef7d06578c74a139184f43594e06f738",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:530 VerifyResolution ran ParseResolutionDecision on the same bytes (approval/create.go:278-279); cannot fail afterwards"
+ },
+ {
+  "id": "548b816aea71886e5f0a48c3fa37bb097e0ed67c17179d7e1744653ea212fb05",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:541 parse(r.files[\"decision.json\"]) repeats the parse that verify already passed on the same bytes (approval/verify.go:141); never errs here"
+ },
+ {
+  "id": "8c8ed14efaea431ec2bc985da90debcdb8d5f4c47f9b4717588df9981e4d65c0",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:534-537 every error verifyKind returns (approval/verify.go:136-233) is an *approval.Error built by fail/malformed/decisionMalformed, incl. ParseApproval/Parse* and parseTime (objects.go:89-96,108-117); CodeOf is never \"\""
+ },
+ {
+  "id": "6a6ec721344b9c8d48c3e5133c0b744bef3b145de707816cbc2c706ee2a355db",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:553-555 the slice beside a non-nil refusal is discarded: the only caller (:480-483) returns rf"
+ },
+ {
+  "id": "19a9301c328a4e75ba36a3e0eb583d138fb7e54698f64ad058cf3ab10f1e9e76",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:558 slice beside a non-nil refusal is discarded by the only caller (:480-483)"
+ },
+ {
+  "id": "76aa22e50213c41bbd800ec7551854e2f7b22380ef962c6b0738beb8288ebd9d",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:572 slice beside a non-nil refusal is discarded by the only caller (:480-483)"
+ },
+ {
+  "id": "6dde02bd2320e0e9f0ed0eda843c9ddb5ecd650c09affdc669dfb3074f38961e",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:562-569 if !ok, o is a nil map so nok is false; if !nok, n is \"\" and Sscanf fails (ok=false); in either case :571 refuses through !nok exactly as before"
+ },
+ {
+  "id": "28cf25d42d39e73795ec8d6fc7c39e9fb93e4c9e76a5c2e721c681fb94dfeb1d",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:566 ok||nok differs from ok&&nok only when !nok (ok=>map, nok false) or !ok (then nok false too); with !nok Sscanf(\"\") just sets ok=false and :571 refuses through !nok anyway"
+ },
+ {
+  "id": "0fa52d2646f99a5d4cb9030e0b94aad132e58cf03e663b687a4a8f9243840757",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:567-569 on a Sscanf error v stays 0 (store only after success), so :571 refuses through v == 0 with the same refusal"
+ },
+ {
+  "id": "2960449d0b7b585c0c0494ba2e8c80d76930c32a6d554b30c60cb820dc098357",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:571 (!ok && !nok): !ok from e not being an object implies !nok (nil map); !ok from Sscanf failure implies v == 0; both still refused"
+ },
+ {
+  "id": "216b73364c2d457e3f9c4c934f12482fc0c10ae1b384cb8b37f7aa7bad989442",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:571 (!nok && !dok): !nok leaves v == 0 (:565-570), which still refuses"
+ },
+ {
+  "id": "2d0490e8bb4db2d8853cc1ea1f32aae6fa29fd7b068271ff48433a5514e212f7",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:583 the map beside a non-nil refusal is discarded by the only caller (:506-509)"
+ },
+ {
+  "id": "0222a1d5d862d7f470d8ee9507e90dd8f53a4b3eb81031c7aacaf78b50b76deb",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:590 the map beside a non-nil refusal is discarded by the only caller (:506-509)"
+ },
+ {
+  "id": "89167659293fc73bbb1ca55f9e379a488601e7eab001b5bd2cc75c22ae273f68",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:601-608 a missing file gives raw nil; AdmitHistorical(nil, v, d) fails (digest mismatch, or parse of empty bytes, trustbundle.go:412-422) and the loop continues as before"
+ },
+ {
+  "id": "20a9957b7de52c9901f4d192b0ca0e2c0fe36d81edfbe1cab0e56dfb76c0c197",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:628-631 approval.json already passed ParseApproval in verifyKind (approval/objects.go:245-287: strictjson shape, no dup keys/trailing data, every string regex- or base64-checked so ASCII, bundle_version a uint64 <= current); such bytes always pass decodeStrict as an object"
+ },
+ {
+  "id": "edafc114d5bc2f662c41e76010b50d3acc7984b4cdb8b4f46402c1302dfa221f",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:632-635 the payload is re-marshalled from a strictly decoded tree (valid UTF-8, profile-conforming json.Number), so canonicalDigest of it cannot fail"
+ },
+ {
+  "id": "b5b6f97832569b2d881549e30e8b3b9643352db3ba86185e4fadd4e9c0dbb60c",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:649-655 json.Marshal returns a nil slice with any error, so returning b equals returning nil"
+ },
+ {
+  "id": "e5ebb90906e03c0deec718faf2d0c178069da406e0db98b735ee5d0f686fef81",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:683-686 observe1.json already decoded by decodeObject in parseObservation (:731) and canonicalBytes is json.Marshal of that tree; canonicalDigest cannot fail"
+ },
+ {
+  "id": "c65d6e9b749dae3318c645406a84957b72f89b2438d6761a5a9310e71adf17b0",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:690 obs is the output of realizationrel.ParseObserved (normalized, scs.go:187-197); ObservedDigest re-normalizes an already normalized map (runtime.go:10-20) and cannot fail"
+ },
+ {
+  "id": "46d36d38288fd881ca93074b7de48bff9c4b88e263c7c802ee95abe76a5b13c2",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:712 after canonicalDigest and ParseSCS succeed, SCS.Digest (scs.go:139-168) re-normalizes successfully and encodes the same decoded tree (int64 vs json.Number spell alike, keys sorted, same json.Marshal string escaping, canonicaljson.go:42-140), so it equals scsDigest; the refusal is unreachable"
+ },
+ {
+  "id": "9591d23dee6d59d01ce1c9279e15d9dbf46229599f5fc3f31b317fad6e20827c",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:712 scs.Digest cannot err after ParseSCS normalized the same SCS (scs.go:95-98,162-168)"
+ },
+ {
+  "id": "4787afcc92478244d808b55ad6cbac9de2eb035db7d3856be71fcbd9c9623af8",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:712 the refusal is unreachable (err nil and shared == scsDigest, see 46d36d3828), so && vs || changes nothing"
+ },
+ {
+  "id": "1e829a7aa4d6e8ed8ca28adb42ef6ae0ab8a7aaf874afbc7cdbc2004cf05ad32",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:733 map beside a non-nil refusal is discarded: callers :679-682, :951-954, delete_verify.go:344-347 return rf"
+ },
+ {
+  "id": "94dd4e6288ce1e2a39932b469fa5db75bb9a8c4d38a26d2ec7be6c7fb54bfc7e",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:736 map beside a non-nil refusal is discarded by every caller (:680, :952, delete_verify.go:345)"
+ },
+ {
+  "id": "5fc9d71659c7e24e8ee0307458600d437df96626a4b2093eb4e103d4772c7d43",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:740 map beside a non-nil refusal is discarded by every caller"
+ },
+ {
+  "id": "cbbfb15e81e4b7574bdab1ef27d6df0bdfe4c21937e6ccfc9439518be401e413",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:744 map beside a non-nil refusal is discarded by every caller"
+ },
+ {
+  "id": "d6d8f74af0288aea74845d4dc66f2299653c98da59aaa0a2d784f76c67cb04ff",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:853-857 checkRevokesDigest repeats AdmitHistorical(curRaw, curVer, curDigest) that stepApproval passed (:485-505) with the same cached bytes, version (same r.record) and digest (curDigest == pin, :486); deterministic, never errs; every kind runs stepApproval first"
+ },
+ {
+  "id": "8868625308e39f5bbedeb271684b1ff32ccea2c37304d97be3b311660a941b29",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:879-882 exp.Value is built of non-nil map[string]any/[]any, int64, string, bool, nil (derive.go:110-145,161-240, normalizeValue values.go:102-150); json.Marshal never errs on it"
+ },
+ {
+  "id": "d0e88561e24118f902f21c33d2474e94645829550e8055e32a51f9305ba8981a",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:883-886 jsonx canonicalBytes (json.Marshal) and realizationrel canonicalBytes (canonicaljson.ToJSONOriginal) encode such a value identically (non-nil containers only, same string escaping, sorted keys) and PRRDomain == prrDomain (derive.go:14, jsonx.go:197); the refusal is unreachable"
+ },
+ {
+  "id": "1d852a8ac7d8cf3b666d1a9fe229ff7b31a620b4ae6a53a59fc3902ae0041f95",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:895-897 if canonicalBytes errs, sentCanon is nil and string(sentCanon) != string(sent) (sent is a decoded non-empty object), so the same refusal follows"
+ },
+ {
+  "id": "60c2532986f845c8d8bccc92a569ee425f53ca689aed118f2d8d061621c2a0ee",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:930-935 when status is no json.Number, n is \"\" and Sscanf fails, but !ok already refuses with the same message"
+ },
+ {
+  "id": "60d3855042aed57172479a55baf3bee41519954b0387a97c9f6c85c7911713be",
+  "verdict": "equivalent-verified",
+  "evidence": "evidence.go:928-935 status passed the numeric profile (canonical int within 2^53, jsonx.go:32-44); Sscanf %d into a 64-bit int never fails on it (linux/amd64); caveat: on a 32-bit int platform it would overflow"
+ }
+]

@@ -1,0 +1,778 @@
+{
+ "B0": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C01": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C02": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C03": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C04": {
+  "C1": {
+   "bad": 0,
+   "of": 6102
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8518,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6102
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C05": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8518,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 790,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C06": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C07": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8515,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C08": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8517,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C09": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C10": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C11": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C12": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C13": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C14": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C15": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C16": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C17": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C18": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C19": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ },
+ "C19_with_B0_documents": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 8,
+   "of": 8516,
+   "sample": [
+    "centralrelay/pkg/hostsign.TestALogContinuesTheNumberingOfAnEarlierLife",
+    "centralrelay/pkg/hostsign.TestANilScopedLogFallsBackToTheEngineLog",
+    "centralrelay/pkg/hostsign.TestInteractionVectors",
+    "centralrelay/pkg/hostsign.TestInteractionsDigestRefusals",
+    "centralrelay/pkg/hostsign.TestRealizationContextIsEnforcedAtTheHostBoundary"
+   ]
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": false
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "NOT_SAME_TREE"
+ },
+ "C20": {
+  "C1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "G1": {
+   "bad": 0,
+   "of": 8516,
+   "sample": []
+  },
+  "K1": {
+   "bad_nodes": 0,
+   "provenance_tree_matches": true
+  },
+  "K2": {
+   "bad": 0
+  },
+  "T1": {
+   "bad": 0,
+   "of": 6101
+  },
+  "T2": {
+   "catalogue_only": 0,
+   "table_only": 0
+  },
+  "TREE": {
+   "changed": [],
+   "extra_go_files": [],
+   "go_files": 789,
+   "n_changed": 0,
+   "n_extra": 0,
+   "status": "OK"
+  },
+  "verdict": "SAME_TREE"
+ }
+}

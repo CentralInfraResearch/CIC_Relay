@@ -1,0 +1,392 @@
+{
+ "schema": "cir01-companion-merge/1",
+ "files": {
+  "pkg/hostsign/authority_test_helper_test.go": {
+   "companion": "pkg/hostsign/authority_test_helper_test.yaml",
+   "status": "UNCHANGED",
+   "refused": [],
+   "reported": []
+  },
+  "pkg/hostsign/authority_test.go": {
+   "companion": "pkg/hostsign/authority_test.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "TestACompanionReadBelongsToAnExternalReadStepOfItsOwnOperation"
+    }
+   ]
+  },
+  "pkg/hostsign/authority.go": {
+   "companion": "pkg/hostsign/authority.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "companionDenial"
+    }
+   ]
+  },
+  "pkg/hostsign/engine_boundary_test.go": {
+   "companion": "pkg/hostsign/engine_boundary_test.yaml",
+   "status": "UNCHANGED",
+   "refused": [],
+   "reported": []
+  },
+  "pkg/hostsign/engine_reachable_test.go": {
+   "companion": "pkg/hostsign/engine_reachable_test.yaml",
+   "status": "REFUSED",
+   "refused": [
+    {
+     "code": "NAME_COLLISION",
+     "name": "Read"
+    }
+   ],
+   "reported": []
+  },
+  "pkg/hostsign/engine.go": {
+   "companion": "pkg/hostsign/engine.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "Marker"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "takenKey"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Engine",
+     "name": "HandleWithPhase"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Engine",
+     "name": "handle"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Engine",
+     "name": "scope"
+    },
+    {
+     "code": "RELATION_REMOVED",
+     "receiver": "Engine",
+     "name": "Handle",
+     "field": "calls",
+     "removed": [
+      "Authorize",
+      "Close",
+      "Collector.Add",
+      "Digest",
+      "Do",
+      "Egress",
+      "EncodeToString",
+      "Error",
+      "Format",
+      "Get",
+      "Keys",
+      "Limits",
+      "Now",
+      "PrepRequest.Target",
+      "Prepare",
+      "Set",
+      "Sign",
+      "StepAuthorityFrom",
+      "UTC",
+      "ValidateTarget"
+     ]
+    }
+   ]
+  },
+  "pkg/hostsign/notcovered_reachable_test.go": {
+   "companion": "pkg/hostsign/notcovered_reachable_test.yaml",
+   "status": "UNCHANGED",
+   "refused": [],
+   "reported": []
+  },
+  "pkg/hostsign/policy_reachable_test.go": {
+   "companion": "pkg/hostsign/policy_reachable_test.yaml",
+   "status": "UNCHANGED",
+   "refused": [],
+   "reported": []
+  },
+  "pkg/hostsign/policy.go": {
+   "companion": "pkg/hostsign/policy.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "AlsoPath"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "PolicyHeader"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "QueryBindResource"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "QueryBindScope"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "alsoTemplates"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "bindValue"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "headerNameRe"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "relatedPlaceholder"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "ExpectedQuery"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "ExpectedQueryDigest"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "RelatedPathID"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "TemplateFor"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "relatedID"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "relatedPathDenial"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "OperationPolicy",
+     "name": "templateFor"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Policy",
+     "name": "Bytes"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Policy",
+     "name": "ValidateTargetIn"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Policy",
+     "name": "validateRelated"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Policy",
+     "name": "withHeld"
+    },
+    {
+     "code": "DESCRIPTION_REPLACED",
+     "receiver": "Policy",
+     "name": "Digest",
+     "old": "Digest is the policy digest recorded in every host interaction: sha256 over a domain-separated canonical JSON form (encoding/json sorts map keys; list fields are sorted copies).",
+     "new": "Digest is the policy digest recorded in every host interaction: sha256 over Bytes."
+    },
+    {
+     "code": "RELATION_REMOVED",
+     "receiver": "Policy",
+     "name": "ValidateTarget",
+     "field": "calls",
+     "removed": [
+      "MatchString"
+     ]
+    }
+   ]
+  },
+  "pkg/hostsign/record_test.go": {
+   "companion": "pkg/hostsign/record_test.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "TestALogContinuesTheNumberingOfAnEarlierLife"
+    }
+   ]
+  },
+  "pkg/hostsign/record.go": {
+   "companion": "pkg/hostsign/record.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "Item"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "ItemsDigest"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "NewLogFrom"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "RecordFormHeaders"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "RecordFormQuery"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "sendRecords"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Item",
+     "name": "MarshalJSON"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Item",
+     "name": "digest"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Log",
+     "name": "AppendSealed"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "Log",
+     "name": "Items"
+    },
+    {
+     "code": "DESCRIPTION_REPLACED",
+     "receiver": "Log",
+     "name": "Digest",
+     "old": "Digest is the list digest of the current records.",
+     "new": "Digest is the list digest of the current list."
+    },
+    {
+     "code": "RELATION_REMOVED",
+     "receiver": "Log",
+     "name": "Digest",
+     "field": "calls",
+     "removed": [
+      "InteractionsDigest",
+      "Log.Records"
+     ]
+    },
+    {
+     "code": "DESCRIPTION_REPLACED",
+     "receiver": "Log",
+     "name": "Drain",
+     "old": "Drain returns the records so far and resets the log (the next record gets seq 0).",
+     "new": "Drain returns the send records so far and resets the log (the next entry gets seq 0)."
+    },
+    {
+     "code": "DESCRIPTION_REPLACED",
+     "receiver": "Log",
+     "name": "Records",
+     "old": "Records returns a copy of the records so far.",
+     "new": "Records returns a copy of the send records so far."
+    },
+    {
+     "code": "RELATION_REMOVED",
+     "receiver": "Log",
+     "name": "Records",
+     "field": "calls",
+     "removed": [
+      "Lock",
+      "Unlock"
+     ]
+    }
+   ]
+  },
+  "pkg/hostsign/types.go": {
+   "companion": "pkg/hostsign/types.yaml",
+   "status": "MERGED",
+   "refused": [],
+   "reported": [
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "CanonicalQuery"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "CodeEvidenceNotKept"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "CodeEvidenceUnavailable"
+    },
+    {
+     "code": "ADDED_OBJECT",
+     "receiver": "",
+     "name": "CodeWriteLinkRequired"
+    }
+   ]
+  }
+ },
+ "summary": {
+  "files": {
+   "MERGED": 7,
+   "UNCHANGED": 4,
+   "REFUSED": 1
+  },
+  "codes": {
+   "ADDED_OBJECT": 41,
+   "DESCRIPTION_REPLACED": 4,
+   "NAME_COLLISION": 1,
+   "RELATION_REMOVED": 4
+  }
+ }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "831ecd50a07191d87b0f2aa2628ff048286fa8cf7d5a7d224175b9fa4d69c2c6",
+  "verdict": "equivalent-verified",
+  "evidence": "JudgeBind (resolutionjudge/bind.go:45-49) calls Known exactly once, on ReadInteractionDigest(evidence) with the same bytes ev as binding_verify.go:146 (rd); binding_verify.go:164 checkGrant(am[rd]) refuses a nil value (resolution_v1.go:73-75), so am has key rd and Known(rd) is true."
+ },
+ {
+  "id": "e63c767d74d7ab7613f5eb4045564074d2e85b2f480e54ffe436cb1848402b2f",
+  "verdict": "equivalent-verified",
+  "evidence": "pkg/m5evidence/ledger.go:276 BOUND requires boundTo[approval]==\"\"; :289 sets boundTo to e.object which :149 requires non-empty; boundTo is never deleted. So a second BOUND of one approval is LEDGER_CORRUPT in ledgerBase before the loop."
+ },
+ {
+  "id": "c5c9e78ba8c7289260fc8bbaab7d9ef4ff4c5d4d5565d4c755f9cf0751020aad",
+  "verdict": "equivalent-verified",
+  "evidence": "pkg/m5evidence/ledger.go:276 BOUND needs state COMPLETED/RESOLVED and creates[A]; those states are reached only via a RESERVED entry of A (:191, :352/:404) and a COMPLETED or RESOLVED entry of A; so bound!=nil implies res!=nil and fin!=nil (and res.creates)."
+ },
+ {
+  "id": "82c3d78a389a24e71b654b19ae75f427868abd515c44d99b635975b8a311e7f6",
+  "verdict": "equivalent-verified",
+  "evidence": "pkg/m5evidence/ledger.go:276 BOUND needs occupied[target]==A, set only at :371 (COMPLETED, creates, 2xx) or :437 (RESOLVED EFFECTED, creates) of A (ADOPTED cannot share an approval with RESERVED, :297/:191); A has exactly one of COMPLETED/RESOLVED (transition needs RESERVED/UNCERTAIN state), which is fin; so effected is always true when reached."
+ },
+ {
+  "id": "d557895a1297498abf3c5547e60f9451bfa9709af4a0abf0eb2a5b05dfe95c2e",
+  "verdict": "equivalent-verified",
+  "evidence": "same as 82c3d78a: fin is always a 2xx COMPLETED or RESOLVED EFFECTED when BOUND parsed (pkg/m5evidence/ledger.go:276,:371,:437), widening effected changes nothing."
+ },
+ {
+  "id": "f6490b0f49c69fc041ebf6953233a9abc961192e8adee5cca51b0a80e29dac97",
+  "verdict": "equivalent-verified",
+  "evidence": "same as 82c3d78a (pkg/m5evidence/ledger.go:276,:371,:437)."
+ },
+ {
+  "id": "185d77e848c577fa802aff2e36687eee8e3a60d2af88c96004a45ae70143fc66",
+  "verdict": "equivalent-verified",
+  "evidence": "pkg/m5evidence/ledger.go:371 sets occupied only for status<300; a COMPLETED 300 leaves state COMPLETED with no further transition, so BOUND is refused at :276; same entry/status field used by verifier."
+ },
+ {
+  "id": "708d84b6b3610f8d4b318bcbd06bc806ef8ee09fec871744d7f84a21272615e4",
+  "verdict": "equivalent-verified",
+  "evidence": "effected always true when reached (see 82c3d78a; pkg/m5evidence/ledger.go:276,:371,:437)."
+ },
+ {
+  "id": "a977de70297b3f2bd730efd3c416d2f3a57934e2d06fd5d46f3d7e59542990ea",
+  "verdict": "equivalent-verified",
+  "evidence": "seq is dense (e.seq==n, pkg/m5evidence/ledger.go:178); RESERVED of A is unique (:191), COMPLETED/RESOLVED needs prior RESERVED/UNCERTAIN state (:352,:404) and happens once, BOUND needs the effect state (:276); so res.seq<fin.seq<bound.seq strictly always."
+ },
+ {
+  "id": "3e867d31f8d5d9016bd64ae67986ab3c16bd197980d5bc7663b10b41c3dbd66e",
+  "verdict": "equivalent-verified",
+  "evidence": "widens a condition always true (see a977de70)."
+ },
+ {
+  "id": "fb14169857d900c53e6e9961f4176d0bd1028faf8768b63a90bf18b753a7e3e4",
+  "verdict": "equivalent-verified",
+  "evidence": "widens a condition always true (see a977de70)."
+ },
+ {
+  "id": "369d029465b145e90a7375e37e7ed58623f126f11887fca19e3d80f40bd9652e",
+  "verdict": "equivalent-verified",
+  "evidence": "widens a condition always true (see a977de70)."
+ },
+ {
+  "id": "8367df2c8957e0b12a036c258987c56c79af5d69e61a001b3fae2cf54038e507",
+  "verdict": "equivalent-verified",
+  "evidence": "r.completed is read only in set.go:56 (stepSet); bindingRun (binding_verify.go:68-81) has no stepSet; facts.go does not read completed (grep)."
+ },
+ {
+  "id": "b18b36e798cfa863924d4d086e0995f67b2202fee82e6f30ee854775757fddb5",
+  "verdict": "equivalent-verified",
+  "evidence": "resolutionjudge/relation.go:65-69 ReadInteractionDigests runs SplitAdoption(ev) first and returns its error unchanged; adoption_verify.go:181-184 refuses with the same code and format 'adopt_evidence.bin: %v'; nothing runs between :178 and :181; SplitAdoption is deterministic."
+ },
+ {
+  "id": "3a60a6bd2d1c8ce01a29c288dfced4dc92133e0788fec7c2b97206aead4080c7",
+  "verdict": "equivalent-verified",
+  "evidence": "Known is asked in AdoptJudge.judge (adopt.go:99) on ReadInteractionDigest(list) and in Relation.Derive (relation.go:190-194) on ReadInteractionDigest(related[m]); list/related come from SplitAdoption(ev) on the same ev as ReadInteractionDigests (relation.go:65-85), so these digests are all in `digests`, and adoption_verify.go:200-206 checkGrant(am[dg]) (nil refused) puts each in am."
+ },
+ {
+  "id": "ed26f7acee1f8a277265a23bd4752d1e8f56794e74dcb0cbd628e5ef612e7e89",
+  "verdict": "equivalent-verified",
+  "evidence": "adoptionRun (adoption_verify.go:71-73) builds a fresh run with adoptParents nil; stepAdoption runs once; Facts (facts.go:112) also uses a fresh adoptionRun."
+ },
+ {
+  "id": "258ea896df7be2df6677d9c92be4dc0b93d0c8950585f4f7a7f21f3f1cecdfb0",
+  "verdict": "killed",
+  "evidence": "TestEqrevAAdoptionUnheldParentReportedInMemberOrder (A-kills_test.go): two References members a->parent-2, b->parent-1, both adopted as another kind; checkAdoptedParents reports the first unheld parent in member order. Original always names obj|parent-2; with the sort deleted, map order is random and the Result.Detail names obj|parent-1 in some runs (failed on run 0). Detail is public output."
+ },
+ {
+  "id": "a58854294e0e2488d50d6f8fd5efcedeffaedb49ed6bb306254216cbbdf580d0",
+  "verdict": "equivalent-verified",
+  "evidence": "with rf==nil the mutant returns nil early, skipping only r.completed = ad.seq; completed read only by stepSet (set.go:56) which adoptionRun lacks (adoption_verify.go:73-84); facts.go does not read it."
+ },
+ {
+  "id": "6b55efac90ec5d7452086cb11403bde750899a383903794b503b917f9dfb679d",
+  "verdict": "equivalent-verified",
+  "evidence": "same as a5885429: r.completed unused in adoptionRun and Facts."
+ },
+ {
+  "id": "e06649e426c16f02da84f4377b6daccce19d92e84a1b5d036fd7cf8ab835dc2c",
+  "verdict": "equivalent-verified",
+  "evidence": "the mutant also examines ad (break at seq>ad.seq, seqs dense); every o in adoptParentObjs is in want==have==ad.refs (adoption_verify.go:286-296); pkg/m5evidence/ledger.go:315-317 requires each ref in boundObj while :310-313 refuses ad.object in boundObj, so ad.object!=o and ad never sets held."
+ },
+ {
+  "id": "eb444554ad700652bd150131a6b319a8260e2a602fb2a0a78e3a48026adfdd51",
+  "verdict": "equivalent-verified",
+  "evidence": "parseCreatePins is unexported and called only from ParsePolicy (evidence.go:117) on decodeStrict output (jsonx.go:100-157: maps, []any, strings, bools, nil, checked json.Number); json.Marshal never fails on these. (Only a direct in-package call with e.g. a chan could reach the branch.)"
+ },
+ {
+  "id": "d6ff43c09219c9c64e35c9aeed531cc8e3bc8ac06046737bf6751bf529ea08dc",
+  "verdict": "equivalent-verified",
+  "evidence": "realizationrel/scs.go:79-83 sets To only with HasTo and normalize (scs.go:111-121) keeps To nil when !HasTo; so has&&!HasTo gives !isStr true; !has gives zero Change (HasTo false, To nil) -> both forms true."
+ },
+ {
+  "id": "b10f85bbb3860e9b57794197f79fa813c123553cf3272ccfe374cf5b6e65f036",
+  "verdict": "equivalent-verified",
+  "evidence": "pkg/m5evidence/ledger.go:404 RESOLVED of A needs state UNCERTAIN, set only by an UNCERTAIN entry of A (:352 needs RESERVED of A, unique :191); so fin!=nil implies unc!=nil and res!=nil; forms differ only otherwise."
+ },
+ {
+  "id": "1ba6c41e4245e0ca0cd7049a9b5cbc32a484302cfeabd77ad7777454f5d5c0da",
+  "verdict": "equivalent-verified",
+  "evidence": "own is the RESERVED entry (create_verify.go:529-533); the extra examined entry is own itself (seqs dense), and the condition at :551 needs state BOUND or ADOPTED, so bound is unchanged."
+ }
+]

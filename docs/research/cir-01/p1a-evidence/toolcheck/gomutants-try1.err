@@ -1,0 +1,54 @@
+error GOM4013: the instrumented snapshot does not pass its own tests with no mutant active: exited with status 1
+    command: ~/.local/toolchains/go1.26.12/bin/go test ./...
+    dir: /tmp/go-mutants-snap-02a690d9b95304cb/tree
+    ok  	centralrelay/pkg/evalhost	0.023s
+    ok  	centralrelay/pkg/evalpolicy	0.005s
+    ok  	centralrelay/pkg/evalrecord	0.003s
+    ok  	centralrelay/pkg/evidencestore	0.072s
+    ok  	centralrelay/pkg/grammarrelease	0.076s
+    ok  	centralrelay/pkg/hostrecordlog	0.008s
+    --- FAIL: TestAC_SS07_ProviderProfileDoesNotImportCore (0.04s)
+        arch_test.go:52: 
+            	Error Trace:	/tmp/go-mutants-snap-02a690d9b95304cb/tree/pkg/hostsign/arch_test.go:52
+            	Error:      	[]string{"centralrelay/pkg/hostsign/ociprofile", "centralrelay/pkg/hostsign"} does not contain "centralrelay/gomutants_rt"
+            	Test:       	TestAC_SS07_ProviderProfileDoesNotImportCore
+            	Messages:   	unexpected module-internal dependency of ociprofile
+    FAIL
+    FAIL	centralrelay/pkg/hostsign	0.462s
+    ok  	centralrelay/pkg/hostsign/ociprofile	0.171s
+    ok  	centralrelay/pkg/ledgerpos	0.002s
+    ok  	centralrelay/pkg/m5evidence	8.763s
+    ok  	centralrelay/pkg/m5evidence/pkgwriter	0.550s
+    ok  	centralrelay/pkg/materialization	0.027s
+    ok  	centralrelay/pkg/merkle	0.004s
+    ok  	centralrelay/pkg/o1verify	0.379s
+    ok  	centralrelay/pkg/o1verify/attest	0.020s
+    ok  	centralrelay/pkg/objreqmap	0.063s
+    ok  	centralrelay/pkg/obs	0.005s
+    ok  	centralrelay/pkg/observation	0.021s
+    ok  	centralrelay/pkg/principal	0.003s
+    ok  	centralrelay/pkg/realization	0.006s
+    ok  	centralrelay/pkg/realizationrel	0.155s
+    ok  	centralrelay/pkg/refmodule	0.002s
+    ok  	centralrelay/pkg/refresolve	0.003s
+    ok  	centralrelay/pkg/refresolve/fromledger	0.011s
+    ok  	centralrelay/pkg/registryrelease	0.178s
+    ok  	centralrelay/pkg/releaseadmission	0.196s
+    ok  	centralrelay/pkg/resolutionjudge	0.020s
+    ok  	centralrelay/pkg/schemalite	0.005s
+    ok  	centralrelay/pkg/sourcedigest	0.003s
+    ok  	centralrelay/pkg/stepinput	0.389s
+    ok  	centralrelay/pkg/strictjson	0.009s
+    ok  	centralrelay/pkg/trustbundle	0.030s
+    ok  	centralrelay/pkg/wasmcanon	0.004s
+    ok  	centralrelay/tools/affected	0.383s
+    ok  	centralrelay/tools/canonicalize	0.003s
+    ok  	centralrelay/tools/certutils	0.029s
+    ok  	centralrelay/tools/cidag	0.012s
+    ?   	centralrelay/tools/oci-sign-demo	[no test files]
+    ok  	centralrelay/tools/sourcehash	0.003s
+    ?   	centralrelay/tools/statechain-demo	[no test files]
+    ok  	centralrelay/tools/symbolsgen	0.368s
+    ?   	centralrelay/tools/trustflow-demo	[no test files]
+    FAIL
+diagnostics: $SCRATCH/cmp3/gm/reports/mutation/diagnostics/20261222T183308Z-1125

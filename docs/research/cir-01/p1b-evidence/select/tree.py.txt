@@ -1,0 +1,120 @@
+"""CIR-01 P1B.5: one tree -> object-keys/1 (every package whose tests can reach a measured package keyed too), the
+typeddeps graph of the whole module, and the locator table. The environment is the locked one
+(scripts/research_env.py verify runs first and must pass).
+
+    python3 -I tree.py.txt <relay checkout> <tree dir> <work dir> MEASURED|RECONSTRUCTED
+
+RECONSTRUCTED (K2): the declared side of an old tree is the fork HEAD's companions of the measured packages, merged onto
+the old source with the generator's --merge, checked (scripts/companion_merge_check.py).
+"""
+import json, os, subprocess, sys, time
+from pathlib import Path
+
+REPO = Path(sys.argv[1]).resolve() if __name__ == "__main__" else Path(os.environ["CIR01_REPO"]).resolve()
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+MENV, XENV, FORMS = WORK / "menv.sh", WORK / "xenv.sh", WORK / "forms"
+PY = str(WORK / "venv/bin/python")
+MEASURED = ["pkg/m5evidence", "pkg/hostsign", "pkg/principal", "tools/cidag"]
+INC = [d + "/*.go" for d in MEASURED]
+M = "centralrelay"
+
+
+def sh(cmd, cwd, env=None, out=None, check=True):
+    cmd = list(map(str, cmd))
+    if env:
+        cmd = ["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec "$@"', str(env), *cmd]
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(" ".join(cmd)[:300] + ": " + (r.stderr or r.stdout)[-800:])
+    if out:
+        Path(out).write_text(r.stdout)
+    return r
+
+
+def verify_env():
+    r = sh([PY, REPO / "scripts/research_env.py", "verify"], REPO, check=False)
+    if r.returncode:
+        raise RuntimeError("the environment is not the locked one: " + r.stderr[-800:])
+
+
+def deps_test(tree, pkgs):
+    r = sh(["go", "list", "-deps", "-test", "-f", "{{.ImportPath}}", *["./" + p for p in pkgs]], tree, MENV)
+    out = set()
+    for line in r.stdout.splitlines():
+        ip = line.split(" [")[0]
+        if ip.endswith(".test") or not ip.startswith(M + "/"):
+            continue
+        out.add(ip[len(M) + 1:].removesuffix("_test"))
+    return sorted(out)
+
+
+def reaching(tree):
+    """A1: every module package with tests whose test binary holds a measured package (those included)."""
+    r = sh(["go", "list", "-f", "{{.ImportPath}} {{len .TestGoFiles}} {{len .XTestGoFiles}}", "./..."], tree, MENV)
+    pk = [l.split()[0][len(M) + 1:] for l in r.stdout.splitlines() if sum(map(int, l.split()[1:]))]
+    return sorted({p for p in pk if set(deps_test(tree, [p])) & set(MEASURED)} | set(MEASURED))
+
+
+def reconstruct(tree, work):
+    head = sh(["git", "rev-parse", "HEAD"], REPO).stdout.strip()
+    names = sh(["git", "ls-tree", "-r", "--name-only", head, *MEASURED], REPO).stdout.split()
+    copied = 0
+    for n in names:
+        if n.endswith(".yaml") and (tree / (n[:-5] + ".go")).is_file():
+            (tree / n).write_bytes(subprocess.run(["git", "show", f"{head}:{n}"], cwd=REPO, capture_output=True,
+                                                  check=True).stdout)
+            copied += 1
+    (tree / "tools/go.meta.gen.py").write_bytes(subprocess.run(["git", "show", f"{head}:tools/go.meta.gen.py"],
+                                                               cwd=REPO, capture_output=True, check=True).stdout)
+    files = sorted(str(p.relative_to(tree)) for d in MEASURED for p in (tree / d).glob("*.go"))
+    r = sh([PY, REPO / "scripts/companion_merge_check.py", "--root", tree, "--out", work / "merge.json", *files], REPO,
+           check=False)
+    return {"declared_side_from": head, "copied": copied, "merge_exit": r.returncode}
+
+
+def pipeline(tree, work, mode="MEASURED"):
+    t0 = time.time()
+    tree = Path(tree).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    verify_env()
+    tree_id = sh(["git", "rev-parse", "HEAD^{tree}"], tree).stdout.strip()
+    keyed = reaching(tree)
+    rec = reconstruct(tree, work) if mode == "RECONSTRUCTED" else None
+    # the scope: the keyed packages and every package that imports a measured one (A3: a caller can only be there),
+    # with their dependency closure (tests included); interface edges depend on the implementations in scope
+    importers = []
+    for l in sh(["go", "list", "-e", "-f", "{{.ImportPath}} {{join .Deps \" \"}}", "./..."], tree, MENV).stdout.splitlines():
+        ip, *deps = l.split()
+        if ip.startswith(M + "/") and set(deps) & {M + "/" + d for d in MEASURED}:
+            importers.append(ip[len(M) + 1:])
+    scope = sorted(set(keyed) | set(importers))
+    dirs = ["./" + d for d in deps_test(tree, scope)]
+    sh([FORMS / "bin/typeddeps", "-tests", ".", *dirs], tree, XENV, work / "graph.json")
+    sh([PY, REPO / "scripts/object_correspondence.py", "--root", tree, "--graph", work / "graph.json", "--module", M,
+        "--out", work / "corr.json", *MEASURED], REPO)
+    t1 = time.time()
+    sh([PY, REPO / "scripts/runtime_trace.py", "--repo", tree, "--forms", FORMS, "--env", MENV, "--out", work / "rt.json",
+        *keyed], REPO)
+    t2 = time.time()
+    sh([PY, REPO / "scripts/object_keys.py", "--root", tree, "--graph", work / "graph.json", "--correspondence",
+        work / "corr.json", "--runtime", work / "rt.json", "--identity",
+        REPO / "docs/research/cir-01/p1b-evidence/extractor-identity.json", "--forms", FORMS, "--env", MENV,
+        "--module", M, "--tree", tree_id, "--mode", mode, "--out", work / "keys.json", *keyed], REPO)
+    args = []
+    for i in INC:
+        args += ["--include", i]
+    sh(["go-mutants", "list", "--json", "--profile", "all", *args], tree, MENV, work / "cat.json")
+    files = sorted(str(p.relative_to(tree)) for i in INC for p in tree.glob(i) if not p.name.endswith("_test.go"))
+    sh([WORK / "bin/objinventory", *files], tree, MENV, work / "inv.json")
+    sh([PY, REPO / "scripts/mutant_locator.py", "table", "--root", tree, "--catalogue", work / "cat.json", "--inventory",
+        work / "inv.json", "--graph", work / "graph.json", "--out", work / "table.json"], REPO)
+    meta = {"tree": tree_id, "mode": mode, "keyed": keyed, "importers": importers, "graph_dirs": len(dirs),
+            "reconstructed": rec,
+            "seconds": {"graph": round(t1 - t0), "trace": round(t2 - t1), "keys_table": round(time.time() - t2)}}
+    (work / "meta.json").write_text(json.dumps(meta, indent=1))
+    return meta
+
+
+if __name__ == "__main__":
+    print(json.dumps(pipeline(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "MEASURED")))

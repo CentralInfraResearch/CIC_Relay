@@ -1,0 +1,155 @@
+{
+ "A1": {
+  "checks": {
+   "keyed: every entry TEST_SET_CHANGED": true,
+   "unkeyed: every entry TEST_SET_UNKEYED": true
+  },
+  "pass": true
+ },
+ "A3": {
+  "carried": 110,
+  "carried_of": 118,
+  "checks": {
+   "entries refuse does not reach CARRIED": true,
+   "refuse entries CALLERS_CHANGED first": true
+  },
+  "first_code": {
+   "CALLERS_CHANGED": 7,
+   "CONDITION_UNTYPED": 1
+  },
+  "pass": true
+ },
+ "CARRY": {
+  "checks": {
+   "carried = CARRIED": true,
+   "carried_from names the old mutant": true,
+   "category, review, reason, evidence kept": true,
+   "others byte-identical": true,
+   "refuses a bind report the selection was not made from": true,
+   "refuses its own input as output": false,
+   "select again gives the same verdicts": true,
+   "validates": true
+  },
+  "pass": false
+ },
+ "K-INV1": {
+  "carried": 117,
+  "checks": {
+   "R-COND CONDITION_UNTYPED": true,
+   "every entry but R-COND CARRIED": true
+  },
+  "first_code": {
+   "CONDITION_UNTYPED": 1
+  },
+  "pass": true
+ },
+ "KN10": {
+  "carried": 117,
+  "checks": {
+   "KP4 red under the fault (an entry CARRIED)": true
+  },
+  "first_code": {
+   "CONDITION_UNTYPED": 1
+  },
+  "pass": true
+ },
+ "KN12": {
+  "checks": {
+   "KP6 red (an entry CARRIED)": true,
+   "KP9 red (no OBJECT_GONE row)": true
+  },
+  "pass": true
+ },
+ "KN5": {
+  "checks": {
+   "forged in not CARRIED (DEPENDENCY_CHANGED)": true,
+   "forged own not CARRIED (CODE_CHANGED)": true
+  },
+  "pass": true
+ },
+ "KN8": {
+  "checks": {
+   "bind refused": true,
+   "select refused": true
+  },
+  "pass": true
+ },
+ "KP1": {
+  "carried": 0,
+  "checks": {
+   "CARRIED 0": true,
+   "CODE_CHANGED exactly the readInput entries": true,
+   "DEPENDENCY_CHANGED exactly the entries whose closure holds readInput": true,
+   "R-CITE has CONDITION_CHANGED": true
+  },
+  "first_code": {
+   "CODE_CHANGED": 11,
+   "DEPENDENCY_CHANGED": 64,
+   "TEST_SET_CHANGED": 43
+  },
+  "pass": true
+ },
+ "KP10": {
+  "carried": 0,
+  "checks": {
+   "CARRIED 0": true,
+   "every entry TOOL_CHANGED first": true
+  },
+  "first_code": {
+   "TOOL_CHANGED": 118
+  },
+  "pass": true
+ },
+ "KP4": {
+  "carried": 0,
+  "checks": {
+   "CARRIED 0": true,
+   "every entry TEST_SET_CHANGED first": true
+  },
+  "first_code": {
+   "TEST_SET_CHANGED": 118
+  },
+  "pass": true
+ },
+ "KP6": {
+  "carried": 0,
+  "checks": {
+   "CARRIED 0": true,
+   "every entry TEST_SET_CHANGED first": true
+  },
+  "first_code": {
+   "TEST_SET_CHANGED": 118
+  },
+  "pass": true
+ },
+ "KP9": {
+  "carried": 0,
+  "checks": {
+   "CARRIED 0": true,
+   "refuse entries OBJECT_GONE": true
+  },
+  "first_code": {
+   "CODE_CHANGED": 88,
+   "DEPENDENCY_CHANGED": 12,
+   "OBJECT_GONE": 7,
+   "TEST_SET_CHANGED": 11
+  },
+  "pass": true
+ },
+ "base": {
+  "cidag_status": "COMPLETE",
+  "entries": 118,
+  "roles": {
+   "R-CITE": "1a1081c1b5681a041dbf98d3a5625a2fc67fafa5ab8e8f7041b9a6b0c615b7b1",
+   "R-COND": "0491c33dcc23433227c49de054e761a428ff90b516b2d1462bd3afc5734bf40b"
+  },
+  "unbound": []
+ },
+ "summary": {
+  "controls": 13,
+  "failed": [
+   "CARRY"
+  ],
+  "passed": 12
+ }
+}

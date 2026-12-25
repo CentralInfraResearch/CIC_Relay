@@ -1,0 +1,244 @@
+{
+ "pairs": {
+  "12aaa60->e4125af": {
+   "env_equal_without_executor": true,
+   "env_key_equal": true,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "full_transitions": {
+    "LIVED -> TIMED OUT": 1
+   },
+   "mutants": {
+    "CARRIED": 118,
+    "FALSE_CARRY": 0,
+    "KEYS_EQUAL": 6101,
+    "UNNECESSARY_INVALIDATION": 5982,
+    "invalidated": 5983,
+    "mutants": 6101
+   },
+   "seconds_decision": 266.4,
+   "status_changed_with_keys_equal": [
+    [
+     "31066b402b862f657271d4864fa4ca63c73b62cfc9ad6f4e8510dc1a2c9f5987",
+     "go:centralrelay/pkg/hostsign.Engine.handle",
+     "LIVED",
+     "TIMED OUT"
+    ]
+   ],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "RUN": 2401,
+    "SKIP": 40,
+    "UNNECESSARY_RUN": 1600,
+    "keyed": 1640,
+    "not keyed": 801,
+    "tests": 2441
+   }
+  },
+  "69e1bfc->f83c8f4": {
+   "env_equal_without_executor": true,
+   "env_key_equal": true,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "full_transitions": {
+    "KILLED -> LIVED": 1,
+    "LIVED -> KILLED": 5,
+    "NOT COVERED -> KILLED": 1,
+    "TIMED OUT -> LIVED": 2
+   },
+   "mutants": {
+    "CARRIED": 118,
+    "FALSE_CARRY": 0,
+    "KEYS_EQUAL": 143,
+    "UNNECESSARY_INVALIDATION": 5974,
+    "invalidated": 5983,
+    "mutants": 6101
+   },
+   "seconds_decision": 274.9,
+   "status_changed_with_keys_equal": [],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "FULL result changed": 5,
+    "RUN": 2406,
+    "SKIP": 40,
+    "UNNECESSARY_RUN": 1600,
+    "keyed": 1645,
+    "not keyed": 801,
+    "tests": 2446
+   }
+  },
+  "ddcd0a4->c34274e": {
+   "env_equal_without_executor": true,
+   "env_key_equal": false,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TOOL_CHANGED": 6101
+   },
+   "full_transitions": {
+    "LIVED -> KILLED": 2,
+    "NOT COVERED -> KILLED": 4,
+    "NOT COVERED -> LIVED": 2
+   },
+   "mutants": {
+    "FALSE_CARRY": 0,
+    "KEYS_EQUAL": 143,
+    "UNNECESSARY_INVALIDATION": 6093,
+    "invalidated": 6101,
+    "mutants": 6101
+   },
+   "seconds_decision": 280.2,
+   "status_changed_with_keys_equal": [],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "FULL result changed": 5,
+    "RUN": 2561,
+    "UNNECESSARY_RUN": 1754,
+    "keyed": 1760,
+    "not keyed": 801,
+    "tests": 2561
+   }
+  },
+  "e4125af->e972017": {
+   "env_equal_without_executor": true,
+   "env_key_equal": false,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TOOL_CHANGED": 6101
+   },
+   "full_transitions": {
+    "TIMED OUT -> LIVED": 1
+   },
+   "mutants": {
+    "FALSE_CARRY": 0,
+    "KEYS_EQUAL": 6101,
+    "UNNECESSARY_INVALIDATION": 6100,
+    "invalidated": 6101,
+    "mutants": 6101
+   },
+   "seconds_decision": 266.4,
+   "status_changed_with_keys_equal": [
+    [
+     "31066b402b862f657271d4864fa4ca63c73b62cfc9ad6f4e8510dc1a2c9f5987",
+     "go:centralrelay/pkg/hostsign.Engine.handle",
+     "TIMED OUT",
+     "LIVED"
+    ]
+   ],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "RUN": 2441,
+    "UNNECESSARY_RUN": 1640,
+    "keyed": 1640,
+    "not keyed": 801,
+    "tests": 2441
+   }
+  },
+  "e972017->69e1bfc": {
+   "env_equal_without_executor": true,
+   "env_key_equal": true,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TEST_SET_UNKEYED": 5527,
+    "UNVERIFIABLE_OBJECT": 456
+   },
+   "full_transitions": {
+    "LIVED -> KILLED": 1,
+    "LIVED -> TIMED OUT": 2
+   },
+   "mutants": {
+    "CARRIED": 118,
+    "FALSE_CARRY": 0,
+    "KEYS_EQUAL": 6101,
+    "UNNECESSARY_INVALIDATION": 5980,
+    "invalidated": 5983,
+    "mutants": 6101
+   },
+   "seconds_decision": 265.5,
+   "status_changed_with_keys_equal": [
+    [
+     "19663fc8dc50527d9fb4b618304d7786047f1bc7da4ce158ec42893948828903",
+     "go:centralrelay/pkg/m5evidence.recordTime",
+     "LIVED",
+     "TIMED OUT"
+    ],
+    [
+     "41bac2538d7d1d7d6f22c619e15c9e9be98d9f3d42eff0f638630b2d7d5488bc",
+     "go:centralrelay/pkg/hostsign.Policy.Validate",
+     "LIVED",
+     "KILLED"
+    ],
+    [
+     "c2c4f4bdba009ab9e68f80c7fc15b8c2fe95616c778b106c2dd1738a5b756033",
+     "go:centralrelay/pkg/m5evidence.stringList",
+     "LIVED",
+     "TIMED OUT"
+    ]
+   ],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "RUN": 2401,
+    "SKIP": 40,
+    "UNNECESSARY_RUN": 1600,
+    "keyed": 1640,
+    "not keyed": 801,
+    "tests": 2441
+   }
+  },
+  "f83c8f4->ddcd0a4": {
+   "env_equal_without_executor": true,
+   "env_key_equal": false,
+   "false_carry": [],
+   "false_skip": [],
+   "first_code": {
+    "TOOL_CHANGED": 6101
+   },
+   "full_transitions": {
+    "LIVED -> KILLED": 199,
+    "NOT COVERED -> KILLED": 47,
+    "NOT COVERED -> LIVED": 1
+   },
+   "mutants": {
+    "FALSE_CARRY": 0,
+    "UNNECESSARY_INVALIDATION": 5854,
+    "invalidated": 6101,
+    "mutants": 6101
+   },
+   "seconds_decision": 278.4,
+   "status_changed_with_keys_equal": [],
+   "tests": {
+    "FALSE_SKIP": 0,
+    "FULL result changed": 110,
+    "RUN": 2556,
+    "UNNECESSARY_RUN": 1142,
+    "keyed": 1755,
+    "not keyed": 801,
+    "tests": 2556
+   }
+  }
+ },
+ "ratios": {
+  "carried (mutants carried / mutants)": 0.0097,
+  "selection (tests run / tests)": 0.9919
+ },
+ "totals": {
+  "CARRIED": 354,
+  "FALSE_CARRY": 0,
+  "FALSE_SKIP": 0,
+  "KEYS_EQUAL": 18589,
+  "SKIP": 120,
+  "mutants": 36606,
+  "status_changed_with_keys_equal": 5,
+  "tests": 14886
+ }
+}

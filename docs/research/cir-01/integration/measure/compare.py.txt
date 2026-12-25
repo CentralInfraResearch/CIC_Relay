@@ -1,0 +1,51 @@
+"""Mutant-by-mutant comparison of the measurement runs (shards vs pool, and each arm against itself = noise floor).
+
+Usage: compare.py <series-dir> <runs.txt>
+A verdict is detected (KILLED, TIMED OUT) or not (LIVED, NOT COVERED, NOT VIABLE). KILLED <-> TIMED OUT is a load split,
+not a conflict (gremlins_gate counts both as detected). A conflict is detected on one side, not on the other.
+"""
+
+import itertools
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from measure_eval import verdicts  # noqa: E402
+
+DET = {"KILLED", "TIMED OUT"}
+
+
+def cmp(a, b):
+    common = set(a) & set(b)
+    same = sum(1 for i in common if a[i] == b[i])
+    split = sum(1 for i in common if a[i] != b[i] and a[i] in DET and b[i] in DET)
+    conflict = sorted(i for i in common if (a[i] in DET) != (b[i] in DET))
+    other = len(common) - same - split - len(conflict)
+    return {
+        "a_only": len(set(a) - set(b)),
+        "b_only": len(set(b) - set(a)),
+        "common": len(common),
+        "same": same,
+        "killed_timed_out_split": split,
+        "status_other": other,
+        "conflicts": len(conflict),
+        "conflict_ids": [(i, a[i], b[i]) for i in conflict],
+    }
+
+
+def main(d, runs_txt):
+    runs = [ln.split() for ln in open(runs_txt) if ln.strip()]
+    v = {}
+    for arm, n, _b, rid, _c in runs:
+        v[(arm, n)] = verdicts(os.path.join(d, rid))
+    out = {"counts": {f"{a}-{n}": len(x) for (a, n), x in v.items()}, "pairs": {}}
+    for (ka, va), (kb, vb) in itertools.combinations(sorted(v.items()), 2):
+        out["pairs"][f"{ka[0]}-{ka[1]} vs {kb[0]}-{kb[1]}"] = cmp(va, vb)
+    json.dump(out, open(os.path.join(d, "compare.json"), "w"), indent=1)
+    for k, r in out["pairs"].items():
+        print(k, {x: y for x, y in r.items() if x != "conflict_ids"})
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

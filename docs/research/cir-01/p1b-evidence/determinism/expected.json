@@ -1,0 +1,6 @@
+{
+ "comment": "Expected outcomes fixed before the run (K5), criterion 13 'Determinism' and K-INV5.",
+ "D1 object_keys.py on fixed inputs under PYTHONHASHSEED 0, 1, 2, 3, 42, 1000, 123456, 4294967295": "8 byte-identical object-keys/1 documents",
+ "D2 two independent full pipelines (tree.py, RECONSTRUCTED) on two fresh worktrees of c34274e, PYTHONHASHSEED 7 and 11": "byte-identical object-keys/1; graph.json and table.json byte-identical too",
+ "D3 the D2 documents against the 8 of D1 (same tree, other run)": "byte-identical"
+}

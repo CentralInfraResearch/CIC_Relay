@@ -1,0 +1,114 @@
+go-mutants 0.0.0-20261021125843-e9c9682eed15 (run 20261222T194014Z-2482)
+phase discover: locating the Go toolchain and copying the workspace
+phase baseline: building the snapshot, then 3 timed runs of go test ./...
+baseline run 1/3: 26.945s
+baseline run 2/3: 20.669s
+baseline run 3/3: 19.267s
+baseline ok: avg 22.294s, slowest 20.669s, timeout 1m43.344s (derived)
+phase mutate: discovering candidates, validating them, then executing the mutants
+discovered 6321 candidates, 382 skips
+validated 6101 mutants, 0 rejections
+baseline run 1/1: 25.5s
+warning GOM7602: coverage-guided selection is off because GOM7531: listing the tests of centralrelay/pkg/realizationrel failed: exited with status 1; every mutant will be measured against every test binary, which is slower and never wrong
+KILLED     603b1f5a  pkg/hostsign/authority.go:51:9  return-nil  context.WithValue(ctx, stepAuthorityKey{}, a) -> nil  (1.732s)
+KILLED     3ad5fdae  pkg/hostsign/authority.go:65:20  neq-to-eq  != -> ==  (41.336s)
+KILLED     69ddabfb  pkg/hostsign/authority.go:65:55  eq-to-neq  == -> !=  (41.39s)
+KILLED     a4b4613c  pkg/hostsign/authority.go:65:61  or-to-and  || -> &&  (41.548s)
+KILLED     92d820e0  pkg/hostsign/authority.go:65:40  or-to-and  || -> &&  (41.599s)
+KILLED     d65c6106  pkg/hostsign/authority.go:65:5  condition-to-false  a.HostBoundary != BoundarySignSend || a.Operation == "" || a.Operation != reads -> false  (42.172s)
+KILLED     37db4340  pkg/hostsign/authority.go:65:5  condition-to-true  a.HostBoundary != BoundarySignSend || a.Operation == "" || a.Operation != reads -> true  (43.333s)
+KILLED     206f7c50  pkg/hostsign/authority.go:65:5  negate-condition  a.HostBoundary != BoundarySignSend || a.Operation == "" || a.Operation != reads -> !(a.HostBoundary != BoundarySignSend || a.Operation == "" || a.Operation != reads)  (43.636s)
+KILLED     6b5dfc1c  pkg/hostsign/authority.go:65:76  neq-to-eq  != -> ==  (42.68s)
+KILLED     f4572fc4  pkg/hostsign/authority.go:68:5  condition-to-true  a.Effect != EffectExternalRead -> true  (40.942s)
+KILLED     407afe06  pkg/hostsign/authority.go:66:10  return-empty-string  CodeStepOperation -> ""  (41.527s)
+KILLED     a77b6ca6  pkg/hostsign/authority.go:68:5  condition-to-false  a.Effect != EffectExternalRead -> false  (41.027s)
+KILLED     739cc613  pkg/hostsign/authority.go:68:5  negate-condition  a.Effect != EffectExternalRead -> !(a.Effect != EffectExternalRead)  (41.847s)
+KILLED     7d31c178  pkg/hostsign/authority.go:80:5  negate-condition  a.HostBoundary != BoundarySignSend || a.Operation == "" -> !(a.HostBoundary != BoundarySignSend || a.Operation == "")  (1.588s)
+KILLED     c9c04b03  pkg/hostsign/authority.go:69:10  return-empty-string  CodeStepEffect -> ""  (40.779s)
+KILLED     51e9c506  pkg/hostsign/authority.go:80:5  condition-to-true  a.HostBoundary != BoundarySignSend || a.Operation == "" -> true  (1.587s)
+KILLED     3934ebe8  pkg/hostsign/authority.go:80:20  neq-to-eq  != -> ==  (1.623s)
+KILLED     5a4b92c1  pkg/hostsign/authority.go:68:14  neq-to-eq  != -> ==  (41.948s)
+KILLED     aa7fd5aa  pkg/hostsign/authority.go:80:55  eq-to-neq  == -> !=  (1.761s)
+KILLED     f02e84a7  pkg/hostsign/authority.go:81:10  return-empty-string  CodeStepNotAuthorized -> ""  (2.345s)
+KILLED     e8c461b8  pkg/hostsign/authority.go:83:5  negate-condition  operation != a.Operation -> !(operation != a.Operation)  (1.609s)
+KILLED     856cd999  pkg/hostsign/authority.go:83:5  condition-to-true  operation != a.Operation -> true  (1.653s)
+KILLED     34bd5e49  pkg/hostsign/authority.go:83:15  neq-to-eq  != -> ==  (1.564s)
+KILLED     95f7dbeb  pkg/hostsign/authority.go:83:5  condition-to-false  operation != a.Operation -> false  (7.941s)
+KILLED     ef699c0f  pkg/hostsign/authority.go:84:10  return-empty-string  CodeStepOperation -> ""  (7.734s)
+KILLED     cdfe00a1  pkg/hostsign/authority.go:87:6  negate-condition  contains(methodOverrideHeaders, strings.ToLower(k)) -> !(contains(methodOverrideHeaders, strings.ToLower(k)))  (1.632s)
+SURVIVED   4735fbde  pkg/hostsign/authority.go:66:29  return-empty-string  "the intent names a companion read of another operation than the authorized step" -> ""  (54.981s)
+    - "the intent names a companion read of another operation than the authorized step"
+    + ""
+KILLED     a4d9f7cd  pkg/hostsign/authority.go:87:6  condition-to-true  contains(methodOverrideHeaders, strings.ToLower(k)) -> true  (1.705s)
+SURVIVED   25cf00ba  pkg/hostsign/authority.go:69:26  return-empty-string  "a companion read belongs to an external-read step" -> ""  (54.022s)
+    - "a companion read belongs to an external-read step"
+    + ""
+KILLED     e27c1fde  pkg/hostsign/authority.go:91:17  eq-to-neq  == -> !=  (1.604s)
+KILLED     b0fb92ee  pkg/hostsign/authority.go:91:26  or-to-and  || -> &&  (1.574s)
+KILLED     dcda3a3c  pkg/hostsign/authority.go:91:36  eq-to-neq  == -> !=  (7.604s)
+KILLED     bf74c7db  pkg/hostsign/authority.go:96:6  negate-condition  read && !hasBody -> !(read && !hasBody)  (1.517s)
+KILLED     eb51cab9  pkg/hostsign/authority.go:96:6  condition-to-true  read && !hasBody -> true  (11.838s)
+KILLED     97d50a01  pkg/hostsign/authority.go:96:6  condition-to-false  read && !hasBody -> false  (1.521s)
+KILLED     d72e3187  pkg/hostsign/authority.go:80:40  or-to-and  || -> &&  (42.436s)
+KILLED     3c77b04b  pkg/hostsign/authority.go:80:5  condition-to-false  a.HostBoundary != BoundarySignSend || a.Operation == "" -> false  (44.261s)
+KILLED     de6f8614  pkg/hostsign/authority.go:96:14  remove-negation  !hasBody -> hasBody  (1.698s)
+KILLED     ae9edbe4  pkg/hostsign/authority.go:88:11  return-empty-string  CodeStepEffect -> ""  (34.935s)
+KILLED     10637ead  pkg/hostsign/authority.go:96:11  and-to-or  && -> ||  (8.011s)
+KILLED     29ed179e  pkg/hostsign/authority.go:87:6  condition-to-false  contains(methodOverrideHeaders, strings.ToLower(k)) -> false  (37.615s)
+KILLED     8d5a6824  pkg/hostsign/authority.go:99:10  return-empty-string  CodeStepEffect -> ""  (7.882s)
+KILLED     89ffded0  pkg/hostsign/engine.go:88:5  negate-condition  e.cfg.Realization == nil -> !(e.cfg.Realization == nil)  (1.741s)
+KILLED     0fc4d03e  pkg/hostsign/engine.go:88:5  condition-to-true  e.cfg.Realization == nil -> true  (1.657s)
+KILLED     1994d8de  pkg/hostsign/engine.go:88:23  eq-to-neq  == -> !=  (1.672s)
+SURVIVED   fedeca21  pkg/hostsign/authority.go:81:33  return-empty-string  "no authorized step of the sign+send boundary" -> ""  (53.829s)
+    - "no authorized step of the sign+send boundary"
+    + ""
+KILLED     43ce63a5  pkg/hostsign/engine.go:91:9  return-empty-string  e.cfg.Realization.Scope -> ""  (1.872s)
+KILLED     88ea3d8c  pkg/hostsign/engine.go:95:65  return-false  rz.realizationDenial(host, path) == "" -> false  (559ms)
+KILLED     5a0427d4  pkg/hostsign/engine.go:95:98  eq-to-neq  == -> !=  (542ms)
+KILLED     fb51b07c  pkg/hostsign/engine.go:99:5  negate-condition  rz == nil -> !(rz == nil)  (1.523s)
+SURVIVED   93df381b  pkg/hostsign/authority.go:84:29  return-empty-string  "the intent names another operation than the authorized step" -> ""  (55.571s)
+    - "the intent names another operation than the authorized step"
+    + ""
+KILLED     3b369717  pkg/hostsign/engine.go:99:5  condition-to-true  rz == nil -> true  (1.515s)
+KILLED     3adc5f42  pkg/hostsign/engine.go:99:8  eq-to-neq  == -> !=  (1.535s)
+KILLED     27de0c90  pkg/hostsign/engine.go:102:5  negate-condition  rz.Host == "" -> !(rz.Host == "")  (492ms)
+KILLED     cc6f0497  pkg/hostsign/engine.go:102:5  condition-to-true  rz.Host == "" -> true  (470ms)
+KILLED     aec45240  pkg/hostsign/engine.go:102:5  condition-to-false  rz.Host == "" -> false  (1.46s)
+KILLED     09a78d80  pkg/hostsign/engine.go:102:13  eq-to-neq  == -> !=  (447ms)
+SURVIVED   4dbe34c5  pkg/hostsign/authority.go:88:27  return-empty-string  "header " + strings.ToLower(k) + " overrides the method" -> ""  (52.696s)
+    - "header " + strings.ToLower(k) + " overrides the method"
+    + ""
+KILLED     e36599a1  pkg/hostsign/engine.go:105:5  negate-condition  host != rz.Host -> !(host != rz.Host)  (436ms)
+KILLED     a2b54323  pkg/hostsign/engine.go:103:10  return-empty-string  CodeRealizationRequired -> ""  (1.434s)
+KILLED     e9135df5  pkg/hostsign/engine.go:105:5  condition-to-true  host != rz.Host -> true  (433ms)
+KILLED     de0a23f5  pkg/hostsign/engine.go:105:10  neq-to-eq  != -> ==  (462ms)
+KILLED     73a0cce1  pkg/hostsign/engine.go:105:5  condition-to-false  host != rz.Host -> false  (1.4s)
+KILLED     f08dc29b  pkg/hostsign/engine.go:108:5  negate-condition  strings.Contains(path, "..") || strings.Contains(path, "%") || strings.Contains(path, "//") -> !(strings.Contains(path, "..") || strings.Contains(path, "%") || strings.Contains(path, "//"))  (437ms)
+KILLED     a4d3268a  pkg/hostsign/engine.go:106:10  return-empty-string  CodeRealizationMismatch -> ""  (1.396s)
+KILLED     a96373f2  pkg/hostsign/engine.go:108:5  condition-to-true  strings.Contains(path, "..") || strings.Contains(path, "%") || strings.Contains(path, "//") -> true  (445ms)
+phase report: writing the run report
+report run: ~/.cache/go-mutants/workspaces/04f6a1cb8b16a0b1/runs/20261222T194014Z-2482.json
+report latest: ~/.cache/go-mutants/workspaces/04f6a1cb8b16a0b1/latest.json
+report json: $SCRATCH/cmp3/gm2/reports/mutation/mutation.json
+SURVIVED   4735fbde  pkg/hostsign/authority.go:66:29  return-empty-string  "the intent names a companion read of another operation than the authorized step" -> ""  (54.98s)
+    - "the intent names a companion read of another operation than the authorized step"
+    + ""
+SURVIVED   25cf00ba  pkg/hostsign/authority.go:69:26  return-empty-string  "a companion read belongs to an external-read step" -> ""  (54.022s)
+    - "a companion read belongs to an external-read step"
+    + ""
+SURVIVED   fedeca21  pkg/hostsign/authority.go:81:33  return-empty-string  "no authorized step of the sign+send boundary" -> ""  (53.829s)
+    - "no authorized step of the sign+send boundary"
+    + ""
+SURVIVED   93df381b  pkg/hostsign/authority.go:84:29  return-empty-string  "the intent names another operation than the authorized step" -> ""  (55.57s)
+    - "the intent names another operation than the authorized step"
+    + ""
+SURVIVED   4dbe34c5  pkg/hostsign/authority.go:88:27  return-empty-string  "header " + strings.ToLower(k) + " overrides the method" -> ""  (52.695s)
+    - "header " + strings.ToLower(k) + " overrides the method"
+    + ""
+mutants 6101  killed 61  survived 5  timeout 0  inconclusive 0  errored 0  not-run 6035  rejected 0
+score 92.42%
+warnings 1
+skip const-decl 2
+skip excluded 276
+skip package-var-init 104
+run 20261222T194014Z-2482  interrupted

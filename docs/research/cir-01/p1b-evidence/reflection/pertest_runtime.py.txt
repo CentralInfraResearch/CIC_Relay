@@ -1,0 +1,60 @@
+"""CIR-01 P1B.6 study (report only): the runtime observation of runtime_trace.py (D16), per top-level test instead of
+per package, to see which tests make a package's runtime UNVERIFIABLE. Same strace flags and calls, the same observe()
+of scripts/runtime_trace.py; one run per test (the package observer runs twice: this is an upper bound, not a key).
+
+    python3 -I pertest_runtime.py.txt <relay checkout> <tree dir> <out.json> <package>...
+"""
+import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+REPO, TREE, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3])
+sys.path.insert(0, str(REPO / "scripts"))
+import runtime_trace as rt  # noqa: E402
+
+LOCK = json.loads((REPO / "scripts/research_env.lock.json").read_text())
+WORK = Path(LOCK["work"]).expanduser()
+ENVF = str(WORK / "menv.sh")
+trace_mod = rt.load_trace(WORK / "forms")
+env = rt.measurement_env(ENVF)
+ge = rt.go_env(ENVF, ["GOROOT", "GOMODCACHE", "GOCACHE", "GOTMPDIR", "GOTELEMETRYDIR"])
+bindir = Path(tempfile.mkdtemp(prefix="cir01-ptbin-"))
+roots = {"TOOLCHAIN": ge["GOROOT"], "MODCACHE": ge["GOMODCACHE"], "BUILDCACHE": ge["GOCACHE"], "BINARY": str(bindir),
+         "TOOL_STATE": ge["GOTELEMETRYDIR"] or "/nonexistent"}
+
+
+def one(pkg, binary, test):
+    run_dir = Path(tempfile.mkdtemp(prefix="cir01-pt-"))
+    try:
+        (run_dir / "tmp").mkdir()
+        e = dict(env, TMPDIR=str(run_dir / "tmp"), GOTMPDIR=str(run_dir / "tmp"))
+        out = run_dir / "trace.strace"
+        r = subprocess.run(["strace", *rt.STRACE_FLAGS, "-o", str(out), "-e", "trace=%s,%s" % (rt.STRACE_FILE_CALLS, rt.STRACE_EXTRA_CALLS),
+                            str(binary), "-test.count=1", "-test.run", "^%s$" % test], cwd=TREE / pkg, env=e,
+                           capture_output=True, text=True)
+        o = rt.observe(trace_mod, out, str(TREE / pkg), str(TREE), dict(roots, RUN=str(run_dir)))
+        if r.returncode:
+            o["reasons"].append("exit %d" % r.returncode)
+        return test, sorted(set(o["reasons"]))
+    finally:
+        shutil.rmtree(run_dir, ignore_errors=True)
+
+
+res = {}
+for pkg in sys.argv[4:]:
+    binary = bindir / (pkg.replace("/", "_") + ".test")
+    subprocess.run(["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec go test -c -o "$1" "./$2"', ENVF, str(binary), pkg],
+                   cwd=TREE, check=True)
+    tests = subprocess.run([str(binary), "-test.list", "."], cwd=TREE / pkg, env=env, capture_output=True, text=True).stdout.split()
+    tests = [t for t in tests if t.startswith(("Test", "Example", "Fuzz"))]
+    with cf.ThreadPoolExecutor(8) as ex:
+        rows = dict(ex.map(lambda t: one(pkg, binary, t), tests))
+    unv = {t: r for t, r in rows.items() if r}
+    kinds = {}
+    for r in unv.values():
+        for x in r:
+            k = x.split(":")[0]
+            kinds[k] = kinds.get(k, 0) + 1
+    res[pkg] = {"tests": len(tests), "unverifiable": len(unv), "reason_kinds": kinds, "unverifiable_tests": unv}
+    print(pkg, len(tests), "unverifiable:", len(unv), kinds, flush=True)
+shutil.rmtree(bindir, ignore_errors=True)
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")

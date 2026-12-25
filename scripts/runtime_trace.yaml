@@ -1,0 +1,342 @@
+---
+module: runtime_trace
+description: 'CIR-01 P1B.3 (research fork, decision D16): the runtime inputs of a package''s
+  tests, observed under strace.'
+tags:
+- executor
+category: []
+used_in: []
+entrypoint: true
+related_nodes: []
+objects:
+- name: SCHEMA
+  kind: const
+  description: ''
+  references: []
+- name: STRACE_FILE_CALLS
+  kind: const
+  description: ''
+  references: []
+- name: STRACE_EXTRA_CALLS
+  kind: const
+  description: ''
+  references: []
+- name: STRACE_FLAGS
+  kind: const
+  description: ''
+  references: []
+- name: LINE
+  kind: const
+  description: ''
+  references: []
+- name: CALL
+  kind: const
+  description: ''
+  references: []
+- name: RESUMED
+  kind: const
+  description: ''
+  references: []
+- name: RET
+  kind: const
+  description: ''
+  references: []
+- name: PATH_ARG
+  kind: const
+  description: ''
+  references: []
+- name: DIRFD
+  kind: const
+  description: ''
+  references: []
+- name: FD_PATH
+  kind: const
+  description: ''
+  references: []
+- name: WRITE_FLAGS
+  kind: const
+  description: ''
+  references: []
+- name: DIRFD_CALLS
+  kind: const
+  description: ''
+  references: []
+- name: PATH_CALLS
+  kind: const
+  description: ''
+  references: []
+- name: MUTATING
+  kind: const
+  description: ''
+  references: []
+- name: RUNTIME_PREFIXES
+  kind: const
+  description: ''
+  references: []
+- name: RUNTIME_FILES
+  kind: const
+  description: ''
+  references: []
+- name: PROC_PID
+  kind: const
+  description: ''
+  references: []
+- name: TraceError
+  kind: class
+  decorators: []
+  description: The observer could not run at all.
+  references: []
+  calls: []
+  methods: []
+- name: load_trace
+  kind: function
+  decorators: []
+  description: The pinned Forms trace.py module (the caller verifies the lock first).
+  references: []
+  calls:
+  - importlib.util.spec_from_file_location
+  - importlib.util.module_from_spec
+  - spec.loader.exec_module
+- name: strace_version
+  kind: function
+  decorators: []
+  description: The first line of `strace -V`.
+  references: []
+  calls:
+  - subprocess.run
+  - res.stdout.splitlines
+- name: _unescape
+  kind: function
+  decorators: []
+  description: An strace string with its backslash escapes decoded.
+  references: []
+  calls:
+  - s.encode
+- name: Walk
+  kind: class
+  decorators: []
+  description: 'One pass over an `strace -f -y` file: per process working directory, and the
+    facts trace.py does not report.'
+  references: []
+  calls:
+  - os.path.normpath
+  - self.cwd_of
+  - PATH_ARG.search
+  - raw.startswith
+  - self.rewritten.append
+  - LINE.match
+  - body.startswith
+  - RESUMED.match
+  - CALL.match
+  - rest.endswith
+  - RET.search
+  - m.group
+  - DIRFD.match
+  - line.startswith
+  - self.pending.pop
+  - self._done
+  - c.group
+  - self._resolve
+  - ret.group
+  - self._child
+  - rest.startswith
+  - os.path.join
+  - self.paths.append
+  - rv.startswith
+  - r.group
+  - FD_PATH.match
+  - line.replace
+  - d.group
+  - f.group
+  - self.execs.append
+  - re.search
+  - q.group
+  - self.network.append
+  - fam.group
+  - addr.group
+  - path.group
+  methods:
+  - name: __init__
+    description: ''
+  - name: cwd_of
+    description: The working directory of a process; the first process seen starts in the
+      test's directory.
+  - name: _child
+    description: 'A new process: it shares its parent''s directory state or starts with a
+      copy.'
+  - name: _resolve
+    description: (full path, the raw path argument) of a path call; full is None when it cannot
+      be resolved.
+  - name: feed
+    description: 'One strace line: keep it, follow directory changes, record execs, network
+      and kills.'
+  - name: _done
+    description: 'A finished call: apply its effect when it succeeded.'
+- name: classify_outside
+  kind: function
+  decorators: []
+  description: The class of a path outside the repository; EXTERNAL is an input pinned only
+    by its observed state.
+  references: []
+  calls:
+  - roots.get
+  - roots.items
+  - path.startswith
+  - PROC_PID.match
+- name: network_class
+  kind: function
+  decorators: []
+  description: LOOPBACK, LOCAL_SOCKET (in the run's own directory) or EXTERNAL.
+  references: []
+  calls:
+  - os.path.normpath
+- name: parents_of
+  kind: function
+  decorators: []
+  description: '{child pid: (parent pid, shares the working directory)} from the clone/fork
+    returns of a trace.'
+  references: []
+  calls:
+  - LINE.match
+  - RESUMED.match
+  - line.rstrip
+  - m.group
+  - CALL.match
+  - args.endswith
+  - RET.search
+  - r.group
+  - c.group
+  - pending.pop
+  - ret.group
+- name: observe
+  kind: function
+  decorators: []
+  description: 'What one strace file shows: the repository paths (trace.parse), and the facts
+    and failures it does not report.'
+  references: []
+  calls:
+  - strace_out.with_suffix
+  - fixed.write_text
+  - trace_mod.parse
+  - os.path.normpath
+  - reasons.append
+  - w.feed
+  - full.startswith
+  - os.path.relpath
+  - external.add
+  - outside.get
+  - roots.get
+  - net.get
+  - line.rstrip
+  - writes.add
+  - outside.items
+  - net.items
+  - rel.startswith
+  - deps.items
+- name: input_digest
+  kind: function
+  decorators: []
+  description: 'The state of one observed repository path in the tree: file content, a directory''s
+    listing, a link, or absence.'
+  references: []
+  calls:
+  - stat.S_ISLNK
+  - stat.S_ISDIR
+  - stat.S_ISREG
+  - os.lstat
+  - os.readlink
+  - os.path.realpath
+  - real.startswith
+  - repo.resolve
+  - os.path.relpath
+  - hashlib.sha256
+  - e.is_dir
+  - os.scandir
+  - p.read_bytes
+- name: external_state
+  kind: function
+  decorators: []
+  description: 'The state of a path outside the repository that is not toolchain, module cache
+    or the run''s own: its content (a link followed, the link recorded), its listing, or its
+    absence. None: it cannot be pinned by its state.'
+  references: []
+  calls:
+  - stat.S_ISLNK
+  - os.lstat
+  - stat.S_ISDIR
+  - stat.S_ISREG
+  - os.readlink
+  - os.stat
+  - os.listdir
+  - hashlib.sha256
+- name: runtime_digest
+  kind: function
+  decorators: []
+  description: '(digest, {repo path: state}, {outside path: state}, reasons). An outside input
+    is pinned by its observed state (a changed system file changes the digest); one whose
+    state cannot be read, or a repository link leading out of the repository, is not pinned
+    and makes the package UNVERIFIABLE.'
+  references: []
+  calls:
+  - hashlib.sha256
+  - states.items
+  - ext.items
+  - h.update
+  - h.hexdigest
+  - s.startswith
+  - inputs.items
+  - external.items
+- name: run_package
+  kind: function
+  decorators: []
+  description: Trace the package's whole test binary `runs` times, each in a fresh run directory;
+    compare and conclude.
+  references: []
+  calls:
+  - reasons.append
+  - tempfile.mkdtemp
+  - subprocess.run
+  - codes.append
+  - obs.append
+  - shutil.rmtree
+  - x.replace
+- name: go_env
+  kind: function
+  decorators: []
+  description: '`go env` of the measurement environment, loaded on its own.'
+  references: []
+  calls:
+  - subprocess.run
+  - json.loads
+  - d.get
+  - os.environ.get
+- name: measurement_env
+  kind: function
+  decorators: []
+  description: 'The environment the tests get: the measurement environment file loaded under
+    env -i.'
+  references: []
+  calls:
+  - subprocess.run
+  - x.split
+  - os.environ.get
+  - res.stdout.decode
+- name: main
+  kind: function
+  decorators: []
+  description: Observe the runtime inputs of the named packages' tests; write runtime-inputs/1.
+  references: []
+  calls:
+  - argparse.ArgumentParser
+  - p.add_argument
+  - p.parse_args
+  - sys.path.insert
+  - forms_tools.verify
+  - tempfile.mkdtemp
+  - shutil.rmtree
+  - json.dumps
+  - subprocess.run
+  - __doc__.splitlines
+  - forms_tools.lock
+  - pkg.replace
+  - os.environ.get

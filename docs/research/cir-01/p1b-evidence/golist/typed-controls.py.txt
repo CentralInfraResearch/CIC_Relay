@@ -1,0 +1,123 @@
+"""CIR-01 D18b typed go list state (EXPERIMENTAL): its own controls, apart from K-INV6 and G-POS2 (whose evidence stays
+as it was). Expected outcomes fixed before the run (K5).
+
+    python3 -I typed-controls.py.txt <relay checkout> <scratch dir> <instrumented snapshot tree> <out.json>
+
+Each tree: typeddeps, object_correspondence, runtime_trace (the file-level audit trace), golist_state, object_keys
+--typed, for pkg/hostsign. `primary` is the file-level test set key, `typed` the experimental one.
+
+  T-KINV6  a companion YAML description            typed does NOT move; primary moves (what K-INV6 found)
+  T-KINV4  a comment in pkg/m5evidence/ledger.go   typed does NOT move
+  T-POS    pkg/hostsign imports one more package   typed MOVES
+  T-POS2   (added after run 1, T-POS failed: its precondition was false, the arch test's allowlist rejects ANY new
+           module import of pkg/hostsign, the tests fail and the state is rightly UNVERIFIABLE; T-POS stays failed)
+           pkg/hostsign imports a standard library package not yet in any closure (container/ring)   typed MOVES
+  T-UNK    the arch test's go list gets a parameter more (-e)                    typed UNVERIFIABLE (unknown parameter)
+  T-ENV    the arch test's go list gets one more environment variable           typed UNVERIFIABLE (environment)
+  T-INSTR  the go-mutants snapshot of a real run   context INSTRUMENTED, the extra ./gomutants_rt query, and every
+                                                    state differs from CLEAN: a CLEAN state never stands for it
+"""
+import json, os, subprocess, sys
+from pathlib import Path
+
+REPO, SCR, SNAP, OUT = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3]), Path(sys.argv[4])
+MENV, XENV, PY, FORMS = SCR / "menv.sh", SCR / "xenv", sys.executable, SCR / "xenv/forms"
+H = "centralrelay/pkg/hostsign"
+
+
+def sh(cmd, cwd, env=None, out=None, check=True):
+    if env:
+        cmd = ["env", "-i", "HOME=" + os.environ["HOME"], "bash", "-c", '. "$0" && exec "$@"', str(env), *cmd]
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(" ".join(map(str, cmd))[:300] + ": " + r.stderr[-600:])
+    if out:
+        Path(out).write_text(r.stdout)
+    return r
+
+
+def pipeline(tree, work):
+    work.mkdir(parents=True, exist_ok=True)
+    lst = sh(["go", "list", "-deps", "-test", "-f", "{{.ImportPath}}", "./pkg/hostsign"], tree, MENV).stdout
+    ds = sorted({"./" + l.split(" [")[0].removeprefix("centralrelay/").removesuffix("_test") for l in lst.splitlines()
+                 if l.startswith("centralrelay/") and not l.split(" [")[0].endswith(".test")})
+    sh([str(FORMS / "bin/typeddeps"), "-tests", ".", *ds], tree, XENV / "env.sh", work / "graph.json")
+    sh([PY, str(REPO / "scripts/object_correspondence.py"), "--root", str(tree), "--graph", str(work / "graph.json"),
+        "--module", "centralrelay", "--out", str(work / "corr.json"), "pkg/hostsign"], REPO)
+    sh([PY, str(REPO / "scripts/runtime_trace.py"), "--repo", str(tree), "--forms", str(FORMS), "--env", str(MENV),
+        "--out", str(work / "rt.json"), "pkg/hostsign"], REPO)
+    sh([PY, str(REPO / "scripts/golist_state.py"), "--root", str(tree), "--forms", str(FORMS), "--env", str(MENV),
+        "--audit", str(work / "rt.json"), "--out", str(work / "typed.json")], REPO)
+    sh([PY, str(REPO / "scripts/object_keys.py"), "--root", str(tree), "--graph", str(work / "graph.json"),
+        "--correspondence", str(work / "corr.json"), "--runtime", str(work / "rt.json"), "--typed", str(work / "typed.json"),
+        "--identity", str(REPO / "docs/research/cir-01/p1b-evidence/extractor-identity.json"), "--forms", str(FORMS),
+        "--env", str(MENV), "--tree", "control", "--out", str(work / "keys.json"), "pkg/hostsign"], REPO)
+    k = json.loads((work / "keys.json").read_text())["packages"][H]
+    t = json.loads((work / "typed.json").read_text())
+    return {"primary": k["test_set"], "primary_status": k["status"], "typed": k["experimental_typed"]["test_set"],
+            "typed_status": k["experimental_typed"]["status"], "typed_reasons": k["experimental_typed"]["reasons"],
+            "states": [(s["id"], s["output_sha256"]) for s in t["states"]], "context": t["context"]}
+
+
+def edit(tree, rel, old, new):
+    p = tree / rel
+    s = p.read_text()
+    assert old in s, (rel, old)
+    p.write_text(s.replace(old, new, 1))
+
+
+wt = SCR / "typed-wt"
+subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=REPO, capture_output=True)
+sh(["git", "worktree", "add", "-q", "--detach", str(wt), "HEAD"], REPO)
+res = {}
+try:
+    base = pipeline(wt, SCR / "typed-work/base")
+    res["base"] = base
+    V = [
+        ("T-KINV6", lambda: edit(wt, "pkg/m5evidence/ledger.yaml", "description: ledgerEntry is one decoded line",
+                                 "description: ledgerEntry is one decoded (ctl) line"),
+         lambda b, v: {"typed does not move": v["typed"] == b["typed"] and v["typed_status"] == "COMPLETE",
+                       "primary moves (as K-INV6 found)": v["primary"] != b["primary"]}),
+        ("T-KINV4", lambda: edit(wt, "pkg/m5evidence/ledger.go", "func parseLedger(raw []byte)",
+                                 "// a control comment\n\nfunc parseLedger(raw []byte)"),
+         lambda b, v: {"typed does not move": v["typed"] == b["typed"] and v["typed_status"] == "COMPLETE"}),
+        ("T-POS", lambda: (wt / "pkg/hostsign/ctl_import.go").write_text('package hostsign\n\nimport _ "centralrelay/pkg/strictjson"\n'),
+         lambda b, v: {"typed moves": v["typed"] != b["typed"] and v["typed_status"] == "COMPLETE"}),
+        ("T-POS2", lambda: (wt / "pkg/hostsign/ctl_import.go").write_text('package hostsign\n\nimport _ "container/ring"\n'),
+         lambda b, v: {"typed moves": v["typed"] != b["typed"] and v["typed_status"] == "COMPLETE"}),
+        ("T-UNK", lambda: edit(wt, "pkg/hostsign/arch_test.go", '"list", "-buildvcs=false", "-deps"', '"list", "-e", "-buildvcs=false", "-deps"'),
+         lambda b, v: {"typed UNVERIFIABLE": v["typed_status"] == "UNVERIFIABLE",
+                       "for an unknown parameter": any("unknown go command or parameter" in r for r in v["typed_reasons"])}),
+        ("T-ENV", lambda: edit(wt, "pkg/hostsign/arch_test.go", 'cmd.Dir = "../.."', 'cmd.Dir = "../.."\n\tcmd.Env = append(os.Environ(), "CIR01_CTL=1")')
+         or edit(wt, "pkg/hostsign/arch_test.go", 'import (\n', 'import (\n\t"os"\n'),
+         lambda b, v: {"typed UNVERIFIABLE": v["typed_status"] == "UNVERIFIABLE",
+                       "for the environment": any("environment is not the test's" in r for r in v["typed_reasons"])}),
+    ]
+    for cid, change, expect in V:
+        change()
+        try:
+            v = pipeline(wt, SCR / "typed-work" / cid)
+            ok = expect(base, v)
+            res[cid] = {"checks": ok, "pass": all(ok.values()), "observed": v}
+        except Exception as e:
+            res[cid] = {"checks": {}, "pass": False, "error": repr(e)[:600]}
+        finally:
+            sh(["git", "checkout", "--", "."], wt)
+            sh(["git", "clean", "-fdq"], wt)
+        print(cid, res[cid]["pass"], flush=True)
+    sh([PY, str(REPO / "scripts/golist_state.py"), "--root", str(SNAP), "--forms", str(FORMS), "--env", str(MENV),
+        "--out", str(SCR / "typed-work/instr.json")], REPO)
+    ins = json.loads((SCR / "typed-work/instr.json").read_text())
+    clean = dict(base["states"])
+    ok = {"context INSTRUMENTED": ins["context"] == "INSTRUMENTED", "observed": ins["status"] == "OBSERVED",
+          "the extra ./gomutants_rt query": any(s["id"] == "hostsign.arch.gomutants-rt" for s in ins["states"]),
+          "every state differs from CLEAN": all(clean.get(s["id"]) != s["output_sha256"] for s in ins["states"])}
+    res["T-INSTR"] = {"checks": ok, "pass": all(ok.values()),
+                      "observed": {"context": ins["context"], "states": [(s["id"], s["output_bytes"]) for s in ins["states"]]}}
+    print("T-INSTR", res["T-INSTR"]["pass"], flush=True)
+finally:
+    subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=REPO)
+rows = [(k, v["pass"]) for k, v in res.items() if k != "base"]
+res["summary"] = {"controls": len(rows), "passed": sum(p for _, p in rows), "failed": [k for k, p in rows if not p]}
+OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+print(json.dumps(res["summary"]))

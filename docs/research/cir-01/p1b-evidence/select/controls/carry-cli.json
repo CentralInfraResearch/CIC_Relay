@@ -1,0 +1,15 @@
+{
+ "CARRY-CLI": {
+  "carried": 110,
+  "checks": {
+   "1 CLI bind and select reproduce the first run's A3 verdicts": true,
+   "2 carry into its own input refused, nothing written": true,
+   "3 the new document validates and carries exactly the CARRIED entries": true
+  },
+  "entries": 118,
+  "pass": true,
+  "stderr": [
+   "REFUSED CARRY: the carry step writes a new document, never the list it reads\n"
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "context": "INSTRUMENTED",
+ "digest": "fb48244fc6acc51ab52a468e4de601ed1259d5ad4db7cf27229e87330f7da594",
+ "note": "experimental (D18b), report only; the file-level trace stays the audit evidence and the primary key",
+ "package": "pkg/hostsign",
+ "reasons": [],
+ "schema": "go-list-output/1",
+ "source": "pkg/hostsign/arch_test.go:21-28 (depsOf)",
+ "states": [
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./cmd/relay"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 1297,
+   "id": "hostsign.arch.cmd-relay",
+   "output_bytes": 9175,
+   "output_sha256": "8625f2b845b5612d5d82c157e737dd0690ddc61484c1320523c995aad9e879ae",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./cmd/relay"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 1297,
+   "id": "hostsign.arch.cmd-relay",
+   "output_bytes": 9175,
+   "output_sha256": "8625f2b845b5612d5d82c157e737dd0690ddc61484c1320523c995aad9e879ae",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./core/..."
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 636,
+   "id": "hostsign.arch.core",
+   "output_bytes": 8420,
+   "output_sha256": "cc4504f04711456f741ba123708daa4896af5e9a076d982773b3ac4fe56eabd9",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./gomutants_rt"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 6,
+   "id": "hostsign.arch.gomutants-rt",
+   "output_bytes": 976,
+   "output_sha256": "cc18caef8b53eaadce05d84b159cf899ff28cf33b7c7769913fe441806374a6a",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 66,
+   "id": "hostsign.arch.hostsign",
+   "output_bytes": 3707,
+   "output_sha256": "eaab5802e388bb54b1aeab7604ecbe33b401ab79ee5371374e1167e9dcb9ec2b",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 66,
+   "id": "hostsign.arch.hostsign",
+   "output_bytes": 3707,
+   "output_sha256": "eaab5802e388bb54b1aeab7604ecbe33b401ab79ee5371374e1167e9dcb9ec2b",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign/ociprofile"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 74,
+   "id": "hostsign.arch.ociprofile",
+   "output_bytes": 3744,
+   "output_sha256": "a4278e56405a11581402a9b8ae547ae03b37f0c5a839876ff0c0e008e61f3cc8",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign/ociprofile"
+   ],
+   "cwd": ".",
+   "env_key": "1851fc6c11c39640b8c9f4a765c0bcacf5684cfc80878d3bfa91fce75fd4f2d2",
+   "exit": 0,
+   "file_inputs_of_its_tree": 74,
+   "id": "hostsign.arch.ociprofile",
+   "output_bytes": 3744,
+   "output_sha256": "a4278e56405a11581402a9b8ae547ae03b37f0c5a839876ff0c0e008e61f3cc8",
+   "program": "/home/sinkog/.local/toolchains/go1.26.12/bin/go",
+   "program_sha256": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f"
+  }
+ ],
+ "status": "OBSERVED"
+}

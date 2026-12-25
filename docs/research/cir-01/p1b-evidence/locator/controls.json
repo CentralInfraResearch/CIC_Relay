@@ -1,0 +1,139 @@
+{
+ "K-INV3": {
+  "checks": {
+   "every ledger.go mutant has a new id": true,
+   "every old mutant FOUND": true,
+   "no other id changes": true
+  },
+  "counts": {
+   "FOUND": 6101
+  },
+  "found_with_a_new_id": 780,
+  "new": {
+   "accounting": {
+    "attributed": 6102,
+    "catalogue": 6102,
+    "complete": true,
+    "unattributed": {}
+   },
+   "bijection": {
+    "attributed": 6102,
+    "holds": true,
+    "locators": 6102,
+    "with_ordinal_above_1": 0
+   },
+   "object_span_check": {
+    "OK": 210
+   }
+  },
+  "pass": true
+ },
+ "L-CHG": {
+  "checks": {
+   "every other ledger.go mutant FOUND with a new id": true,
+   "every parseLedger mutant OBJECT_CHANGED": true,
+   "nothing else changes": true
+  },
+  "counts": {
+   "FOUND": 5428,
+   "OBJECT_CHANGED": 673
+  },
+  "found_with_a_new_id": 107,
+  "new": {
+   "accounting": {
+    "attributed": 6102,
+    "catalogue": 6102,
+    "complete": true,
+    "unattributed": {}
+   },
+   "bijection": {
+    "attributed": 6102,
+    "holds": true,
+    "locators": 6102,
+    "with_ordinal_above_1": 0
+   },
+   "object_span_check": {
+    "OK": 209
+   }
+  },
+  "pass": true
+ },
+ "L-GONE": {
+  "checks": {
+   "every parseLedger mutant OBJECT_GONE": true
+  },
+  "counts": {
+   "FOUND": 5364,
+   "OBJECT_CHANGED": 64,
+   "OBJECT_GONE": 673
+  },
+  "found_with_a_new_id": 72,
+  "new": {
+   "accounting": {
+    "attributed": 6101,
+    "catalogue": 6101,
+    "complete": true,
+    "unattributed": {}
+   },
+   "bijection": {
+    "attributed": 6101,
+    "holds": true,
+    "locators": 6101,
+    "with_ordinal_above_1": 0
+   },
+   "object_span_check": {
+    "OK": 209
+   }
+  },
+  "pass": true
+ },
+ "L-OLD": {
+  "checks": {
+   "all 337 FOUND": true
+  },
+  "counts": {
+   "FOUND": 337
+  },
+  "found_with_a_new_id": 0,
+  "old": {
+   "accounting": {
+    "attributed": 6101,
+    "catalogue": 6101,
+    "complete": true,
+    "unattributed": {}
+   },
+   "bijection": {
+    "attributed": 6101,
+    "holds": true,
+    "locators": 6101,
+    "with_ordinal_above_1": 0
+   },
+   "object_span_check": {
+    "OK": 209
+   }
+  },
+  "pass": true
+ },
+ "base": {
+  "accounting": {
+   "attributed": 6101,
+   "catalogue": 6101,
+   "complete": true,
+   "unattributed": {}
+  },
+  "bijection": {
+   "attributed": 6101,
+   "holds": true,
+   "locators": 6101,
+   "with_ordinal_above_1": 0
+  },
+  "object_span_check": {
+   "OK": 209
+  }
+ },
+ "summary": {
+  "controls": 4,
+  "failed": [],
+  "passed": 4
+ }
+}

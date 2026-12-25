@@ -11,6 +11,11 @@ on:
   pull_request:
     branches: ["**"]
 
+# The jobs run the code of a pull request: read only, whatever the repository's default token permission is.
+permissions:
+  contents: read
+  pull-requests: read   # the approval comments of a changed measuring-tool pin file (measurement-reference)
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -271,6 +276,14 @@ jobs:
         # Separate module (tools/objinventory/go.mod), like goastdump: not covered by the root
         # `go test ./...`, so it is tested here. Report-only tooling: nothing gates on its output.
         working-directory: tools/objinventory
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: objmutexec (CIR-01 research, the go-mutants engine API executor of the object queue)
+        # Separate module (tools/objmutexec/go.mod, go-mutants pinned and checksum-verified): not covered by the
+        # root `go test ./...`, so it is tested here. Research fork only; nothing gates on its output.
+        working-directory: tools/objmutexec
         run: |
           go vet ./...
           go test ./...

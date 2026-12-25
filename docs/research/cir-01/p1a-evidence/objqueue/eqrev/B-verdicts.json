@@ -1,0 +1,177 @@
+[
+ {
+  "id": "5066f84731e83c5883a7d4cd75fcb18cd6c68869c8a5797697d3d5551e6e7c03",
+  "verdict": "equivalent-verified",
+  "evidence": "intList (delete_verify.go:155-158): with !ok forced false a non-json.Number element leaves n==\"\"; fmt.Sscanf(\"\",\"%d\") returns an error (checked by TestEqrevBSscanfOfEmptyErrors, which also shows intList([]any{\"7\"}) still errors), so the same 'not a list of integers' error is returned."
+ },
+ {
+  "id": "6aee1e9fe397ce9a5ce6ae7a8cc458acee23d83fd33246dc161e9446b6f36563",
+  "verdict": "killed",
+  "evidence": "TestEqrevBIntListRefusesANonInteger (internal test, package m5evidence): intList([]any{json.Number(\"x\")}) errors on the original, returns [0],nil on the mutant. Only reachable by a direct call: through ParsePolicy (evidence.go:96-97) intList gets decodeObject output, whose numbers pass checkNumberToken (jsonx.go:31-44, plain decimal within +-(2^53-1)), so via the public API it would be equivalent."
+ },
+ {
+  "id": "248374e9777eefca3befa91f1e0304518e7e2277a19f55d4cf8e1e882ea86c1b",
+  "verdict": "equivalent-verified",
+  "evidence": "stepDeleteRecord delete_verify.go:293-305: keys is only ranged with `for k := range keys`; its values are never read."
+ },
+ {
+  "id": "9c67c9374a0dabd62cc8c3de27f9cdb41f4eec0d808f7df00b60ba507c48fad0",
+  "verdict": "equivalent-verified",
+  "evidence": "same as 248374e9: delete_verify.go:301 ranges keys only, values never read."
+ },
+ {
+  "id": "2e11d1be14fcce318528891cfb86cee6da50414154da4aeeb9ff6e506b8b62a7",
+  "verdict": "equivalent-verified",
+  "evidence": "obs comes from parseObservation (evidence.go:742) -> realizationrel.ParseObserved -> normalizeObserved (scs.go:171-196). ObservedDigest (runtime.go:10-19) re-runs normalizeObserved, idempotent on its own output (keys already validConcrete, values already nil/bool/string/int64 within range/[]any/map, values.go:102-153), then canonicalBytes = canonicaljson.ToJSONOriginal (values.go:181, not the mockable ToJSON), whose only error sources are bytes.Buffer writes and json.Marshal of string/int64 (canonicaljson.go:42-139): cannot fail."
+ },
+ {
+  "id": "37a782ec2efa76235433a979909aa8be7bdfea56928d965d17846ebb516ce4f0",
+  "verdict": "equivalent-verified",
+  "evidence": "r.observed1 is read only at evidence.go:870 (stepDerive) and :955 (stepPostState); neither is in the delete step list (delete_verify.go:256-275), and facts.go has no read of it."
+ },
+ {
+  "id": "c2cde4cf6edcadcc02eb9195d1c082a5b5e1c305c861a9f6b2205363b1399eab",
+  "verdict": "equivalent-verified",
+  "evidence": "Mutant is (CP==\"\" && !has) || v!=BE. CP!=\"\": !has gives v=nil(any) != string BE, so both refuse alike. CP==\"\": original refuses; mutant refuses iff obs lacks key \"\" or its value differs. obs keys all pass validConcrete (scs.go:174); \"\" splits to one empty segment which fails segRE ^[...]{1,128}$ (values.go:34,206-217), so obs never has \"\" and the mutant also refuses."
+ },
+ {
+  "id": "7d5fe0cb1f72a58f7f627657ca1db2ee4af60cf16cdb2a1756ee0a38af752b57",
+  "verdict": "equivalent-verified",
+  "evidence": "With DependentsPath==\"\" forced into the check, obs[\"\"] is looked up; obs never holds key \"\" (validConcrete, values.go:206-217 / segRE values.go:34), so has=false and nothing changes."
+ },
+ {
+  "id": "34ce786af45ec638a808a7807cf96f9bdf30ce29d6063b3a85a649df85a494b5",
+  "verdict": "equivalent-verified",
+  "evidence": "stepDeleteExecution delete_verify.go:456-463: with ok forced true and status not a json.Number, n==\"\" and Sscanf(\"\",\"%d\") errors (verified by test), so the same 'status is not an integer' refusal follows."
+ },
+ {
+  "id": "62e02d00b1b251deeaf3376e6391610bb00de944522d7bebf225765dccb62bd2",
+  "verdict": "equivalent-verified",
+  "evidence": "execute_result.json is decoded by decodeObject (delete_verify.go:449); every json.Number it yields matched ^-?(0|[1-9][0-9]*)$, is not -0 and is within +-(2^53-1) (jsonx.go:23,31-44,148-151), so Sscanf %d into a 64-bit int never errors (on a 32-bit int platform it could overflow: not the target). The step is not callable with a crafted map."
+ },
+ {
+  "id": "ef91c0d62d02dd82d468259a0bbcc79960de1792e3808491a162555e826b7f04",
+  "verdict": "equivalent-verified",
+  "evidence": "VerifyResolution = verifyKind (create.go:278, verify.go:136-232). Every error path returns fail/malformed/decisionMalformed (verify.go:31, objects.go:89-96) or a ParseApproval/ParseResolutionDecision error, all of which are built the same way (objects.go:245-287, create.go:197-248, parseTime objects.go:108-117 with the malformed constructors). All are *approval.Error with a non-empty approvalid code, so CodeOf never returns \"\"."
+ },
+ {
+  "id": "751a14a74f397a5f85b5082b3eb450f29af1a128627c4c33f14bc8046bd6b658",
+  "verdict": "killed",
+  "evidence": "TestEqrevBResolutionIsNotTheDeletesOwnApproval: simulates a sha256 collision through the public canonicaljson.SetToJSONMock seam (already used by tests in pkg/cidag and tools/): the resolution Approval's payload canonicalises to the delete Approval's payload bytes and carries the delete Approval's signature, so ref.ApprovalDigest == r.apRef.ApprovalDigest. Original: CLOSING_MISMATCH at 'resolution'; mutant: proceeds and refuses CHAIN_GAP (record names another resolution approval)."
+ },
+ {
+  "id": "f0e9e31e72b2678de85538d3781e4975072cb2378ccb0b7e1e43c7e12242e976",
+  "verdict": "killed",
+  "evidence": "TestEqrevBResolutionIsNotTheDeletesOwnApproval: only the Approval digests collide (decision digests differ), so || is true and && false; original CLOSING_MISMATCH, mutant CHAIN_GAP. Needs the canonicaljson.SetToJSONMock collision seam."
+ },
+ {
+  "id": "c9e2a2f27653564ed9a1f3a1a00bb04fa31e6f889cd51edaeab0c5966b66b7a6",
+  "verdict": "equivalent-verified",
+  "evidence": "DeleteRequestDigest (resolutionjudge/delete_request.go:54-60) returns \"\" with every error (decode error or hostsign.RecordDigest error, hostsign/record.go:140-147); r.reqDigest is a successful RecordDigest result \"sha256:<hex>\" (delete_verify.go:420,442), so dg != r.reqDigest is already true whenever err != nil."
+ },
+ {
+  "id": "89781ae1fd4e08875f6b50f3c868d61e2e886266365a455ccfe19bd32838b42f",
+  "verdict": "equivalent-verified",
+  "evidence": "DeleteRequestJudge.Judge calls Known only at delete_request.go:122 with hostsign.RecordDigest(doc.Interaction) of decodeDeleteRequest(ev) (deterministic; no mockable canonicaljson in that path unless a stateful mock), which line 523 already required to equal r.reqDigest via DeleteRequestDigest on the same bytes; so Known returns true in the original too."
+ },
+ {
+  "id": "0da664ab5be51779a17fd704ef233810de70acd6ebcc072a0fbf041b69830483",
+  "verdict": "equivalent-verified",
+  "evidence": "VerifyAbsenceClose = verifyKind (delete.go:299-301); ParseAbsenceClose (delete.go:219-270) and verifyKind return only *approval.Error values with a code (see ef91c0d6), so code==\"\" never holds."
+ },
+ {
+  "id": "d2370b79e3106fe84644a48e6fe065d03443c0f461455e2609ffff3a3dabcdc5",
+  "verdict": "killed",
+  "evidence": "TestEqrevBClosingIsNotTheDeletesOwnApproval: collision of the closing Approval's payload with the delete Approval's via canonicaljson.SetToJSONMock (signature copied). Original CLOSING_MISMATCH at 'closing' ('the delete's own'); mutant proceeds to CHAIN_GAP on the record's close_approval_digest."
+ },
+ {
+  "id": "cbc5898fd3ce6ac5390c7ab47ef26f3b2b5e4729f28121cb40cddcda9c5a6919",
+  "verdict": "killed",
+  "evidence": "TestEqrevBClosingIsNotTheDeletesOwnApproval: approval digests collide, decision digests differ: || true, && false; original CLOSING_MISMATCH, mutant CHAIN_GAP. Needs the mock collision seam."
+ },
+ {
+  "id": "54fed4d8d6ba4651dcbe991123f8a5ddea85cf2b9187fa1464539d83c33da77f",
+  "verdict": "killed",
+  "evidence": "TestEqrevBClosingIsNotTheResolutionsOwnApproval: resolved package; the closing Approval's payload collides (mock seam) with the resolution Approval's, signature copied. Original CLOSING_MISMATCH ('the resolution's own'); mutant CHAIN_GAP."
+ },
+ {
+  "id": "59ca44139c3930acf31b714551d05f41ce234c7b07666f0aa619c608337ebf36",
+  "verdict": "killed",
+  "evidence": "TestEqrevBClosingIsNotTheResolutionsOwnApproval: approval digests collide, decision digests differ, so || vs && differ; original CLOSING_MISMATCH, mutant CHAIN_GAP. Needs the mock collision seam."
+ },
+ {
+  "id": "211732812fffbf1dd84ff1a37523a4ac65d2a1fd8a343b8566f77c825f6e9b24",
+  "verdict": "equivalent-verified",
+  "evidence": "AbsenceJudge.Known is called only in Classify (resolutionjudge/absence.go:~86) with ReadInteractionDigest(o) for each observation o. stepDeleteAbsence (delete_verify.go:603-616) requires a grant am[dg] for dg = RecordDigest(ReadRecord(o)) of the same raw observation; ReadInteractionDigest differs from that only via SplitAdoption, which would need bytes that decode both as an adoption bundle and as a list-read document (both DisallowUnknownFields with distinct kinds; judge.go:93-115, relation.go:43-61): impossible. So Known is always true in the original."
+ },
+ {
+  "id": "82f8b8bdd862eb1e4d4be93451002cd36240bbe629b5f3772abefc8a1a8482bf",
+  "verdict": "equivalent-verified",
+  "evidence": "JudgeAbsence (absence.go:143-156) calls RequestOf only with its deleteApproval argument, which stepDeleteAbsence passes as r.apRef.ApprovalDigest (delete_verify.go:629)."
+ },
+ {
+  "id": "6645c8bdee12b99e899cc26e5666a9aee3ecc4f46862d9cab263ba926d39daec",
+  "verdict": "equivalent-verified",
+  "evidence": "SeqOf is called only in Classify with requestDigest (= RequestOf result = r.reqDigest, a key of seq, delete_verify.go:600) and with the observation digests, each added to seq at delete_verify.go:615 (same digest argument as 21173281). ok is always true."
+ },
+ {
+  "id": "83ee4dc7f571149184ab064052bfc909eb1323e0c12be2cf5f23467a98491cdd",
+  "verdict": "equivalent-verified",
+  "evidence": "parseLedger (ledger.go): RESERVED once per approval (state seen, ledger.go:~190), UNCERTAIN only from RESERVED (case COMPLETED/UNCERTAIN/REQUESTED), RESOLVED only from UNCERTAIN; stepDeleteLedger keeps entries of this approval only, so rsv!=nil implies unc!=nil and res!=nil; (res==nil&&unc==nil)||rsv==nil equals the original."
+ },
+ {
+  "id": "68868b0b0b1ea13bc1345670bb8636bcb4e7c2faff87fe01580f285e5a861637",
+  "verdict": "equivalent-verified",
+  "evidence": "parseLedger requires e.seq == position n (dense, ledger.go 'a gap, a duplicate sequence number'), and the state machine orders RESERVED < UNCERTAIN < RESOLVED for one approval; the condition is never true."
+ },
+ {
+  "id": "ed30cac58c49b578b934f50667d270fc060288cc75423c459ce959b81d8cfb59",
+  "verdict": "equivalent-verified",
+  "evidence": "seq equals the line position (ledger.go dense check), distinct entries have distinct seq, so < and <= agree."
+ },
+ {
+  "id": "28e840acd004748403e43ae51c2a07413a3b9c1431a241361e3dced7ce16da3a",
+  "verdict": "equivalent-verified",
+  "evidence": "both comparisons are always true (state machine order + dense seq), so && and || agree."
+ },
+ {
+  "id": "186f080bf27ab24112af4ec52a59d182e698ff13361c29f7e0e9066f069dfd2c",
+  "verdict": "equivalent-verified",
+  "evidence": "distinct entries, distinct seq (dense positions), < and <= agree."
+ },
+ {
+  "id": "5e1c1e20d6250d8346f0d8c5960c6ab40f9c32ae0fbbe20593aa02c56e762cc4",
+  "verdict": "equivalent-verified",
+  "evidence": "Unresolved: REQUESTED needs state RESERVED of the approval, RELEASED needs effected[approval] (set only by REQUESTED or RESOLVED EFFECTED; RESOLVED is refused by stepDeleteLedger's else branch when !r.resolved) and pendingObj, so res<req<rel. Resolved: req.seq = rsv.seq, RELEASED needs effected set by the RESOLVED entry, so res<rsv<rel. Condition never true."
+ },
+ {
+  "id": "2fa86078fba2e33b649a96257fa067a45ebf6a12a6cee8b33feb446614ad55f4",
+  "verdict": "equivalent-verified",
+  "evidence": "res and req are distinct entries (or req.seq = rsv.seq, a distinct entry), dense seq, < and <= agree."
+ },
+ {
+  "id": "542fa839a7d30ebc0bb706bc7c0d21e7a69d2bcb591bf8b4d780084ce6774eaf",
+  "verdict": "equivalent-verified",
+  "evidence": "both comparisons always true (see 5e1c1e20), && and || agree."
+ },
+ {
+  "id": "7930424fba4005b2bd2764751115f0d93e449a04feb73b45c01b99b7634d1a0c",
+  "verdict": "equivalent-verified",
+  "evidence": "rel is a different entry from req (and from rsv in the resolved case), dense seq, < and <= agree."
+ },
+ {
+  "id": "a942f9a9065bde0cdaef86319d08fdccbcd3829be59f2d7576cf2012275aece1",
+  "verdict": "killed",
+  "evidence": "TestEqrevBCreatorBoundToAnotherObjectAfterTheDeleteReservation: the claimed parseLedger refusal does not cover a BOUND of the creator to ANOTHER object inserted after the delete's RESERVED and before its RELEASED: occupied[logical] is still the creator, boundTo[creator] is empty, obj|thing-other is not held (ledger.go BOUND case), and the RESERVED-time check (boundTo[creator] != object) ran before it. Original refuses BINDING_NOT_PROVEN at 'ledger'; the mutant accepts the package."
+ },
+ {
+  "id": "4e881f1b5d1bf2dee5c859ef3ec55c9f7a44552ece14c54bd35a6fec233e4f04",
+  "verdict": "equivalent-verified",
+  "evidence": "the ADOPTED entry e and res (a RESERVED entry) are distinct ledger lines; seq equals position (dense), so e.seq != res.seq and < / <= agree."
+ },
+ {
+  "id": "f1fc26c6c859b2324c2ceb61784d866d1bd253ab0c1decfa442b2c1676bcf2a5",
+  "verdict": "equivalent-verified",
+  "evidence": "r.completed is read only in stepSet (set.go:56-57), which is not in the delete step list (delete_verify.go:256-275); facts.go does not read it."
+ }
+]

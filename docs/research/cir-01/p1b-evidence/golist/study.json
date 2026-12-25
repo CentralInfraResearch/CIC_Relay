@@ -1,0 +1,142 @@
+{
+ "G-POS1": {
+  "expected": "changes",
+  "moved_queries": [
+   "./pkg/hostsign",
+   "./pkg/hostsign/ociprofile"
+  ],
+  "pass": true
+ },
+ "G-POS2": {
+  "expected": "changes",
+  "file": "core/cabinet/profile_gate.go",
+  "moved_queries": [],
+  "pass": false
+ },
+ "G-POS2b": {
+  "expected": "changes",
+  "moved_queries": [
+   "./cmd/relay",
+   "./core/..."
+  ],
+  "pass": true
+ },
+ "K-INV4": {
+  "expected": "unchanged",
+  "moved_queries": [],
+  "pass": true
+ },
+ "K-INV6": {
+  "expected": "unchanged",
+  "moved_queries": [],
+  "pass": true
+ },
+ "base": [
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./cmd/relay"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "output_sha256": "fb48e661f6abbcf8c4aad695a0ae624a0eceb7d1abc8c205782a0b4d7ca103af"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./core/..."
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "output_sha256": "e60fa81651e9f2d7e592c14eee9533cc5e65ed93071eb8dbbfc7bb4265ba348a"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "output_sha256": "2392b63d7e68f80c338acef23f39fb829861752a477cdaeb486c48f958ea0c90"
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign/ociprofile"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "output_sha256": "96a7ba58cc5997f65e3e9da6d5189e532a4165f0b40078546edbd625482ba7bb"
+  }
+ ],
+ "children": [
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./cmd/relay"
+   ],
+   "cwd": "."
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./core/..."
+   ],
+   "cwd": "."
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign"
+   ],
+   "cwd": "."
+  },
+  {
+   "argv": [
+    "go",
+    "list",
+    "-buildvcs=false",
+    "-deps",
+    "-f",
+    "{{.ImportPath}}",
+    "./pkg/hostsign/ociprofile"
+   ],
+   "cwd": "."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Sequential measurement series on one commit: push cir01/measure/<arm>-<n>, wait for its run, then the next.
+set -uo pipefail
+REPO=CentralInfraCore/CIC_Relay
+cd ~/cic-research/cir-01/upstream-p2
+SHA=$(git rev-parse cir01/p2-worker-pool)
+OUT=~/cic-research/cir-01/measure/runs.txt
+for n in 1 2 3; do
+  for arm in shards pool; do
+    b="cir01/measure/$arm-$n"
+    git push -q origin "$SHA:refs/heads/$b" 2>&1 | grep -v '^remote:'
+    id=""
+    until [ -n "$id" ]; do sleep 20; id=$(gh run list -R $REPO --branch "$b" --workflow mutation-pool-measure --json databaseId -q '.[0].databaseId'); done
+    until [ "$(gh run view "$id" -R $REPO --json status -q .status)" = completed ]; do sleep 60; done
+    c=$(gh run view "$id" -R $REPO --json conclusion -q .conclusion)
+    echo "$arm $n $b $id $c" | tee -a "$OUT"
+  done
+done

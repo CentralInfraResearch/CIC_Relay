@@ -1,0 +1,33 @@
+{
+ "run_id": 51560254951,
+ "arm": "shards",
+ "head_sha": "75aa12f4d92f4fd3a2efc90eb111306eca1dd979",
+ "branch": "cir01/measure/shards-2",
+ "conclusion": "success",
+ "wall_min": 21.78,
+ "critical_min": 21.43,
+ "runner_min": 146.3,
+ "measuring_jobs": 15,
+ "measuring_runner_min": 144.2,
+ "queue_s_max": 8,
+ "queue_s_sum": 113,
+ "init_s_mean": 16.7,
+ "init_s_sum": 251,
+ "measuring_job_min": [
+  6.27,
+  6.38,
+  7.22,
+  7.48,
+  7.68,
+  8.08,
+  8.08,
+  8.28,
+  8.48,
+  9.13,
+  9.27,
+  10.32,
+  12.23,
+  15.97,
+  19.35
+ ]
+}

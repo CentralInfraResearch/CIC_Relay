@@ -1,6 +1,6 @@
 # CIR-01 P0 — Feltárás: Merkle DAG vezérelt, újrafelhasználható worker pool alapú CI-végrehajtás
 
-**Státusz:** P0 átadandó, 2. változat (a 2026-12-22-i review alapján átdolgozva), jóváhagyásra vár. Implementáció nem készült. A forrásrepository és a CIR-01 claimek változatlanok.
+**Státusz:** P0 átadandó, 2. változat, **jóváhagyva** (2026-12-22): D1–D4, D6–D7, D9 GO; D5, D8, D10 HOLD. A jóváhagyás kilenc kötelező pontosítása ebben a dokumentumban javítva (lásd 0.1); a P1A implementációja és eredménye: [`P1A-EREDMENY.md`](P1A-EREDMENY.md). A forrásrepository és a CIR-01 claimek változatlanok.
 **Hely:** `CentralInfraResearch/CIC_Relay` kutatási fork, branch `research/cir-01-p0`, kiinduló commit `0854798`.
 **Kapcsolódó baseline:** [CIR-01-RELAY-CI-BASELINE-001](https://github.com/CentralInfraResearch/merkle-ci/pull/25) (merkle-ci PR #25, commit `919a8d4`).
 A futási idők nyers forrása ott van. Ez a dokumentum nem másolja át, csak hivatkozik rá.
@@ -20,9 +20,42 @@ Kulcsszavak: MUST, MUST NOT, SHOULD (RFC 2119).
 | Késve érkező eredmény | Tartalom alapján jelölt lehet (I6, D6 igen) | **Fencing:** csak az aktuális lease-epoch eredménye fogadható el. A késve érkező eredmény audit-evidencia és determinizmus-kontroll (I6). | Az elvesztett végrehajtási jog nem adhat elfogadott evidenciát a lezárt Merkle-gyökérbe. |
 | Azonosítók | Egy `task_id` a `plan_digest`-ből | **`task_id`** (egy futtatási terv feladata) és **`input_merkle_hash`** (a mérés bemeneti állapota) szétválik (6.1) | A workerszám, a költségtábla és a kiosztás ne invalidálja a mérési azonosságot. |
 | Mért költség | „Inicializáció 403 s” | „Mérési lépésen kívüli idő 403 s”; a mérési lépésen belüli ismételt előkészítés job-szinten nem különíthető el, a P1A worker-naplója méri (3.3) | Pontosabb fogalom. |
-| Workerszám | W ∈ {4, 8, 14} | **W ∈ {4, 8, 12}**; fájlszintű egységekkel kb. 12 worker felett nincs elméleti gyorsulás (3.4) | Formális alsó korlát. |
+| Workerszám | W ∈ {4, 8, 14} | **W ∈ {4, 8, 12, 14}**; az alsó korlát kb. 12 workernél telítődik, de ez a tényleges gyorsulás megszűnését nem bizonyítja (3.4) | Formális alsó korlát, mérendő hipotézis. |
 | Elfogadás | K14: „azonos vagy magyarázott eltérés” | Mért zajszint (statikus vs. statikus); `KILLED`/`LIVED`/`NOT COVERED` eltérés 0, `TIMED OUT` eltérés ≤ zajszint (7.3) | A `TIMED OUT` terhelésfüggő; a kód is így kezeli (`run_unit`, `gremlins_gate.timeouts_dominate`). |
 | Nyitott upstream PR-ek | Nem szerepeltek | #218 és #226 a mátrixban (2.) | A review jelezte. |
+
+### 0.1 A jóváhagyás kötelező pontosításai (2026-12-22)
+
+| # | Pontosítás | Hol |
+|---|---|---|
+| 1 | Az alsó korlát telítődése nem bizonyítja a gyorsulás megszűnését; P3: W ∈ {4, 8, 12, 14}; a felső korlát Graham-féle megfogalmazása | 3.4, 7.2 |
+| 2 | A claim a teljes lease-átmenet konzisztenciáját adja; heartbeat-, lejárat-, átvétel- és eredmény-versenyhelyzetek tesztelve | I2–I4, 6.2; `P1A-EREDMENY.md` |
+| 3 | A lezárt verdict és evidenciacsomag megváltoztathatatlan; a lezárás utáni konfliktus audit-esemény | I6; `check-seal`, `audit` |
+| 4 | Elfogadás csak ellenőrzött végrehajtás és sikeres izolációs takarítás után | I3 |
+| 5 | CPU-kvóta az affinitásból és a cgroup `cpu.max`-ból; a B/B zaj nem fedhet el determinisztikus regressziót | I13, 7.3 |
+| 6 | A költségtábla invariánsa rögzített tervre vonatkozik | I8 |
+| 7 | A companion YAML a deklarált objektummodell elsődleges forrása; az AST ellenőriz, nem regiszter | 2. pont rétegtáblája, D1 |
+| 8 | Érvénytelen függőségi információból nem következhet tesztkihagyás; nightly FULL változatlan | P1B.4 |
+| 9 | A cidag `execute` bemenete a rögzített terv és konfiguráció, az evidencia az eredményoldal | P1A.6 |
+
+### 0.2 Utólag talált feltárási hiány: a Forms mérőeszköz-összevetése (2026-12-22, a P1A után)
+
+A P0 a `cic-primitive-forms`-ból csak az objektumszintű Merkle-eszközt (D2) és a go-mutesting végrehajtót (a review 4. alternatívája) vette számba. **Kimaradt a Forms `docs/FAST-FULL.md` (a `3656153` commiton) mérőeszköz-összevetése, amely a CIR-01 kérdésére közvetlenül hat.**
+- A Forms Go-ra két eszközt használ:
+  - go-mutesting: `avito-tech`, pinelt pszeudoverzió, saját shard-végrehajtóval és ledgerrel;
+  - go-mutants: `P4suta`, pinelt commit.
+- Rustra kettőt: cargo-mutants 27.1.0 és cargo-gamma 0.3.0.
+- **A Forms saját mérése:** a go-mutants `all` profillal a teljes Go-modult (4603 mutáns) 11 perc alatt méri egy 12 magos gépen. A go-mutants a tesztbinárist egyszer építi; a gremlins mutánsonként újrafordít.
+- **Az erősség nem egy szám.** A go-mutants nem végzi el a go-mutesting operandusszintű mutációit: a go-mutesting 33 túlélőjéből 14 ilyen volt 9 korábbi PR-on. A két eszköz túlélői csak részben fedik egymást (19 a 33-ból ugyanazon a soron). A Forms ezért a klasszikus eszközt referenciának tartja meg (a nightly FULL-ban).
+- **A Forms-ban már megvannak ezek a mechanizmusok:**
+  - shard-végrehajtó és költségtábla (`tools/mutation-costs.json`);
+  - diff gate;
+  - fast/full szétválasztás;
+  - teljességi ellenőrzés (`INCOMPLETE_SHARDS`).
+
+  A P1A pool ebből a végrehajtási részt a Relay `go_shards.py`-ja fölött építette meg. Átfedés vagy szükséges kiegészítés? A P0-ban el kellett volna dönteni; most a D11 része.
+- **A Forms mérését elfogadjuk az eszközök tulajdonságaira, és nem mérjük újra:** a sebesség, a mutátorhalmaz, a túlélők átfedése és a fast/full felosztás alapja a Forms `FAST-FULL.md`. A Relay-ben csak az ellenőrizhető, amit a Forms nem tudhatott: hogy az eszköz illeszkedik-e a Relay kódjához és tesztjeihez, és mekkora a mutánshalmaz. Ennek eredménye: [`P1A-EREDMENY.md`](P1A-EREDMENY.md) 8. pont.
+- **Következmény:** a CIR-01 sebességkérdésére a mérőeszköz választása nagyobb hatással lehet, mint az ütemezés. A választás D11 döntés.
 
 ## 1. Forrás- és verzióleltár
 
@@ -195,8 +228,8 @@ Jelölés: `ΣC` a mérési munka (8100 s ebben a futásban), `c_max` a leghossz
 | 12 | 675 s | **690 s (11,5 perc)** | a fájl a korlát |
 | 14 | 579 s | **690 s (11,5 perc)** | a fájl a korlát |
 
-- **A töréspont `W* = ⌈ΣC / c_max⌉ = ⌈8100 / 690⌉ = 12`.** Fájlszintű egységekkel e fölött nincs elméleti gyorsulás; a W = 14 két workert köt le haszon nélkül. Ez cáfolható előrejelzés: a P3-ban a C modell W = 12-vel ≈ a B modell 14 shardjával vagy jobb.
-- **Felső korlát (list scheduling):** ha minden worker azonnal felveszi a következő feladatot, a végrehajtás legfeljebb `ΣC / W + (1 − 1/W) · c_utolsó`, ahol `c_utolsó` az utoljára induló feladat ideje. Leghosszabb-először sorrendnél ez kicsi, és **a költségbecslés hibája csak a sorrendet rontja, a tulajdonlást nem** — szemben a statikus sharddal, ahol a 600 s-os célra tervezett shard 1065 s lett.
+- **Az alsó korlát telítődése `W* = ⌈ΣC / c_max⌉ = ⌈8100 / 690⌉ = 12`-nél.** Ennél több workerrel az `L(W)` már nem csökken. Ez **nem** bizonyítja, hogy a tényleges futásidő sem csökken: a ténylegeset az overhead, a sorrend és a becslési hiba is alakítja, és ezek W-től függnek. A P3 ezért a W = 12 és a W = 14 konfigurációt is méri; a „C@12 ≈ C@14” mérendő hipotézis, nem állítás.
+- **Felső korlát (Graham-féle list scheduling).** Feltétel: W azonos sebességű worker, nulla ütemezési és indítási overhead, és egy worker sem tétlen, amíg van felvehető feladat. Legyen `j` az a feladat, amely **utoljára fejeződik be**. Indulásakor minden worker foglalt volt, ezért `s_j ≤ (ΣC − c_j) / W`, és így `makespan = s_j + c_j ≤ ΣC / W + (1 − 1/W) · c_j ≤ ΣC / W + (1 − 1/W) · c_max`. Leghosszabb-először sorrendnél (LPT) ismert költségekkel a korlát `(4/3 − 1/(3W)) · OPT`. A valós futás egyik feltételt sem teljesíti pontosan: a mért többletet (indítás, claim, worktree, takarítás) a P1A worker-naplója külön mutatja ki. **A költségbecslés hibája dinamikus kiosztásnál csak a sorrendet rontja, a tulajdonlást nem** — szemben a statikus sharddal, ahol a 600 s-os célra tervezett shard 1065 s lett.
 - **A 20%-os kritikus-út cél futásfüggő.** Ennél a futásnál (1065 s) elérhető. Az 50945581554-es futásnál (723 s, a korláthoz közel) fájlszintű egységekkel nem érhető el. A P3-ban a célt a `c_max`-hoz viszonyított relatív csökkenésként is jelenteni kell. A korlát alá csak mutáns-szintű végrehajtó vihet (D5, HOLD).
 
 A szervezeti torlódást a P3 kontrollálja: a fork egy másik szervezetben (`CentralInfraResearch`) fut, saját párhuzamossági kerettel, így a mérés idejére a terhelés rögzíthető.
@@ -292,17 +325,17 @@ Az állapot **nem tárolt mező**: a `state(t) = fold(P, E, now, policy)` függv
 |---|---|---|
 | I1 | `T(P)` kizárólag a tervből származik; a mutánshalmazok partíciót alkotnak: `⋃ M(t) = ids(P)`, páronként diszjunktak | N1 egységteszt; `go_shards equiv` mintája |
 | I2 | Egy feladathoz egy időben legfeljebb egy élő lease tartozik: a claim a `claims/<task_id>/<epoch>` fájl O_EXCL létrehozása, az epoch szigorúan nő | N2; K1 versenyteszt |
-| I3 | Egy eredmény akkor fogadható el, ha: `plan_digest = d(P)`; `task_id ∈ T(P)`; **epoch = epoch(t) és a lease a leadáskor élt (fencing)**; a mutánskulcsok halmaza pontosan `M(t)`; az `input_merkle_hash` egyezik a feladatéval | N2, N5 |
-| I4 | **Feladatonként pontosan egy elfogadott eredmény.** Az eredmény a `results/<task_id>/<epoch>` fájl O_EXCL létrehozása; epochonként legfeljebb egy, és I3 miatt csak az aktuális epoché fogadható el | N2; a `verify` `MUTANT_DUPLICATE`/`SHARD_DUPLICATE` másodlagos védelem |
+| I3 | Egy eredmény akkor fogadható el, ha: `plan_digest = d(P)`; `task_id ∈ T(P)`; **az epochja a feladat legmagasabb claimelt epochja (fencing)**; a mutánskulcsok halmaza pontosan `M(t)`; az `input_merkle_hash` egyezik a feladatéval; és **ugyanahhoz az epochhoz van sikeres takarítási rekord** (4. jóváhagyási pont). Ha egy lease lejárt, de senki nem vette át, a legmagasabb epoch továbbra is az övé: az egyetlen végrehajtás eredménye elfogadható | N2, N5 |
+| I4 | **Feladatonként pontosan egy elfogadott eredmény.** Minden rekord egyszer írható: privát ideiglenes fájl, fsync, majd `link()` a végleges névre (a név vagy a teljes tartalommal jön létre, vagy a hívás meghiúsul). Epochonként legfeljebb egy eredmény, és I3 miatt csak a legmagasabb epoché fogadható el | N2; a `verify` `MUTANT_DUPLICATE`/`SHARD_DUPLICATE` másodlagos védelem |
 | I5 | Teljesség: a változatlan `verify` a tervből indul (5.2). Végleg FAILED vagy CANCELLED kötelező feladat → `SHARD_FAILED`/`MUTANT_MISSING` | `verify` |
-| I6 | **A régi epoch eredménye (késve érkező eredmény) soha nem fogadható el.** A naplóban `STALE` jelöléssel audit-evidencia marad, és összevetjük az elfogadottal: ha ugyanaz az `input_merkle_hash`, és egy mutáns `KILLED`/`LIVED`/`NOT COVERED` státusza eltér, a feladat `MEASUREMENT_CONFLICT` (piros); `TIMED OUT`-eltérést csak riportolunk (7.3) | N2; K3, K4 |
+| I6 | **A régi epoch eredménye (késve érkező eredmény) soha nem fogadható el.** A lezárás **előtt** érkezett, tisztán lezárt régi eredményt összevetjük az elfogadottal: a `KILLED` ↔ `TIMED OUT` eltérés terhelés (riport), minden más eltérés `MEASUREMENT_CONFLICT`, és a verdict piros. A lezárás **után** érkező rekord (claim, eredmény, konfliktus) külön audit-esemény (`POST_SEAL_*`), a lezárt verdictet és evidenciacsomagot nem változtatja (3. jóváhagyási pont) | N2; K3, K4; `audit` |
 | I7 | A végső verdict = a változatlan `judge` az adapter kimenetén. Mutánsonként egyszer számolunk; a feladatonkénti százalék soha nem kapu | N5, `judge` |
-| I8 | A policy és a költségmodell csak a sorrendet és a hozzárendelést befolyásolja; a `T(P)`, az `M(t)`, az `input_merkle_hash` és a küszöbök nem függnek tőlük | N4; K13 |
+| I8 | **Rögzített terv mellett** a policy és a költségtábla csak a sorrendet és a hozzárendelést befolyásolja: a `T(P)`, az `M(t)` és az `input_merkle_hash` nem függ tőlük. **Terven átívelően** a költségtábla megváltoztathatja az egységekre bontást (`units_of`), így a `T(P)`-t és az `M(t)`-t is, de a kötelező mutánsok halmazát (`ids(P)`) és a quality gate szemantikáját nem (6. jóváhagyási pont). A pool csak azzal a költségtáblával fogad el tervet, amellyel vágták (`COSTS_STALE`) | N4; K13; teszt: más költségtábla, ugyanaz az `ids` |
 | I9 | **Workspace-izoláció.** Feladatonként új, eldobható worktree (`git worktree add --detach <plan commit>`, saját `TMPDIR`, `HOME`, `GOTMPDIR`). Futás előtt: `HEAD` = a terv commitja és `git status --porcelain=v1 --ignored --untracked-files=all` üres. A feladat saját munkamenetben és folyamatcsoportban fut (`setsid`), a környezet explicit allowlist a policyból (`env -i` + engedett változók). Utána: a csoport összes folyamata leállítva és ellenőrizve, hogy nem maradt élő tag; a worktree törölve. Bármely eltérés → a worker kiesik, az eredmény nem lehet elfogadott | N3; K9, K9b, K9c |
 | I10 | Megosztott állapot csak tartalomcímzett és ellenőrzött lehet: `GOMODCACHE` a `go mod verify` után, csak olvashatóra állítva (`-mod=readonly`); `GOCACHE` a Go tartalomcímzett build-cache-e (D7); eszközbináris a `check-tools` után. Más állapot feladatok között nem öröklődik | N3; K14 friss cache-sel |
 | I11 | A többszöri végrehajtás auditálható: minden claim, eredmény és STALE rekord a naplóban marad; az összesítés feladatonként megadja a végrehajtások számát | N2, riport |
 | I12 | Elfogadott verdict csak a nem módosított `gremlins_gate` küszöbeivel. A hatókör csak a `mutation_plan.py`-ból jöhet; a pool nem szűkítheti | N5, kódáttekintés; K13 |
-| I13 | **CPU-keret:** egy gépen `Σ (worker × gremlins-worker) ≤ nproc` (policy). A `TIMED OUT` terhelésfüggő (`run_unit` ezért ismétel egy workerrel), túlfoglalás hamis timeoutot termel | N4; P3 mérés |
+| I13 | **CPU-keret:** egy gépen `worker × gremlins-worker ≤ Q`, ahol `Q` a ténylegesen rendelkezésre álló CPU-kvóta: az affinitási halmaz mérete és a cgroup v2 `cpu.max` útvonalon érvényes legszűkebb kvótája közül a kisebb, lefelé kerekítve (nem az `nproc`). Túllépésnél `CPU_OVERCOMMIT`. A `TIMED OUT` terhelésfüggő (`run_unit` ezért ismétel egy workerrel), túlfoglalás hamis timeoutot termel (5. jóváhagyási pont) | N4; P3 mérés |
 
 ### 6.4 Bizonyítási határok (amit a rendszer nem állít)
 
@@ -346,10 +379,10 @@ Minden kontroll szándékosan hibás bemenet vagy viselkedés, a `seeded_defects
 - **Modellek:**
   - **A:** package-chunk (`measure/ab-old-method`, `de2608c`).
   - **B:** fájlszintű statikus sharding (`0854798`, `go_shards`), 14 shard.
-  - **C:** feladatsor és worker pool, W ∈ {4, 8, 12}.
+  - **C:** feladatsor és worker pool, W ∈ {4, 8, 12, 14}.
 - **Azonos feltételek:** ugyanaz a Go-kód és a teljes (`--all`) hatókör; ugyanaz a `mutation-plan/2` és ugyanazok a mutánsok (B és C között bájtra azonos `ids`); ugyanaz az eszközpin, teszt, küszöb, runnertípus és CPU-keret (I13).
-- **Erőforráskeret:** mindhárom modellnél azonos maximális egyidejű runnerszám. A C@12 vs. B@14 összevetés a 3.4 előrejelzését teszteli.
-- **Zajszint:** a B modell kétszer ugyanarra a tervre (B vs. B), ebből a mutánsonkénti eltérés aránya státuszonként. Ez a 7.3 viszonyítási alapja.
+- **Erőforráskeret:** mindhárom modellnél azonos maximális egyidejű runnerszám. A C@12 vs. C@14 és a C@14 vs. B@14 összevetés a 3.4 hipotézisét teszteli.
+- **Zajszint:** a B modell kétszer ugyanarra a tervre (B vs. B), ebből a mutánsonkénti eltérés aránya státuszonként. Ez csak **riport**: determinisztikus regressziót nem fedhet el (7.3).
 - **Ismétlés:** konfigurációnként legalább 3 összehasonlítható sorozat, váltakozó sorrendben (ABC, BCA, CAB). A fork szervezetében a mérés idejére más futás nincs; a terhelést a baseline `collect.py` rögzíti.
 - **Mutatók**, külön-külön kimutatva:
   - **wall-clock, kritikus út, runner-idő, queue time:** a GitHub job-rekordokból;
@@ -365,7 +398,7 @@ Minden kontroll szándékosan hibás bemenet vagy viselkedés, a `seeded_defects
 | Hiányzó mutáns | 0 |
 | Többletmutáns | 0 |
 | Eltérő `KILLED` / `LIVED` / `NOT COVERED` / `NOT VIABLE` verdict azonos `input_merkle_hash` mellett | 0 |
-| Eltérő `TIMED OUT` verdict | ≤ a mért B vs. B zajszint; minden eltérés listázva |
+| Eltérő `TIMED OUT` verdict (`KILLED` ↔ `TIMED OUT`) | Minden ilyen mutánst tartalmazó egységet mindkét úton (B és C) sorosan, egy gremlins-workerrel újramérünk. Ha a soros B és a soros C verdict eltér, az **determinisztikus különbség: elutasítás**, a zajszinttől függetlenül. A zajszint csak a nem reprodukálható eltéréseket engedi át, és ezek számát is jelentjük |
 | Észrevétlenül kihagyott érintett teszt a kontrollkorpuszon (P1B) | 0, a teljes tesztfutás mint igazság ellen |
 | Negatív kontrollok (7.1) | 100% észlelés |
 | Quality gate és küszöbök | változatlan (`gremlins_gate`, `.mutation-baseline.json`, `.gremlins.yaml` digestje egyezik) |
@@ -385,7 +418,7 @@ Minden kontroll szándékosan hibás bemenet vagy viselkedés, a `seeded_defects
 | P1A.3 | **Policy (N4).** `scripts/pool_policy.json` (`pool-policy/1`): lease, heartbeat, max_attempts, workerszám, gremlins-worker/feladat, CPU-keret, környezeti allowlist, prioritás: leghosszabb-először a `mutation-costs.json` alapján, egyenlőségnél package-affinitás (meleg `GOCACHE`) | séma, digest | I8, I13; K13 |
 | P1A.4 | **Worker (N3).** Init egyszer: `check-tools`, `go mod download` + `go mod verify`, gremlins egyszer. Ciklus: claim → eldobható worktree + előellenőrzés → `setsid` + explicit környezet → a meglévő `run_unit` → eredmény az epochhoz → folyamatcsoport- és workspace-ellenőrzés, törlés → következő claim. Leáll, ha nincs READY és nincs élő lease | worker-napló lépésidőkkel | I9, I10; K2, K9–K10 |
 | P1A.5 | **Adapter (N5).** Elfogadott eredmények → shardonként `mutation-shard-report/2`, majd a változatlan `verify` és `judge` | verdict | I5, I7, I12; K5b, K7, K11 |
-| P1A.6 | **cidag-kötés.** Három lépésobjektum a meglévő szerződés szerint: `plan`, `execute`, `verify`. Az `execute` bemenete az elfogadott eredmények térképének digestje, az eredménye a shardriport-halmaz digestje. A szerződés nem változik (D3) | CI-gyökér | — |
+| P1A.6 | **cidag-kötés.** Három lépésobjektum a meglévő szerződés szerint: `plan` → `execute` → `verify`. Az `execute` **bemenete** az előzetesen rögzített futtatási terv és konfiguráció (a terv digestje, a terv fájl digestje, a policy digestje); az elfogadott mérési evidencia (a shardriport-halmaz digestje) az **eredményoldalon** van. A `verify` bemenete a terv, a riporthalmaz és a feladatnézet, az eredménye a verdict digestje. A szerződés nem változik (D3; 9. jóváhagyási pont) | CI-gyökér | — |
 | P1A.7 | **Ekvivalencia lokálisan.** Ugyanarra a tervre B (`go_shards run` shardonként) kétszer (zajszint) és C (pool); egy kis package-en és a `pkg/m5evidence`-en | K14 riport a 7.3 szerint | K14 |
 | P1A.8 | **Tesztek.** `tests/test_tools/` alatt, a meglévő konvenció szerint; Python-egységtesztek I1–I13-ra és K1–K14-re; a K1 valódi párhuzamos folyamatokkal | zöld teszt | — |
 
@@ -396,12 +429,12 @@ Minden kontroll szándékosan hibás bemenet vagy viselkedés, a `seeded_defects
 | P1B.1 | **YAML-validáció (N6)** a meglévő séma ellen; a 8 nem parse-olható fájl és a sémán kívüli `calls` mező riportja | validációs riport | K16 |
 | P1B.2 | **Megfeleltetés (N7)** YAML ↔ `objinventory`/`object-id/1`. Az azonosító a megfigyelt oldalon képződik (import-útvonal, init-megkülönböztetés); a YAML-t ehhez illesztjük | megfeleltetés-riport | K16 |
 | P1B.3 | **Bemeneti Merkle DAG** a forms `typeddeps` + `merkle.py` pinelt átvételével (D2), objektumszintű `input_merkle_hash`-sel | DAG-gyökér, objektumkulcsok | — |
-| P1B.4 | **Tesztkiválasztás (N8)**: változott objektumok → tranzitív lezárás → tesztek | tesztterv | K15 |
+| P1B.4 | **Tesztkiválasztás (N8)**: változott objektumok → tranzitív lezárás → tesztek. Az AST-ből futáskor származtatott, nem tárolt élek nem alkotnak regisztert: a deklarált modellt ellenőrzik és kiegészítik. **Érvénytelen, hiányzó vagy feloldhatatlan függőségi információból soha nem következik tesztkihagyás**: ilyenkor az érintett package teljes tesztkészlete fut (fail-safe). A nightly FULL változatlan (8. jóváhagyási pont) | tesztterv | K15 |
 | P1B.5 | **Kontrollkorpusz:** előre rögzített változtatások ismert hatással; igazság = a teljes tesztfutás | korpusz + eredmény | K15; 7.3 |
 
 ## 9. Döntést igénylő pontok (a jóváhagyás része)
 
-A „Review” oszlop a 2026-12-22-i review javaslata; a „Terv” oszlop ennek a változatnak a beépített iránya. A tulajdonosi jóváhagyás mindegyikre függőben van.
+A „Review” oszlop a 2026-12-22-i review javaslata; a „Terv” oszlop ennek a változatnak a beépített iránya. **Jóváhagyva (2026-12-22): D1–D4, D6–D7, D9; HOLD: D5, D8, D10.**
 
 | ID | Kérdés | Review | Terv |
 |---|---|---|---|
@@ -415,6 +448,9 @@ A „Review” oszlop a 2026-12-22-i review javaslata; a „Terv” oszlop ennek
 | D8 | Actions a forkban | HOLD a kontrollált kísérletig | HOLD. A forkban az Actions repó-szinten kikapcsolva marad a P3 indításáig. |
 | D9 | **Új:** Go toolchain telepítése a lokális kísérleti gépre | — | A P1A lokális méréséhez szükséges (a gépen ma nincs Go). Javaslat: a pinelt `go1.26.12`, ellenőrzött checksummal, felhasználói könyvtárba. Eszköztelepítés, ezért külön döntés. |
 | D10 | **Új:** mérési evidencia újrafelhasználása futások között az `input_merkle_hash` alapján | — | HOLD a P1B kontrollkorpuszáig; új bizalmi feltételezés (6.4). |
+| D11 | **Új (a P1A után):** a Relay Go-mérőeszköze | — | Nyitott. **Alap: a Forms mérése (0.2 pont), újramérés nélkül.** Lehetőségek: a gremlins marad; a Forms eszközkészlete (go-mutants a gyors teljes futásra, go-mutesting a diffre és a nightlyra); vegyes. Relay-specifikus előfeltétel: két tesztillesztés (`hostsign` architektúra-teszt, `realizationrel` `TestMain`), ezek a forkban kész vannak (P1A 8.1). A Relay-ben mért eredmény: P1A 8.2 (a `m5evidence` efficacy-je gremlinsszel 92,18%, go-mutantsszal 80,72%). A pool (P1A) a végrehajtási egység szintjén eszközfüggetlen. Mérőeszközváltás, ezért külön döntés. |
+
+**Állapotváltozás (2026-12-22, tulajdonosi döntés):** a forkban az Actions be van kapcsolva a PR-checkekhez (D8). Az ütemezett workflow-k (`mutation`, `nightly`, `renovate`) `disabled_fork` állapotban maradnak.
 
 ## 10. Hatókör és HOLD
 

@@ -1,0 +1,339 @@
+{
+ "dynamic_only_edges": {
+  "edges": 3605,
+  "targets": 120,
+  "top": {
+   "centralrelay/cmd/relay.admissionError.Error": 170,
+   "centralrelay/cmd/relay.kindError.Error": 170,
+   "centralrelay/cmd/relay.profileAuthError.Error": 170,
+   "centralrelay/core/nexus/ois.Denied.Error": 148,
+   "centralrelay/pkg/bindmodule.Error.Error": 109,
+   "centralrelay/pkg/cidag.Error.Error": 283,
+   "centralrelay/pkg/controlledwrite/hostsender.Error.Error": 170,
+   "centralrelay/pkg/grammarrelease.Error.Error": 113,
+   "centralrelay/pkg/m5evidence.numberError.Error": 112,
+   "centralrelay/pkg/materialization.Error.Error": 113
+  }
+ },
+ "embed_vars": [
+  "centralrelay/cmd/relay.embeddedFS",
+  "centralrelay/cmd/relay.embeddedTestdata",
+  "centralrelay/pkg/bindmodule.rulesFile"
+ ],
+ "embeds": [
+  {
+   "bytes": 273843,
+   "decl": "var embeddedTestdata embed.FS",
+   "file": "cmd/relay/bootstrap_test.go",
+   "files": 185,
+   "line": 95,
+   "patterns": [
+    "testdata"
+   ]
+  },
+  {
+   "bytes": 5429,
+   "decl": "var embeddedFS embed.FS",
+   "file": "cmd/relay/embedded.go",
+   "files": 8,
+   "line": 11,
+   "patterns": [
+    "embedded"
+   ]
+  },
+  {
+   "bytes": 6649,
+   "decl": "var rulesFile []byte",
+   "file": "pkg/bindmodule/bindmodule.go",
+   "files": 1,
+   "line": 27,
+   "patterns": [
+    "coverage-rules.json"
+   ]
+  }
+ ],
+ "opaque_reasons": {
+  "go:embed in the file": 70,
+  "uses reflect.Call": 1,
+  "uses reflect.Elem": 2,
+  "uses reflect.Field": 1,
+  "uses reflect.Func": 1,
+  "uses reflect.Get": 1,
+  "uses reflect.In": 1,
+  "uses reflect.Interface": 1,
+  "uses reflect.IsNil": 1,
+  "uses reflect.Kind": 1,
+  "uses reflect.NumField": 21,
+  "uses reflect.NumIn": 1,
+  "uses reflect.NumOut": 1,
+  "uses reflect.Out": 1,
+  "uses reflect.Pointer": 1,
+  "uses reflect.Tag": 1,
+  "uses reflect.Type": 1,
+  "uses reflect.Value": 1,
+  "uses reflect.ValueOf": 2
+ },
+ "variants": [
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CITATION_UNVERIFIABLE": 34,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 3178,
+    "UNVERIFIABLE_CLOSURE": 9,
+    "UNVERIFIABLE_OBJECT": 9
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 327,
+    "UNVERIFIABLE_OBJECT": 9
+   },
+   "interface_edges_dropped": 0,
+   "objects": 798,
+   "objects_complete": 474,
+   "runtimes_lifted": [],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/core/nexus/drift",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "base"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 2084
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 0,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/core/nexus/operator",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "E1"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 1390
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 0,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/core/nexus/operator",
+    "centralrelay/pkg/bindmodule",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/evalhost",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/o1verify/attest",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "E2"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 2107
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 3605,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "I"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CITATION_UNVERIFIABLE": 34,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 3178,
+    "UNVERIFIABLE_CLOSURE": 9,
+    "UNVERIFIABLE_OBJECT": 9
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 327,
+    "UNVERIFIABLE_OBJECT": 9
+   },
+   "interface_edges_dropped": 0,
+   "objects": 798,
+   "objects_complete": 474,
+   "runtimes_lifted": [
+    "core/nexus/recorder"
+   ],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/core/nexus/drift",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "X"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 1367
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 0,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [
+    "core/nexus/recorder"
+   ],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/core/nexus/operator",
+    "centralrelay/core/nexus/recorder",
+    "centralrelay/pkg/bindmodule",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/evalhost",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/o1verify/attest",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "E2+X"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 1390
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 3605,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/core/nexus/operator",
+    "centralrelay/pkg/bindmodule",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/evalhost",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/o1verify/attest",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "E2+I"
+  },
+  {
+   "any_code": {
+    "CITATION_UNRESOLVED": 101,
+    "CONDITION_UNTYPED": 57,
+    "TEST_SET_UNKEYED": 1367
+   },
+   "carried": 1,
+   "first_code": {
+    "TEST_SET_UNKEYED": 336
+   },
+   "interface_edges_dropped": 3605,
+   "objects": 798,
+   "objects_complete": 798,
+   "runtimes_lifted": [
+    "core/nexus/recorder"
+   ],
+   "test_sets": 21,
+   "test_sets_complete": [
+    "centralrelay/cmd/m5verify",
+    "centralrelay/core/nexus/drift",
+    "centralrelay/core/nexus/operator",
+    "centralrelay/core/nexus/recorder",
+    "centralrelay/pkg/bindmodule",
+    "centralrelay/pkg/controlledwrite/hostsender",
+    "centralrelay/pkg/evalhost",
+    "centralrelay/pkg/hostsign",
+    "centralrelay/pkg/hostsign/ociprofile",
+    "centralrelay/pkg/m5evidence",
+    "centralrelay/pkg/m5evidence/pkgwriter",
+    "centralrelay/pkg/o1verify/attest",
+    "centralrelay/pkg/principal",
+    "centralrelay/pkg/refresolve/fromledger",
+    "centralrelay/pkg/resolutionjudge",
+    "centralrelay/tools/cidag"
+   ],
+   "variant": "E2+I+X"
+  }
+ ]
+}

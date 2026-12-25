@@ -1,0 +1,181 @@
+{
+ "repo": "CentralInfraCore/CIC_Relay",
+ "sha": "c629b2bbd75c698c608e90adfce354a1e042181b",
+ "event": "push",
+ "runs": {
+  "manifest-check": {
+   "id": 51131301898,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.2,
+   "runner_min": 0.1,
+   "max_queue_s": 6,
+   "longest_job": "manifest",
+   "job_detail": [
+    {
+     "name": "manifest",
+     "conclusion": "success",
+     "run_min": 0.08,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:05:41Z"
+    }
+   ]
+  },
+  "engine-cross-repo": {
+   "id": 51131303307,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.9,
+   "runner_min": 0.8,
+   "max_queue_s": 6,
+   "longest_job": "evaluator-boundary",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary",
+     "conclusion": "success",
+     "run_min": 0.78,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:06:23Z"
+    }
+   ]
+  },
+  "engine-cross-repo-v2": {
+   "id": 51131301861,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 0.87,
+   "runner_min": 0.7,
+   "max_queue_s": 7,
+   "longest_job": "evaluator-boundary-v2",
+   "job_detail": [
+    {
+     "name": "evaluator-boundary-v2",
+     "conclusion": "success",
+     "run_min": 0.73,
+     "queue_s": 7,
+     "start": "2026-12-22T18:05:37Z",
+     "end": "2026-12-22T18:06:21Z"
+    }
+   ]
+  },
+  "docgate": {
+   "id": 51131301909,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 1.17,
+   "runner_min": 1.1,
+   "max_queue_s": 6,
+   "longest_job": "docgate",
+   "job_detail": [
+    {
+     "name": "docgate",
+     "conclusion": "success",
+     "run_min": 1.05,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:06:39Z"
+    }
+   ]
+  },
+  "o1-cross-repo": {
+   "id": 51131301998,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 2.33,
+   "runner_min": 2.2,
+   "max_queue_s": 7,
+   "longest_job": "producer-to-admission",
+   "job_detail": [
+    {
+     "name": "producer-to-admission",
+     "conclusion": "success",
+     "run_min": 2.2,
+     "queue_s": 7,
+     "start": "2026-12-22T18:05:37Z",
+     "end": "2026-12-22T18:07:49Z"
+    }
+   ]
+  },
+  "verify": {
+   "id": 51131301750,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 5,
+   "wall_min": 4.97,
+   "runner_min": 11.4,
+   "max_queue_s": 18,
+   "longest_job": "rust",
+   "job_detail": [
+    {
+     "name": "coverage",
+     "conclusion": "success",
+     "run_min": 2.95,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:08:33Z"
+    },
+    {
+     "name": "verify",
+     "conclusion": "success",
+     "run_min": 1.62,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:07:13Z"
+    },
+    {
+     "name": "ffi",
+     "conclusion": "success",
+     "run_min": 0.78,
+     "queue_s": 18,
+     "start": "2026-12-22T18:05:48Z",
+     "end": "2026-12-22T18:06:35Z"
+    },
+    {
+     "name": "python",
+     "conclusion": "success",
+     "run_min": 1.25,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:06:51Z"
+    },
+    {
+     "name": "rust",
+     "conclusion": "success",
+     "run_min": 4.83,
+     "queue_s": 7,
+     "start": "2026-12-22T18:05:37Z",
+     "end": "2026-12-22T18:10:27Z"
+    }
+   ]
+  },
+  "wp4-acceptance": {
+   "id": 51131301747,
+   "conclusion": "success",
+   "attempt": 1,
+   "jobs": 1,
+   "wall_min": 4.48,
+   "runner_min": 4.4,
+   "max_queue_s": 6,
+   "longest_job": "wp4-acceptance",
+   "job_detail": [
+    {
+     "name": "wp4-acceptance",
+     "conclusion": "success",
+     "run_min": 4.37,
+     "queue_s": 6,
+     "start": "2026-12-22T18:05:36Z",
+     "end": "2026-12-22T18:09:58Z"
+    }
+   ]
+  }
+ },
+ "total_runner_min": 20.6,
+ "pipeline_wall_min": 4.85
+}

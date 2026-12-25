@@ -1,0 +1,23 @@
+"""CIR-01 P1B.6 control corpus: join the per-case parts of corpus_eval.py.txt into one report.
+
+    python3 -I corpus_merge.py.txt <out.json> <part.json> ...
+"""
+import collections, json, sys
+from pathlib import Path
+
+parts = [json.loads(Path(p).read_text()) for p in sys.argv[2:]]
+rep = {"base": parts[0]["base"], "cases": {}}
+for p in parts:
+    rep["cases"].update({c: v for c, v in p["cases"].items() if not v.get("missing")})
+rep["cases"] = dict(sorted(rep["cases"].items()))
+tot = collections.Counter()
+for v in rep["cases"].values():
+    for k, n in list(v["tests"].items()) + list(v["mutants"].items()):
+        tot[k] += n
+    tot["337 A1-A4 CARRIED"] += v["337"]["A1-A4 CARRIED"]
+    tot["337 S CARRIED"] += v["337"]["S CARRIED"]
+    tot["337 S carried with raw change"] += len(v["337"]["S carried with raw change"])
+rep["totals"] = dict(sorted(tot.items()))
+rep["cases_evaluated"] = len(rep["cases"])
+Path(sys.argv[1]).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n")
+print(json.dumps(rep["totals"], indent=1))
