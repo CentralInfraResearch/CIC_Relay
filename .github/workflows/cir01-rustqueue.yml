@@ -17,7 +17,10 @@
 # from the whole workspace's baseline test time; splitting it per package would change the timeout semantics (HOLD).
 #
 # (-cache in the branch name: target/ and the cargo registry are carried between runs of the branch, as the Go arm
-# carries GOCACHE: restored by every worker, saved by the worker that computed the baseline)
+# carries GOCACHE: restored by every worker, saved by the worker that computed the baseline; the plan's instrumented
+# llvm-cov build (target/llvm-cov-target) has its own key, restored and saved by the plan. cargo fingerprints the
+# workspace's own crates by mtime, so after a fresh checkout they are rebuilt; what the cache carries is the
+# dependencies' build. No test result comes from it: cargo-mutants runs every test itself)
 name: cir01-rustqueue
 
 on:
@@ -55,6 +58,15 @@ jobs:
         uses: taiki-e/install-action@v2
         with:
           tool: cargo-llvm-cov@0.9.2,cargo-mutants@27.1.0
+      - name: Coverage build cache of an earlier run (-cache)
+        if: ${{ env.CACHE_ARM == 'true' }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            target
+            ~/.cargo/registry
+          key: cir01-rustcov-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: cir01-rustcov-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-
       - name: Listing, objects, task set
         id: plan
         env:
@@ -71,6 +83,14 @@ jobs:
             --out "$T/taskset.json" --catalogue-out "$T/catalogue.json" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/object_queue.py publish --namespace "$NAMESPACE" --taskset "$T/taskset.json"
           echo "workers=$WORKERS" >> "$GITHUB_OUTPUT"
+      - name: Save the coverage build cache (-cache)
+        if: ${{ env.CACHE_ARM == 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            target
+            ~/.cargo/registry
+          key: cir01-rustcov-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: rustqueue-plan
