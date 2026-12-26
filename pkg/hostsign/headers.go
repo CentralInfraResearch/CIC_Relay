@@ -26,6 +26,7 @@ const (
 // observed marks "no response observed": every header is unobservable. Header names are matched case-insensitively and the
 // document lists them lower-case, sorted; repeated header lines keep their order.
 func ResponseHeadersDocument(names []string, observed http.Header, observedOK bool, bodySHA256 *string) []byte {
+	// CIR-01 integration diff-mode control: a comment inside the function body (no behaviour change).
 	sorted := append([]string(nil), names...)
 	sort.Strings(sorted)
 	hs := map[string]any{}
