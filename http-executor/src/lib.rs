@@ -94,6 +94,7 @@ impl EgressPolicy {
                 .into_iter()
                 .map(|h| normalize_host(&h.into()))
                 .collect(),
+            // CIR-01 integration diff-mode control: a comment inside the function body (no behaviour change).
             allowed_methods: all_methods(),
             require_https: true,
             allow_private_ips: false,
