@@ -1,0 +1,88 @@
+# CIR-01 round 3 (research branch only, not part of #338): a targeted A/B of the sandbox's PID 1 on the four mutants
+# whose verdicts differed between the Go FULL runs 51862762285 and 51912949612. Expectations: docs in the handover.
+#
+# 15 runners x 4 fresh sandboxed sessions (ABBA / BAAB): 30 repetitions per mutant and model. Model A runs
+# scripts/task_sandbox_old.py (7fce0d42: PID 1 waits for the task only), model B scripts/task_sandbox.py (c6ca4161:
+# PID 1 reaps). Same product code, tests, sandbox and executor. No cache.
+name: cir01-ab-reaping
+
+on:
+  push:
+    branches: ["research/cir-01-ab-reaping"]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  MUTANTS: "148efd8c5970ac66a8ad3668f003a1561c4108e648180592c25bf0f27d9627e2,263d9521529e6a082e7a60b77ba17497d3080c0cf7b774e4569f6bd166f6ec69,621d0e48864ca6173f2eea84d0938595226d1d0b187ce506d139a6af824f1267,fe84cd59ccb51d435024ba25b028a9e2a49e621edfa1728fa49ed3e87f78b12a"
+
+jobs:
+  ab:
+    name: ab (runner ${{ matrix.runner }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5.6.0
+        with:
+          go-version: "1.26.12"
+          cache: false
+      - name: Tool, objmutexec
+        env:
+          GOFLAGS: "-mod=readonly"
+        run: |
+          (cd tools/objmutexec && go build -o "$RUNNER_TEMP/objq-tools/objmutexec" .)
+          go mod download
+      - name: Four sessions, ABBA or BAAB
+        env:
+          GOFLAGS: "-mod=readonly"
+          PROBE_TOKEN: ${{ github.token }}  # hashed, then unset
+        run: |
+          set -euo pipefail
+          POOL_TOKEN_SHA256=$(printf '%s' "$PROBE_TOKEN" | sha256sum | cut -d' ' -f1); export POOL_TOKEN_SHA256; unset PROBE_TOKEN
+          mkdir -p "$RUNNER_TEMP/objq-lower"
+          if [ $(( ${{ matrix.runner }} % 2 )) -eq 1 ]; then order=ABBA; else order=BAAB; fi
+          python3 research/ab_reaping.py --order "$order" --runner "${{ matrix.runner }}" --mutants "$MUTANTS" \
+            --out "$RUNNER_TEMP/ab-${{ matrix.runner }}.json" \
+            --isolation sandbox --sandbox-lower "$RUNNER_TEMP/objq-lower" --sandbox-modcache "$(go env GOMODCACHE)" \
+            --sandbox-ro "$RUNNER_TEMP/objq-tools" --sandbox-ro "$(go env GOMODCACHE)" --sandbox-ro "$(go env GOROOT)" \
+            --sandbox-env GOFLAGS=-mod=readonly --sandbox-env GOTOOLCHAIN=local --sandbox-env GOPROXY=off \
+            --sandbox-env GOSUMDB=off --sandbox-env "GOMODCACHE=$(go env GOMODCACHE)" \
+            --sandbox-env PYTHONDONTWRITEBYTECODE=1 --sandbox-cache-env GOCACHE \
+            -- "$RUNNER_TEMP/objq-tools/objmutexec" serve --root . --jobs 4 --tests covering \
+            --include core/nexus/operator/watcher.go --include pkg/controlledwrite/delete.go --include pkg/approvalledger/ledger.go
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: ab-${{ matrix.runner }}
+          path: ${{ runner.temp }}/ab-${{ matrix.runner }}.json
+          if-no-files-found: error
+
+  aggregate:
+    needs: ab
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          pattern: ab-*
+          path: ${{ runner.temp }}/ab
+          merge-multiple: true
+      - name: Counts per mutant and model, Fisher's exact test, UNSTABLE
+        run: |
+          python3 research/ab_aggregate.py "$RUNNER_TEMP"/ab/ab-*.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: ab-summary
+          path: ab-summary.json
