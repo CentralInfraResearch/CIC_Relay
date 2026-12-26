@@ -150,3 +150,5 @@ Compared to the earlier Python-based approach, the emphasis is now on scalabilit
 ## License
 
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+<!-- CIR-01 integration diff-mode control: a docs-only change. -->
